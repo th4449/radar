@@ -2,6 +2,22 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## November 27, 2026 — Real email: the sending domain is not proved, and that needs DNS
+
+**Nothing was changed.** The owner looked in Resend and found `standuptocorruption.org` not verified. An earlier note here said it very likely was, inferred from the organization's site's code. That inference was wrong.
+
+**Read from public DNS, by lookup only.**
+
+- **`standuptocorruption.org`**, DNS at Namecheap. Of the three records Resend asks for, one is there: the signing key at `resend._domainkey`. The other two are missing: the mail record and the text record at `send`. That is why it is not verified.
+- Resend's own guide for Namecheap, read November 27, 2026 (`resend.com/docs/guides/dns/namecheap`): the mail record at `send` is added under Mail Settings after choosing "Custom MX". The domain uses Namecheap's email forwarding today. **Whether choosing Custom MX switches that forwarding off was not established.** If it does, mail sent to addresses at that domain would stop arriving until the forwarding records were put back by hand.
+- **`dekleptocracyalliance.org`**, DNS on Google's name servers, mail at Google. It has no Resend record yet. Resend's three records sit on their own names, `send` and `resend._domainkey`, and would not touch its mail records. The radar's contact address is already at this domain.
+
+**A side finding for the owner:** the organization's own site is written to send from an address at `standuptocorruption.org` through Resend. With the domain not verified those emails are likely not going out. Not checked.
+
+**Both ways are a DNS change,** which is on the build plan's stop list and is the owner's to decide and to make.
+
+**Not verified:** anything inside Resend or either DNS account. Only public lookups were made.
+
 ## November 27, 2026 — Sign-in works on the public site, and the first administrator exists
 
 **On the owner's word.** The owner asked for the first administrator to be set up, was told the step, made the sign-in setting, signed in on the public site, applied as a reviewer and showed the result. This is a step on the build plan's stop list: approving a reviewer.
