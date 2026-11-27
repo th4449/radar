@@ -2,6 +2,20 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## November 27, 2026 — Sign-in works on the public site, and the first administrator exists
+
+**On the owner's word.** The owner asked for the first administrator to be set up, was told the step, made the sign-in setting, signed in on the public site, applied as a reviewer and showed the result. This is a step on the build plan's stop list: approving a reviewer.
+
+- **The sign-in setting is made, by the owner,** in the hosted project's dashboard: the public address and its return addresses. A first try before it was saved sent the owner's browser to the dashboard's default address, `localhost:3000`, where nothing answered. After it was saved, the sign-in link came back to the reviewer desk on the public site, signed in. So a sign-in under `/radar` is now shown to work, for an address on the project's team.
+- **Checked before anything was changed,** without reading any address: the hosted project held exactly one account, with its address confirmed, and exactly one reviewer row, pending, with the terms agreed, applied at 01:47 UTC, belonging to that one account and carrying the owner's own name.
+- **The step, as written in `web/README.md`,** run once as the database's owner, and only for that one pending row: status approved, role administrator. The database saw it as the owner's hand. It answered with one row changed, approved at 01:48 UTC, with no approver, which is how the record shows the owner acted by hand.
+- **The audit log holds both acts:** the application, by the signed-in person, and the role change, by the database's owner.
+- **Nothing else moved.** One reviewer, one administrator, no alert, the approval gate on.
+
+**What this opens.** The owner can now open the queue, where seven sites wait, and the administrator's desk. Alerts are still the owner's to approve one by one.
+
+**Not verified:** the queue and the administrator's desk as the owner's browser shows them after the change. A sign-in by anyone outside the project's team, which waits for real email.
+
 ## November 27, 2026 — The schedules are on
 
 **On the owner's word.** The owner read the times and GitHub's rules and said to turn the schedules on. The commit from the `schedules` branch was brought onto main and pushed.
