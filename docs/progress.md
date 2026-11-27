@@ -14,7 +14,9 @@ Newest first. Each entry says what was built, what was verified live and what is
 
 **What this opens.** The owner can now open the queue, where seven sites wait, and the administrator's desk. Alerts are still the owner's to approve one by one.
 
-**Not verified:** the queue and the administrator's desk as the owner's browser shows them after the change. A sign-in by anyone outside the project's team, which waits for real email.
+**Seen by the owner after a reload:** the reviewer desk shows the links to the queue and to the administrator's desk.
+
+**Not verified:** the queue's and the desk's own pages against the hosted database: no session has seen them. A sign-in by anyone outside the project's team, which waits for real email.
 
 ## November 27, 2026 — The schedules are on
 
