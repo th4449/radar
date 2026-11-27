@@ -16,6 +16,8 @@ Newest first. Each entry says what was built, what was verified live and what is
 
 **Both ways are a DNS change,** which is on the build plan's stop list and is the owner's to decide and to make.
 
+**The owner chose `dekleptocracyalliance.org`** for the radar's email. Its registrar is Squarespace Domains, read from the public registration record, with its DNS on Google's name servers. The owner adds the domain in Resend and the three records where its DNS is managed. **The email settings in `config/email.yaml` stay unset until Resend shows the domain as verified:** the from address is only true once the domain is proved.
+
 **Not verified:** anything inside Resend or either DNS account. Only public lookups were made.
 
 ## November 27, 2026 — Sign-in works on the public site, and the first administrator exists
