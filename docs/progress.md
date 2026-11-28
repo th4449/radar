@@ -20,6 +20,14 @@ Newest first. Each entry says what was built, what was verified live and what is
 
 **Not verified:** anything inside Resend or either DNS account. Only public lookups were made.
 
+**Later the same day: what Resend's own page shows for `standuptocorruption.org`,** from the owner's screenshots. Status failed. Three faults, not two:
+
+- **The signing key in DNS is not the one this Resend domain expects.** The record at `resend._domainkey` holds a different key. Checked by public lookup: the first characters match what Resend reports finding, not what it asks for. So the one record that is there was made for another setup. Which one is not known.
+- The mail record and the text record at `send` are missing, as found before.
+- **Namecheap's own help page, read the same day** (`namecheap.com/support/knowledgebase/article.aspx/322/2237/`, the passages on mail settings and subdomains, not the whole page): Mail Settings is one choice among no mail, Email Forwarding, Custom MX and Namecheap's own mail. Forwarding's records are set by that choice. Namecheap's staff tell a customer that a mail record for a subdomain is added after choosing Custom MX. The domain's mail records today are Namecheap's forwarding servers, by public lookup. **So fixing this domain means leaving the Email Forwarding setting.** Whether forwarding keeps working with its records added back by hand under Custom MX was not established.
+
+`dekleptocracyalliance.org` still has no Resend record, by public lookup. The owner's choice of it stands, and the finding above is a second reason for it.
+
 ## November 27, 2026 — Sign-in works on the public site, and the first administrator exists
 
 **On the owner's word.** The owner asked for the first administrator to be set up, was told the step, made the sign-in setting, signed in on the public site, applied as a reviewer and showed the result. This is a step on the build plan's stop list: approving a reviewer.
