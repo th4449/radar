@@ -28,6 +28,13 @@ Newest first. Each entry says what was built, what was verified live and what is
 
 `dekleptocracyalliance.org` still has no Resend record, by public lookup. The owner's choice of it stands, and the finding above is a second reason for it.
 
+**November 28: the owner changed the choice to `standuptocorruption.org`** and asked to be walked through it. The DNS changes are the owner's, at Namecheap. Nothing was changed by this session. Read again before the walk-through:
+
+- **Public DNS, at Namecheap's own server and a public one:** unchanged since the day before. Forwarding servers on the domain, the forwarding text record, the old signing key, nothing at `send`.
+- **Resend's guide for Namecheap** (`resend.com/docs/guides/dns/namecheap`, read whole): the mail record at `send` goes under Mail Settings after choosing Custom MX. The two text records go under Host Records. It warns that leaving another mail setting stops incoming mail unless that service's records are added again.
+- **Namecheap's forwarding page** (`article.aspx/308/2214/`, read whole): forwarding's mail records are set by the Email Forwarding choice, a text record on the domain is needed for it, the addresses are kept in the Redirect Email section, and forwarding cannot be used with another mail service at the same time. **It does not say whether forwarding works with its five servers added by hand under Custom MX.** A public forum thread on that exact question could not be read: the site refuses the reader, and it was left alone.
+- **So the walk-through keeps a way back:** add the forwarding servers by hand, look the records up, test one forwarded address, and if it fails, choose Email Forwarding again, which Namecheap says sets the records itself.
+
 ## November 27, 2026 — Sign-in works on the public site, and the first administrator exists
 
 **On the owner's word.** The owner asked for the first administrator to be set up, was told the step, made the sign-in setting, signed in on the public site, applied as a reviewer and showed the result. This is a step on the build plan's stop list: approving a reviewer.
