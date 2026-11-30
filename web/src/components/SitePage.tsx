@@ -16,6 +16,8 @@ import type { Account } from "../lib/session";
 import { supabase } from "../lib/supabase";
 import type { Alert, Decision, DocumentRef, Reason, Review, Signal, Site } from "../lib/types";
 import { href } from "../lib/paths";
+import { Check, ScoreKey } from "./Check";
+import { FOR_EVERY_RECORD, guideFor } from "../lib/guidance";
 
 interface Loaded {
   site: Site;
@@ -99,6 +101,7 @@ function SignalBlock({ signal, source }: { signal: Signal; source: DocumentRef |
   const freeText: Record<string, string[]> = x.free_text_matches ?? {};
   const quantities: { kind: string; text: string; context: string }[] = x.quantities ?? [];
   const application: Record<string, any> | undefined = x.application;
+  const guide = guideFor(signal, source);
   return (
     <section class="signal">
       <h3>
@@ -187,14 +190,17 @@ function SignalBlock({ signal, source }: { signal: Signal; source: DocumentRef |
         </p>
       )}
 
+      <Check guide={guide} />
+
       <p>
-        <strong>Source.</strong>{" "}
+        <strong>{guide.storedOnly ? "What the radar fetched." : "Source."}</strong>{" "}
         {source ? (
           <>
             {source.source_name}.{" "}
             <a href={source.url} target="_blank" rel="noreferrer">
-              Open the source record
+              {guide.storedOnly ? "The file as fetched" : "Open the source record"}
             </a>
+            {guide.storedOnly && " is a file for a program, not a page to read. Use the link under Where to look"}
             . Retrieved {longDate(source.retrieved_at)}. SHA-256 <span class="mono">{source.sha256}</span>.
             {source.restricted && (
               <>
@@ -246,7 +252,7 @@ function ReviewForm({ site, account, done }: { site: Site; account: Account; don
           checked={checked}
           onChange={(e) => setChecked((e.target as HTMLInputElement).checked)}
         />
-        <span>I opened each source record above and checked this site against it.</span>
+        <span>I opened each record above where it says to look, and checked this site against it.</span>
       </label>
       <fieldset style="border: 0; padding: 0; margin: 0.8rem 0">
         <legend style="font-weight: 600">Your decision</legend>
@@ -538,8 +544,15 @@ function Page({ account }: { account: Account }) {
         Each signal type counts once, by its strongest signal. {detail.signals_total ?? signals.length}{" "}
         signals, {detail.signals_counted ?? 0} counted.
       </p>
+      <ScoreKey first={(detail.contributions ?? [])[0]} />
 
       <h2>The signals</h2>
+      <p>Ask three things of every record below. Each record then says where to look.</p>
+      <ol>
+        {FOR_EVERY_RECORD.map((line) => (
+          <li>{line}</li>
+        ))}
+      </ol>
       {signals.map((signal) => (
         <SignalBlock signal={signal} source={refs.get(signal.document_id)} />
       ))}

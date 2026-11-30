@@ -2,6 +2,33 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## November 30, 2026 — The review page now says where to look, what to confirm and what the score means
+
+**On the owner's word,** after the finding in the entry below. The owner also asked for a key to the score table.
+
+**Built:**
+
+- **Beside every signal on a site's review page: where to look, what to confirm, and what would make it something else.** `web/src/lib/guidance.ts` writes it from what the signal already carries. No record was processed again.
+  - **A well report** links to the water board's viewer for that one report, by its tracking number, and says not to use the download. It asks for the owner's name, the place, the proposed use and type of work, and the dates.
+  - **An agenda read from Legistar** links to the meeting's own page and names the body, the date, the item number and the file number.
+  - **An agenda file** links to the file and to the government's meetings page, names the pages the words are on, and says so when the file is a scan read by machine.
+  - **An air permit** links to the agency's list, names the permit and the list's date, and links the application file when one was read.
+  - The five kinds of record no collector makes yet have shorter guidance, and a kind the page does not know still gets the three questions.
+- **Three questions asked of every record** head the list of signals: it exists and says what is quoted, it is about a data center, it is at this place or is a rule a government is weighing.
+- **The link to what the radar fetched is relabeled** when that is a file for a program, such as the state's whole download or a data service's answer, and points the reviewer to the readable link.
+- **A key under the score table** explains points, confidence, decay, counts for, the bonus and the score, and works the first row through with its own numbers. **Every number in the key comes from `config/scoring.yaml`:** `scripts/export_web_data.py` now copies the scoring numbers into the site's data file, and `tests/test_web_data.py` fails when the copy is stale.
+- The tick box now reads: I opened each record above where it says to look.
+
+**Tests.** The guidance tests were written first and seen to fail. The key's tests were written with the key, not before it. The site has 47 tests. A link is made only from a web address, and a tracking number that is not a number makes no link. The guidance is tested never to say a data center is planned.
+
+**Verified live:** the two blocks were drawn in a browser on a temporary page with made-up records of each kind, at desktop and phone width, with no sideways scroll. The page was then removed. The site builds at the root and under `/radar`, and every address stays inside.
+
+**Not verified:**
+
+- **The reviewer's page itself against a database with records.** The blocks were seen with made-up records, not on a real site in the queue.
+- **That the water board's viewer shows the report.** Its address answered with the tracking number filled in and a View Report button. The button was not pressed.
+- **The public site.** It is pinned to an older commit and does not have this. Moving the pin is the owner's word.
+
 ## November 30, 2026 — The review page does not tell a reviewer what to confirm or where
 
 **Raised by the owner,** on opening the queue: the source files are hard to read and the page does not say what to look for. **Nothing was built. This is what was found.**

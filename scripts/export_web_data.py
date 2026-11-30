@@ -1,4 +1,4 @@
-"""Write the places and sources the public site shows, from the files in config/.
+"""Write the places, sources and scoring numbers the site shows, from the files in config/.
 
     uv run python scripts/export_web_data.py
 
@@ -16,7 +16,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
 
-from pipeline.config import load_counties, load_sources  # noqa: E402
+from pipeline.config import load_counties, load_scoring, load_sources  # noqa: E402
 
 OUT = REPO / "web" / "src" / "lib" / "places.json"
 STATES = (("TX", "Texas"), ("MI", "Michigan"))
@@ -59,7 +59,24 @@ def build() -> dict:
         if s.layer == "signal"
         or ((s.may_fetch_automatically or s.hand_saved or s.hand_entered) and s.layer != "lookup")
     ]
-    return {"states": states, "sources": sources}
+    return {"states": states, "sources": sources, "scoring": scoring()}
+
+
+def scoring() -> dict:
+    """The numbers the reviewer's page explains beside a site's score."""
+    file = load_scoring()
+    return {
+        "placeholder": file.placeholder,
+        "points": {kind: t.points for kind, t in file.signal_types.items()},
+        "half_life_days": {kind: t.half_life_days for kind, t in file.signal_types.items()},
+        "confidence": dict(file.confidence),
+        "bonus": {
+            "min_signal_types": file.multi_signal_bonus.min_signal_types,
+            "window_days": file.multi_signal_bonus.window_days,
+            "points": file.multi_signal_bonus.points,
+        },
+        "review_threshold": file.thresholds.review_threshold,
+    }
 
 
 def main() -> int:

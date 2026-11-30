@@ -79,7 +79,7 @@ A row with a stray pipe character cannot be split into its columns. It is not us
 - The other 21 tables. Only `WellData.txt` was read.
 - The 45 MB shapefile of well locations, `SDRDB_well_locations.zip`. It is under the size limit. Its size and date were read from the server. Whether it carries owner names and the proposed use is not known.
 - Whether the board publishes a file of changes only. None is linked.
-- Whether each report has a public address a reviewer can open from its tracking number.
+- Whether the board's viewer shows the report once a person presses View Report. The viewer's address for one report was opened once by hand on November 30, 2026: `www3.twdb.texas.gov/apps/waterdatainteractive/GetReports.aspx?Num=<tracking number>&Type=SDR-Well`. It answered with a page that has the tracking number filled in and a View Report button. The button was not pressed. The reviewer's page links there. No program asks that host.
 - `locwwrep.asp`, the guide to locating a well report.
 - The lookup and map applications on `www3.twdb.texas.gov`. That host has no robots file.
 - How often a report is corrected after it is submitted.

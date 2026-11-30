@@ -1,6 +1,7 @@
-// The states, counties and record sources the site names. A copy of config/, written by
+// The states, counties, record sources and scoring numbers the site shows. A copy of config/, written by
 // scripts/export_web_data.py and checked by tests/test_web_data.py.
 import data from "./places.json" with { type: "json" };
+import type { ScoringInfo } from "./scorekey";
 
 export interface County {
   fips: string;
@@ -28,6 +29,8 @@ export interface SourceInfo {
 
 export const STATES: StateInfo[] = data.states;
 export const SOURCES: SourceInfo[] = data.sources;
+/** The scoring numbers, for the key beside a site's score on the reviewer's page. */
+export const SCORING: ScoringInfo = data.scoring;
 
 const BY_FIPS = new Map<string, { county: County; state: StateInfo }>();
 for (const state of STATES) {

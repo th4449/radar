@@ -1,0 +1,228 @@
+// What a reviewer is told to confirm, and where. Written first.
+//
+// The file the radar fetched is often not one a person can read: a state's whole download, or
+// the answer of a data service. The reviewer needs the page made for reading, the handle that
+// finds the record on it, and what to check once there.
+
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import { SIGNAL_NAMES } from "../src/lib/format.ts";
+import { FOR_EVERY_RECORD, guideFor, readable } from "../src/lib/guidance.ts";
+
+const WELL = {
+  signal_type: "well_report",
+  extracted: {
+    reference: "Texas well report tracking number 690590",
+    reasons: [{ rule: "direct_term", field: "owner", term: "data center" }],
+    row: { WellReportTrackingNumber: "690590", ProposedUse: "Environmental Soil Boring" },
+  },
+};
+const WELL_SOURCE = {
+  source_slug: "tx_twdb_well_reports",
+  url: "https://www.twdb.texas.gov/groundwater/data/SDRDownload.zip",
+};
+
+const LEGISTAR = {
+  signal_type: "agenda_keyword",
+  extracted: {
+    reference: "Example City Council, meeting of December 1, 2026, item 2, file JPH 26-003",
+    body: "Example City Council",
+    meeting: "Example, meeting of December 1, 2026",
+    item: { number: "2.", file: "JPH 26-003", type: "Joint Public Hearing" },
+    page: "https://example.legistar.com/MeetingDetail.aspx?LEGID=1&GID=2",
+    reasons: [{ rule: "direct_term", field: "title", term: "data center" }],
+    rule_making: { words: ["ordinance"] },
+  },
+};
+const LEGISTAR_SOURCE = {
+  source_slug: "tx_agendas_legistar",
+  url: "https://webapi.legistar.com/v1/example/events/1?EventItems=1&AgendaNote=1",
+};
+
+const FILE = {
+  signal_type: "agenda_keyword",
+  extracted: {
+    reference: "Example County, agenda for the meeting of November 11, 2026",
+    meeting: "Example County, meeting of November 11, 2026",
+    page: "https://www.example.gov/meetings.html",
+    pages_with_terms: [92, 101],
+    file_pages: 151,
+    pages_exact: true,
+    reasons: [{ rule: "direct_term", field: "text", term: "data center" }],
+  },
+};
+const FILE_SOURCE = {
+  source_slug: "tx_agendas_own_sites",
+  url: "https://www.example.gov/agenda-2026-11-11.pdf",
+};
+
+const AIR = {
+  signal_type: "air_permit",
+  extracted: {
+    reference: "TCEQ Title V permit 4951",
+    list_data_updated: "2026-11-20",
+    row: { PermitNumber: "4951" },
+  },
+};
+const AIR_SOURCE = {
+  source_slug: "tx_tceq_air_pending_legacy",
+  url: "https://www.tceq.texas.gov/assets/public/permitting/air/reports/applications/titlev-pending-permits.html",
+};
+
+function everyLine(guide: ReturnType<typeof guideFor>): string[] {
+  return [guide.where, ...guide.find, ...guide.confirm, ...guide.otherwise];
+}
+
+test("a file made for a machine is told apart from a page made for reading", () => {
+  assert.equal(readable(WELL_SOURCE.url), false); // a whole state's download
+  assert.equal(readable(LEGISTAR_SOURCE.url), false); // a data service's answer
+  assert.equal(readable("https://data.example.gov/export.csv"), false);
+  assert.equal(readable("https://example.gov/api/v1/items.json"), false);
+  assert.equal(readable(FILE_SOURCE.url), true);
+  assert.equal(readable(AIR_SOURCE.url), true);
+  assert.equal(readable("javascript:alert(1)"), false);
+  assert.equal(readable(""), false);
+});
+
+test("a well report points at the board's viewer for that one report, not at the download", () => {
+  const guide = guideFor(WELL, WELL_SOURCE);
+  assert.deepEqual(guide.links, [
+    {
+      label: "Open the board's viewer for this report",
+      href: "https://www3.twdb.texas.gov/apps/waterdatainteractive/GetReports.aspx?Num=690590&Type=SDR-Well",
+    },
+  ]);
+  assert.match(guide.where, /View Report/);
+  assert.deepEqual(guide.find, ["Tracking number 690590"]);
+  // The rule matched the owner's name, so that is the first thing to read.
+  assert.match(guide.confirm[0], /owner/i);
+  assert.match(guide.confirm[0], /data center/);
+  assert.ok(guide.confirm.some((line) => /proposed use/i.test(line)));
+  assert.ok(guide.confirm.some((line) => /county|address|coordinates/i.test(line)));
+  assert.equal(guide.storedOnly, true);
+});
+
+test("a tracking number that is not a number makes no link", () => {
+  for (const bad of ["690590&x=1", "<script>", "", null, undefined, "12 34"]) {
+    const guide = guideFor(
+      { ...WELL, extracted: { ...WELL.extracted, row: { WellReportTrackingNumber: bad } } },
+      WELL_SOURCE,
+    );
+    assert.deepEqual(guide.links, []);
+    assert.match(guide.where, /tracking number/i);
+  }
+});
+
+test("an agenda read from a data service points at the meeting's own page and names the item", () => {
+  const guide = guideFor(LEGISTAR, LEGISTAR_SOURCE);
+  assert.deepEqual(guide.links, [
+    { label: "Open the meeting's page", href: LEGISTAR.extracted.page },
+  ]);
+  assert.deepEqual(guide.find, [
+    "Example City Council, meeting of December 1, 2026",
+    "Item 2",
+    "File JPH 26-003",
+    "Listed as: Joint Public Hearing",
+  ]);
+  assert.ok(guide.confirm.some((line) => /title/i.test(line) && /data center/.test(line)));
+  // The item is about a rule: the reviewer is told that a rule can be confirmed too.
+  assert.ok(guide.confirm.some((line) => /ordinance/.test(line)));
+  assert.ok(guide.otherwise.some((line) => /its own/i.test(line)));
+  assert.equal(guide.storedOnly, true);
+});
+
+test("an address that is not a web address is never made into a link", () => {
+  const guide = guideFor(
+    { ...LEGISTAR, extracted: { ...LEGISTAR.extracted, page: "javascript:alert(1)" } },
+    LEGISTAR_SOURCE,
+  );
+  assert.deepEqual(guide.links, []);
+});
+
+test("an agenda file points at the file and at the pages the words are on", () => {
+  const guide = guideFor(FILE, FILE_SOURCE);
+  assert.deepEqual(guide.links, [
+    { label: "Open the agenda file", href: FILE_SOURCE.url },
+    { label: "Open the government's meetings page", href: FILE.extracted.page },
+  ]);
+  assert.deepEqual(guide.find, [
+    "Example County, meeting of November 11, 2026",
+    "Pages 92 and 101 of 151",
+  ]);
+  assert.ok(guide.confirm.some((line) => /quoted/i.test(line)));
+  assert.equal(guide.storedOnly, false);
+});
+
+test("a scanned file and a file with no page numbers say so", () => {
+  const scan = guideFor({ ...FILE, extracted: { ...FILE.extracted, ocr: { pages: 3 } } }, FILE_SOURCE);
+  assert.ok(scan.find.some((line) => /scan/i.test(line) && /by eye/i.test(line)));
+  const unknown = guideFor(
+    { ...FILE, extracted: { ...FILE.extracted, pages_exact: false } },
+    FILE_SOURCE,
+  );
+  assert.ok(unknown.find.some((line) => /search the file/i.test(line)));
+});
+
+test("an air permit points at the list and names the row", () => {
+  const guide = guideFor(AIR, AIR_SOURCE);
+  assert.deepEqual(guide.links, [{ label: "Open the list", href: AIR_SOURCE.url }]);
+  assert.deepEqual(guide.find, ["TCEQ Title V permit 4951", "The list as of November 20, 2026"]);
+  assert.ok(guide.otherwise.some((line) => /left the list/i.test(line)));
+  assert.equal(guide.storedOnly, false);
+});
+
+test("an application file that was read is offered beside the list", () => {
+  const guide = guideFor(
+    {
+      ...AIR,
+      extracted: {
+        ...AIR.extracted,
+        application: { status: "read", url: "https://records.example.gov/file/123.pdf" },
+      },
+    },
+    AIR_SOURCE,
+  );
+  assert.deepEqual(guide.links[1], {
+    label: "Open the application file",
+    href: "https://records.example.gov/file/123.pdf",
+  });
+});
+
+test("every kind of signal the radar scores has guidance, and so does one it does not know", () => {
+  for (const kind of [...Object.keys(SIGNAL_NAMES), "something_new"]) {
+    const guide = guideFor(
+      { signal_type: kind, extracted: { reference: "Record 7" } },
+      { source_slug: "x", url: "https://example.gov/record/7" },
+    );
+    assert.ok(guide.where.length > 20, kind);
+    assert.ok(guide.confirm.length >= 2, kind);
+    assert.ok(guide.otherwise.length >= 1, kind);
+    assert.ok(guide.find.includes("Record 7") || guide.find.length > 0, kind);
+  }
+});
+
+test("a signal with nothing beside it still tells the reviewer what to do", () => {
+  const guide = guideFor({ signal_type: "well_report", extracted: {} }, undefined);
+  assert.deepEqual(guide.links, []);
+  assert.ok(guide.confirm.length >= 2);
+  assert.equal(guide.storedOnly, false);
+});
+
+test("the guidance never says a data center is planned", () => {
+  // Section 12: the language of signals. A record is a sign, not an announcement.
+  const samples = [
+    guideFor(WELL, WELL_SOURCE),
+    guideFor(LEGISTAR, LEGISTAR_SOURCE),
+    guideFor(FILE, FILE_SOURCE),
+    guideFor(AIR, AIR_SOURCE),
+    ...Object.keys(SIGNAL_NAMES).map((kind) => guideFor({ signal_type: kind, extracted: {} }, undefined)),
+  ];
+  for (const line of [...samples.flatMap(everyLine), ...FOR_EVERY_RECORD]) {
+    assert.doesNotMatch(line, /\bis planned\b|\bwill be built\b|\bis coming\b/i, line);
+    assert.doesNotMatch(line, /[—–]/, line);
+  }
+});
+
+test("three questions are asked of every record", () => {
+  assert.equal(FOR_EVERY_RECORD.length, 3);
+});

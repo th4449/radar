@@ -49,8 +49,8 @@ holds confirmed, published alerts and the records behind them.
 | `/account/` | A subscriber confirms, changes what they get or stops. |
 | `/unsubscribe/?token=` | The link in every email. It needs no sign-in. |
 
-The states, counties and sources the pages name are a copy of `config/`, in
-`src/lib/places.json`. After changing `config/`, run:
+The states, counties and sources the pages name, and the scoring numbers the reviewer's
+page explains, are a copy of `config/`, in `src/lib/places.json`. After changing `config/`, run:
 
 ```bash
 uv run python scripts/export_web_data.py

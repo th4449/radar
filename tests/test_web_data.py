@@ -44,3 +44,23 @@ def test_a_page_a_person_saves_is_listed_as_read_and_said_to_be_saved_by_hand():
     (lists,) = [s for s in data["sources"] if s["name"] == "Comptroller registered data centers"]
     assert lists["read"] and lists["by_hand"]
     assert [s["name"] for s in data["sources"] if s["by_hand"]] == [lists["name"]]
+
+
+def test_the_site_gets_the_scoring_numbers_its_key_explains():
+    """The reviewer's page explains points, confidence, decay and the bonus from these."""
+    from pipeline.config import load_scoring
+
+    scoring = export.build()["scoring"]
+    real = load_scoring()
+    assert scoring["placeholder"] is real.placeholder
+    assert scoring["points"] == {k: v.points for k, v in real.signal_types.items()}
+    assert scoring["half_life_days"] == {k: v.half_life_days for k, v in real.signal_types.items()}
+    assert scoring["confidence"] == real.confidence
+    assert scoring["bonus"] == {
+        "min_signal_types": real.multi_signal_bonus.min_signal_types,
+        "window_days": real.multi_signal_bonus.window_days,
+        "points": real.multi_signal_bonus.points,
+    }
+    assert scoring["review_threshold"] == real.thresholds.review_threshold
+    # How signals are joined into sites is not part of the key, and stays out of the copy.
+    assert "clustering" not in scoring

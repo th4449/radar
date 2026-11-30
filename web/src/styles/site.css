@@ -36,6 +36,13 @@ dl.facts dt { color: var(--soft); }
 dl.facts dd { margin: 0; overflow-wrap: anywhere; }
 .signal { border-top: 1px solid var(--rule); padding: 0.9rem 0; }
 .signal h3 { margin-top: 0; }
+/* What a reviewer confirms for one record, and where. Set off by a rule, like a margin note. */
+.check { border-left: 2px solid var(--rule); padding-left: 0.9rem; margin: 0.9rem 0; }
+.check p { margin: 0.5rem 0 0.2rem; }
+.check ul { margin: 0.2rem 0 0.6rem; padding-left: 1.1rem; }
+.check li { margin: 0.15rem 0; }
+dl.key { grid-template-columns: 7rem 1fr; gap: 0.5rem 1.2rem; }
+@media (max-width: 34rem) { dl.key { grid-template-columns: 1fr; gap: 0.1rem 0; } dl.key dd { margin-bottom: 0.6rem; } }
 blockquote { margin: 0.4rem 0; padding-left: 0.9rem; border-left: 2px solid var(--rule); color: var(--soft); }
 form.plain { max-width: 40rem; }
 label { display: block; margin: 0.8rem 0 0.2rem; font-weight: 600; }
