@@ -25,7 +25,14 @@ Newest first. Each entry says what was built, what was verified live and what is
 
 **Tests:** 1,442 pass, and the site's 74. Both builds pass.
 
-**Not verified:** any of it in a browser. The readable link against a real alert, which needs the migration on the hosted database.
+**Made public the same day, on the owner's word: publish all of it.**
+
+- **Pushed:** three commits to the radar repository, `efc8fa1` to `0afd276`, after a scan for secrets found none. CI passed, both jobs.
+- **The migration is on the hosted database,** applied with the project's own tool. Checked after: the ledger's newest entry is this one, the six public alerts are unchanged, each record now carries the new field, and it holds an address only on the agenda records. The view's rights and its two safety settings read as before.
+- **The public site's pin moved** from `85a38de` to `0afd276`, commit `3fde9fd` in the organization's site repository, after that site's build step was run by hand against the new commit. This move also carries the Michigan wording, whose own push was refused earlier.
+- **Verified live, on a real alert opened in a browser:** it is headed "Reviewed alert" and reads "Checked against its sources by 1 reviewer". Each of its two agenda records links "Open the meeting's page", which leads to the city's own page for that meeting, and names the data service apart. The home page says reviewed alerts and gives the Michigan sentence with its six counties. Six pages were read for the old word and none shows it. The organization's home page answers 200.
+
+**Not verified:** the readable page itself was not opened: whether the city's site shows the meeting is the city's. A well report's alert in a browser. The reviewer's desk and the emails with the new words, since no session signs in and no email has been sent.
 
 ## November 30, 2026 — Michigan is turned on, and sign-in email works
 
@@ -51,7 +58,7 @@ Newest first. Each entry says what was built, what was verified live and what is
 
 **Pushed, on the owner's word: push Michigan.** A first push was refused by the session's safety check and was not worked around. The owner was asked and said yes. One commit, `efc8fa1`, after a scan for secrets found none. CI passed, both jobs. **GitHub lists both Michigan workflows as active,** and the files it serves from the main branch carry their schedule lines: 11:35 and 11:40 UTC, with processing at 13:20. The first scheduled runs are due on December 1.
 
-**The public site's pin has not moved.** The pin was changed in the clean copy of the organization's site and that site's build step was run by hand: the pages say six of 83 counties. The push of the pin was refused by the same check and was not worked around. Until it moves, **the public site still says no Michigan source is read,** which stops being true with the first scheduled run.
+**The public site's pin had not moved when this was written. It moved later the same day: see the entry above.** The pin was changed in the clean copy of the organization's site and that site's build step was run by hand: the pages say six of 83 counties. The push of the pin was refused by the same check and was not worked around. Until it moves, **the public site still says no Michigan source is read,** which stops being true with the first scheduled run.
 
 **Not verified**
 
