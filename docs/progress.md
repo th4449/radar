@@ -2,6 +2,21 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## November 30, 2026 — The link fault that hid Leighton Township's file is fixed
+
+**On the owner's word.** The fault was named on November 23 and left. It cost a real record on the third run.
+
+- **The first fix was built on a guess and did not work.** The notes said the page writes the link "without `https://`". A test was written from that, the collector changed, all tests passed, and the page was asked again: the same 404. **The guess was wrong, and the test had only proved the guess.**
+- **Then the page was read.** One request by hand, with the radar's fetcher. Its link is `/leightontownship.org/wp-content/uploads/...`: the site's own host, after a slash, where the site's address should be. As written it is a folder named for the host. The address holds the host twice and answers 404, in a browser too. The township's other links on the same page are whole addresses.
+- **The fix,** in `collectors/tx/agenda_pages.py`, which both states' collectors use: a link whose path starts with the site's own host is read as that host. The same slip with no slash, and with "www.", is read the same way. Only the site's own host: a folder with a dot in its name stays a folder, and an address that names another host is left alone. Three tests, the real shape first and seen to fail. 1,438 pass.
+- **Verified live:** the page was asked once more by hand, nothing stored. The file came back: 4,892 characters, the planning commission's agenda for December 9, 2026. **One draft signal:** amendments to define data centers and to permit them by special use permit in the township's industrial district. The lines are the words the rules kept. The file was not opened and read by a person.
+
+**Twelve Michigan governments, then, have a rule on data centers on a recent agenda,** not eleven.
+
+**What this shows about the tests.** A test written from a note is only as good as the note. The page should have been read first, as the standing rule on sources says.
+
+**Not verified:** any Texas page with the same slip. None is known. The whole Michigan run was not made again, only this page.
+
 ## November 30, 2026 — A third Michigan run by hand, and the page fixes are public
 
 **1. The page fixes are public, on the owner's word: push and publish.** Two commits pushed to the radar repository after a scan for secrets found none. CI passed. The public site's pin moved from `061be44` to `85a38de`, commit `3543045` in the organization's site repository, after that site's own build step was run by hand against the new commit. **Verified live:** the scripts the review page and the alert page load hold the new lines: how a record was matched, the reminder that the alert's text is public, the draft button, and the well report viewer link. My first check read only the scripts named in the page and missed the shared one. The second followed the imports.

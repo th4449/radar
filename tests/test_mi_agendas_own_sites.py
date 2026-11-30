@@ -144,6 +144,70 @@ def test_a_page_with_no_base_address_joins_its_links_to_its_own_folder():
     assert link.url == "https://www.example-twp.org/board/files/11-17-2026%20Agenda.pdf"
 
 
+def test_a_link_whose_path_starts_with_the_sites_own_host_is_asked_for_at_that_host():
+    """Leighton Township's page writes one file's link as
+    "/leightontownship.org/wp-content/uploads/...": the site's host, after a slash, where the
+    address of the site should be. As written it is a folder named for the host, and it answers
+    404, in a browser too. Three runs by hand failed on it. The file missed on November 30, 2026
+    was a planning commission agenda that took up a text amendment on data centers.
+
+    The link was read from the real page on November 30, 2026. This is a made-up page of the
+    same shape, since the file itself was never fetched.
+    """
+    page = (
+        "<html><head><title>Meetings</title></head><body>"
+        '<p><a href="/example-twp.org/wp-content/uploads/2026/11/PC-11-18-2026-Agenda.docx">'
+        "Agenda</a></p>"
+        '<p><a href="https://example-twp.org/wp-content/uploads/2026/11/11-12-2026-Agenda.docx">'
+        "Agenda</a></p>"
+        "</body></html>"
+    )
+    found = find_agenda_links(page.encode(), "https://example-twp.org/meetings-minutes/", TODAY)
+    assert sorted(link.url for link in found) == [
+        "https://example-twp.org/wp-content/uploads/2026/11/11-12-2026-Agenda.docx",
+        "https://example-twp.org/wp-content/uploads/2026/11/PC-11-18-2026-Agenda.docx",
+    ]
+
+
+def test_the_sites_host_written_with_no_slash_or_with_www_is_read_the_same_way():
+    """The same slip in its other forms. No real page is known to make these."""
+    page = (
+        "<html><head><title>Meetings</title></head><body>"
+        '<p><a href="example-twp.org/files/11-18-2026 Agenda.pdf">Agenda</a></p>'
+        '<p><a href="/www.example-twp.org/files/11-17-2026 Agenda.pdf">Agenda</a></p>'
+        "</body></html>"
+    )
+    found = find_agenda_links(page.encode(), "http://example-twp.org/meetings/", TODAY)
+    # The page's own scheme is kept.
+    assert sorted(link.url for link in found) == [
+        "http://example-twp.org/files/11-18-2026%20Agenda.pdf",
+        "http://www.example-twp.org/files/11-17-2026%20Agenda.pdf",
+    ]
+
+
+def test_a_folder_with_a_dot_in_its_name_is_still_a_folder():
+    """Only the site's own host, written out, is read as a host. Anything else stays where the
+    page put it, as before."""
+    page = (
+        "<html><head><title>Agendas</title></head><body>"
+        '<p><a href="v2.0/11-17-2026 Agenda.pdf">Agenda</a></p>'
+        '<p><a href="11.18.2026 Agenda.pdf">Agenda</a></p>'
+        '<p><a href="files.other.org/11-16-2026 Agenda.pdf">Agenda</a></p>'
+        '<p><a href="/files.other.org/11-15-2026 Agenda.pdf">Agenda</a></p>'
+        '<p><a href="//cdn.example-twp.org/11-14-2026 Agenda.pdf">Agenda</a></p>'
+        "</body></html>"
+    )
+    found = find_agenda_links(page.encode(), "https://www.example-twp.org/board/", TODAY)
+    assert sorted(link.url for link in found) == [
+        # An address that names another host outright is that host's, as it always was.
+        "https://cdn.example-twp.org/11-14-2026%20Agenda.pdf",
+        "https://www.example-twp.org/board/11.18.2026%20Agenda.pdf",
+        "https://www.example-twp.org/board/files.other.org/11-16-2026%20Agenda.pdf",
+        "https://www.example-twp.org/board/v2.0/11-17-2026%20Agenda.pdf",
+        "https://www.example-twp.org/files.other.org/11-15-2026%20Agenda.pdf",
+    ]
+
+
 def test_a_packet_is_taken_where_the_page_posts_nothing_else():
     found = links("comstock")
     assert [(link.text, link.date_from) for link in found][:2] == [

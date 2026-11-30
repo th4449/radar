@@ -287,9 +287,33 @@ _SAYS_NOTHING = re.compile(
 _SCANNER_NAME = re.compile(r"^(doc|document|skm|scan|img|image)[\d_ -]", re.I)
 
 
+_HAS_SCHEME = re.compile(r"^[a-z][a-z0-9+.-]*:", re.I)
+
+
+def _own_host_set_right(base: str, href: str) -> str:
+    """A link that writes the site's own host where a folder goes, read as that host.
+
+    A page can write "/example-twp.org/files/agenda.pdf", or the same with no slash, where it
+    means the file at that host. As written it is a folder named for the host: the address holds
+    the host twice and answers 404, in a browser too. Leighton Township's page does this.
+
+    Only the site's own host is read this way, with or without "www.". A folder with a dot in
+    its name stays a folder, and an address that names its host outright is left alone.
+    """
+    if not href or _HAS_SCHEME.match(href) or href.startswith(("//", ".", "#", "?")):
+        return href
+    rest = href.lstrip("/")
+    if "/" not in rest:
+        return href
+    site = urlsplit(base)
+    host = (site.hostname or "").lower().removeprefix("www.")
+    first = rest.split("/", 1)[0].lower().removeprefix("www.")
+    return f"{site.scheme}://{rest}" if host and first == host else href
+
+
 def _address(base: str, href: str) -> str:
     """A link's full address, as it is asked for. A space in a file's name is written %20."""
-    return urljoin(base, href).split("#")[0].replace(" ", "%20")
+    return urljoin(base, _own_host_set_right(base, href)).split("#")[0].replace(" ", "%20")
 
 
 def _base(tree: LexborHTMLParser, page_url: str) -> str:

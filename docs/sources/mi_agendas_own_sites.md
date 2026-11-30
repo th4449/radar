@@ -163,7 +163,7 @@ On the owner's word, the same way as the second: each of the 110 pages cleared n
 
 - **Allegan's files are fetched,** three of them. The base address fix of November 24 holds.
 - **Holly's download link is kept as the agenda.** That fix holds too.
-- **Leighton Township's file still fails,** as on November 23. The page writes the link without `https://` and the collector joins it to the page's own address. The file's name says the planning commission takes up a text amendment on data centers. Not fixed.
+- **Leighton Township's file failed again,** as on November 23. The earlier note that the page writes the link "without `https://`" was a guess and was wrong. Read from the page the same day: the link is `/leightontownship.org/wp-content/uploads/...`, the site's own host after a slash, which as written is a folder named for the host and answers 404 in a browser too. **Fixed the same day:** a link whose path starts with the site's own host is read as that host. The page was asked once more by hand and the file came back, the planning commission's agenda for December 9, 2026, with one draft signal: amendments to define data centers and to permit them by special use permit in the industrial district.
 - River Rouge's file for December 1 answered 404.
 - 14 of the 18 draft signals use the words "data center". 4 rest on a code word alone and none of those is about a data center.
 - The comparison with the second read's newest agenda was not made again.
