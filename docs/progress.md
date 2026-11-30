@@ -24,6 +24,10 @@ Newest first. Each entry says what was built, what was verified live and what is
 
 **4. The six public alerts stay as they are,** on the owner's word. Their wording was raised twice and is the administrator's to decide.
 
+**Pushed, on the owner's word: push Michigan.** A first push was refused by the session's safety check and was not worked around. The owner was asked and said yes. One commit, `efc8fa1`, after a scan for secrets found none. CI passed, both jobs. **GitHub lists both Michigan workflows as active,** and the files it serves from the main branch carry their schedule lines: 11:35 and 11:40 UTC, with processing at 13:20. The first scheduled runs are due on December 1.
+
+**The public site's pin has not moved.** The pin was changed in the clean copy of the organization's site and that site's build step was run by hand: the pages say six of 83 counties. The push of the pin was refused by the same check and was not worked around. Until it moves, **the public site still says no Michigan source is read,** which stops being true with the first scheduled run.
+
 **Not verified**
 
 - **A Michigan run from GitHub.** The three runs by hand were from this machine. Whether each of the 55 governments' sites answers GitHub's servers is not known. The first scheduled run will show it, and the monitor reports a source that fails or is refused.
