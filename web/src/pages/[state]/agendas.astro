@@ -1,0 +1,110 @@
+---
+import Base from "../../layouts/Base.astro";
+import {
+  agendasByCounty,
+  AGENDAS,
+  STATES,
+  type AgendaGovernment,
+  type StateInfo,
+} from "../../lib/places";
+import { href } from "../../lib/paths";
+
+export function getStaticPaths() {
+  return STATES.filter((state) => (AGENDAS[state.code] ?? []).length > 0).map((state) => ({
+    params: { state: state.slug },
+    props: { state },
+  }));
+}
+interface Props {
+  state: StateInfo;
+}
+const { state } = Astro.props;
+const all = AGENDAS[state.code] ?? [];
+const legistar = agendasByCounty(state.code)
+  .map(([county, rows]) => [county, rows.filter((r) => r.how === "legistar")] as const)
+  .filter(([, rows]) => rows.length > 0);
+const own = agendasByCounty(state.code)
+  .map(([county, rows]) => [county, rows.filter((r) => r.how === "own_site")] as const)
+  .filter(([, rows]) => rows.length > 0);
+const governments = new Set(all.map((r) => r.government)).size;
+const counties = new Set(all.map((r) => r.counties[0])).size;
+const one = (n: number, word: string, plural: string) => `${n} ${n === 1 ? word : plural}`;
+/** Each government once, with its pages in order. */
+function byGovernment(rows: readonly AgendaGovernment[]): [string, AgendaGovernment[]][] {
+  const groups = new Map<string, AgendaGovernment[]>();
+  for (const r of rows) groups.set(r.government, [...(groups.get(r.government) ?? []), r]);
+  return [...groups.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+}
+---
+
+<Base title={`Meeting agendas the radar reads in ${state.name}`}>
+  <main>
+    <p class="note"><a href={href(`/${state.slug}/`)}>{state.name}</a></p>
+    <h1>Meeting agendas the radar reads in {state.name}</h1>
+    <p class="lede">
+      The radar reads the posted agendas of {one(governments, "government", "governments")} in{" "}
+      {one(counties, "county", "counties")}. Each link below opens the government's own page, where anyone can
+      read the same agendas.
+    </p>
+    <p class="note">
+      A government is listed here only after a second check found its agenda page and its site's
+      terms allow a program to read it. <a href={href("/methodology/#sources")}>Every source the radar reads.</a>
+    </p>
+
+    {
+      legistar.length > 0 && (
+        <section>
+          <h2 id="legistar">Governments that post agendas on Legistar</h2>
+          <p>
+            Legistar is a service many governments use to post meetings. Each calendar lists every
+            meeting with its agenda. Open a meeting to read its items.
+          </p>
+          {legistar.map(([county, rows]) => (
+            <>
+              <h3>{county} County</h3>
+              <ul class="plain-list">
+                {rows.map((r) => (
+                  <li>
+                    {r.government}: <a href={r.url} rel="noopener noreferrer">meeting calendar</a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          ))}
+        </section>
+      )
+    }
+
+    {
+      own.length > 0 && (
+        <section>
+          <h2 id="own-sites">Governments that post agendas on their own websites</h2>
+          <p>
+            These governments post agendas as files on their own sites. Each link opens the page
+            that lists them.
+          </p>
+          {own.map(([county, rows]) => (
+            <>
+              <h3>{county} County</h3>
+              <ul class="plain-list">
+                {byGovernment(rows).map(([government, pages]) => (
+                  <li>
+                    {government}:{" "}
+                    {pages.map((r, i) => (
+                      <>
+                        {i > 0 && "; "}
+                        <a href={r.url} rel="noopener noreferrer">
+                          {r.bodies.length > 0 ? r.bodies.join(", ") : "agendas"}
+                        </a>
+                      </>
+                    ))}
+                  </li>
+                ))}
+              </ul>
+            </>
+          ))}
+        </section>
+      )
+    }
+  </main>
+</Base>

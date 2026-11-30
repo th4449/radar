@@ -69,7 +69,10 @@ def build() -> dict:
         {
             "name": s.name,
             "state": s.state,
-            "url": str(s.url),
+            "url": AGENDA_LISTS.get(s.id.removeprefix(f"{s.state.lower()}_"), "").format(
+                state=s.state.lower()
+            )
+            or str(s.url),
             "read": s.may_fetch_automatically or s.hand_saved or s.hand_entered,
             # A person saves the page or the record in a browser. No program asks the site.
             "by_hand": s.hand_saved or s.hand_entered,
@@ -79,7 +82,48 @@ def build() -> dict:
         if s.layer == "signal"
         or ((s.may_fetch_automatically or s.hand_saved or s.hand_entered) and s.layer != "lookup")
     ]
-    return {"states": states, "sources": sources, "scoring": scoring()}
+    agendas = {code: agenda_governments(code) for code, _ in STATES}
+    return {"states": states, "sources": sources, "agendas": agendas, "scoring": scoring()}
+
+
+# The agenda sources link to the site's own list of the governments read, not to a data
+# service for programs or a spreadsheet. The list is at /<state>/agendas/.
+AGENDA_LISTS = {
+    "agendas_legistar": "/{state}/agendas/#legistar",
+    "agendas_own_sites": "/{state}/agendas/#own-sites",
+}
+
+
+def agenda_governments(code: str) -> list[dict]:
+    """Each government whose agendas the radar reads today, with a page a person can read.
+
+    The lists come from the collectors themselves, so the site names only what they read. A
+    government drops off when its check is more than 180 days old, as it does for the collector.
+    """
+    from collectors.tx.agenda_pages import cleared_pages
+    from collectors.tx.legistar import cleared_clients
+
+    rows = [
+        {
+            "government": c.government,
+            "counties": list(c.counties),
+            "how": "legistar",
+            # The government's own Legistar calendar: every meeting with its agenda.
+            "url": f"https://{c.name}.legistar.com/Calendar.aspx",
+            "bodies": [],
+        }
+        for c in cleared_clients(state=code)
+    ] + [
+        {
+            "government": p.government,
+            "counties": list(p.counties),
+            "how": "own_site",
+            "url": p.url,
+            "bodies": sorted(set(p.bodies)),
+        }
+        for p in cleared_pages(state=code)
+    ]
+    return sorted(rows, key=lambda r: (r["counties"][0], r["government"], r["url"]))
 
 
 def scoring() -> dict:

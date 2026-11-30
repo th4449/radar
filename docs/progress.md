@@ -2,6 +2,21 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## November 30, 2026 — The agenda sources link to a readable list, not a page for programs
+
+**On the owner's word: resolve the broken link to the Legistar agendas.** The sources list on the methodology page linked "Meeting agendas of Texas governments that use Legistar", and the Michigan one, to the Legistar data service's home page. That page is a bare page for programmers that says nothing to a reader and looks broken. The two "own websites" sources linked a raw spreadsheet on GitHub.
+
+- **A page for each state, `/tx/agendas/` and `/mi/agendas/`,** lists every government whose agendas the radar reads, by county. A Legistar government links its own meeting calendar. A government that posts files on its own site links the page that lists them, named by board.
+- **The lists come from the collectors themselves** (`cleared_clients` and `cleared_pages`), exported by `scripts/export_web_data.py`. The site names only what is read. A government drops off when its check is older than 180 days, as it does for the collector, and the freshness test then says to export again.
+- The four agenda sources now link to that page. Each state page links it too.
+- Tests first: 2 new in `tests/test_web_data.py`, seen to fail. 1,459 pass. Site: check clean, 74 tests, both builds, every address inside /radar.
+
+**Verified live:** all ten Legistar calendars (9 Texas, Ann Arbor) answer 200. The meeting pages and data-service links on public alert 49 open. **Unverified:** each of the 168 own-site pages was not opened today; each was read by its check and by the collector within the last week. The new pages are not on the public site until the pin moves.
+
+## November 30, 2026 — The administrators' email is on
+
+The owner set `RADAR_ADMIN_NOTICE_LIVE`. The three commits are pushed (CI passed), migration `20261130000002` is applied to the hosted database with row security on, and the workflow "Tell administrators of applications" is active. A run by hand went live and said "No application waits to be told": nobody has applied. **Unverified:** an email through the provider, which happens at the first application.
+
 ## November 30, 2026 — Administrators are told by email when a person applies to review
 
 **On the owner's word: build it.** Until now an application showed on the administrator's desk and nowhere else.

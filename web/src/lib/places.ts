@@ -29,14 +29,46 @@ export interface SourceInfo {
   use: string;
 }
 
+/** One government whose agendas the radar reads, with a page a person can read. */
+export interface AgendaGovernment {
+  government: string;
+  counties: string[];
+  /** "legistar": its Legistar calendar. "own_site": an agenda page on its own website. */
+  how: "legistar" | "own_site";
+  url: string;
+  /** The boards whose agendas are on that page. Empty for a Legistar calendar, which has all. */
+  bodies: string[];
+}
+
 export const STATES: StateInfo[] = data.states;
 export const SOURCES: SourceInfo[] = data.sources;
+export const AGENDAS: Record<string, AgendaGovernment[]> =
+  data.agendas as Record<string, AgendaGovernment[]>;
+
+/** Where a source's link goes. A source the site lists itself is a page of the site. */
+export function sourceLink(
+  url: string,
+  inSite: (path: string) => string,
+): string {
+  return url.startsWith("/") ? inSite(url) : url;
+}
+
+/** A state's agenda governments, grouped by county in name order. */
+export function agendasByCounty(code: string): [string, AgendaGovernment[]][] {
+  const groups = new Map<string, AgendaGovernment[]>();
+  for (const row of AGENDAS[code] ?? []) {
+    const county = row.counties[0];
+    groups.set(county, [...(groups.get(county) ?? []), row]);
+  }
+  return [...groups.entries()].sort((a, b) => a[0].localeCompare(b[0]));
+}
 /** The scoring numbers, for the key beside a site's score on the reviewer's page. */
 export const SCORING: ScoringInfo = data.scoring;
 
 const BY_FIPS = new Map<string, { county: County; state: StateInfo }>();
 for (const state of STATES) {
-  for (const county of state.counties) BY_FIPS.set(county.fips, { county, state });
+  for (const county of state.counties)
+    BY_FIPS.set(county.fips, { county, state });
 }
 
 export function stateByCode(code: string): StateInfo | undefined {
@@ -70,23 +102,37 @@ export function countyPath(fips: string): string | null {
  * A state can be read in some of its counties only: Michigan was turned on with local agendas
  * in six counties of 83. The pages must say that, and not that the state is read.
  */
-export function coverage(state: { name: string; counties: number; read: string[] }): string {
+export function coverage(state: {
+  name: string;
+  counties: number;
+  read: string[];
+}): string {
   const { name, counties, read } = state;
   if (read.length === 0) return `No ${name} record source is read yet.`;
-  if (read.length >= counties) return `The radar reads records for ${counties} ${name} counties today.`;
+  if (read.length >= counties)
+    return `The radar reads records for ${counties} ${name} counties today.`;
   const named =
-    read.length === 1 ? read[0] : `${read.slice(0, -1).join(", ")} and ${read[read.length - 1]}`;
+    read.length === 1
+      ? read[0]
+      : `${read.slice(0, -1).join(", ")} and ${read[read.length - 1]}`;
   return `The radar reads local meeting agendas in ${read.length} of ${counties} ${name} counties today: ${named}. It reads nothing in the other ${counties - read.length} yet.`;
 }
 
 /** The same, for one of the site's states. */
 export function coverageOf(state: StateInfo): string {
-  return coverage({ name: state.name, counties: state.counties.length, read: state.read_counties });
+  return coverage({
+    name: state.name,
+    counties: state.counties.length,
+    read: state.read_counties,
+  });
 }
 
 /** True when the radar reads a source in some of the state's counties and not in all. */
 export function partlyRead(state: StateInfo): boolean {
-  return state.read_counties.length > 0 && state.read_counties.length < state.counties.length;
+  return (
+    state.read_counties.length > 0 &&
+    state.read_counties.length < state.counties.length
+  );
 }
 
 /** True when at least one of the state's record sources is read by a collector today. */

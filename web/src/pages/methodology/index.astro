@@ -1,6 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { coverageOf, SOURCES, STATES } from "../../lib/places";
+import { coverageOf, sourceLink, SOURCES, STATES } from "../../lib/places";
 import { href } from "../../lib/paths";
 
 const texas = STATES.find((s) => s.code === "TX")!;
@@ -54,7 +54,7 @@ const stateOf = (code: string) =>
       {
         read.map((s) => (
           <li>
-            <a href={s.url} rel="noopener noreferrer">
+            <a href={sourceLink(s.url, href)} rel="noopener noreferrer">
               {s.name}
             </a>
             , {stateOf(s.state)}.

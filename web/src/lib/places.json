@@ -720,7 +720,7 @@
     {
       "name": "Meeting agendas of Texas governments that use Legistar",
       "state": "TX",
-      "url": "https://webapi.legistar.com/",
+      "url": "/tx/agendas/#legistar",
       "read": true,
       "by_hand": false,
       "use": "signal"
@@ -728,7 +728,7 @@
     {
       "name": "Meeting agendas that Texas governments post as files on their own websites",
       "state": "TX",
-      "url": "https://github.com/th4449/radar/blob/main/config/tx_agenda_inventory.csv",
+      "url": "/tx/agendas/#own-sites",
       "read": true,
       "by_hand": false,
       "use": "signal"
@@ -776,7 +776,7 @@
     {
       "name": "Meeting agendas of Michigan governments that use Legistar",
       "state": "MI",
-      "url": "https://webapi.legistar.com/",
+      "url": "/mi/agendas/#legistar",
       "read": true,
       "by_hand": false,
       "use": "signal"
@@ -784,7 +784,7 @@
     {
       "name": "Meeting agendas that Michigan governments post as files on their own websites",
       "state": "MI",
-      "url": "https://github.com/th4449/radar/blob/main/config/mi_agenda_inventory.csv",
+      "url": "/mi/agendas/#own-sites",
       "read": true,
       "by_hand": false,
       "use": "signal"
@@ -798,6 +798,1963 @@
       "use": "baseline"
     }
   ],
+  "agendas": {
+    "TX": [
+      {
+        "government": "Archer County",
+        "counties": [
+          "Archer"
+        ],
+        "how": "own_site",
+        "url": "https://www.co.archer.tx.us/page/archer.Public.Notices",
+        "bodies": [
+          "Archer County Commissioners Court"
+        ]
+      },
+      {
+        "government": "Lakeside City town",
+        "counties": [
+          "Archer"
+        ],
+        "how": "own_site",
+        "url": "https://www.lakesidecitytx.org/government/agendas-and-minutes/",
+        "bodies": [
+          "Lakeside City Planning and Zoning",
+          "Lakeside City Town Council"
+        ]
+      },
+      {
+        "government": "Austin County",
+        "counties": [
+          "Austin"
+        ],
+        "how": "own_site",
+        "url": "https://www.austincounty.com/page/austin.CommissionerCourtAgenda",
+        "bodies": [
+          "Austin County Commissioners Court"
+        ]
+      },
+      {
+        "government": "Bellville city",
+        "counties": [
+          "Austin"
+        ],
+        "how": "own_site",
+        "url": "https://www.cityofbellville.com/page/city.mayor_council",
+        "bodies": [
+          "Bellville City Council",
+          "Bellville Zoning Commission"
+        ]
+      },
+      {
+        "government": "Industry city",
+        "counties": [
+          "Austin"
+        ],
+        "how": "own_site",
+        "url": "https://www.industrytexas.com/meetings-agendas",
+        "bodies": [
+          "Industry City Council"
+        ]
+      },
+      {
+        "government": "San Felipe town",
+        "counties": [
+          "Austin"
+        ],
+        "how": "own_site",
+        "url": "http://www.townofsanfelipe.net/council_agendas.htm",
+        "bodies": [
+          "San Felipe City Council"
+        ]
+      },
+      {
+        "government": "Wallis city",
+        "counties": [
+          "Austin"
+        ],
+        "how": "own_site",
+        "url": "https://www.wallistexas.org/page/Agenda",
+        "bodies": [
+          "Wallis City Council"
+        ]
+      },
+      {
+        "government": "Alamo Heights city",
+        "counties": [
+          "Bexar"
+        ],
+        "how": "own_site",
+        "url": "https://www.alamoheightstx.gov/government/city-council/agenda-and-minutes/",
+        "bodies": [
+          "Alamo Heights City Council"
+        ]
+      },
+      {
+        "government": "China Grove town",
+        "counties": [
+          "Bexar"
+        ],
+        "how": "own_site",
+        "url": "https://www.cityofchinagrovetx.gov/city-council",
+        "bodies": [
+          "China Grove City Council"
+        ]
+      },
+      {
+        "government": "Hill Country Village city",
+        "counties": [
+          "Bexar"
+        ],
+        "how": "own_site",
+        "url": "https://hcv.org/2026-present/",
+        "bodies": [
+          "Hill Country Village City Council"
+        ]
+      },
+      {
+        "government": "Hollywood Park town",
+        "counties": [
+          "Bexar"
+        ],
+        "how": "own_site",
+        "url": "https://hollywoodpark-tx.gov/agendas/city-council/",
+        "bodies": [
+          "Hollywood Park City Council"
+        ]
+      },
+      {
+        "government": "Kirby city",
+        "counties": [
+          "Bexar"
+        ],
+        "how": "own_site",
+        "url": "https://www.kirbytx.org/city-council-agendas/",
+        "bodies": [
+          "Kirby City Council"
+        ]
+      },
+      {
+        "government": "Sandy Oaks city",
+        "counties": [
+          "Bexar"
+        ],
+        "how": "own_site",
+        "url": "https://cityofsandyoaks.com/agendas-and-minutes/",
+        "bodies": [
+          "Sandy Oaks City Council"
+        ]
+      },
+      {
+        "government": "Terrell Hills city",
+        "counties": [
+          "Bexar"
+        ],
+        "how": "own_site",
+        "url": "https://www.terrell-hills.com/city-government/meetings-agendas",
+        "bodies": [
+          "Terrell Hills City Council"
+        ]
+      },
+      {
+        "government": "Hooks city",
+        "counties": [
+          "Bowie"
+        ],
+        "how": "own_site",
+        "url": "https://cityofhooks.org/government/agendas-minutes/",
+        "bodies": [
+          "Hooks City Council"
+        ]
+      },
+      {
+        "government": "Maud city",
+        "counties": [
+          "Bowie"
+        ],
+        "how": "own_site",
+        "url": "https://cityofmaudtexas.com/2026-agendas-and-minutes",
+        "bodies": [
+          "Maud City Council"
+        ]
+      },
+      {
+        "government": "Red Lick city",
+        "counties": [
+          "Bowie"
+        ],
+        "how": "own_site",
+        "url": "https://cityofredlicktx.com/",
+        "bodies": [
+          "Red Lick City Council"
+        ]
+      },
+      {
+        "government": "Carson County",
+        "counties": [
+          "Carson"
+        ],
+        "how": "own_site",
+        "url": "https://www.co.carson.tx.us/page/carson.Public.Notices",
+        "bodies": [
+          "Carson County Commissioners Court"
+        ]
+      },
+      {
+        "government": "White Deer town",
+        "counties": [
+          "Carson"
+        ],
+        "how": "own_site",
+        "url": "https://whitedeer.us/",
+        "bodies": [
+          "White Deer City Council"
+        ]
+      },
+      {
+        "government": "Carrollton city",
+        "counties": [
+          "Dallas"
+        ],
+        "how": "legistar",
+        "url": "https://carrolltontx.legistar.com/Calendar.aspx",
+        "bodies": []
+      },
+      {
+        "government": "Coppell city",
+        "counties": [
+          "Dallas"
+        ],
+        "how": "legistar",
+        "url": "https://coppell.legistar.com/Calendar.aspx",
+        "bodies": []
+      },
+      {
+        "government": "Dallas city",
+        "counties": [
+          "Dallas"
+        ],
+        "how": "legistar",
+        "url": "https://cityofdallas.legistar.com/Calendar.aspx",
+        "bodies": []
+      },
+      {
+        "government": "Farmers Branch city",
+        "counties": [
+          "Dallas"
+        ],
+        "how": "legistar",
+        "url": "https://farmersbranch.legistar.com/Calendar.aspx",
+        "bodies": []
+      },
+      {
+        "government": "Lewisville city",
+        "counties": [
+          "Dallas"
+        ],
+        "how": "legistar",
+        "url": "https://cityoflewisville.legistar.com/Calendar.aspx",
+        "bodies": []
+      },
+      {
+        "government": "Bardwell city",
+        "counties": [
+          "Ellis"
+        ],
+        "how": "own_site",
+        "url": "https://cityofbardwelltx.com/agenda",
+        "bodies": [
+          "Bardwell City Council"
+        ]
+      },
+      {
+        "government": "Bruceville-Eddy city",
+        "counties": [
+          "Falls"
+        ],
+        "how": "own_site",
+        "url": "https://bruceville-eddy.us/2025-2026-agendas-minutes-and-recordings/",
+        "bodies": [
+          "Bruceville-Eddy City Council"
+        ]
+      },
+      {
+        "government": "Falls County",
+        "counties": [
+          "Falls"
+        ],
+        "how": "own_site",
+        "url": "https://www.co.falls.tx.us/page/Agendas.Minutes",
+        "bodies": [
+          "Falls County Commissioners Court"
+        ]
+      },
+      {
+        "government": "Rosebud city",
+        "counties": [
+          "Falls"
+        ],
+        "how": "own_site",
+        "url": "https://rosebudtexas.us/city-council-meeting-agendas/",
+        "bodies": [
+          "Rosebud City Council"
+        ]
+      },
+      {
+        "government": "Freestone County",
+        "counties": [
+          "Freestone"
+        ],
+        "how": "own_site",
+        "url": "https://www.co.freestone.tx.us/page/freestone.PublicNotices",
+        "bodies": [
+          "Freestone County Commissioners Court"
+        ]
+      },
+      {
+        "government": "Teague city",
+        "counties": [
+          "Freestone"
+        ],
+        "how": "own_site",
+        "url": "https://www.edcteaguetx.com/index.asp?SEC=B1A18A6E-B5B6-4D34-871D-025E2F4C9D16&Type=B_BASIC",
+        "bodies": [
+          "Economic Development Corp. Of Teague, Inc. (Type B)"
+        ]
+      },
+      {
+        "government": "Wortham town",
+        "counties": [
+          "Freestone"
+        ],
+        "how": "own_site",
+        "url": "https://worthamtx.com/agenda-%26-minutes",
+        "bodies": [
+          "Wortham City Council"
+        ]
+      },
+      {
+        "government": "Deer Park city",
+        "counties": [
+          "Harris"
+        ],
+        "how": "legistar",
+        "url": "https://cityofdeerpark.legistar.com/Calendar.aspx",
+        "bodies": []
+      },
+      {
+        "government": "El Lago city",
+        "counties": [
+          "Harris"
+        ],
+        "how": "own_site",
+        "url": "https://ellago-tx.gov/agendas-minutes/council-meetings/",
+        "bodies": [
+          "El Lago City Council"
+        ]
+      },
+      {
+        "government": "Harris County",
+        "counties": [
+          "Harris"
+        ],
+        "how": "legistar",
+        "url": "https://harriscountytx.legistar.com/Calendar.aspx",
+        "bodies": []
+      },
+      {
+        "government": "Houston city",
+        "counties": [
+          "Harris"
+        ],
+        "how": "own_site",
+        "url": "https://www.houstontx.gov/citysec/agenda/agendaindex.html",
+        "bodies": [
+          "Houston City Council"
+        ]
+      },
+      {
+        "government": "Hunters Creek Village city",
+        "counties": [
+          "Harris"
+        ],
+        "how": "own_site",
+        "url": "https://cityofhunterscreek.com/agendas-minutes-2026/",
+        "bodies": [
+          "Hunters Creek Village City Council",
+          "Hunters Creek Village Planning & Zoning Commission"
+        ]
+      },
+      {
+        "government": "Jacinto City city",
+        "counties": [
+          "Harris"
+        ],
+        "how": "own_site",
+        "url": "https://www.jacintocity-tx.gov/agenda/",
+        "bodies": [
+          "Jacinto City City Council"
+        ]
+      },
+      {
+        "government": "Piney Point Village city",
+        "counties": [
+          "Harris"
+        ],
+        "how": "own_site",
+        "url": "https://www.cityofpineypoint.com/page/city.PZ_ags_mins",
+        "bodies": [
+          "Piney Point Village Planning and Zoning Commission"
+        ]
+      },
+      {
+        "government": "Piney Point Village city",
+        "counties": [
+          "Harris"
+        ],
+        "how": "own_site",
+        "url": "https://www.cityofpineypoint.com/page/city.ags_mins",
+        "bodies": [
+          "Piney Point Village City Council"
+        ]
+      },
+      {
+        "government": "Shoreacres city",
+        "counties": [
+          "Harris"
+        ],
+        "how": "own_site",
+        "url": "https://www.shoreacrestx.us/council-meetings/",
+        "bodies": [
+          "Shoreacres City Council"
+        ]
+      },
+      {
+        "government": "Caney City town",
+        "counties": [
+          "Henderson"
+        ],
+        "how": "own_site",
+        "url": "https://cityofcaneycitytx.com/agendas-minutes/",
+        "bodies": [
+          "Caney City Council"
+        ]
+      },
+      {
+        "government": "Coffee City town",
+        "counties": [
+          "Henderson"
+        ],
+        "how": "own_site",
+        "url": "https://www.cityofcoffeecity.com/meeting-minutes-agendas",
+        "bodies": [
+          "Coffee City Council",
+          "Coffee City Tx. Economic Development Corporation (Type B)"
+        ]
+      },
+      {
+        "government": "Log Cabin city",
+        "counties": [
+          "Henderson"
+        ],
+        "how": "own_site",
+        "url": "https://www.cityoflogcabin.com/agendas-minutes",
+        "bodies": [
+          "Log Cabin City Council"
+        ]
+      },
+      {
+        "government": "Star Harbor city",
+        "counties": [
+          "Henderson"
+        ],
+        "how": "own_site",
+        "url": "https://cityofstarharbor.com/agendas-and-minutes",
+        "bodies": [
+          "Star Harbor City Council"
+        ]
+      },
+      {
+        "government": "Hill County",
+        "counties": [
+          "Hill"
+        ],
+        "how": "own_site",
+        "url": "https://www.co.hill.tx.us/page/hill.public.notices",
+        "bodies": [
+          "Hill County Commissioners Court"
+        ]
+      },
+      {
+        "government": "Hillsboro city",
+        "counties": [
+          "Hill"
+        ],
+        "how": "own_site",
+        "url": "https://www.hillsborotx.org/government/city_council/agendas___minutes_.php",
+        "bodies": [
+          "Hillsboro City Council"
+        ]
+      },
+      {
+        "government": "DeCordova city",
+        "counties": [
+          "Hood"
+        ],
+        "how": "own_site",
+        "url": "https://citydecordovatx.org/minutes-agendas/",
+        "bodies": [
+          "DeCordova City Council"
+        ]
+      },
+      {
+        "government": "Tolar city",
+        "counties": [
+          "Hood"
+        ],
+        "how": "own_site",
+        "url": "https://www.cityoftolar.com/city-council.html",
+        "bodies": [
+          "Tolar City Council"
+        ]
+      },
+      {
+        "government": "Cumby city",
+        "counties": [
+          "Hopkins"
+        ],
+        "how": "own_site",
+        "url": "https://cumbytx.com/city-council/council-agendas/",
+        "bodies": [
+          "Cumby City Council"
+        ]
+      },
+      {
+        "government": "Cross Timber town",
+        "counties": [
+          "Johnson"
+        ],
+        "how": "own_site",
+        "url": "https://crosstimbertx.com/agendas-minutes/",
+        "bodies": [
+          "Cross Timber Town Council"
+        ]
+      },
+      {
+        "government": "Rio Vista city",
+        "counties": [
+          "Johnson"
+        ],
+        "how": "own_site",
+        "url": "https://riovista-tx.com/city-council-meetings",
+        "bodies": [
+          "Rio Vista City Council"
+        ]
+      },
+      {
+        "government": "Shallowater city",
+        "counties": [
+          "Lubbock"
+        ],
+        "how": "own_site",
+        "url": "https://shallowatertx.us/agendas-minutes/",
+        "bodies": [
+          "Shallowater City Council"
+        ]
+      },
+      {
+        "government": "Cameron city",
+        "counties": [
+          "Milam"
+        ],
+        "how": "own_site",
+        "url": "https://www.camerontexas.net/page/city-Agendas-Minutes",
+        "bodies": [
+          "Cameron City Council"
+        ]
+      },
+      {
+        "government": "Milam County",
+        "counties": [
+          "Milam"
+        ],
+        "how": "own_site",
+        "url": "https://www.milamcounty.net/how_do_i/view/agendas_minutes.php",
+        "bodies": [
+          "Milam County Commissioners Court"
+        ]
+      },
+      {
+        "government": "Milano city",
+        "counties": [
+          "Milam"
+        ],
+        "how": "own_site",
+        "url": "https://www.cityofmilano.org/citybusiness.php",
+        "bodies": [
+          "Milano City Council"
+        ]
+      },
+      {
+        "government": "Annetta North town",
+        "counties": [
+          "Parker"
+        ],
+        "how": "own_site",
+        "url": "https://annettanorth.com/index.php?id=15",
+        "bodies": [
+          "Annetta North Town Council"
+        ]
+      },
+      {
+        "government": "Annetta South town",
+        "counties": [
+          "Parker"
+        ],
+        "how": "own_site",
+        "url": "https://www.annettasouth.org/documents/agenda/",
+        "bodies": [
+          "Annetta South City Council",
+          "Annetta South Planning and Zoning Commission"
+        ]
+      },
+      {
+        "government": "Annetta town",
+        "counties": [
+          "Parker"
+        ],
+        "how": "own_site",
+        "url": "https://www.annettatx.org/meetings",
+        "bodies": [
+          "Annetta Town Council"
+        ]
+      },
+      {
+        "government": "Millsap town",
+        "counties": [
+          "Parker"
+        ],
+        "how": "own_site",
+        "url": "https://millsaptx.com/",
+        "bodies": [
+          "Millsap City Council"
+        ]
+      },
+      {
+        "government": "San Saba city",
+        "counties": [
+          "San Saba"
+        ],
+        "how": "own_site",
+        "url": "https://sansabatexas.com/city-hall/city-council/city-agenda-archives/",
+        "bodies": [
+          "San Saba City Council"
+        ]
+      },
+      {
+        "government": "Merkel town",
+        "counties": [
+          "Taylor"
+        ],
+        "how": "own_site",
+        "url": "https://merkeltexas.com/agendas/",
+        "bodies": [
+          "Merkel City Council"
+        ]
+      },
+      {
+        "government": "Tuscola city",
+        "counties": [
+          "Taylor"
+        ],
+        "how": "own_site",
+        "url": "https://www.cityoftuscolatx.com/your-city-council/agendas/",
+        "bodies": [
+          "Tuscola City Council"
+        ]
+      },
+      {
+        "government": "Pflugerville city",
+        "counties": [
+          "Travis"
+        ],
+        "how": "legistar",
+        "url": "https://pflugerville.legistar.com/Calendar.aspx",
+        "bodies": []
+      },
+      {
+        "government": "Round Rock city",
+        "counties": [
+          "Travis"
+        ],
+        "how": "legistar",
+        "url": "https://roundrock.legistar.com/Calendar.aspx",
+        "bodies": []
+      },
+      {
+        "government": "San Leanna village",
+        "counties": [
+          "Travis"
+        ],
+        "how": "own_site",
+        "url": "https://sanleannatx.com/council-meeting-agendas/",
+        "bodies": [
+          "San Leanna Board of Aldermen",
+          "San Leanna Zoning Committee"
+        ]
+      },
+      {
+        "government": "Webberville village",
+        "counties": [
+          "Travis"
+        ],
+        "how": "own_site",
+        "url": "http://www.webberville.org/village_commission/meetings.html",
+        "bodies": [
+          "Webberville Village Commission"
+        ]
+      },
+      {
+        "government": "Rhome city",
+        "counties": [
+          "Wise"
+        ],
+        "how": "own_site",
+        "url": "https://www.cityofrhome.com/government/mayor_city_council/agendas_minutes/index.php",
+        "bodies": [
+          "Rhome City Council"
+        ]
+      }
+    ],
+    "MI": [
+      {
+        "government": "Allegan city",
+        "counties": [
+          "Allegan"
+        ],
+        "how": "own_site",
+        "url": "https://www.cityofallegan.org/government/brownfield_redevelopment_authority.php",
+        "bodies": [
+          "Allegan Brownfield Redevelopment Authority"
+        ]
+      },
+      {
+        "government": "Allegan city",
+        "counties": [
+          "Allegan"
+        ],
+        "how": "own_site",
+        "url": "https://www.cityofallegan.org/government/city_council/agendas___minutes.php",
+        "bodies": [
+          "Allegan City Council"
+        ]
+      },
+      {
+        "government": "Allegan city",
+        "counties": [
+          "Allegan"
+        ],
+        "how": "own_site",
+        "url": "https://www.cityofallegan.org/government/downtown_development_authority.php",
+        "bodies": [
+          "Allegan Downtown Development Authority"
+        ]
+      },
+      {
+        "government": "Allegan city",
+        "counties": [
+          "Allegan"
+        ],
+        "how": "own_site",
+        "url": "https://www.cityofallegan.org/government/planning_commission.php",
+        "bodies": [
+          "Allegan City Planning Commission"
+        ]
+      },
+      {
+        "government": "Cheshire township",
+        "counties": [
+          "Allegan"
+        ],
+        "how": "own_site",
+        "url": "https://cheshiretownshipmi.gov/minutes.html",
+        "bodies": [
+          "Cheshire Township Board"
+        ]
+      },
+      {
+        "government": "Dorr township",
+        "counties": [
+          "Allegan"
+        ],
+        "how": "own_site",
+        "url": "https://dorrtownshipmi.gov/board-of-trustees/",
+        "bodies": [
+          "Dorr Township Board of Trustees"
+        ]
+      },
+      {
+        "government": "Dorr township",
+        "counties": [
+          "Allegan"
+        ],
+        "how": "own_site",
+        "url": "https://dorrtownshipmi.gov/downtown-development-authority/",
+        "bodies": [
+          "Dorr Township Downtown Development Authority"
+        ]
+      },
+      {
+        "government": "Dorr township",
+        "counties": [
+          "Allegan"
+        ],
+        "how": "own_site",
+        "url": "https://dorrtownshipmi.gov/planning-commission/",
+        "bodies": [
+          "Dorr Township Planning Commission"
+        ]
+      },
+      {
+        "government": "Ganges township",
+        "counties": [
+          "Allegan"
+        ],
+        "how": "own_site",
+        "url": "https://gangestownship.gov/planning-commission/",
+        "bodies": [
+          "Ganges Township Planning Commission"
+        ]
+      },
+      {
+        "government": "Ganges township",
+        "counties": [
+          "Allegan"
+        ],
+        "how": "own_site",
+        "url": "https://gangestownship.gov/township-board/",
+        "bodies": [
+          "Ganges Township Board"
+        ]
+      },
+      {
+        "government": "Gun Plain township",
+        "counties": [
+          "Allegan"
+        ],
+        "how": "own_site",
+        "url": "https://www.gunplain.org/meeting-minutes-and-agendas/",
+        "bodies": [
+          "Gun Plain Charter Township Board",
+          "Gun Plain Charter Township Planning Commission"
+        ]
+      },
+      {
+        "government": "Heath township",
+        "counties": [
+          "Allegan"
+        ],
+        "how": "own_site",
+        "url": "https://heathtownship.net/",
+        "bodies": [
+          "Heath Township Board of Trustees"
+        ]
+      },
+      {
+        "government": "Laketown township",
+        "counties": [
+          "Allegan"
+        ],
+        "how": "own_site",
+        "url": "https://laketowntwp.org/boards-commissions/",
+        "bodies": [
+          "Laketown Township Board",
+          "Laketown Township Planning Commission"
+        ]
+      },
+      {
+        "government": "Leighton township",
+        "counties": [
+          "Allegan"
+        ],
+        "how": "own_site",
+        "url": "https://leightontownship.org/meetings-minutes/",
+        "bodies": [
+          "Leighton Township Board",
+          "Leighton Township Planning Commission"
+        ]
+      },
+      {
+        "government": "Otsego city",
+        "counties": [
+          "Allegan"
+        ],
+        "how": "own_site",
+        "url": "https://www.cityofotsego.org/agenda-meeting-minutes/city-commission/",
+        "bodies": [
+          "City of Otsego City Commission"
+        ]
+      },
+      {
+        "government": "Otsego city",
+        "counties": [
+          "Allegan"
+        ],
+        "how": "own_site",
+        "url": "https://www.cityofotsego.org/agenda-meeting-minutes/planning-commission/",
+        "bodies": [
+          "City of Otsego Planning Commission"
+        ]
+      },
+      {
+        "government": "Plainwell city",
+        "counties": [
+          "Allegan"
+        ],
+        "how": "own_site",
+        "url": "https://www.plainwell.org/Reference-Desk/Agendas-and-Minutes/City-Council/2026.aspx",
+        "bodies": [
+          "City of Plainwell City Council"
+        ]
+      },
+      {
+        "government": "Plainwell city",
+        "counties": [
+          "Allegan"
+        ],
+        "how": "own_site",
+        "url": "https://www.plainwell.org/Reference-Desk/Agendas-and-Minutes/DDA-TIFA-BRA/2026.aspx",
+        "bodies": [
+          "City of Plainwell DDA / TIFA / BRA"
+        ]
+      },
+      {
+        "government": "Plainwell city",
+        "counties": [
+          "Allegan"
+        ],
+        "how": "own_site",
+        "url": "https://www.plainwell.org/Reference-Desk/Agendas-and-Minutes/Planning-Commission/2026.aspx",
+        "bodies": [
+          "City of Plainwell Planning Commission"
+        ]
+      },
+      {
+        "government": "Saugatuck city",
+        "counties": [
+          "Allegan"
+        ],
+        "how": "own_site",
+        "url": "https://www.saugatuckcity.com/planning-commission.html",
+        "bodies": [
+          "City of Saugatuck Planning Commission"
+        ]
+      },
+      {
+        "government": "Saugatuck township",
+        "counties": [
+          "Allegan"
+        ],
+        "how": "own_site",
+        "url": "https://saugatucktownshipmi.gov/saugatuck-township-local-government/packets-agendas-minutes/agendas/",
+        "bodies": [
+          "Saugatuck Township Board of Trustees",
+          "Saugatuck Township Planning Commission"
+        ]
+      },
+      {
+        "government": "Valley township",
+        "counties": [
+          "Allegan"
+        ],
+        "how": "own_site",
+        "url": "https://www.valleytownshipmi.gov/minutes.htm",
+        "bodies": [
+          "Valley Township Board"
+        ]
+      },
+      {
+        "government": "Comstock charter township",
+        "counties": [
+          "Kalamazoo"
+        ],
+        "how": "own_site",
+        "url": "https://comstockmi.gov/agendas-minutes/",
+        "bodies": [
+          "Comstock Charter Township Board"
+        ]
+      },
+      {
+        "government": "Oshtemo charter township",
+        "counties": [
+          "Kalamazoo"
+        ],
+        "how": "own_site",
+        "url": "https://www.oshtemo.org/Boards-Committees/Downtown-Development-Authority/DDA-Agenda-Packets",
+        "bodies": [
+          "Oshtemo Charter Township Downtown Development Authority"
+        ]
+      },
+      {
+        "government": "Oshtemo charter township",
+        "counties": [
+          "Kalamazoo"
+        ],
+        "how": "own_site",
+        "url": "https://www.oshtemo.org/Boards-Committees/Planning-Commission/Planning-Commission-Agenda-Packets",
+        "bodies": [
+          "Oshtemo Charter Township Planning Commission"
+        ]
+      },
+      {
+        "government": "Oshtemo charter township",
+        "counties": [
+          "Kalamazoo"
+        ],
+        "how": "own_site",
+        "url": "https://www.oshtemo.org/Boards-Committees/South-Drake-Road-Corridor-Improvement-Authority/SoDA-Agenda-Packets",
+        "bodies": [
+          "Oshtemo South Drake Road Corridor Improvement Authority"
+        ]
+      },
+      {
+        "government": "Oshtemo charter township",
+        "counties": [
+          "Kalamazoo"
+        ],
+        "how": "own_site",
+        "url": "https://www.oshtemo.org/Boards-Committees/Township-Board/Township-Board-Agenda-Packets",
+        "bodies": [
+          "Oshtemo Charter Township Board"
+        ]
+      },
+      {
+        "government": "Prairie Ronde township",
+        "counties": [
+          "Kalamazoo"
+        ],
+        "how": "own_site",
+        "url": "https://prairierondetwp.net/meeting-agendas-minutes-draft/",
+        "bodies": [
+          "Prairie Ronde Township Board",
+          "Prairie Ronde Township Planning Commission"
+        ]
+      },
+      {
+        "government": "Richland township",
+        "counties": [
+          "Kalamazoo"
+        ],
+        "how": "own_site",
+        "url": "https://www.richlandtwp.net/boards___officials/agendas_minutes___reports/board.php",
+        "bodies": [
+          "Richland Township Board of Trustees"
+        ]
+      },
+      {
+        "government": "Richland township",
+        "counties": [
+          "Kalamazoo"
+        ],
+        "how": "own_site",
+        "url": "https://www.richlandtwp.net/boards___officials/agendas_minutes___reports/planning_commission.php",
+        "bodies": [
+          "Richland Township Planning Commission"
+        ]
+      },
+      {
+        "government": "Schoolcraft township",
+        "counties": [
+          "Kalamazoo"
+        ],
+        "how": "own_site",
+        "url": "https://schoolcrafttownshipmi.gov/meeting-minutes/",
+        "bodies": [
+          "Schoolcraft Township Board",
+          "Schoolcraft Township Planning Commission"
+        ]
+      },
+      {
+        "government": "Schoolcraft village",
+        "counties": [
+          "Kalamazoo"
+        ],
+        "how": "own_site",
+        "url": "https://villageofschoolcraft.com/agendas/",
+        "bodies": [
+          "Schoolcraft Village Council"
+        ]
+      },
+      {
+        "government": "Erie township",
+        "counties": [
+          "Monroe"
+        ],
+        "how": "own_site",
+        "url": "https://erietownshipmi.gov/board-meetings-2/",
+        "bodies": [
+          "Erie Township Board"
+        ]
+      },
+      {
+        "government": "Erie township",
+        "counties": [
+          "Monroe"
+        ],
+        "how": "own_site",
+        "url": "https://erietownshipmi.gov/planning-commission/",
+        "bodies": [
+          "Erie Township Planning Commission"
+        ]
+      },
+      {
+        "government": "Ida township",
+        "counties": [
+          "Monroe"
+        ],
+        "how": "own_site",
+        "url": "https://idatownshipmi.gov/minutes/",
+        "bodies": [
+          "Ida Township Board of Trustees"
+        ]
+      },
+      {
+        "government": "La Salle township",
+        "counties": [
+          "Monroe"
+        ],
+        "how": "own_site",
+        "url": "https://lasalletwpmi.com/township-minutes/",
+        "bodies": [
+          "LaSalle Township Board"
+        ]
+      },
+      {
+        "government": "Luna Pier city",
+        "counties": [
+          "Monroe"
+        ],
+        "how": "own_site",
+        "url": "https://www.cityoflunapier.com/city-council/",
+        "bodies": [
+          "Luna Pier City Council"
+        ]
+      },
+      {
+        "government": "Luna Pier city",
+        "counties": [
+          "Monroe"
+        ],
+        "how": "own_site",
+        "url": "https://www.cityoflunapier.com/downtown-development-authority/",
+        "bodies": [
+          "Luna Pier Downtown Development Authority"
+        ]
+      },
+      {
+        "government": "Luna Pier city",
+        "counties": [
+          "Monroe"
+        ],
+        "how": "own_site",
+        "url": "https://www.cityoflunapier.com/planning-commission/",
+        "bodies": [
+          "Luna Pier Planning Commission"
+        ]
+      },
+      {
+        "government": "Milan township",
+        "counties": [
+          "Monroe"
+        ],
+        "how": "own_site",
+        "url": "https://milantownship.org/agenda-and-minutes/",
+        "bodies": [
+          "Milan Township Board of Trustees"
+        ]
+      },
+      {
+        "government": "Milan township",
+        "counties": [
+          "Monroe"
+        ],
+        "how": "own_site",
+        "url": "https://milantownship.org/planning-commission-agenda-and-minutes/",
+        "bodies": [
+          "Milan Township Planning Commission"
+        ]
+      },
+      {
+        "government": "Whiteford township",
+        "counties": [
+          "Monroe"
+        ],
+        "how": "own_site",
+        "url": "https://whitefordtownshipmi.gov/home/agenda-and-minutes/",
+        "bodies": [
+          "Whiteford Township Board of Trustees"
+        ]
+      },
+      {
+        "government": "Auburn Hills city",
+        "counties": [
+          "Oakland"
+        ],
+        "how": "own_site",
+        "url": "https://www.auburnhills.org/government/boards-commissions/downtown-development-authority/",
+        "bodies": [
+          "Auburn Hills Downtown Development Authority"
+        ]
+      },
+      {
+        "government": "Auburn Hills city",
+        "counties": [
+          "Oakland"
+        ],
+        "how": "own_site",
+        "url": "https://www.auburnhills.org/government/boards-commissions/planning-commission/",
+        "bodies": [
+          "Auburn Hills Planning Commission"
+        ]
+      },
+      {
+        "government": "Auburn Hills city",
+        "counties": [
+          "Oakland"
+        ],
+        "how": "own_site",
+        "url": "https://www.auburnhills.org/government/boards-commissions/tax-increment-finance-authority/",
+        "bodies": [
+          "Auburn Hills Tax Increment Finance Authority"
+        ]
+      },
+      {
+        "government": "Auburn Hills city",
+        "counties": [
+          "Oakland"
+        ],
+        "how": "own_site",
+        "url": "https://www.auburnhills.org/government/mayor-city-council/meeting-minutes-agendas/",
+        "bodies": [
+          "Auburn Hills City Council"
+        ]
+      },
+      {
+        "government": "Birmingham city",
+        "counties": [
+          "Oakland"
+        ],
+        "how": "own_site",
+        "url": "https://www.bhamgov.org/about_birmingham/city_government/boards___commissions/planning_board.php",
+        "bodies": [
+          "City of Birmingham Planning Board"
+        ]
+      },
+      {
+        "government": "Commerce charter township",
+        "counties": [
+          "Oakland"
+        ],
+        "how": "own_site",
+        "url": "https://www.commercetwp.com/reference/agendas-and-minutes/board-of-trustees/2026/",
+        "bodies": [
+          "Commerce Township Board of Trustees"
+        ]
+      },
+      {
+        "government": "Commerce charter township",
+        "counties": [
+          "Oakland"
+        ],
+        "how": "own_site",
+        "url": "https://www.commercetwp.com/reference/agendas-and-minutes/dda/2026/",
+        "bodies": [
+          "Commerce Township Downtown Development Authority"
+        ]
+      },
+      {
+        "government": "Commerce charter township",
+        "counties": [
+          "Oakland"
+        ],
+        "how": "own_site",
+        "url": "https://www.commercetwp.com/reference/agendas-and-minutes/planning-commission/2026/",
+        "bodies": [
+          "Commerce Township Planning Commission"
+        ]
+      },
+      {
+        "government": "Farmington Hills city",
+        "counties": [
+          "Oakland"
+        ],
+        "how": "own_site",
+        "url": "https://www.fhgov.com/government-business/agendasminutesvideos/boards-and-commissions/brownfield-redevelopment-authority/2026/",
+        "bodies": [
+          "Farmington Hills Brownfield Redevelopment Authority"
+        ]
+      },
+      {
+        "government": "Farmington Hills city",
+        "counties": [
+          "Oakland"
+        ],
+        "how": "own_site",
+        "url": "https://www.fhgov.com/government-business/agendasminutesvideos/boards-and-commissions/economic-development-corporation/2026/",
+        "bodies": [
+          "Farmington Hills Economic Development Corporation"
+        ]
+      },
+      {
+        "government": "Farmington Hills city",
+        "counties": [
+          "Oakland"
+        ],
+        "how": "own_site",
+        "url": "https://www.fhgov.com/government-business/agendasminutesvideos/boards-and-commissions/grand-river-corridor-improvement-authority/2026/",
+        "bodies": [
+          "Farmington Hills Grand River Corridor Improvement Authority"
+        ]
+      },
+      {
+        "government": "Farmington Hills city",
+        "counties": [
+          "Oakland"
+        ],
+        "how": "own_site",
+        "url": "https://www.fhgov.com/government-business/agendasminutesvideos/city-council/2026/",
+        "bodies": [
+          "Farmington Hills City Council"
+        ]
+      },
+      {
+        "government": "Farmington Hills city",
+        "counties": [
+          "Oakland"
+        ],
+        "how": "own_site",
+        "url": "https://www.fhgov.com/government-business/agendasminutesvideos/planning-commission/2026/",
+        "bodies": [
+          "Farmington Hills Planning Commission"
+        ]
+      },
+      {
+        "government": "Farmington city",
+        "counties": [
+          "Oakland"
+        ],
+        "how": "own_site",
+        "url": "https://www.farmgov.com/government/agendas-and-minutes/brownfield-redevelopment-authority/2026/",
+        "bodies": [
+          "Farmington Brownfield Redevelopment Authority"
+        ]
+      },
+      {
+        "government": "Farmington city",
+        "counties": [
+          "Oakland"
+        ],
+        "how": "own_site",
+        "url": "https://www.farmgov.com/government/agendas-and-minutes/city-council/2026/",
+        "bodies": [
+          "Farmington City Council"
+        ]
+      },
+      {
+        "government": "Farmington city",
+        "counties": [
+          "Oakland"
+        ],
+        "how": "own_site",
+        "url": "https://www.farmgov.com/government/agendas-and-minutes/dda/2026/",
+        "bodies": [
+          "Farmington Downtown Development Authority"
+        ]
+      },
+      {
+        "government": "Farmington city",
+        "counties": [
+          "Oakland"
+        ],
+        "how": "own_site",
+        "url": "https://www.farmgov.com/government/agendas-and-minutes/grand-river-corridor-improvement-authority/2026/",
+        "bodies": [
+          "Farmington Grand River Corridor Improvement Authority"
+        ]
+      },
+      {
+        "government": "Farmington city",
+        "counties": [
+          "Oakland"
+        ],
+        "how": "own_site",
+        "url": "https://www.farmgov.com/government/agendas-and-minutes/planning-commission/2026/",
+        "bodies": [
+          "Farmington Planning Commission"
+        ]
+      },
+      {
+        "government": "Highland charter township",
+        "counties": [
+          "Oakland"
+        ],
+        "how": "own_site",
+        "url": "https://www.highlandtwp.net/index.php?option=com_content&view=article&id=163:page-26&catid=2&Itemid=1878",
+        "bodies": [
+          "Highland Township Planning Commission"
+        ]
+      },
+      {
+        "government": "Highland charter township",
+        "counties": [
+          "Oakland"
+        ],
+        "how": "own_site",
+        "url": "https://www.highlandtwp.net/index.php?option=com_content&view=article&id=168:page-27&catid=2&Itemid=1878",
+        "bodies": [
+          "Highland Township Board of Trustees"
+        ]
+      },
+      {
+        "government": "Holly village",
+        "counties": [
+          "Oakland"
+        ],
+        "how": "own_site",
+        "url": "https://www.hollyvillage.org/index.php/government/council-agendas/112-2026-agendas",
+        "bodies": [
+          "Holly Village Council"
+        ]
+      },
+      {
+        "government": "Keego Harbor city",
+        "counties": [
+          "Oakland"
+        ],
+        "how": "own_site",
+        "url": "https://www.keegoharbor.org/government/boards_commissions/planning_commission/agendas_minutes.php",
+        "bodies": [
+          "Keego Harbor Planning Commission"
+        ]
+      },
+      {
+        "government": "Keego Harbor city",
+        "counties": [
+          "Oakland"
+        ],
+        "how": "own_site",
+        "url": "https://www.keegoharbor.org/government/boards_commissions/tax_increment_finance_authority_tifa/agendas_minutes.php",
+        "bodies": [
+          "Keego Harbor Tax Increment Finance Authority"
+        ]
+      },
+      {
+        "government": "Keego Harbor city",
+        "counties": [
+          "Oakland"
+        ],
+        "how": "own_site",
+        "url": "https://www.keegoharbor.org/government/city_council/agendas_minutes.php",
+        "bodies": [
+          "Keego Harbor City Council"
+        ]
+      },
+      {
+        "government": "Novi city",
+        "counties": [
+          "Oakland"
+        ],
+        "how": "own_site",
+        "url": "https://www.cityofnovi.org/agendas-minutes/city-council/2026/",
+        "bodies": [
+          "Novi City Council"
+        ]
+      },
+      {
+        "government": "Novi city",
+        "counties": [
+          "Oakland"
+        ],
+        "how": "own_site",
+        "url": "https://www.cityofnovi.org/agendas-minutes/corridor-improvement-authority/",
+        "bodies": [
+          "Novi Corridor Improvement Authority"
+        ]
+      },
+      {
+        "government": "Novi city",
+        "counties": [
+          "Oakland"
+        ],
+        "how": "own_site",
+        "url": "https://www.cityofnovi.org/agendas-minutes/economic-development-corporation/2026/",
+        "bodies": [
+          "Novi Economic Development Corporation"
+        ]
+      },
+      {
+        "government": "Novi city",
+        "counties": [
+          "Oakland"
+        ],
+        "how": "own_site",
+        "url": "https://www.cityofnovi.org/agendas-minutes/planning-commission/2026/",
+        "bodies": [
+          "Novi Planning Commission"
+        ]
+      },
+      {
+        "government": "Oxford charter township",
+        "counties": [
+          "Oakland"
+        ],
+        "how": "own_site",
+        "url": "https://oxfordtwpmi.gov/board-of-trustees/",
+        "bodies": [
+          "Oxford Charter Township Board of Trustees"
+        ]
+      },
+      {
+        "government": "Oxford charter township",
+        "counties": [
+          "Oakland"
+        ],
+        "how": "own_site",
+        "url": "https://oxfordtwpmi.gov/planning-commission/",
+        "bodies": [
+          "Oxford Charter Township Planning Commission"
+        ]
+      },
+      {
+        "government": "Southfield township",
+        "counties": [
+          "Oakland"
+        ],
+        "how": "own_site",
+        "url": "https://southfieldtownshipmi.gov/board-of-trustees-meeting-december-8th/",
+        "bodies": [
+          "Southfield Township Planning Commission"
+        ]
+      },
+      {
+        "government": "Sylvan Lake city",
+        "counties": [
+          "Oakland"
+        ],
+        "how": "own_site",
+        "url": "https://www.sylvanlake.org/i_want_to/find/agendas___minutes/index.php",
+        "bodies": [
+          "City of Sylvan Lake City Council"
+        ]
+      },
+      {
+        "government": "Sylvan Lake city",
+        "counties": [
+          "Oakland"
+        ],
+        "how": "own_site",
+        "url": "https://www.sylvanlake.org/i_want_to/find/agendas___minutes/planning_commission/index.php",
+        "bodies": [
+          "City of Sylvan Lake Planning Commission"
+        ]
+      },
+      {
+        "government": "Walled Lake city",
+        "counties": [
+          "Oakland"
+        ],
+        "how": "own_site",
+        "url": "https://www.walledlake.us/index.php/city-council",
+        "bodies": [
+          "Walled Lake City Council"
+        ]
+      },
+      {
+        "government": "Walled Lake city",
+        "counties": [
+          "Oakland"
+        ],
+        "how": "own_site",
+        "url": "https://www.walledlake.us/index.php/downtown-development-authority-minutes",
+        "bodies": [
+          "Walled Lake Downtown Development Authority"
+        ]
+      },
+      {
+        "government": "Walled Lake city",
+        "counties": [
+          "Oakland"
+        ],
+        "how": "own_site",
+        "url": "https://www.walledlake.us/index.php/planning-commission-minutes",
+        "bodies": [
+          "Walled Lake Planning Commission"
+        ]
+      },
+      {
+        "government": "Ann Arbor city",
+        "counties": [
+          "Washtenaw"
+        ],
+        "how": "legistar",
+        "url": "https://a2gov.legistar.com/Calendar.aspx",
+        "bodies": []
+      },
+      {
+        "government": "Augusta charter township",
+        "counties": [
+          "Washtenaw"
+        ],
+        "how": "own_site",
+        "url": "https://augustatownship.org/boards-committees/board-of-trustees/",
+        "bodies": [
+          "Augusta Charter Township Board of Trustees"
+        ]
+      },
+      {
+        "government": "Augusta charter township",
+        "counties": [
+          "Washtenaw"
+        ],
+        "how": "own_site",
+        "url": "https://augustatownship.org/planning-commission/",
+        "bodies": [
+          "Augusta Charter Township Planning Commission"
+        ]
+      },
+      {
+        "government": "Bridgewater township",
+        "counties": [
+          "Washtenaw"
+        ],
+        "how": "own_site",
+        "url": "https://twp-bridgewater.org/board-of-trustees/",
+        "bodies": [
+          "Bridgewater Township Board of Trustees"
+        ]
+      },
+      {
+        "government": "Bridgewater township",
+        "counties": [
+          "Washtenaw"
+        ],
+        "how": "own_site",
+        "url": "https://twp-bridgewater.org/planning-commission/",
+        "bodies": [
+          "Bridgewater Township Planning Commission"
+        ]
+      },
+      {
+        "government": "Lodi township",
+        "counties": [
+          "Washtenaw"
+        ],
+        "how": "own_site",
+        "url": "https://loditownshipmi.org/bot-agendas/",
+        "bodies": [
+          "Lodi Township Board of Trustees"
+        ]
+      },
+      {
+        "government": "Lodi township",
+        "counties": [
+          "Washtenaw"
+        ],
+        "how": "own_site",
+        "url": "https://loditownshipmi.org/planning-commission-agendas/",
+        "bodies": [
+          "Lodi Township Planning Commission"
+        ]
+      },
+      {
+        "government": "Lyndon township",
+        "counties": [
+          "Washtenaw"
+        ],
+        "how": "own_site",
+        "url": "https://lyndontownshipmi.gov/category/agendas/",
+        "bodies": [
+          "Lyndon Township Board"
+        ]
+      },
+      {
+        "government": "Manchester township",
+        "counties": [
+          "Washtenaw"
+        ],
+        "how": "own_site",
+        "url": "https://twp-manchester.org/meetings/",
+        "bodies": [
+          "Manchester Township Board",
+          "Manchester Township Planning Commission"
+        ]
+      },
+      {
+        "government": "Saline township",
+        "counties": [
+          "Washtenaw"
+        ],
+        "how": "own_site",
+        "url": "https://salinetownship.org/planning-commission/",
+        "bodies": [
+          "Saline Township Planning Commission"
+        ]
+      },
+      {
+        "government": "Superior charter township",
+        "counties": [
+          "Washtenaw"
+        ],
+        "how": "own_site",
+        "url": "https://superiortownship.org/boards-commissions/board-of-trustees/",
+        "bodies": [
+          "Superior Charter Township Board of Trustees"
+        ]
+      },
+      {
+        "government": "Superior charter township",
+        "counties": [
+          "Washtenaw"
+        ],
+        "how": "own_site",
+        "url": "https://superiortownship.org/boards-commissions/planning-commision/",
+        "bodies": [
+          "Superior Charter Township Planning Commission"
+        ]
+      },
+      {
+        "government": "York charter township",
+        "counties": [
+          "Washtenaw"
+        ],
+        "how": "own_site",
+        "url": "https://www.twp-york.org/government/boards_commissions_/board_of_trustees/agendas___minutes.php",
+        "bodies": [
+          "York Charter Township Board of Trustees"
+        ]
+      },
+      {
+        "government": "York charter township",
+        "counties": [
+          "Washtenaw"
+        ],
+        "how": "own_site",
+        "url": "https://www.twp-york.org/government/boards_commissions_/planning_commission/agendas___minutes.php",
+        "bodies": [
+          "York Charter Township Planning Commission"
+        ]
+      },
+      {
+        "government": "Ypsilanti charter township",
+        "counties": [
+          "Washtenaw"
+        ],
+        "how": "own_site",
+        "url": "https://ypsitownship.org/government/boards___commissions/board_of_trustees/agendas___minutes.php",
+        "bodies": [
+          "Ypsilanti Charter Township Board of Trustees"
+        ]
+      },
+      {
+        "government": "Ypsilanti charter township",
+        "counties": [
+          "Washtenaw"
+        ],
+        "how": "own_site",
+        "url": "https://ypsitownship.org/government/boards___commissions/local_development_finance_authority_(ldfa)/agendas___minutes.php",
+        "bodies": [
+          "Ypsilanti Charter Township Local Development Finance Authority (LDFA)"
+        ]
+      },
+      {
+        "government": "Ypsilanti charter township",
+        "counties": [
+          "Washtenaw"
+        ],
+        "how": "own_site",
+        "url": "https://ypsitownship.org/government/boards___commissions/planning_commission/agendas___minutes.php",
+        "bodies": [
+          "Ypsilanti Charter Township Planning Commission"
+        ]
+      },
+      {
+        "government": "Dearborn city",
+        "counties": [
+          "Wayne"
+        ],
+        "how": "own_site",
+        "url": "https://dearborn.gov/government/city-council/2026-council-meeting-agendas",
+        "bodies": [
+          "Dearborn City Council"
+        ]
+      },
+      {
+        "government": "Ecorse city",
+        "counties": [
+          "Wayne"
+        ],
+        "how": "own_site",
+        "url": "https://www.ecorsemi.gov/government/agendas_and_minutes.php",
+        "bodies": [
+          "Ecorse City Council"
+        ]
+      },
+      {
+        "government": "Hamtramck city",
+        "counties": [
+          "Wayne"
+        ],
+        "how": "own_site",
+        "url": "https://hamtramckcity.gov/boards-commissions/downtown-development-authority-dda/",
+        "bodies": [
+          "Hamtramck Downtown Development Authority"
+        ]
+      },
+      {
+        "government": "Hamtramck city",
+        "counties": [
+          "Wayne"
+        ],
+        "how": "own_site",
+        "url": "https://hamtramckcity.gov/boards-commissions/planning-commission/",
+        "bodies": [
+          "Hamtramck Planning Commission"
+        ]
+      },
+      {
+        "government": "Harper Woods city",
+        "counties": [
+          "Wayne"
+        ],
+        "how": "own_site",
+        "url": "https://harperwoodscity.org/agenda-and-minutes/",
+        "bodies": [
+          "Harper Woods City Council"
+        ]
+      },
+      {
+        "government": "Highland Park city",
+        "counties": [
+          "Wayne"
+        ],
+        "how": "own_site",
+        "url": "https://www.highlandparkmi.gov/government/boards-commissions-committees/brownfield-redevelopment-authority-bra/",
+        "bodies": [
+          "Highland Park Brownfield Redevelopment Authority"
+        ]
+      },
+      {
+        "government": "Highland Park city",
+        "counties": [
+          "Wayne"
+        ],
+        "how": "own_site",
+        "url": "https://www.highlandparkmi.gov/government/boards-commissions-committees/planning-commission/",
+        "bodies": [
+          "Highland Park Planning Commission"
+        ]
+      },
+      {
+        "government": "Highland Park city",
+        "counties": [
+          "Wayne"
+        ],
+        "how": "own_site",
+        "url": "https://www.highlandparkmi.gov/government/boards-commissions-committees/tax-increment-finance-authority-tifa/",
+        "bodies": [
+          "Highland Park Tax Increment Finance Authority"
+        ]
+      },
+      {
+        "government": "Highland Park city",
+        "counties": [
+          "Wayne"
+        ],
+        "how": "own_site",
+        "url": "https://www.highlandparkmi.gov/government/city-council/agendas-minutes/2026/",
+        "bodies": [
+          "Highland Park City Council"
+        ]
+      },
+      {
+        "government": "Melvindale city",
+        "counties": [
+          "Wayne"
+        ],
+        "how": "own_site",
+        "url": "https://www.melvindale.org/government/council-meeting-minutes-and-agenda/",
+        "bodies": [
+          "Melvindale City Council"
+        ]
+      },
+      {
+        "government": "River Rouge city",
+        "counties": [
+          "Wayne"
+        ],
+        "how": "own_site",
+        "url": "https://cityofriverrouge.net/pages/departments/city-clerk-archives.php",
+        "bodies": [
+          "River Rouge City Council"
+        ]
+      },
+      {
+        "government": "Southgate city",
+        "counties": [
+          "Wayne"
+        ],
+        "how": "own_site",
+        "url": "https://www.southgatemi.gov/departments/downtown_development_authority/agendas_minutes.php",
+        "bodies": [
+          "Southgate Downtown Development Authority"
+        ]
+      },
+      {
+        "government": "Southgate city",
+        "counties": [
+          "Wayne"
+        ],
+        "how": "own_site",
+        "url": "https://www.southgatemi.gov/government/board_and_commission_minutes/brownfield_redevelopment_authority.php",
+        "bodies": [
+          "Southgate Brownfield Redevelopment Authority"
+        ]
+      },
+      {
+        "government": "Southgate city",
+        "counties": [
+          "Wayne"
+        ],
+        "how": "own_site",
+        "url": "https://www.southgatemi.gov/government/board_and_commission_minutes/plan_commission.php",
+        "bodies": [
+          "Southgate Plan Commission"
+        ]
+      },
+      {
+        "government": "Southgate city",
+        "counties": [
+          "Wayne"
+        ],
+        "how": "own_site",
+        "url": "https://www.southgatemi.gov/government/board_and_commission_minutes/tifa_board.php",
+        "bodies": [
+          "Southgate Tax Increment Finance Authority Board"
+        ]
+      },
+      {
+        "government": "Southgate city",
+        "counties": [
+          "Wayne"
+        ],
+        "how": "own_site",
+        "url": "https://www.southgatemi.gov/government/city_council/agendas_minutes.php",
+        "bodies": [
+          "Southgate City Council"
+        ]
+      }
+    ]
+  },
   "scoring": {
     "placeholder": true,
     "points": {

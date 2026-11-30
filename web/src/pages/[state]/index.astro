@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import Alerts from "../../components/Alerts";
 import {
+  AGENDAS,
   coverageOf,
   partlyRead,
   SOURCES,
@@ -41,7 +42,12 @@ const whole = state.code === "MI";
     </p>
     <p>
       <a href={href("/subscribe/")}>Get {state.name} alerts by email.</a>{" "}
-      <a href={href("/methodology/#sources")}>Which records the radar reads.</a>
+      <a href={href("/methodology/#sources")}>Which records the radar reads.</a>{" "}
+      {
+        (AGENDAS[state.code] ?? []).length > 0 && (
+          <a href={href(`/${state.slug}/agendas/`)}>Whose meeting agendas it reads.</a>
+        )
+      }
     </p>
 
     <h2>Reviewed alerts in {state.name}</h2>

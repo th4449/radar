@@ -80,3 +80,48 @@ def test_the_site_is_told_which_counties_a_read_source_reaches():
         "Allegan", "Kalamazoo", "Monroe", "Oakland", "Washtenaw", "Wayne",
     ]  # fmt: skip
     assert len(states["MI"]["counties"]) == 83
+
+
+def test_each_state_lists_the_governments_whose_agendas_are_read():
+    """The site lists each government the agenda collectors read, linked to a page a person
+    can read: a Legistar government's own calendar, or the agenda page on its own site.
+    Never the Legistar data service, whose home page is a bare page for programmers."""
+    from collectors.tx.agenda_pages import cleared_pages
+    from collectors.tx.legistar import cleared_clients
+
+    agendas = export.build()["agendas"]
+    for code in ("TX", "MI"):
+        rows = agendas[code]
+        legistar = [r for r in rows if r["how"] == "legistar"]
+        own = [r for r in rows if r["how"] == "own_site"]
+        assert len(legistar) == len(cleared_clients(state=code))
+        assert len(own) == len(cleared_pages(state=code))
+        for r in legistar:
+            assert r["url"].startswith("https://") and r["url"].endswith(
+                ".legistar.com/Calendar.aspx"
+            )
+        assert all("webapi." not in r["url"] for r in rows)
+        assert all(r["government"] and r["counties"] for r in rows)
+    ann_arbor = [r for r in agendas["MI"] if r["how"] == "legistar"]
+    assert [r["url"] for r in ann_arbor] == ["https://a2gov.legistar.com/Calendar.aspx"]
+
+
+def test_the_agenda_sources_link_to_the_sites_own_list_not_a_file_for_programs():
+    data = export.build()
+    by_name = {s["name"]: s["url"] for s in data["sources"]}
+    assert (
+        by_name["Meeting agendas of Texas governments that use Legistar"] == "/tx/agendas/#legistar"
+    )
+    assert (
+        by_name["Meeting agendas of Michigan governments that use Legistar"]
+        == "/mi/agendas/#legistar"
+    )
+    assert (
+        by_name["Meeting agendas that Texas governments post as files on their own websites"]
+        == "/tx/agendas/#own-sites"
+    )
+    assert (
+        by_name["Meeting agendas that Michigan governments post as files on their own websites"]
+        == "/mi/agendas/#own-sites"
+    )
+    assert all("webapi.legistar.com" not in s["url"] for s in data["sources"])
