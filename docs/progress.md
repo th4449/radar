@@ -17,7 +17,9 @@ Newest first. Each entry says what was built, what was verified live and what is
 
 **How the one wrong decision is put right,** read from the database's rules and not yet seen done: the administrator reverses the rejection, with a reason that is kept. The site returns to review. The same reviewer may then decide again, since only one standing decision per reviewer is allowed. With a confirmation standing and no rejection, the alert can be published.
 
-**Not verified:** any of that on the page. The reworded choices on the public site: the pin has not moved.
+**Made public the same day, on the owner's word: push and publish.** One commit, `061be44`, pushed to the radar repository after a scan for secrets found none. CI passed, both jobs. The public site's pin moved from `6031232` to `061be44`, commit `b40b6ec` in the organization's site repository, after that site's own build step was run by hand against the new commit. **Verified live:** the script the review page loads holds the new Confirm and Reject lines and no longer holds "or it is something else". The home page, the queue, a site's review page and the organization's home page answer 200.
+
+**Not verified:** the reversal, the second decision and the publishing on the page. A signed-in reviewer sees those, and the owner is the only one.
 
 ## November 30, 2026 — The review page's guidance is public
 
