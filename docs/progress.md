@@ -2,6 +2,18 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## November 30, 2026 — The review page's guidance is public
+
+**On the owner's word: push and publish.**
+
+- **Pushed to the radar repository:** thirteen commits, `ae5ff78` to `6031232`, after a scan for secrets found none. CI passed, both jobs.
+- **The public site's pin moved** from `b883b16` to `6031232`, in the organization's site repository, commit `d6179df` on its main branch. Before the push, that site's own build step was run by hand against the new commit: 127 pages, every address inside `/radar`.
+- **Verified live** at `https://www.standuptocorruption.org/radar`: the home page, the queue, a site's review page and the methodology page answer 200. The script the review page loads holds the new words: where to look, the key's heading, the well report viewer's address and the meeting page link. The organization's own home page answers 200.
+
+**Also now public with the pin:** nothing else a visitor sees. The commits between the two pins are notes, the email settings, which the site does not read, and this page.
+
+**Not verified:** the review page drawn with a real site from the queue. That needs a signed-in reviewer, and the owner is the only one.
+
 ## November 30, 2026 — The review page now says where to look, what to confirm and what the score means
 
 **On the owner's word,** after the finding in the entry below. The owner also asked for a key to the score table.
