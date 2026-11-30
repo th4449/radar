@@ -7,7 +7,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { SIGNAL_NAMES } from "../src/lib/format.ts";
-import { FOR_EVERY_RECORD, guideFor, readable } from "../src/lib/guidance.ts";
+import { DECISION_CHOICES, FOR_EVERY_RECORD, guideFor, readable } from "../src/lib/guidance.ts";
 
 const WELL = {
   signal_type: "well_report",
@@ -225,4 +225,42 @@ test("the guidance never says a data center is planned", () => {
 
 test("three questions are asked of every record", () => {
   assert.equal(FOR_EVERY_RECORD.length, 3);
+});
+
+// --- the decision -------------------------------------------------------------------------------
+// On November 30, 2026 the owner read an agenda with an ordinance banning data centers and
+// chose Reject, because Reject said "or it is something else". A ban is a rule a government is
+// weighing, which the radar confirms. The choices must say so.
+
+function choice(value: string): string {
+  const found = DECISION_CHOICES.find(([v]) => v === value);
+  assert.ok(found, value);
+  return found[1];
+}
+
+test("the three decisions are offered in order: confirm, reject, unsure", () => {
+  assert.deepEqual(DECISION_CHOICES.map(([value]) => value), ["confirm", "reject", "unsure"]);
+});
+
+test("confirm says outright that a ban, a moratorium or a zoning change is confirmed", () => {
+  assert.match(choice("confirm"), /^Confirm\./);
+  for (const word of ["ban", "moratorium", "zoning change"]) {
+    assert.match(choice("confirm"), new RegExp(`\\b${word}\\b`));
+  }
+});
+
+test("reject is for a record that is wrong or not about data centers, and nothing vaguer", () => {
+  assert.match(choice("reject"), /^Reject\./);
+  assert.match(choice("reject"), /not about data centers/);
+  assert.doesNotMatch(choice("reject"), /something else/i);
+  // It tells the reviewer where a rule goes, since that is the mistake it once invited.
+  assert.match(choice("reject"), /rule .* is a confirm/i);
+});
+
+test("an agenda item about a rule tells the reviewer a ban is confirmed", () => {
+  const guide = guideFor(LEGISTAR, LEGISTAR_SOURCE);
+  const line = guide.confirm.find((l) => l.startsWith('The record uses the word "ordinance"'));
+  assert.ok(line);
+  assert.match(line, /\bban\b/);
+  assert.match(line, /confirm it/i);
 });

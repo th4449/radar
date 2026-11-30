@@ -2,6 +2,23 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## November 30, 2026 — Reject no longer invites rejecting a rule on data centers
+
+**Found by the owner on the first real review.** The record was an agenda with two items: one to discuss the possibility of a proposed data center, one to adopt an ordinance banning data centers. The owner read it rightly, chose Reject, then tried to publish an alert about the ban. The database refused: no confirmation stood. It was right to refuse.
+
+**The fault was the wording of the choices.** The radar confirms a place or a rule on data centers a government is weighing, and Confirm said so. But Reject ended "or it is something else", and a ban reads as something else.
+
+**Built, on the owner's word:**
+
+- **Confirm** now reads: the record is real and is about data centers here, and that includes a rule a government is weighing: a ban, a moratorium or a zoning change.
+- **Reject** now reads: the record does not say this, or it is not about data centers. A rule on data centers is a confirm, not a reject.
+- The line shown on an agenda item about a rule names a ban and says to confirm it.
+- The choices moved into `web/src/lib/guidance.ts`, with tests written first and seen to fail. The site has 51 tests.
+
+**How the one wrong decision is put right,** read from the database's rules and not yet seen done: the administrator reverses the rejection, with a reason that is kept. The site returns to review. The same reviewer may then decide again, since only one standing decision per reviewer is allowed. With a confirmation standing and no rejection, the alert can be published.
+
+**Not verified:** any of that on the page. The reworded choices on the public site: the pin has not moved.
+
 ## November 30, 2026 — The review page's guidance is public
 
 **On the owner's word: push and publish.**

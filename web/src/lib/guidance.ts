@@ -44,6 +44,24 @@ export const FOR_EVERY_RECORD: string[] = [
   "It is at this place, or it is a rule on data centers that a government is weighing.",
 ];
 
+/**
+ * The reviewer's three choices, as the form words them.
+ *
+ * A rule on data centers is confirmed, not rejected. The first wording of Reject ended "or it
+ * is something else", and an ordinance banning data centers was rejected on the strength of it.
+ */
+export const DECISION_CHOICES: ["confirm" | "reject" | "unsure", string][] = [
+  [
+    "confirm",
+    "Confirm. The record is real and is about data centers here. That includes a rule a government is weighing: a ban, a moratorium or a zoning change.",
+  ],
+  [
+    "reject",
+    "Reject. The record does not say this, or it is not about data centers. A rule on data centers is a confirm, not a reject.",
+  ],
+  ["unsure", "Unsure. Leave it for another reviewer."],
+];
+
 const MONTHS = [
   "January",
   "February",
@@ -184,7 +202,7 @@ function agenda(extracted: Record<string, unknown>, source: GuideSource | undefi
   const ruleWords = Array.isArray(rule.words) ? rule.words.filter((w) => typeof w === "string") : [];
   const ruleLine =
     ruleWords.length > 0
-      ? `The record uses the word "${ruleWords[0]}". If the matter is a rule on data centers, such as a moratorium or a zoning change, that can be confirmed with no place named.`
+      ? `The record uses the word "${ruleWords[0]}". If the matter is a rule on data centers, such as a ban, a moratorium or a zoning change, confirm it. A rule needs no place named.`
       : "";
   const words = anyMatch(extracted) || "the words quoted here";
 

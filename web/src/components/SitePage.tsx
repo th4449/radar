@@ -17,7 +17,7 @@ import { supabase } from "../lib/supabase";
 import type { Alert, Decision, DocumentRef, Reason, Review, Signal, Site } from "../lib/types";
 import { href } from "../lib/paths";
 import { Check, ScoreKey } from "./Check";
-import { FOR_EVERY_RECORD, guideFor } from "../lib/guidance";
+import { DECISION_CHOICES, FOR_EVERY_RECORD, guideFor } from "../lib/guidance";
 
 interface Loaded {
   site: Site;
@@ -256,16 +256,7 @@ function ReviewForm({ site, account, done }: { site: Site; account: Account; don
       </label>
       <fieldset style="border: 0; padding: 0; margin: 0.8rem 0">
         <legend style="font-weight: 600">Your decision</legend>
-        {(
-          [
-            [
-              "confirm",
-              "Confirm. The records say what the signals say. They point to this place, or to a rule on data centers a government is weighing, such as a moratorium or a zoning change.",
-            ],
-            ["reject", "Reject. The records do not support this, or it is something else."],
-            ["unsure", "Unsure. Leave it for another reviewer."],
-          ] as [Decision, string][]
-        ).map(([value, text]) => (
+        {DECISION_CHOICES.map(([value, text]) => (
           <label class="inline">
             <input
               type="radio"
