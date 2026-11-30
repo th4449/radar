@@ -29,7 +29,12 @@ from dataclasses import dataclass, field
 from urllib.parse import unquote, urlsplit
 
 from collectors.base import LayoutChanged
-from collectors.tx import comptroller_data_centers, tceq_air_pending_legacy, twdb_well_reports
+from collectors.tx import (
+    comptroller_data_centers,
+    puc_interchange,
+    tceq_air_pending_legacy,
+    twdb_well_reports,
+)
 from collectors.tx.agenda_pages import find_date
 from pipeline.classify import Hit, KeywordRules, snippet
 from pipeline.config import load_entities, load_scoring
@@ -93,6 +98,7 @@ class Outcome:
     undated: int = 0  # a reason, but no date that can be read
     no_text: int = 0  # a file with no text in it, such as a scan. Nobody has read it
     own_computers: int = 0  # "data center" used of a government's own computers. Set aside
+    no_county: int = 0  # a reason, but the record names no county. Nothing is guessed
     county_fips: str | None = None  # set when the whole document is about one county
 
     def counts(self) -> dict[str, int]:
@@ -108,6 +114,8 @@ class Outcome:
             counts["no_text"] = self.no_text
         if self.own_computers:
             counts["own_computers"] = self.own_computers
+        if self.no_county:
+            counts["no_county"] = self.no_county
         return counts
 
 
@@ -577,6 +585,91 @@ def ercot_rpg_file(doc: Doc, rules: Rules) -> Outcome:
     return out
 
 
+# --- PUC Interchange docket searches ------------------------------------------------------------
+
+# A case style that asks for a certificate for a line is a transmission filing. Any other docket
+# is a commission docket.
+_CERTIFICATE = re.compile(
+    r"CERTIFICATES? OF CONVENIENCE AND NECESSITY|\bCCN\b|TRANSMISSION LINE", re.I
+)
+# A docket that names more counties than this is a line or a program across a region. The filing
+# may be about any of them, so each county's signal counts for half.
+_FEW_COUNTIES = 2
+
+
+def puc_docket_search(doc: Doc, rules: Rules) -> Outcome:
+    """One signal for each test county a docket's case style names, on the day a filing in that
+    docket was described with a term.
+
+    The reason is the term in the filing's description, which the search matched. The place is
+    only what the case style names. A daily list makes no signal: it leads to the search.
+    """
+    out = Outcome()
+    found = puc_interchange.search_of(doc.url)
+    if found is None:
+        return out
+    day, term = found
+    counties = rules.counties["TX"]
+    for docket in puc_interchange.parse_dockets(doc.body):
+        out.records += 1
+        reasons = rules.reasons({"filing description": term}, docket.utility)
+        if not reasons:
+            out.no_reason += 1
+            continue
+        party = rules.party(docket.utility)
+        if not party.usable:
+            out.held_back += 1
+            out.held_refs.append(f"PUC docket {docket.control}")
+            continue
+        named = counties.mentions(docket.case_style)
+        names = list(dict.fromkeys(m.name for m in named))
+        in_scope = sorted({m.fips for m in named if m.in_scope})
+        if not named:
+            out.no_county += 1
+            continue
+        if not in_scope:
+            out.out_of_scope += 1
+            continue
+        kind = (
+            "transmission_filing" if _CERTIFICATE.search(docket.case_style) else "commission_docket"
+        )
+        sure = rules.how_sure(reasons) * (1.0 if len(names) <= _FEW_COUNTIES else 0.5)
+        placement = (
+            "the docket's case style names this county"
+            if len(names) <= _FEW_COUNTIES
+            else f"the docket's case style names {len(names)} counties, this one among them"
+        )
+        for fips in in_scope:
+            out.drafts.append(
+                Draft(
+                    signal_type=kind,
+                    key=f"{docket.control}:{day.isoformat()}:{term}:{fips}",
+                    event_date=day,
+                    summary=(
+                        f"A filing dated {_long_date(day)} in Public Utility Commission docket "
+                        f'{docket.control} is described with the words "{term}". The docket\'s '
+                        f'case style names {counties.name(fips)} County: "{docket.case_style}".'
+                    ),
+                    confidence=round(sure, 4),
+                    county_fips=fips,
+                    party=docket.utility,
+                    party_kind=party.kind,
+                    extracted={
+                        "reasons": reasons,
+                        "reference": f"PUC docket {docket.control}",
+                        "party_basis": party.basis,
+                        "case_style": docket.case_style,
+                        "term": term,
+                        "filings_that_day": docket.filings,
+                        "counties_named": names,
+                        "placement": placement,
+                        "page": puc_interchange.docket_page(docket.control),
+                    },
+                )
+            )
+    return out
+
+
 Processor = Callable[[Doc, Rules], Outcome]
 
 # A source with no entry here is not read for signals. tx_ercot_large_load is context only:
@@ -981,6 +1074,7 @@ PROCESSORS: dict[str, Processor] = {
     "tx_tceq_air_pending_legacy": tceq_air_pending,
     "tx_twdb_well_reports": twdb_well_reports_extract,
     "tx_ercot_rpg": ercot_rpg_file,
+    "tx_puc_interchange": puc_docket_search,
     "tx_agendas_legistar": legistar_agenda,
     "tx_agendas_own_sites": agenda_file,
     # Michigan's agendas are read by the same two processors. BUILD_PLAN.md milestone M11.

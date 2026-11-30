@@ -3,7 +3,23 @@
 - Source id: `tx_puc_interchange`
 - Site: https://interchange.puc.texas.gov
 - Checked: November 19, 2026
-- Result: **cleared by the commission, November 30, 2026, with one condition: throttle.** No collector is written yet. The source stays `manual` until one is, and runs on the owner's word. Earlier: held as restricted while the commission's answer to a permission request was awaited.
+- Result: **cleared by the commission, November 30, 2026, with one condition: throttle.** A collector was written the same day, on the owner's word: `collectors/tx/puc_interchange.py`. Earlier: held as restricted while the commission's answer to a permission request was awaited.
+
+## How the collector reads it
+
+Pages read on November 30, 2026, in a browser and with the collector's own agent. Both are plain HTML. Neither needs a script, a login or a captcha.
+
+- **The daily filing list,** `/search/dailyfilings/?DateFiledFrom=…&DateFiledTo=…&UtilityType=E`. One page a day lists every electric filing: control number, item, item type, date, utility type, filing party and description. A weekday holds about 80 to 110 rows, all on one page. It says "N filing(s)".
+- **The docket search,** `/search/dockets/` with a date range and `FilingDescription`. It lists each docket with a filing in the range whose description holds the words: control number, how many filings matched, the utility and the case style. It says "N record(s) found". The site's own form sends the dates as `MM/DD/YYYY 00:00:00`. A plain ISO date returns nothing.
+- **A docket's own page** can list thousands of filings: docket 59475 lists 6,681 and its page is over 1 MB. Most are comments from members of the public. The collector never asks for it. It is linked for a person to read.
+
+A run asks for the last seven daily lists, one request every five seconds or slower. A list is kept as its rows whose description holds "data center", "datacenter" or "large load", **without the filer**, because filers are often private people. Each term found on a day leads to one docket search for that day and term, which is kept whole: it names a utility and a case style, not a filer. No filing is downloaded.
+
+A signal is made from a docket search for each of the 30 Texas counties its case style names. The reason is the term in the filing's description. A docket whose case style names no county makes no signal, nor does one whose utility may be a person or is unclear, such as a commission office. A case style that asks for a certificate or a transmission line makes a transmission filing. Any other makes a commission docket. A docket naming more than two counties counts for half in each.
+
+**What to expect.** Over September to November 2026 a "data center" search found seven dockets. Six were statewide reviews, rules or complaints that name no county. One, 59475, a 765-kV line from Bell County to Tom Green County, names four of the 30 counties: a resident's comment in that docket used the words. This source will make few signals. Each is a lead for a reviewer, not a site.
+
+**Live check, November 30, 2026:** a dry run by hand read 7 daily lists and 1 docket search, status ok, no errors, nothing kept.
 
 ## The commission's answer, November 30, 2026
 
@@ -34,6 +50,7 @@ The link policy is written for sites that link to the commission. It is a reques
 
 ## Not verified
 
-- Search result pages: layout, paging and whether they need JavaScript. No search was submitted.
+- A results page long enough to run to a second page. None seen. The parser stops with a layout error if one does.
+- Whether "large load" floods the searches. It is common in ERCOT dockets. The term costs at most one search a day.
 - The Interchange retrieval FAQ.
 - The Filing Notification System's sign-up terms.

@@ -43,6 +43,7 @@ from collectors.tx.comptroller_data_centers import ComptrollerDataCenters
 from collectors.tx.ercot_large_load import ErcotLargeLoad
 from collectors.tx.ercot_rpg import ErcotRpg
 from collectors.tx.legistar import LegistarAgendas
+from collectors.tx.puc_interchange import PucInterchange
 from collectors.tx.tceq_air_pending_legacy import TceqAirPendingLegacy
 from collectors.tx.twdb_well_reports import TwdbWellReports
 from collectors.us.qpq_data_center_payers import QpqDataCenterPayers
@@ -54,6 +55,7 @@ REGISTRY: dict[str, type[Collector]] = {
     for c in (
         ComptrollerDataCenters,
         ErcotRpg,
+        PucInterchange,
         ErcotLargeLoad,
         LegistarAgendas,
         AgendaPages,

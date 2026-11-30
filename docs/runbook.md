@@ -21,6 +21,7 @@ On a schedule since November 27, 2026, on the owner's go-ahead. The two Michigan
 
 | Job | When |
 |---|---|
+| Utility commission filings (once its schedule is pushed) | Every day, 09:55 |
 | Legistar agendas | Every day, 10:10 |
 | Agendas on governments' own sites | Every day, 10:25 |
 | ERCOT planning group | Mondays, 10:40 |
@@ -32,7 +33,7 @@ On a schedule since November 27, 2026, on the owner's go-ahead. The two Michigan
 | Michigan agendas on governments' own sites | Every day, 11:40 |
 | Processing | Every day, 13:20 |
 | The monitor | Every day, 14:30 |
-| Tell administrators of applications | Each hour, 47 minutes past. A dry run until the owner sets `RADAR_ADMIN_NOTICE_LIVE` |
+| Tell administrators of applications | Each hour, 47 minutes past. Live since November 30, 2026: the owner set `RADAR_ADMIN_NOTICE_LIVE` |
 
 - **Each job can still be started by hand** from the Actions tab.
 - **Not on a schedule:** the email job, until real email is decided, and the policy tests on the hosted database, which run on the owner's word each time.

@@ -89,12 +89,12 @@ sources:
     name: PUC Interchange filings for transmission certificates
     url: https://interchange.puc.texas.gov
     layer: signal
-    method: manual
+    method: http
     intended_method: http
     cadence: daily
     robots_status: allowed
     verified_at: 2026-11-30
-    notes: The commission answered the owner's permission request on 2026-11-30. Public filings are for public use, with no limit beyond general law. Downloads must be throttled or the site may block them. No collector is written yet, so the source stays manual. See docs/sources/tx_puc_interchange.md.
+    notes: The commission answered the owner's permission request on 2026-11-30. Public filings are for public use, with no limit beyond general law. Downloads must be throttled or the site may block them. The collector reads a week of daily electric filing lists, one request every five seconds, keeps only the rows whose description holds a term and never the filer, and searches the dockets of those rows for their case style. It downloads no filing. See docs/sources/tx_puc_interchange.md.
 
   - id: tx_twdb_well_reports
     state: TX

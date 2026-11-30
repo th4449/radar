@@ -2,6 +2,18 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## November 30, 2026 — A collector for the utility commission's filings
+
+**On the owner's word: build the collector.** The commission allowed it the same day, if throttled.
+
+- **`collectors/tx/puc_interchange.py`** reads the last week of daily electric filing lists, one request every five seconds. A list is kept as its rows whose description holds "data center", "datacenter" or "large load", without the filer: filers are often members of the public. Each term found on a day leads to one docket search, which gives the docket's utility and case style. No filing is downloaded and a docket's own page is never read.
+- **`puc_docket_search` in `pipeline/signals.py`** makes one signal for each of the 30 counties a case style names. A certificate or a line is a transmission filing. Otherwise a commission docket. No county named: no signal. A docket naming more than two counties counts for half in each.
+- **Fixtures** are real pages from today with every filer's name replaced and every unmatched description blanked.
+- **Workflow** `collect-tx-puc-interchange.yml`, daily at 09:55 UTC. Local only: pushing it starts the schedule, so it waits for the owner.
+- Tests first: 16 new. 1,475 pass.
+
+**Verified live:** a dry run read 7 daily lists and 1 docket search, status ok. **What to expect:** few signals. From September to November, 7 dockets had a "data center" filing and only one named a county. **Unverified:** a results page that runs to a second page; how often "large load" leads to a search.
+
 ## November 30, 2026 — The agenda sources link to a readable list, not a page for programs
 
 **On the owner's word: resolve the broken link to the Legistar agendas.** The sources list on the methodology page linked "Meeting agendas of Texas governments that use Legistar", and the Michigan one, to the Legistar data service's home page. That page is a bare page for programmers that says nothing to a reader and looks broken. The two "own websites" sources linked a raw spreadsheet on GitHub.

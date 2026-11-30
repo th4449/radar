@@ -1,0 +1,30 @@
+name: Collect tx_puc_interchange
+
+# The Public Utility Commission's daily electric filing lists, and a docket search for each
+# term found in a filing's description. No filing is downloaded.
+# Cadence: daily.
+# The commission allowed reading public filings, if throttled, on November 30, 2026. The
+# collector asks for one page every five seconds or slower. Pushed with its schedule on the
+# owner's word only. See docs/sources/tx_puc_interchange.md.
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Every day at 09:55 UTC.
+    # GitHub may start it some minutes late.
+    - cron: "55 9 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: collect-tx_puc_interchange
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    uses: ./.github/workflows/collect.yml
+    with:
+      source_id: tx_puc_interchange
+    # A real run reads the database address and the archive key. A dry run uses neither.
+    secrets: inherit

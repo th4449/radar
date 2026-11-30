@@ -673,7 +673,7 @@
       "name": "PUC Interchange filings for transmission certificates",
       "state": "TX",
       "url": "https://interchange.puc.texas.gov/",
-      "read": false,
+      "read": true,
       "by_hand": false,
       "use": "signal"
     },
