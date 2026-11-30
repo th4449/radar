@@ -8,7 +8,7 @@ import {
   toRow,
   tokenFrom,
 } from "../src/lib/choices.ts";
-import { countyName, countyPath, stateIsRead, whereLine } from "../src/lib/places.ts";
+import { countyName, countyPath, coverage, stateIsRead, whereLine } from "../src/lib/places.ts";
 
 const HOOD = "48221";
 const WASHTENAW = "26161";
@@ -24,7 +24,9 @@ test("a county is named, and one without a page is shown by its code", () => {
 
 test("the site says a state is read only when a collector reads one of its sources", () => {
   assert.equal(stateIsRead("TX"), true);
-  assert.equal(stateIsRead("MI"), false);
+  // Michigan's local agendas have been read since November 30, 2026.
+  assert.equal(stateIsRead("MI"), true);
+  assert.equal(stateIsRead("ZZ"), false);
 });
 
 test("counties of a state that was unticked are dropped", () => {
@@ -83,4 +85,29 @@ test("only a well formed token or id is read from a page address", () => {
   assert.equal(idFrom("?id=12", "id"), 12);
   assert.equal(idFrom("?id=12;drop", "id"), null);
   assert.equal(idFrom("?alert=7", "id"), null);
+});
+
+// --- how much of a state is read ----------------------------------------------------------------
+// Michigan was turned on with local agendas in six counties of 83. The pages said "all 83".
+
+test("a state read in every county it names is said to be read in all of them", () => {
+  assert.equal(
+    coverage({ name: "Texas", counties: 30, read: ["A", "B"].concat(Array(28).fill("C")) }),
+    "The radar reads records for 30 Texas counties today.",
+  );
+});
+
+test("a state read in some of its counties names them and says the rest are not read", () => {
+  assert.equal(
+    coverage({ name: "Michigan", counties: 83, read: ["Allegan", "Kalamazoo", "Monroe"] }),
+    "The radar reads local meeting agendas in 3 of 83 Michigan counties today: Allegan, Kalamazoo and Monroe. It reads nothing in the other 80 yet.",
+  );
+  assert.equal(
+    coverage({ name: "Michigan", counties: 83, read: ["Wayne"] }),
+    "The radar reads local meeting agendas in 1 of 83 Michigan counties today: Wayne. It reads nothing in the other 82 yet.",
+  );
+});
+
+test("a state with nothing read says so", () => {
+  assert.equal(coverage({ name: "Ohio", counties: 88, read: [] }), "No Ohio record source is read yet.");
 });

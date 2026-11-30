@@ -4,7 +4,7 @@
 - Interface: the Legistar Web API, https://webapi.legistar.com/
 - Vendor: Granicus
 - Checked: November 23, 2026
-- Result: **one government, Ann Arbor. A collector is written. Not read by any job.** The source is marked `manual`.
+- Result: **one government, Ann Arbor. Read by a job each day since November 30, 2026,** on the owner's word to turn Michigan on. The source is marked `http`. Before that it was `manual` and no job read it.
 - Collector: `collectors/mi/legistar.py`, which is Texas' `collectors/tx/legistar.py` pointed at Michigan's inventory
 - Tests: `tests/test_mi_agendas_legistar.py`, on two saved answers
 

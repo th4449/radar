@@ -1,0 +1,28 @@
+name: Collect mi_agendas_legistar
+
+# Meeting agendas of Michigan governments that publish through Legistar, for the governments
+# the agenda inventory clears. One does today: Ann Arbor. Cadence: daily.
+# Scheduled since November 30, 2026, on the owner's word to turn Michigan on. It can still be
+# started by hand. See docs/sources/mi_agendas_legistar.md.
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Every day at 11:35 UTC, early morning in Michigan, after the Texas collectors.
+    # GitHub may start it late.
+    - cron: "35 11 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: collect-mi_agendas_legistar
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    uses: ./.github/workflows/collect.yml
+    with:
+      source_id: mi_agendas_legistar
+    # A real run reads the database address and the archive key. A dry run uses neither.
+    secrets: inherit

@@ -1,5 +1,5 @@
 import { describe, fitCounties, type Choices, type Frequency } from "../lib/choices";
-import { STATES, stateIsRead } from "../lib/places";
+import { coverageOf, partlyRead, STATES, stateIsRead } from "../lib/places";
 
 interface Props {
   value: Choices;
@@ -37,6 +37,9 @@ export function ChoiceFields({ value, onChange }: Props) {
                   {" "}
                   No {state.name} record source is read yet. Alerts start when one is.
                 </span>
+              )}
+              {partlyRead(state) && (
+                <span class="note"> {coverageOf(state)}</span>
               )}
             </span>
           </label>

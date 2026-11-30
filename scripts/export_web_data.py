@@ -16,6 +16,7 @@ from pathlib import Path
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
 
+from pipeline.agenda_inventory import agenda_counties  # noqa: E402
 from pipeline.config import load_counties, load_scoring, load_sources  # noqa: E402
 
 OUT = REPO / "web" / "src" / "lib" / "places.json"
@@ -25,6 +26,24 @@ STATES = (("TX", "Texas"), ("MI", "Michigan"))
 def slug(name: str) -> str:
     """ "St. Clair" -> "st-clair". Used in page addresses, so it must never change for a name."""
     return re.sub(r"[^a-z0-9]+", "-", name.lower().replace(".", "").replace("'", "")).strip("-")
+
+
+def read_counties(code: str) -> list[str]:
+    """The counties a source the radar reads today reaches.
+
+    A statewide source reaches every county the state lists. A state whose only read sources
+    are local agendas is read only in the counties the agenda inventory covers.
+    """
+    read = [
+        s
+        for s in load_sources().sources
+        if s.state == code and s.layer == "signal" and (s.may_fetch_automatically or s.hand_saved)
+    ]
+    if not read:
+        return []
+    if all(s.id.startswith(f"{code.lower()}_agendas_") for s in read):
+        return sorted(agenda_counties(code))
+    return sorted(c.name for c in load_counties(code).counties)
 
 
 def build() -> dict:
@@ -42,6 +61,7 @@ def build() -> dict:
                 "counties": [
                     {"fips": c.fips, "name": c.name, "slug": slug(c.name)} for c in counties
                 ],
+                "read_counties": read_counties(code),
             }
         )
     # Record sources only: no trackers kept as baselines by hand, no lookup services.

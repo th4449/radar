@@ -14,6 +14,8 @@ export interface StateInfo {
   name: string;
   slug: string;
   counties: County[];
+  /** The names of the counties a source the radar reads today reaches. Empty when none is read. */
+  read_counties: string[];
 }
 
 export interface SourceInfo {
@@ -60,6 +62,31 @@ export function whereLine(stateCode: string, fips: string): string {
 export function countyPath(fips: string): string | null {
   const found = BY_FIPS.get(fips);
   return found ? `/${found.state.slug}/${found.county.slug}/` : null;
+}
+
+/**
+ * How much of a state the radar reads today, in a sentence.
+ *
+ * A state can be read in some of its counties only: Michigan was turned on with local agendas
+ * in six counties of 83. The pages must say that, and not that the state is read.
+ */
+export function coverage(state: { name: string; counties: number; read: string[] }): string {
+  const { name, counties, read } = state;
+  if (read.length === 0) return `No ${name} record source is read yet.`;
+  if (read.length >= counties) return `The radar reads records for ${counties} ${name} counties today.`;
+  const named =
+    read.length === 1 ? read[0] : `${read.slice(0, -1).join(", ")} and ${read[read.length - 1]}`;
+  return `The radar reads local meeting agendas in ${read.length} of ${counties} ${name} counties today: ${named}. It reads nothing in the other ${counties - read.length} yet.`;
+}
+
+/** The same, for one of the site's states. */
+export function coverageOf(state: StateInfo): string {
+  return coverage({ name: state.name, counties: state.counties.length, read: state.read_counties });
+}
+
+/** True when the radar reads a source in some of the state's counties and not in all. */
+export function partlyRead(state: StateInfo): boolean {
+  return state.read_counties.length > 0 && state.read_counties.length < state.counties.length;
 }
 
 /** True when at least one of the state's record sources is read by a collector today. */

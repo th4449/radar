@@ -2,6 +2,35 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## November 30, 2026 — Michigan is turned on, and sign-in email works
+
+**The owner's words:** turn on Michigan, the email sign-in worked, forget about the first six public alerts.
+
+**1. Michigan's local agendas are read by a job.** This is a step on the build plan's stop list: automating a source. Three runs by hand came first.
+
+- `config/sources.yaml`: `mi_agendas_legistar` and `mi_agendas_own_sites` go from `manual` to `http`.
+- Both collectors are on the list a job can run, in `collectors/run.py`.
+- Two workflow files, each on a daily schedule: Legistar at 11:35 UTC, the governments' own sites at 11:40. They follow the Texas collectors, five minutes apart, and processing still starts 100 minutes after the last of them, which the schedule tests require.
+- **What a run reads is unchanged by this:** the pages the agenda inventory and each site's terms clear. Today that is 110 pages of 55 governments and Ann Arbor on Legistar, in six counties.
+- **The scoring was not changed.** A record that uses the words "data center" reaches a reviewer by itself. A record matched on a code word alone does not.
+
+**2. The site would have said something false, and now does not.** With a Michigan source read, the pages were written to say the radar reads records for all 83 Michigan counties. It reads local agendas in six. Found before the push, by reading the built pages.
+
+- The site's data file now carries, for each state, the counties a read source reaches. A statewide source reaches all of a state's counties. A state whose only read sources are local agendas is read in the counties the inventory covers.
+- The home page, the state page, the methodology page and the sign-up form now say: local meeting agendas in 6 of 83 Michigan counties, naming them, and nothing in the other 77 yet. Texas reads as before.
+- Tests first, seen to fail. The site has 67 tests. All 1,439 pass. The built pages were read for the sentences.
+
+**3. Sign-in email works, the owner says.** A sign-in link requested on the public site arrived through the hosted project's mail settings, which the owner filled in on November 30 with the provider's key. Not seen by this session. This closes the item that sign-in worked only for addresses on the project's team.
+
+**4. The six public alerts stay as they are,** on the owner's word. Their wording was raised twice and is the administrator's to decide.
+
+**Not verified**
+
+- **A Michigan run from GitHub.** The three runs by hand were from this machine. Whether each of the 55 governments' sites answers GitHub's servers is not known. The first scheduled run will show it, and the monitor reports a source that fails or is refused.
+- How long a daily run takes with the everyday limits, four files a page. The runs by hand took one file a page and 17 minutes. A job is stopped at 90.
+- Michigan records in the review queue and on the map. None is stored yet.
+- The site's new sentences on the public site, until the pin moves.
+
 ## November 30, 2026 — The link fault that hid Leighton Township's file is fixed
 
 **On the owner's word.** The fault was named on November 23 and left. It cost a real record on the third run.

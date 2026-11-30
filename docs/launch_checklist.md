@@ -74,7 +74,7 @@ Read from `config/sources.yaml` and the notes in `docs/sources/` on November 23,
 - **Saved by a person:** the Comptroller's list of registered data centers, once a month.
 - **Waiting on an answer to a letter:** Texas public notices, the PUC, the Comptroller's local agreements, TDLR registrations, CivicPlus agenda platforms, two Michigan feeds and, since November 25, 2026, five Michigan governments whose terms are held and Revize, for 24 Michigan sites. No collector reads them. FracTracker has been asked whether its data may be used as it is.
 - **Refused:** the Michigan Public Service Commission.
-- **No Michigan source is read.** The site says so.
+- **Michigan's local agendas are read since November 30, 2026,** in six counties of 83, on the owner's word. The site says which six and that the other 77 are not read. No statewide Michigan source is read.
 
 ## 6. Launch day
 
@@ -93,6 +93,6 @@ Read from `config/sources.yaml` and the notes in `docs/sources/` on November 23,
 ## Not verified for this list
 
 - **Prices.** The Supabase, email and hosting prices were not checked on the day this was written.
-- **That the sign-in emails will arrive.** Reviewers and subscribers sign in by an emailed link that the hosted project sends. Its limits were not checked.
+- **That the sign-in emails will arrive for everyone.** The owner reported on November 30, 2026 that a sign-in link arrived through the hosted project's own mail settings, which now send through the organization's verified domain. One sign-in, by the owner. A stranger's has not been seen.
 - **That GitHub's free minutes cover the schedules.** The own-site agenda run took three and a half hours for four years of history. An everyday run is far shorter and was not timed.
 - Whether any source that answered a job in November 2026 still does on launch day. The Comptroller's site stopped in four days.

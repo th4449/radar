@@ -36,6 +36,8 @@ import psycopg
 
 from collectors.base import Collector, Fetcher, LocalArchive, NotPermitted, RunSummary
 from collectors.hosted_archive import NotConfigured, archive_from_env
+from collectors.mi.agenda_pages import MichiganAgendaPages
+from collectors.mi.legistar import MichiganLegistarAgendas
 from collectors.tx.agenda_pages import AgendaPages
 from collectors.tx.comptroller_data_centers import ComptrollerDataCenters
 from collectors.tx.ercot_large_load import ErcotLargeLoad
@@ -55,6 +57,8 @@ REGISTRY: dict[str, type[Collector]] = {
         ErcotLargeLoad,
         LegistarAgendas,
         AgendaPages,
+        MichiganLegistarAgendas,
+        MichiganAgendaPages,
         TceqAirPendingLegacy,
         TwdbWellReports,
         QpqDataCenterPayers,

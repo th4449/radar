@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import Alerts from "../components/Alerts";
-import { STATES, stateIsRead } from "../lib/places";
+import { coverageOf, STATES, stateIsRead } from "../lib/places";
 import { href } from "../lib/paths";
 
 const read = STATES.filter((s) => stateIsRead(s.code));
@@ -18,16 +18,9 @@ const waiting = STATES.filter((s) => !stateIsRead(s.code));
     </p>
     <p>
       {
-        read.map((s) => (
+        [...read, ...waiting].map((s) => (
           <>
-            The radar reads records for {s.counties.length} {s.name} counties today.{" "}
-          </>
-        ))
-      }
-      {
-        waiting.map((s) => (
-          <>
-            No {s.name} record source is read yet.{" "}
+            {coverageOf(s)}{" "}
           </>
         ))
       }

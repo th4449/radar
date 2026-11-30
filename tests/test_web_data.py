@@ -36,7 +36,12 @@ def test_the_site_never_lists_a_source_as_read_that_may_not_be_fetched():
     read = {s["name"] for s in data["sources"] if s["read"]}
     assert "TCEQ pending air permit lists on the older site" in read
     assert "Texas newspaper public notices, including 30 day tax abatement notices" not in read
-    assert not [s for s in data["sources"] if s["state"] == "MI" and s["read"]]
+    # Michigan's two agenda sources have been read since November 30, 2026. Its state
+    # sources are not: their terms bar a program.
+    assert {s["name"] for s in data["sources"] if s["state"] == "MI" and s["read"]} == {
+        "Meeting agendas of Michigan governments that use Legistar",
+        "Meeting agendas that Michigan governments post as files on their own websites",
+    }
 
 
 def test_a_page_a_person_saves_is_listed_as_read_and_said_to_be_saved_by_hand():
@@ -64,3 +69,14 @@ def test_the_site_gets_the_scoring_numbers_its_key_explains():
     assert scoring["review_threshold"] == real.thresholds.review_threshold
     # How signals are joined into sites is not part of the key, and stays out of the copy.
     assert "clustering" not in scoring
+
+
+def test_the_site_is_told_which_counties_a_read_source_reaches():
+    """Texas' statewide sources reach all 30 of its counties. Michigan's only read sources are
+    local agendas, in six counties of 83. The site must not say it reads all of Michigan."""
+    states = {s["code"]: s for s in export.build()["states"]}
+    assert len(states["TX"]["read_counties"]) == 30
+    assert states["MI"]["read_counties"] == [
+        "Allegan", "Kalamazoo", "Monroe", "Oakland", "Washtenaw", "Wayne",
+    ]  # fmt: skip
+    assert len(states["MI"]["counties"]) == 83

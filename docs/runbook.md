@@ -17,7 +17,7 @@ BUILD_PLAN.md milestone M10. Written November 23, 2026, before launch. It says w
 
 ## The schedule
 
-On a schedule since November 27, 2026, on the owner's go-ahead. Times are UTC. In Texas that is between about 4 and 9:30 in the morning.
+On a schedule since November 27, 2026, on the owner's go-ahead. The two Michigan jobs were added on November 30, 2026, on the owner's word to turn Michigan on. Times are UTC. In Texas that is between about 4 and 9:30 in the morning.
 
 | Job | When |
 |---|---|
@@ -28,6 +28,8 @@ On a schedule since November 27, 2026, on the owner's go-ahead. Times are UTC. I
 | State well reports | Mondays, 11:05 |
 | ERCOT large load reports | The 2nd of the month, 11:15 |
 | QPQ study page | The 2nd of the month, 11:25 |
+| Michigan Legistar agendas | Every day, 11:35 |
+| Michigan agendas on governments' own sites | Every day, 11:40 |
 | Processing | Every day, 13:20 |
 | The monitor | Every day, 14:30 |
 
@@ -200,4 +202,4 @@ uv run python scripts/backup.py trial <the dump file>
 ## Not written yet
 
 - Restoring the sign-in accounts. They belong to the hosted service.
-- Michigan. No Michigan source is read. The agenda inventory, its second reads and each site's terms are on file. Two agenda collectors are written and tested on saved pages, `collectors/mi/legistar.py` and `collectors/mi/agenda_pages.py`. Neither is on the list a job can run. To start one on the owner's word: change the source's method to `http`, add the collector to the list in `collectors/run.py` and add its workflow file.
+- Michigan's statewide sources. Michigan's local agendas are read each day since November 30, 2026, in six counties: Allegan, Kalamazoo, Monroe, Oakland, Washtenaw and Wayne. Which governments are read is what `config/mi_agenda_inventory.csv` and `config/mi_agenda_site_terms.csv` clear, as in Texas. No statewide Michigan source is read: the state's terms bar a program, and the Public Service Commission refused.

@@ -1,7 +1,14 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Alerts from "../../components/Alerts";
-import { SOURCES, STATES, stateIsRead, type StateInfo } from "../../lib/places";
+import {
+  coverageOf,
+  partlyRead,
+  SOURCES,
+  STATES,
+  stateIsRead,
+  type StateInfo,
+} from "../../lib/places";
 import { href } from "../../lib/paths";
 
 export function getStaticPaths() {
@@ -21,13 +28,15 @@ const whole = state.code === "MI";
     <p class="lede">
       {
         whole
-          ? `The radar covers all ${state.counties.length} ${state.name} counties.`
+          ? `The radar is built to cover all ${state.counties.length} ${state.name} counties.`
           : `The radar watches ${state.counties.length} ${state.name} counties. It does not watch the rest of the state.`
       }
       {
-        stateIsRead(state.code)
-          ? ` It reads ${read.length} record sources for them today.`
-          : ` No ${state.name} record source is read yet, so there is no ${state.name} alert.`
+        partlyRead(state)
+          ? ` ${coverageOf(state)}`
+          : stateIsRead(state.code)
+            ? ` It reads ${read.length} record sources for them today.`
+            : ` No ${state.name} record source is read yet, so there is no ${state.name} alert.`
       }
     </p>
     <p>

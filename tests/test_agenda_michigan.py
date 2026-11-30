@@ -214,14 +214,16 @@ def test_three_sites_whose_terms_allow_non_commercial_use_are_cleared_on_the_own
     assert not [r for r in texas if r["result"] == "noncommercial_cleared"]
 
 
-def test_no_job_reads_a_michigan_agenda_source_yet():
+def test_a_job_reads_both_michigan_agenda_sources_since_the_owner_said_so():
     # A cleared row is a row a collector could take. Whether any collector runs is the source's
-    # setting, and both Michigan agenda sources are still collected by nobody.
+    # setting. The owner said to turn Michigan on, on November 30, 2026, after three runs by
+    # hand. Which rows are taken is still the inventory's and each site's terms' to say.
     from pipeline import config
 
     sources = {s.id: s for s in config.load_sources().sources}
     for name in ("mi_agendas_legistar", "mi_agendas_own_sites"):
-        assert sources[name].method == "manual"
+        assert sources[name].method == "http" and sources[name].may_fetch_automatically
+        assert sources[name].cadence == "daily"
 
 
 def test_washtenaw_has_every_government_and_one_governing_body_for_each():

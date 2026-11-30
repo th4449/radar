@@ -5,7 +5,7 @@ part that lists agendas. Each fixture's .meta.json says so. Every one was a page
 inventory cleared that day, of a governing body, and between them they cover the six counties.
 Chelsea's was closed later the same day. No test here touches the network.
 
-The source is marked manual: no job reads it until the owner says so. The run tests use a copy
+A job has read the source since November 30, 2026, on the owner's word. The run tests use a copy
 of the source marked http, as it will be then.
 """
 
@@ -20,7 +20,7 @@ import httpx
 import pytest
 
 from collectors import run as runner
-from collectors.base import Fetcher, LocalArchive, NotPermitted
+from collectors.base import Fetcher, LocalArchive
 from collectors.mi.agenda_pages import MichiganAgendaPages
 from collectors.tx.agenda_pages import (
     AgendaPages,
@@ -844,11 +844,12 @@ def test_at_most_four_meeting_pages_are_followed_from_one_list(tmp_path):
 # --- not yet ------------------------------------------------------------------------------------
 
 
-def test_no_job_can_start_the_source_while_it_is_marked_manual():
-    # The collector is written and is not on the list of collectors a job can run. It goes on
-    # that list, with a workflow file, when the owner says to run it.
-    assert source().method == "manual" and "mi_agendas_own_sites" not in runner.REGISTRY
-    with pytest.raises(runner.CannotStart):
-        runner.run_source(source(), dry_run=True, contact=CONTACT)
-    with pytest.raises(NotPermitted, match="collected by a person"):
-        Fetcher(source(), contact=CONTACT)
+def test_a_job_can_start_the_source_since_the_owner_said_to_turn_michigan_on():
+    # November 30, 2026. The collector is on the list a job can run, and it is the Michigan
+    # one: its own source and its own state's inventory.
+    assert source().method == "http" and source().may_fetch_automatically
+    assert runner.REGISTRY["mi_agendas_own_sites"] is MichiganAgendaPages
+    assert runner.REGISTRY["mi_agendas_own_sites"].state == "MI"
+    # A fetcher can be made for it now. The run tests below still use saved pages.
+    with Fetcher(source(), contact=CONTACT):
+        pass

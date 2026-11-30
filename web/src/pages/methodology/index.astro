@@ -1,6 +1,6 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { SOURCES, STATES } from "../../lib/places";
+import { coverageOf, SOURCES, STATES } from "../../lib/places";
 import { href } from "../../lib/paths";
 
 const texas = STATES.find((s) => s.code === "TX")!;
@@ -44,8 +44,8 @@ const stateOf = (code: string) =>
       documented conflict over data centers and 5 for the number of facilities.
     </p>
     <p>
-      The radar is built to cover all {michigan.counties.length} Michigan counties. No Michigan
-      record source is read yet.
+      The radar is built to cover all {michigan.counties.length} Michigan counties.{" "}
+      {coverageOf(michigan)}
     </p>
 
     <h2 id="sources">Which records it reads</h2>

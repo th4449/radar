@@ -3,7 +3,7 @@
 - Source id: `mi_agendas_own_sites`
 - Interface: each government's own website. The list is `config/mi_agenda_inventory.csv`
 - Checked: November 23, 2026
-- Result: **56 of 220 governments have a row a collector could take. A collector is written. No job reads any of them.** It was 53 until November 25, 2026, when the owner cleared three sites whose terms allow non-commercial use. It was 77 until the run by hand of November 23 met 24 sites whose files a robots rule bars. The owner said to leave those closed. The source is still marked `manual`, and only the owner changes that.
+- Result: **55 of 220 governments have a row a collector takes: 110 pages. A job reads them each day since November 30, 2026,** on the owner's word to turn Michigan on, after three runs by hand. The source is marked `http`. Before that it was `manual` and no job read it. (The count was given as 56 on November 25. The run of November 30 found 55.) It was 53 until November 25, 2026, when the owner cleared three sites whose terms allow non-commercial use. It was 77 until the run by hand of November 23 met 24 sites whose files a robots rule bars. The owner said to leave those closed. The source is still marked `manual`, and only the owner changes that.
 - Collector: `collectors/mi/agenda_pages.py`, which is Texas' `collectors/tx/agenda_pages.py` pointed at Michigan's inventory
 - Tests: `tests/test_mi_agendas_own_sites.py`, on ten saved pages
 - Counties: Allegan, Kalamazoo, Monroe, Oakland, Washtenaw and Wayne

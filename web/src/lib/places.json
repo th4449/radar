@@ -155,6 +155,38 @@
           "name": "Wise",
           "slug": "wise"
         }
+      ],
+      "read_counties": [
+        "Archer",
+        "Austin",
+        "Bexar",
+        "Bosque",
+        "Bowie",
+        "Burnet",
+        "Callahan",
+        "Carson",
+        "Dallas",
+        "Ellis",
+        "Erath",
+        "Falls",
+        "Freestone",
+        "Harris",
+        "Henderson",
+        "Hill",
+        "Hood",
+        "Hopkins",
+        "Johnson",
+        "Lubbock",
+        "Matagorda",
+        "Milam",
+        "Parker",
+        "Potter",
+        "San Saba",
+        "Somervell",
+        "Taylor",
+        "Tom Green",
+        "Travis",
+        "Wise"
       ]
     },
     {
@@ -577,6 +609,14 @@
           "name": "Wexford",
           "slug": "wexford"
         }
+      ],
+      "read_counties": [
+        "Allegan",
+        "Kalamazoo",
+        "Monroe",
+        "Oakland",
+        "Washtenaw",
+        "Wayne"
       ]
     }
   ],
@@ -737,7 +777,7 @@
       "name": "Meeting agendas of Michigan governments that use Legistar",
       "state": "MI",
       "url": "https://webapi.legistar.com/",
-      "read": false,
+      "read": true,
       "by_hand": false,
       "use": "signal"
     },
@@ -745,7 +785,7 @@
       "name": "Meeting agendas that Michigan governments post as files on their own websites",
       "state": "MI",
       "url": "https://github.com/th4449/radar/blob/main/config/mi_agenda_inventory.csv",
-      "read": false,
+      "read": true,
       "by_hand": false,
       "use": "signal"
     },
