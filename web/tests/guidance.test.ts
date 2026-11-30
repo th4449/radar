@@ -459,3 +459,34 @@ test("what would make a well report something else follows how it was matched", 
     assert.ok(!guideFor(sample, WELL_SOURCE).otherwise.some((line) => /words in its name/.test(line)));
   }
 });
+
+// --- a page a person can read, on the public alert ----------------------------------------------
+// On November 30, 2026 the owner opened a public alert's source link and got a data service's
+// raw answer. The meeting's own page is kept with the record, and is the link the public gets.
+
+test("the public page links the meeting's own page when the record has one", () => {
+  const link = publicLink({
+    signal_type: "agenda_keyword",
+    reference: "Example City Council, meeting of December 1, 2026, item 2, file JPH 26-003",
+    url: LEGISTAR_SOURCE.url,
+    page: LEGISTAR.extracted.page,
+  });
+  assert.deepEqual(link, {
+    label: "Open the meeting's page",
+    href: LEGISTAR.extracted.page,
+    note: "The reference above names the item to find there.",
+  });
+});
+
+test("an agenda file is still the link when the file itself can be read", () => {
+  const link = publicLink({ signal_type: "agenda_keyword", reference: "x", url: FILE_SOURCE.url, page: FILE.extracted.page });
+  assert.equal(link?.href, FILE_SOURCE.url);
+  assert.equal(link?.label, "Open the record at its source");
+});
+
+test("a page that is not a web address is not linked, and an old record with none reads as before", () => {
+  const bad = publicLink({ signal_type: "agenda_keyword", reference: "x", url: LEGISTAR_SOURCE.url, page: "javascript:alert(1)" });
+  assert.equal(bad?.href, LEGISTAR_SOURCE.url);
+  const none = publicLink({ signal_type: "agenda_keyword", reference: "x", url: LEGISTAR_SOURCE.url, page: null });
+  assert.match(none!.label, /file the radar read/);
+});

@@ -379,5 +379,41 @@ def test_a_public_alert_names_each_record_by_its_own_number(db):
     assert [s["reference"] for s in sources] == ["Texas well report tracking number 728122"]
     # Still nothing written by the pipeline about what the record means, and no party.
     assert set(sources[0]) == {
-        "url", "source", "retrieved_at", "sha256", "signal_type", "event_date", "reference"
+        "url", "source", "retrieved_at", "sha256", "signal_type", "event_date", "reference", "page"
     }  # fmt: skip
+
+
+def test_a_public_alert_gives_the_page_a_person_can_read_beside_what_the_radar_fetched(db):
+    """An agenda read from a data service is stored under that service's address, which shows a
+    reader raw data. The meeting's own page is kept with the signal, and the public gets it.
+    Raised by the owner on November 30, 2026, on opening a public alert's source link."""
+    alert = published_alert(db)
+    page = "https://example.legistar.com/MeetingDetail.aspx?LEGID=3368&GID=325"
+    db.execute(
+        """update public.signals set extracted = extracted || jsonb_build_object('page', %s::text)
+           where site_id = (select site_id from public.alerts where id = %s)""",
+        [page, alert],
+    )
+    with as_anon(db):
+        sources = scalar(
+            db, "select sources from public.public_alerts where alert_id = %s", [alert]
+        )
+    assert [s["page"] for s in sources] == [page]
+    # What the radar fetched is still there, with its fingerprint: the page is added, not swapped.
+    assert sources[0]["url"] and sources[0]["sha256"]
+
+
+def test_only_a_web_address_is_ever_passed_on_as_a_page(db):
+    alert = published_alert(db)
+    for bad in ("javascript:alert(1)", "/meetings.html", "", "ftp://example.gov/x"):
+        db.execute(
+            """update public.signals
+               set extracted = extracted || jsonb_build_object('page', %s::text)
+               where site_id = (select site_id from public.alerts where id = %s)""",
+            [bad, alert],
+        )
+        with as_anon(db):
+            sources = scalar(
+                db, "select sources from public.public_alerts where alert_id = %s", [alert]
+            )
+        assert sources[0]["page"] is None, bad

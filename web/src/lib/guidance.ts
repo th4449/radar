@@ -448,6 +448,8 @@ export interface PublicRecord {
   signal_type: string;
   reference: string | null;
   url: string;
+  /** The page a person can read, where the record has one. */
+  page?: string | null;
 }
 
 export interface PublicLink {
@@ -470,8 +472,19 @@ export function publicLink(source: PublicRecord): PublicLink | null {
     }
   }
   const address = web(source.url);
+  if (address && readable(address)) {
+    return { label: "Open the record at its source", href: address, note: "" };
+  }
+  // What the radar fetched is a file for a program. The meeting's own page is the one to read.
+  const page = web(source.page);
+  if (page) {
+    return {
+      label: "Open the meeting's page",
+      href: page,
+      note: text(source.reference) ? "The reference above names the item to find there." : "",
+    };
+  }
   if (!address) return null;
-  if (readable(address)) return { label: "Open the record at its source", href: address, note: "" };
   return {
     label: "Open the file the radar read",
     href: address,

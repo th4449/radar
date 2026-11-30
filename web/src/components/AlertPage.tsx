@@ -21,6 +21,9 @@ function Records({ alert }: { alert: PublicAlert }) {
     <ol class="records">
       {alert.sources.map((record) => {
         const link = publicLink(record);
+        // Shown apart when the link above leads to a page for reading and not to what was fetched.
+        const fetched = /^https?:\/\//i.test(record.url) && link?.href !== record.url ? record.url : null;
+        const isViewer = Boolean(link) && record.signal_type === "well_report";
         return (
           <li>
             <h3>
@@ -43,6 +46,26 @@ function Records({ alert }: { alert: PublicAlert }) {
             <p class="note">
               The radar read it on {localDay(record.retrieved_at)} and kept a copy. The copy's
               fingerprint is <span class="mono">{record.sha256}</span>.
+              {fetched && !isViewer && (
+                <>
+                  {" "}
+                  It read the record from{" "}
+                  <a href={fetched} rel="noopener noreferrer">
+                    the government's data service
+                  </a>
+                  , which answers in a form made for programs.
+                </>
+              )}
+              {fetched && isViewer && (
+                <>
+                  {" "}
+                  It read the record from{" "}
+                  <a href={fetched} rel="noopener noreferrer">
+                    the state's download of every report
+                  </a>
+                  , a large file.
+                </>
+              )}
             </p>
           </li>
         );

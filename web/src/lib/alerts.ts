@@ -10,6 +10,8 @@ export interface SourceRef {
   event_date: string;
   /** The record's own number, such as a well report's tracking number. Null on older signals. */
   reference: string | null;
+  /** The page a person can read, where the record has one: a meeting's own page. */
+  page?: string | null;
 }
 
 /** A confirmed, published alert. The only thing the anonymous key can read. */
