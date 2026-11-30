@@ -2,6 +2,18 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## November 30, 2026 — A second person asked to sign in, and the owner expected an email
+
+**Raised by the owner:** someone tried to sign up to be an administrator, and the owner got no email. **Nothing was changed.** Read from the hosted database and the sign-in service's log, without names or addresses.
+
+- **A second account was made at 17:34 UTC.** The sign-in service took the request, answered 200 and logged that a link was asked for, with no error. So it handed the email to the provider. This is the first sign-in email seen sent since the mail settings were changed. Whether it arrived is in the provider's own log, which this session cannot read.
+- **The link has not been opened.** The account's address is not verified and it has never signed in.
+- **So there is no application.** A person applies to review after signing in. The reviewers table still holds one row, the owner's.
+- **The radar never emails an administrator.** No code does. An application shows on the administrator's desk and nowhere else. The owner expected an email, and that expectation is reasonable: it is a gap.
+- **Nobody can sign up to be an administrator.** The plan gives no such path. A person applies to review, an administrator approves that, and the administrator's role is given by hand.
+- **The sign-in email is the hosted service's stock one,** whose subject and text use the word the owner ruled out. Its wording is set in the project's dashboard, which is the owner's.
+- **A correction.** The entry below says the owner reported that sign-in email works. The database shows the owner's own last sign-in link was sent on November 27, before the mail settings changed. No email through the new settings had been seen until this one.
+
 ## November 30, 2026 — Readable sources on a public alert, and the word "confirmed" is gone
 
 **Two instructions from the owner, both while Michigan was being turned on.** Built and tested. **Nothing here is public or on the hosted database yet.**
