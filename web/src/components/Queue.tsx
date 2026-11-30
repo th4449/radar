@@ -1,26 +1,75 @@
 import { useEffect, useState } from "preact/hooks";
 import { Frame } from "./Frame";
-import { longDate, problem, signalName, STATUS_NAMES } from "../lib/format";
+import { longDate, problem, signalName } from "../lib/format";
 import type { Account } from "../lib/session";
 import { supabase } from "../lib/supabase";
 import type { Review, Site, SiteStatus } from "../lib/types";
 import { href } from "../lib/paths";
+import { stateName, whereLine } from "../lib/places";
+import {
+  decisionName,
+  myDecision,
+  needsMe,
+  orderForMe,
+  progressLine,
+  QUEUE_TABS,
+} from "../lib/queue";
 
 interface Row extends Site {
   signals: { signal_type: string }[];
   reviews: Pick<Review, "reviewer_id" | "decision" | "reversed_at">[];
 }
 
-const SHOWN: SiteStatus[] = ["in_review", "candidate", "rejected", "confirmed"];
+function where(row: Row): string {
+  return row.county_fips
+    ? whereLine(row.state, row.county_fips)
+    : stateName(row.state);
+}
+
+/** The tab to open with: the one named in the address, else the first. */
+function firstTab(): SiteStatus {
+  const asked = new URLSearchParams(window.location.search).get("show");
+  return (QUEUE_TABS.find((t) => t.status === asked)?.status ??
+    "in_review") as SiteStatus;
+}
 
 function List({ account }: { account: Account }) {
-  const [status, setStatus] = useState<SiteStatus>("in_review");
+  const [status, setStatus] = useState<SiteStatus>(firstTab());
   const [rows, setRows] = useState<Row[] | null>(null);
+  const [counts, setCounts] = useState<Record<string, number | null>>({});
+  const [required, setRequired] = useState(1);
   const [error, setError] = useState("");
 
   useEffect(() => {
     let live = true;
+    for (const tab of QUEUE_TABS) {
+      supabase
+        .from("sites")
+        .select("id", { count: "exact", head: true })
+        .eq("status", tab.status)
+        .then(({ count }) => {
+          if (live) setCounts((c) => ({ ...c, [tab.status]: count ?? null }));
+        });
+    }
+    supabase
+      .from("app_settings")
+      .select("confirmations_required")
+      .single()
+      .then(({ data }) => {
+        if (live && data) setRequired(data.confirmations_required ?? 1);
+      });
+    return () => {
+      live = false;
+    };
+  }, []);
+
+  useEffect(() => {
+    let live = true;
     setRows(null);
+    setError("");
+    const url = new URL(window.location.href);
+    url.searchParams.set("show", status);
+    window.history.replaceState(null, "", url);
     supabase
       .from("sites")
       .select(
@@ -33,69 +82,111 @@ function List({ account }: { account: Account }) {
       .then(({ data, error: failed }) => {
         if (!live) return;
         if (failed) setError(problem(failed));
-        else setRows((data ?? []) as unknown as Row[]);
+        else
+          setRows(orderForMe((data ?? []) as unknown as Row[], account.userId));
       });
     return () => {
       live = false;
     };
   }, [status]);
 
+  const tab = QUEUE_TABS.find((t) => t.status === status)!;
+  const waiting = rows?.filter((r) => needsMe(r, account.userId)).length ?? 0;
+
   return (
     <>
       <h1>Review queue</h1>
       <p class="lede">
-        Each row is a place or project where public records cluster. A score orders the queue.
-        It is not a finding. The scoring numbers are placeholders until the backtest.
+        Each row is a place where public records cluster. The score orders the
+        queue. It is not a finding.
       </p>
-      <label for="status">Show sites that are</label>
-      <select
-        id="status"
-        style="max-width: 16rem"
-        value={status}
-        onChange={(e) => setStatus((e.target as HTMLSelectElement).value as SiteStatus)}
-      >
-        {SHOWN.map((s) => (
-          <option value={s}>{STATUS_NAMES[s].toLowerCase()}</option>
+
+      <nav class="tabs" aria-label="Sites by stage">
+        {QUEUE_TABS.map((t) => (
+          <button
+            type="button"
+            class={t.status === status ? "tab current" : "tab"}
+            aria-pressed={t.status === status}
+            onClick={() => setStatus(t.status as SiteStatus)}
+          >
+            {t.label}
+            {counts[t.status] != null && (
+              <span class="count">{counts[t.status]}</span>
+            )}
+          </button>
         ))}
-      </select>
+      </nav>
+      <p class="note">{tab.help}</p>
+
       {error && <p class="warn">{error}</p>}
       {rows === null && !error && <p class="note">Loading.</p>}
       {rows !== null && rows.length === 0 && (
         <p>
-          No site is {STATUS_NAMES[status].toLowerCase()}.
+          Nothing here now.
           {status === "in_review" &&
-            " A site enters the queue when its score reaches the review threshold, or when a reviewer opens it from the candidates."}
+            " A site arrives when its score reaches the review line, or when a reviewer opens it from the candidates."}
+        </p>
+      )}
+      {status === "in_review" && rows !== null && rows.length > 0 && (
+        <p>
+          <strong>
+            {waiting === 0
+              ? "You have decided every site waiting for review."
+              : `${waiting} ${waiting === 1 ? "site waits" : "sites wait"} for your decision.`}
+          </strong>{" "}
+          {waiting > 0 && "They are listed first."}
         </p>
       )}
       {rows !== null && rows.length > 0 && (
         <div class="scroll">
-          <table>
+          <table class="queue">
             <thead>
               <tr>
                 <th>Site</th>
+                <th>Where</th>
                 <th class="num">Score</th>
-                <th>Signals</th>
-                <th>First signal</th>
-                <th>Your decision</th>
+                <th>Records</th>
+                <th>First record</th>
+                <th>Decisions</th>
+                <th>Yours</th>
               </tr>
             </thead>
             <tbody>
               {rows.map((row) => {
-                const kinds = [...new Set(row.signals.map((s) => signalName(s.signal_type)))];
-                const mine = row.reviews.find(
-                  (r) => r.reviewer_id === account.userId && !r.reversed_at,
-                );
+                const kinds = [
+                  ...new Set(row.signals.map((s) => signalName(s.signal_type))),
+                ];
+                const mine = myDecision(row.reviews, account.userId);
+                const due = needsMe(row, account.userId);
                 return (
-                  <tr>
+                  <tr class={due ? "due" : undefined}>
                     <td>
-                      <a href={href(`/review/site/?id=${row.id}`)}>{row.label}</a>
+                      <a href={href(`/review/site/?id=${row.id}`)}>
+                        {row.label}
+                      </a>
                     </td>
-                    <td class="num">{Number(row.score).toFixed(1)}</td>
-                    <td>
+                    <td data-label="Where">{where(row)}</td>
+                    <td class="num" data-label="Score">
+                      {Number(row.score).toFixed(1)}
+                    </td>
+                    <td data-label="Records">
                       {row.signals.length}: {kinds.join(", ").toLowerCase()}
                     </td>
-                    <td>{longDate(row.first_signal_at)}</td>
-                    <td>{mine ? mine.decision : "none yet"}</td>
+                    <td data-label="First record">
+                      {longDate(row.first_signal_at)}
+                    </td>
+                    <td data-label="Decisions">
+                      {progressLine(row.reviews, required)}
+                    </td>
+                    <td data-label="Yours">
+                      {due ? (
+                        <a href={href(`/review/site/?id=${row.id}`)}>
+                          <strong>Decide</strong>
+                        </a>
+                      ) : (
+                        decisionName(mine?.decision)
+                      )}
+                    </td>
                   </tr>
                 );
               })}
@@ -103,10 +194,16 @@ function List({ account }: { account: Account }) {
           </table>
         </div>
       )}
+      <p class="note">
+        The scoring numbers are placeholders until the backtest. Each site's
+        page explains its score.
+      </p>
     </>
   );
 }
 
 export default function Queue() {
-  return <Frame need="reviewer">{(account) => <List account={account} />}</Frame>;
+  return (
+    <Frame need="reviewer">{(account) => <List account={account} />}</Frame>
+  );
 }

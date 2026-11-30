@@ -2,6 +2,20 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## November 30, 2026 — The review queue and desk are easier to work from
+
+**On the owner's word: make the dashboard more user-friendly.**
+
+- **A bug fixed:** the queue's "Your decision" column printed the stored value, so it showed the word the owner ruled out. It now says Accepted, Rejected, Unsure or None yet.
+- **Stages as tabs with counts** in place of a hidden dropdown: Waiting for review, Candidates, Published, Rejected. Each says in a line what it holds. The tab is kept in the address, so a link can open it.
+- **"Published", not "Accepted",** for the last stage. A site takes that status only when its alert is published. A site with enough acceptances stays in review, and its row now says "Ready to publish".
+- **New columns:** where the site is, and how far it is toward a decision ("Accepted by 1 of the 2 needed. Rejected by 1."). Sites that wait for your decision are marked, listed first and counted above the table, with a Decide link.
+- **On a phone** each site is a short block with labels, not a seven-column table.
+- **The desk** shows how many sites wait for your decision, and for an administrator how many people applied, each with a link.
+- Logic in `web/src/lib/queue.ts`, tests first in `web/tests/queue.test.ts` (6). Site tests: 80 pass.
+
+**Verified:** on the local database with throwaway rows and a test sign-in: desk counts, tabs, order, marks and the phone layout, no console errors. The rows were removed and the local database reset. **Unverified:** on the hosted database. The public site does not change until the pin moves.
+
 ## November 30, 2026 — A collector for the utility commission's filings
 
 **On the owner's word: build the collector.** The commission allowed it the same day, if throttled.

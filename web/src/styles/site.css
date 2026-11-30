@@ -88,3 +88,26 @@ summary { cursor: pointer; font-weight: 600; }
 .step h2 { border: 0; margin-top: 0.6rem; padding-top: 0; }
 /* A field only a script fills in. Off the page, and out of the tab order in the markup. */
 .trap { position: absolute; left: -200vw; width: 1px; height: 1px; overflow: hidden; }
+
+/* The review queue's stages: words on a rule, the current one underlined. Not pills. */
+nav.tabs { display: flex; flex-wrap: wrap; gap: 0 1.4rem; border-bottom: 1px solid var(--rule); margin: 1rem 0 0.4rem; }
+nav.tabs button.tab { background: transparent; color: var(--soft); border: 0; border-bottom: 2px solid transparent; border-radius: 0; padding: 0.4rem 0; margin-bottom: -1px; }
+nav.tabs button.tab.current { color: var(--ink); border-bottom-color: var(--ink); font-weight: 600; }
+nav.tabs .count { margin-left: 0.35rem; font-variant-numeric: tabular-nums; color: var(--soft); font-weight: 400; }
+/* A site that waits for this reviewer's decision. */
+table.queue tr.due td:first-child { border-left: 2px solid var(--mark); padding-left: 0.5rem; }
+table.queue td { font-size: 0.95rem; }
+table.desk { width: auto; margin: 0.8rem 0; }
+table.desk th { font-weight: 400; padding-right: 1.4rem; }
+table.desk td.num { font-family: var(--serif); font-size: 1.3rem; font-variant-numeric: tabular-nums; padding-right: 1.4rem; }
+/* On a phone each site is a short block, each value under its own label. */
+@media (max-width: 40rem) {
+  table.queue thead { display: none; }
+  table.queue, table.queue tbody, table.queue tr, table.queue td { display: block; }
+  table.queue tr { border-bottom: 1px solid var(--rule); padding: 0.6rem 0; }
+  table.queue td { border: 0; padding: 0.1rem 0; text-align: left; }
+  table.queue td[data-label]::before { content: attr(data-label) ": "; color: var(--soft); }
+  table.queue tr.due td:first-child { border-left: 0; padding-left: 0; }
+  table.queue tr.due { border-left: 2px solid var(--mark); padding-left: 0.6rem; }
+  table.queue td:first-child { font-weight: 600; }
+}
