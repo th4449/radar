@@ -12,7 +12,9 @@ Newest first. Each entry says what was built, what was verified live and what is
 - Three tests asserted the settings were missing. Two were rewritten first and seen to fail. The third, a database test, was found by the full run. They now assert that nothing is missing, what the two values are, that taking any one setting away still stops a send, and that the file alone sends nothing: with no switch the job refuses and names the switch, and with the switch and no key it names the key. 1,434 tests pass.
 - `docs/launch_checklist.md`: the settings row reads set.
 
-**This sends nothing.** Of the three locks on real email, this was the one in the repository. The other two are the owner's and neither is set: the provider's key as the GitHub secret `RESEND_API_KEY`, and the GitHub variable `RADAR_EMAIL_LIVE`. The email workflow has no schedule and is started by hand.
+**This sends nothing.** Of the three locks on real email, this was the one in the repository. The other two are the owner's: the provider's key as the GitHub secret `RESEND_API_KEY`, and the GitHub variable `RADAR_EMAIL_LIVE`. The email workflow has no schedule and is started by hand.
+
+**The owner then set the key,** at a hidden prompt. GitHub lists the secret `RESEND_API_KEY`, updated at 02:03 UTC on November 30. Only its name and time were read. **One lock is left: the owner's switch,** `RADAR_EMAIL_LIVE`, which is not set.
 
 **Verified live:** each kind of link an email carries was followed on the public site with a harmless value: the home page, an alert, the account page, unsubscribe and corrections. Each answers with one redirect that drops the closing slash and keeps the query, then 200.
 

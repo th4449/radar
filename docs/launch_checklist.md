@@ -52,7 +52,7 @@ The owner said on November 23, 2026 to build everything before putting anything 
 | `RADAR_ARCHIVE_KEY` | GitHub secret | The project's service key, which alone reads and writes the archive's bucket | **Yes.** Added November 26, 2026, on the owner's word. It is the project's older `service_role` key. It went from Supabase's tool straight into GitHub and was never shown or written to a file. Supabase says it is retiring this kind of key in early 2027: replace it before then with a secret key from the project's API key settings |
 | `PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_ANON_KEY` | Site build | Sent to every browser. The anonymous key reads one view | No |
 | `RADAR_EMAIL_LIVE` | GitHub variable | The word true lets the email job send. **The owner's switch** | No |
-| `RESEND_API_KEY` | GitHub secret | Sending alerts | No |
+| `RESEND_API_KEY` | GitHub secret | Sending alerts | **Yes.** Set November 30, 2026 (UTC), by the owner at a hidden prompt. Never shown to a session or written to a file |
 | `site_url`, `from_address` | `config/email.yaml` | The links in every email, and the address they are from. The provider sends only from a domain the owner has proved | **Yes.** Set November 29, 2026, after the owner proved `standuptocorruption.org` to the provider. The file alone sends nothing |
 | `ANTHROPIC_API_KEY`, with `RADAR_TRIAGE` and `RADAR_TRIAGE_MONTHLY_CAP_USD` | GitHub secret and variables | Optional model triage. Off by default. The radar works without it | No |
 
