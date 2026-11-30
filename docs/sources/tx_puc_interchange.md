@@ -3,7 +3,16 @@
 - Source id: `tx_puc_interchange`
 - Site: https://interchange.puc.texas.gov
 - Checked: November 19, 2026
-- Result: **held as restricted until the commission answers.** Access is not barred. The commission's link policy asks for a permission request before content is copied, and our archive copies documents. **The owner sent that request on November 23, 2026. No answer yet.**
+- Result: **cleared by the commission, November 30, 2026, with one condition: throttle.** No collector is written yet. The source stays `manual` until one is, and runs on the owner's word. Earlier: held as restricted while the commission's answer to a permission request was awaited.
+
+## The commission's answer, November 30, 2026
+
+The owner asked on November 23, 2026, whether the commission objects to a daily read of the filings search and the transmission certificate dockets, a copy of each filing with its address, time and hash, and a short factual summary with a link back. The request said one request every five seconds or slower, a named collector and a contact address. The commission's agency counsel answered on November 30, 2026, by email to the owner. The owner keeps the email. What it says, in substance:
+
+- **Public filings are for public access and use.** Beyond general law, such as defamation, the commission puts no further limit on using them.
+- **Throttle.** Automated tools that download at a high rate may be read by the commission's systems as malicious and blocked. Downloads should be throttled or metered.
+
+The answer did not take up the two other questions: whether a method is preferred, such as the Filing Notification System, and limits on rate and hours. So the collector keeps the pace it promised, one request every five seconds or slower, reads once a day, and stops at the first refusal, as every collector does.
 
 ## What was verified
 

@@ -2,6 +2,14 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## November 30, 2026 — The utility commission answered: public filings may be read, if throttled
+
+**The owner forwarded the commission's reply** to the permission request of November 23, 2026. Its agency counsel wrote that public filings are for public access and use, with no limit beyond general law, and that automated downloads at a high rate may be blocked as malicious, so they must be throttled.
+
+- `tx_puc_interchange` is marked `allowed` in `config/sources.yaml`, with the reply recorded in its source note. **It stays `manual`:** no collector is written. Writing one is a milestone of its own, and running it needs the owner's word.
+- The reply did not answer the two questions on method and on limits to rate and hours. The collector would keep the pace the request promised: one request every five seconds or slower, once a day.
+- The PUC is the first of the letters to be answered with a yes.
+
 ## November 30, 2026 — A second person asked to sign in, and the owner expected an email
 
 **Raised by the owner:** someone tried to sign up to be an administrator, and the owner got no email. **Nothing was changed.** Read from the hosted database and the sign-in service's log, without names or addresses.
