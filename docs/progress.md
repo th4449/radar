@@ -2,6 +2,25 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## November 30, 2026 — The first eight alerts are public, and several say more than their records
+
+**The owner confirmed all eight sites and published an alert on each,** between 03:22 and 05:22 UTC. The reversal on the rejected site worked as the rules said it would: reversed with a reason, confirmed again, published. Read from the hosted database: eight sites confirmed, eight alerts in the public view, nine decisions, one reversed. **No email went out:** no send is recorded, no email run exists and the send switch is off.
+
+**Nothing was changed by this session.** What was found, by reading each alert beside its records. Company names are left out of this note.
+
+- **Two alerts rest on records that do not say data center at all.** One site was matched only by a project code name in a well report's location line. One was matched only by the words "reinvestment zone" and a project code name on an agenda, and the code name's full form points to a food project. Both alerts are on a data center radar under a named company or project.
+- **Three alerts rest on a company being on the Comptroller's list of registered data centers.** The well reports themselves say soil boring or public supply and do not say what for.
+- **Three alerts rest on records that use the words:** one owner's name, two agendas.
+- **Most of the alert texts read as a reviewer's notes,** such as that the records check out. The headline and body are published as written.
+
+**Three faults in the page that this exposed, all this session's:**
+
+1. **The alert form does not say its text is public.** It is headed for the administrator and reads like a place for notes.
+2. **The guidance beside a record does not weigh how it was matched.** A code name alone, or a company's place on the Comptroller's list alone, says nothing about this record. The guidance reads the same as for a record that uses the words.
+3. **The public alert page links each well report to the state's whole download,** the same unreadable file the review page used to link.
+
+**Told to the owner,** with the two alerts to take down and wording for the other six. Taking an alert down and editing one are the administrator's acts.
+
 ## November 30, 2026 — Reject no longer invites rejecting a rule on data centers
 
 **Found by the owner on the first real review.** The record was an agenda with two items: one to discuss the possibility of a proposed data center, one to adopt an ordinance banning data centers. The owner read it rightly, chose Reject, then tried to publish an alert about the ban. The database refused: no confirmation stood. It was right to refuse.
