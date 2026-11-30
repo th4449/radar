@@ -2,6 +2,15 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## November 30, 2026 — Published: agenda lists, review queue, commission collector; Michigan scanned
+
+**On the owner's word: push and publish.** Pushed dd64a7d (CI passed). The site's pin moved to it (site commit 172839d) and Vercel deployed it.
+
+- **Verified live:** `/radar/tx/agendas` (66 governments in 22 counties) and `/radar/mi/agendas` (56 in 6) load. The methodology page's four agenda sources link to them and none links the data service. Ann Arbor links its Legistar calendar. The queue's live script holds the new wording. The site answers a trailing slash with a 308 to the address without it, as every radar page does.
+- **The commission collector's schedule is active,** daily at 09:55 UTC. Its first scheduled run has not happened.
+- **Michigan, run early by hand:** Legistar stored 5 documents. Own sites stored 231 and ended partial with 4 errors: two River Rouge agenda links answer 404, and the robots rules of Milan Township and Bridgewater Township now bar the collector, which stopped asking both. Processing by hand made 30 signals in 25 sites, all now in review, each one meeting's agenda, scored 4.3 to 4.5 against a placeholder line of 3. A township's meetings make separate sites: Augusta and Oshtemo three each.
+- **Still to do:** take Milan and Bridgewater off the automatic list under rule 3. Decide whether a township's agendas should cluster into one site.
+
 ## November 30, 2026 — The review queue and desk are easier to work from
 
 **On the owner's word: make the dashboard more user-friendly.**
