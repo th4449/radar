@@ -17,7 +17,13 @@ import { supabase } from "../lib/supabase";
 import type { Alert, Decision, DocumentRef, Reason, Review, Signal, Site } from "../lib/types";
 import { href } from "../lib/paths";
 import { Check, ScoreKey } from "./Check";
-import { DECISION_CHOICES, FOR_EVERY_RECORD, guideFor } from "../lib/guidance";
+import {
+  DECISION_CHOICES,
+  draftAlert,
+  FOR_EVERY_RECORD,
+  guideFor,
+  PUBLIC_TEXT_WARNING,
+} from "../lib/guidance";
 
 interface Loaded {
   site: Site;
@@ -325,6 +331,26 @@ function AlertForm({ data, done }: { data: Loaded; done: () => void }) {
             ? "A draft is saved. It is not public."
             : "No alert is drafted for this site."}
       </p>
+      <p class="public-text">
+        <strong>{PUBLIC_TEXT_WARNING}</strong>
+      </p>
+      <div class="row">
+        <button
+          type="button"
+          class="quiet"
+          disabled={busy}
+          onClick={() => {
+            const draft = draftAlert(data.signals);
+            setHeadline(draft.headline);
+            setBody(draft.body);
+          }}
+        >
+          {headline.trim() || body.trim()
+            ? "Replace with a draft from the records"
+            : "Start from a draft made from the records"}
+        </button>
+        <span class="note">It fills the two boxes. Read it, correct it, then save or publish.</span>
+      </div>
       <label for="headline">Headline</label>
       <input
         id="headline"
@@ -625,7 +651,7 @@ function Page({ account }: { account: Account }) {
 
       {account.admin && (
         <>
-          <h2>Administrator: the alert</h2>
+          <h2>Administrator: the public alert</h2>
           <AlertForm data={data} done={reload} />
           <h2>Administrator: same place as another site</h2>
           <MergeForm site={site} />

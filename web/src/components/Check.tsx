@@ -10,6 +10,11 @@ import { scoreKey, workedRow, type WorkedRow } from "../lib/scorekey";
 export function Check({ guide }: { guide: Guide }) {
   return (
     <div class="check">
+      {guide.matched && (
+        <p>
+          <strong>How it was matched.</strong> {guide.matched}
+        </p>
+      )}
       <p>
         <strong>Where to look.</strong> {guide.where}
       </p>

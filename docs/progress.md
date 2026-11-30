@@ -2,6 +2,25 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## November 30, 2026 — The three faults the first alerts exposed are fixed, not yet public
+
+**The owner took the two unsupported alerts down** and rejected both sites. Read from the hosted database: both alerts unpublished, both sites rejected, each step in the audit log. Six alerts remain public with their first wording.
+
+**Built, to fix the three faults named in the entry below.** Tests first, each seen to fail.
+
+1. **The alert form says its text is public.** A line above the headline says the headline and body appear on the site, and in emails once sending is on, exactly as written, and that notes belong with the decision. The section is now headed "the public alert".
+2. **The form can start from a draft made from the records.** `draftAlert` in `web/src/lib/guidance.ts` writes who, how many, when and for what in the records' own terms, quotes an agenda's own lines, and says so when the records do not use the words "data center". The administrator presses a button to fill the two boxes, then edits. Nothing is published by it. **It was run on the real records behind the six public alerts,** read from the hosted database, and that showed two rough edges, both fixed: one owner spelled two ways was counted as two, and a single report was written in the plural.
+3. **The guidance weighs how a record was matched.** A new first line, "How it was matched", reads differently for a record that uses the words, for a company on the Comptroller's list, for a name only close to one on that list, and for a code name or code word alone. The last says to reject unless another record ties it to a data center.
+4. **The public alert page links a well report to the board's viewer for that report,** and says so when all it can link is a file for a program.
+
+**Tests:** the site has 64. All 1,435 pass. Both builds pass.
+
+**Verified live:** the new lines were drawn in a browser on a temporary page with made-up records, at desktop and phone width. The page was removed.
+
+**Not verified:** the draft button and the form on the real page. The public alert page with a real alert. An agenda read from Legistar still links the public to the data service's answer: the meeting's own page is kept with the signal but is not in the public view, and adding it means a change to the hosted database.
+
+**Not public.** The pin has not moved, and the six public alerts still carry their first wording. Both are the owner's.
+
 ## November 30, 2026 — The first eight alerts are public, and several say more than their records
 
 **The owner confirmed all eight sites and published an alert on each,** between 03:22 and 05:22 UTC. The reversal on the rejected site worked as the rules said it would: reversed with a reason, confirmed again, published. Read from the hosted database: eight sites confirmed, eight alerts in the public view, nine decisions, one reversed. **No email went out:** no send is recorded, no email run exists and the send switch is off.

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "preact/hooks";
 import { AlertMap } from "./AlertMap";
-import { fetchAlert, pointOf, recordCount, safeUrl, type PublicAlert } from "../lib/alerts";
+import { fetchAlert, pointOf, recordCount, type PublicAlert } from "../lib/alerts";
+import { publicLink } from "../lib/guidance";
 import { idFrom } from "../lib/choices";
 import {
   localDay,
@@ -19,7 +20,7 @@ function Records({ alert }: { alert: PublicAlert }) {
   return (
     <ol class="records">
       {alert.sources.map((record) => {
-        const url = safeUrl(record.url);
+        const link = publicLink(record);
         return (
           <li>
             <h3>
@@ -28,10 +29,13 @@ function Records({ alert }: { alert: PublicAlert }) {
             <p>
               {record.reference ? `${record.reference}. ` : ""}
               {record.source}.{" "}
-              {url ? (
-                <a href={url} rel="noopener noreferrer">
-                  Open the record at its source
-                </a>
+              {link ? (
+                <>
+                  <a href={link.href} rel="noopener noreferrer">
+                    {link.label}
+                  </a>
+                  .{link.note && ` ${link.note}`}
+                </>
               ) : (
                 "This record has no web address."
               )}

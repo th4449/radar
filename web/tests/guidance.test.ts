@@ -7,7 +7,15 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { SIGNAL_NAMES } from "../src/lib/format.ts";
-import { DECISION_CHOICES, FOR_EVERY_RECORD, guideFor, readable } from "../src/lib/guidance.ts";
+import {
+  DECISION_CHOICES,
+  draftAlert,
+  FOR_EVERY_RECORD,
+  guideFor,
+  PUBLIC_TEXT_WARNING,
+  publicLink,
+  readable,
+} from "../src/lib/guidance.ts";
 
 const WELL = {
   signal_type: "well_report",
@@ -263,4 +271,191 @@ test("an agenda item about a rule tells the reviewer a ban is confirmed", () => 
   assert.ok(line);
   assert.match(line, /\bban\b/);
   assert.match(line, /confirm it/i);
+});
+
+// --- how a record was matched -------------------------------------------------------------------
+// On November 30, 2026 two alerts were published on records that never mention data centers:
+// one matched on a project code name, one on a code word. Three more rested only on a company
+// being on the Comptroller's list. The guidance read the same for all of them. It must not.
+
+const LISTED = {
+  signal_type: "well_report",
+  extracted: {
+    reasons: [
+      {
+        rule: "listed_company",
+        match: "the same name",
+        listed_as: [
+          { name: "Example Services Inc.", role: "owner", data_center: "EX1 Data Center" },
+          { name: "Example Services Inc.", role: "operator", data_center: "EX1 Data Center" },
+          { name: "Example Services Inc.", role: "owner", data_center: "EX2 Data Center" },
+        ],
+      },
+    ],
+    row: { WellReportTrackingNumber: "5", OwnerName: "Example Services, Inc." },
+  },
+};
+const CODE = {
+  signal_type: "well_report",
+  extracted: {
+    reasons: [{ rule: "project_code_name", field: "location description", term: "Project Kettle" }],
+    row: { WellReportTrackingNumber: "6", OwnerName: "Example Development" },
+  },
+};
+
+test("a record that uses the words says so, and that it is the strongest match", () => {
+  assert.match(guideFor(WELL, WELL_SOURCE).matched, /uses the words "data center"/);
+  assert.match(guideFor(WELL, WELL_SOURCE).matched, /strongest/);
+});
+
+test("a company on the Comptroller's list is not proof that this record is a data center", () => {
+  const guide = guideFor(LISTED, WELL_SOURCE);
+  assert.match(guide.matched, /does not use the words/);
+  assert.match(guide.matched, /Comptroller/);
+  assert.match(guide.matched, /EX1 Data Center and EX2 Data Center/);
+  assert.match(guide.matched, /does not show that this record is about one/);
+  assert.match(guide.confirm[0], /owner/i);
+  assert.doesNotMatch(guide.confirm[0], /holds the words/);
+  const loose = guideFor(
+    { ...LISTED, extracted: { ...LISTED.extracted, reasons: [{ ...LISTED.extracted.reasons[0], rule: "listed_company_loose" }] } },
+    WELL_SOURCE,
+  );
+  assert.match(loose.matched, /close to/);
+  assert.match(loose.matched, /same company/);
+});
+
+test("a code name or a code word alone says nothing about data centers, and the reviewer is told", () => {
+  const guide = guideFor(CODE, WELL_SOURCE);
+  assert.match(guide.matched, /does not use the words/);
+  assert.match(guide.matched, /"Project Kettle"/);
+  assert.match(guide.matched, /says nothing about data centers/);
+  assert.match(guide.matched, /Reject it unless/);
+  assert.match(guide.confirm[0], /"Project Kettle"/);
+  assert.match(guide.confirm[0], /location description/);
+});
+
+test("the strongest reason decides when a record has several", () => {
+  const both = guideFor(
+    { ...CODE, extracted: { ...CODE.extracted, reasons: [...CODE.extracted.reasons, ...WELL.extracted.reasons] } },
+    WELL_SOURCE,
+  );
+  assert.match(both.matched, /uses the words "data center"/);
+  assert.equal(guideFor({ signal_type: "well_report", extracted: {} }, undefined).matched, "");
+});
+
+// --- the public page's link to a record ---------------------------------------------------------
+
+test("the public page links a well report to the board's viewer, not to the state's download", () => {
+  assert.deepEqual(
+    publicLink({
+      signal_type: "well_report",
+      reference: "Texas well report tracking number 726474",
+      url: WELL_SOURCE.url,
+    }),
+    {
+      label: "Open this report on the board's viewer",
+      href: "https://www3.twdb.texas.gov/apps/waterdatainteractive/GetReports.aspx?Num=726474&Type=SDR-Well",
+      note: "Press View Report there.",
+    },
+  );
+});
+
+test("the public page says so when all it can link is a file for a program", () => {
+  const link = publicLink({ signal_type: "agenda_keyword", reference: "x", url: LEGISTAR_SOURCE.url });
+  assert.equal(link?.href, LEGISTAR_SOURCE.url);
+  assert.match(link!.label, /file the radar read/);
+  assert.match(link!.note, /not a page made for reading/);
+  assert.deepEqual(publicLink({ signal_type: "agenda_keyword", reference: null, url: FILE_SOURCE.url }), {
+    label: "Open the record at its source",
+    href: FILE_SOURCE.url,
+    note: "",
+  });
+  assert.equal(publicLink({ signal_type: "agenda_keyword", reference: null, url: "javascript:x" }), null);
+});
+
+// --- the alert's words --------------------------------------------------------------------------
+// The headline and body are public as typed. Six of the first eight read as a reviewer's notes.
+
+test("the alert form is told plainly that its text is public", () => {
+  assert.match(PUBLIC_TEXT_WARNING, /public/);
+  assert.match(PUBLIC_TEXT_WARNING, /exactly as written/);
+  assert.match(PUBLIC_TEXT_WARNING, /not .*notes/i);
+});
+
+test("a draft for well reports says who, how many, when and for what, and nothing more", () => {
+  const draft = draftAlert([
+    { signal_type: "well_report", event_date: "2026-05-04", extracted: { ...LISTED.extracted, row: { OwnerName: "Example Services, Inc.", ProposedUse: "Environmental Soil Boring", WellCity: "AMARILLO" } } },
+    { signal_type: "well_report", event_date: "2026-05-04", extracted: { ...LISTED.extracted, row: { OwnerName: "Example Services, Inc.", ProposedUse: "Environmental Soil Boring", WellCity: "AMARILLO" } } },
+  ]);
+  assert.equal(draft.headline, "2 well reports in Amarillo name Example Services, Inc. as owner");
+  assert.match(draft.body, /^2 Texas well reports dated May 4, 2026 name Example Services, Inc\. as the owner\./);
+  assert.match(draft.body, /Proposed use on the reports: Environmental Soil Boring\./);
+  assert.match(draft.body, /do not use the words "data center"/);
+  assert.match(draft.body, /Comptroller's list of registered data centers/);
+  assert.match(draft.body, /do not say what the wells are for/);
+});
+
+test("a draft for an agenda quotes the record and says it shows no decision", () => {
+  const draft = draftAlert([
+    {
+      signal_type: "agenda_keyword",
+      event_date: "2026-11-11",
+      extracted: {
+        ...FILE.extracted,
+        snippets: ["\u2026 adopt an ordinance banning all Data Center(s) from locating in Example. d. \u2026"],
+      },
+    },
+  ]);
+  assert.equal(draft.headline, 'Agenda of Example County, meeting of November 11, 2026 uses the words "data center"');
+  assert.match(draft.body, /The agenda reads: "\u2026 adopt an ordinance banning all Data Center\(s\)/);
+  assert.match(draft.body, /does not show what was decided/);
+});
+
+test("a draft for a record matched only on a code name warns against publishing it", () => {
+  const draft = draftAlert([{ signal_type: "well_report", event_date: "2026-06-24", extracted: { ...CODE.extracted, row: { OwnerName: "Example Development", WellCity: "Austin" } } }]);
+  assert.match(draft.body, /matched only on "Project Kettle"/);
+  assert.match(draft.body, /No record here mentions data centers/);
+});
+
+test("no draft ever says a data center is planned, and an empty site drafts nothing", () => {
+  assert.deepEqual(draftAlert([]), { headline: "", body: "" });
+  for (const signals of [[WELL], [LISTED], [CODE], [LEGISTAR], [FILE], [AIR]]) {
+    const draft = draftAlert(signals.map((s) => ({ ...s, event_date: "2026-01-02" })));
+    assert.doesNotMatch(`${draft.headline} ${draft.body}`, /\bplanned\b|\bwill be built\b|\bis coming\b|[—–]/);
+    assert.ok(draft.headline.length > 10);
+  }
+});
+
+test("one owner spelled two ways is one owner, and one report is written as one", () => {
+  const row = { ProposedUse: "Environmental Soil Boring", WellCity: "AMARILLO" };
+  const two = draftAlert([
+    { signal_type: "well_report", event_date: "2026-03-03", extracted: { ...LISTED.extracted, row: { ...row, OwnerName: "Example Services, Inc." } } },
+    { signal_type: "well_report", event_date: "2026-03-03", extracted: { ...LISTED.extracted, row: { ...row, OwnerName: "Example Services, Inc" } } },
+  ]);
+  assert.equal(two.headline, "2 well reports in Amarillo name Example Services, Inc. as owner");
+  assert.match(two.body, /^2 Texas well reports dated March 3, 2026 name Example Services, Inc\. as the owner\./);
+
+  const loose = draftAlert([
+    {
+      signal_type: "well_report",
+      event_date: "2026-07-16",
+      extracted: {
+        reasons: [{ rule: "listed_company_loose", listed_as: [{ name: "Example LLC", role: "owner", data_center: "EX" }] }],
+        row: { OwnerName: "Example Bosque LLC", ProposedUse: "Public Supply", WellCity: "Clifton" },
+      },
+    },
+  ]);
+  assert.match(loose.body, /The report does not use the words "data center"\./);
+  assert.match(loose.body, /The owner's name is close to one on the Texas Comptroller's list/);
+  assert.match(loose.body, /The report does not say what the well is for\./);
+  assert.doesNotMatch(loose.body, /The owner is on the/);
+});
+
+test("what would make a well report something else follows how it was matched", () => {
+  assert.match(guideFor(WELL, WELL_SOURCE).otherwise[0], /words in its name/);
+  assert.match(guideFor(LISTED, WELL_SOURCE).otherwise[0], /different company/);
+  assert.match(guideFor(CODE, WELL_SOURCE).otherwise[0], /code name .* not a data center/);
+  for (const sample of [LISTED, CODE]) {
+    assert.ok(!guideFor(sample, WELL_SOURCE).otherwise.some((line) => /words in its name/.test(line)));
+  }
 });

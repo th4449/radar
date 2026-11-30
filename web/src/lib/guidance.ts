@@ -13,6 +13,8 @@ export interface GuideLink {
 }
 
 export interface Guide {
+  /** How the record came to be here, and how much that is worth. Empty when no rule is recorded. */
+  matched: string;
   /** Where the reviewer reads the record, in a sentence or two. */
   where: string;
   /** Pages made for reading. Only web addresses are ever made into links. */
@@ -135,6 +137,68 @@ function anyMatch(extracted: Record<string, unknown>): string {
   return "";
 }
 
+type Basis = "words" | "listed" | "loose" | "code" | "";
+
+interface Match {
+  basis: Basis;
+  words: string;
+  field: string;
+  centers: string[];
+}
+
+const BASIS_OF: Record<string, Basis> = {
+  direct_term: "words",
+  listed_company: "listed",
+  listed_company_loose: "loose",
+  project_code_name: "code",
+  code_word: "code",
+};
+const BASIS_ORDER: Basis[] = ["words", "listed", "loose", "code"];
+
+/** The strongest reason a record is here. A record made by several rules is read by its best. */
+function matchOf(extracted: Record<string, unknown>): Match {
+  const reasons = (Array.isArray(extracted.reasons) ? extracted.reasons : []).map(record);
+  let best: Match = { basis: "", words: "", field: "", centers: [] };
+  for (const reason of reasons) {
+    const basis = BASIS_OF[text(reason.rule)] ?? "";
+    if (!basis) continue;
+    if (best.basis && BASIS_ORDER.indexOf(basis) >= BASIS_ORDER.indexOf(best.basis)) continue;
+    const listed = Array.isArray(reason.listed_as) ? reason.listed_as.map(record) : [];
+    best = {
+      basis,
+      words: text(reason.term) || text(reason.text),
+      field: text(reason.field),
+      centers: [...new Set(listed.map((l) => text(l.data_center)).filter(Boolean))],
+    };
+  }
+  return best;
+}
+
+function and(parts: string[]): string {
+  if (parts.length <= 1) return parts.join("");
+  return `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}`;
+}
+
+function matchedLine(match: Match): string {
+  if (match.basis === "words") {
+    return `The record itself uses the words "${match.words || "data center"}". That is the strongest kind of match.`;
+  }
+  if (match.basis === "listed" || match.basis === "loose") {
+    const shown = match.centers.slice(0, 3);
+    const more = match.centers.length > shown.length ? " and others" : "";
+    const forWhat = shown.length ? ` for ${and(shown)}${more}` : "";
+    const name =
+      match.basis === "loose"
+        ? "It is here because the owner's name is close to one on the Texas Comptroller's list of registered data centers. Check first that it is the same company."
+        : "It is here because the owner is on the Texas Comptroller's list of registered data centers.";
+    return `The record does not use the words "data center". ${name} The list names that company${forWhat}. That shows the company has a data center somewhere. It does not show that this record is about one. Confirm only if the place, or another record, ties it to a data center.`;
+  }
+  if (match.basis === "code") {
+    return `The record does not use the words "data center". It is here only because it uses "${match.words}". That alone says nothing about data centers. Reject it unless the record itself, or another record on this site, ties it to a data center. Choose Unsure if you cannot tell.`;
+  }
+  return "";
+}
+
 function pagesLine(extracted: Record<string, unknown>): string {
   const pages = Array.isArray(extracted.pages_with_terms)
     ? extracted.pages_with_terms.filter((n) => Number.isInteger(n) && (n as number) > 0)
@@ -161,10 +225,17 @@ function wellReport(extracted: Record<string, unknown>, source: GuideSource | un
   const raw = row.WellReportTrackingNumber;
   const number = /^\d{1,9}$/.test(String(raw ?? "")) ? String(raw) : "";
   const owner = matched(extracted, "owner");
-  const first = owner
-    ? `The owner's name on the report holds the words "${owner}". Read the whole name: the words can be part of a company's name.`
-    : "The words quoted here are on the report, in the field named above.";
+  const match = matchOf(extracted);
+  let first = "The words quoted here are on the report, in the field named above.";
+  if (match.basis === "words" && owner) {
+    first = `The owner's name on the report holds the words "${owner}". Read the whole name: the words can be part of a company's name.`;
+  } else if (match.basis === "listed" || match.basis === "loose") {
+    first = "The owner's name on the report is the company named above, and not another with a like name.";
+  } else if (match.basis === "code") {
+    first = `The words "${match.words}" are on the report${match.field ? `, in the ${match.field}` : ""}. Read what else that line says.`;
+  }
   return {
+    matched: matchedLine(match),
     where: number
       ? "Read the report on the Texas Water Development Board's viewer. The link opens it with this report's tracking number filled in. Press View Report. Do not use the download: it is every report in the state."
       : "Read the report on the Texas Water Development Board's site. Search its well reports by the tracking number in the table above. Do not use the download: it is every report in the state.",
@@ -184,7 +255,11 @@ function wellReport(extracted: Record<string, unknown>, source: GuideSource | un
       "The drilling dates read as in the table above.",
     ],
     otherwise: [
-      "The owner is a company with the words in its name, and the well is somewhere else or for something else.",
+      match.basis === "code"
+        ? "The code name is for a project that is not a data center."
+        : match.basis === "listed" || match.basis === "loose"
+          ? "The owner is a different company with a like name, or the well is for the company's other business."
+          : "The owner is a company with the words in its name, and the well is somewhere else or for something else.",
       "The well serves a data center that is already built. The record is real, and it is not an early sign.",
       "The report on the viewer no longer reads this way. Reports are corrected after they are filed.",
     ],
@@ -216,6 +291,7 @@ function agenda(extracted: Record<string, unknown>, source: GuideSource | undefi
     ].filter(Boolean);
     if (find.length === 0 && text(extracted.reference)) find.push(text(extracted.reference));
     return {
+      matched: matchedLine(matchOf(extracted)),
       where: page
         ? "Read the meeting's own page on the government's site. Find the item by its number and file. Open the item to read its full title and any attachments."
         : "Read the meeting's own page on the government's site. Find the meeting by its body and date, then the item by its number and file.",
@@ -244,6 +320,7 @@ function agenda(extracted: Record<string, unknown>, source: GuideSource | undefi
     );
   }
   return {
+    matched: matchedLine(matchOf(extracted)),
     where: file
       ? "Read the agenda file the government posted. Go to the page named below and find the words quoted here."
       : "Read the agenda file on the government's meetings page. Find the meeting by its date, open its file and find the words quoted here.",
@@ -272,6 +349,7 @@ function airPermit(extracted: Record<string, unknown>, source: GuideSource | und
   if (applicationUrl) links.push({ label: "Open the application file", href: applicationUrl });
   const asOf = day(extracted.list_data_updated);
   return {
+    matched: matchedLine(matchOf(extracted)),
     where:
       "Read the agency's list of pending air permit applications. It is one long table. Find the row by its permit number, with the browser's find.",
     links,
@@ -345,6 +423,7 @@ function other(
   const known = OTHER_KINDS[kind];
   const page = source && readable(source.url) ? source.url : null;
   return {
+    matched: matchedLine(matchOf(extracted)),
     where: known?.where ?? "Read the source record on the site of the government that holds it.",
     links: page ? [{ label: "Open the record", href: page }] : [],
     find: [text(extracted.reference)].filter(Boolean),
@@ -361,4 +440,160 @@ export function guideFor(signal: GuideSignal, source: GuideSource | undefined): 
   if (signal.signal_type === "agenda_keyword") return agenda(extracted, source);
   if (signal.signal_type === "air_permit") return airPermit(extracted, source);
   return other(signal.signal_type, extracted, source);
+}
+
+// --- the public alert page ----------------------------------------------------------------------
+
+export interface PublicRecord {
+  signal_type: string;
+  reference: string | null;
+  url: string;
+}
+
+export interface PublicLink {
+  label: string;
+  href: string;
+  /** What a reader should know about the link. Empty when it needs no remark. */
+  note: string;
+}
+
+/** The link the public page gives for one source record. A page made for reading when one is known. */
+export function publicLink(source: PublicRecord): PublicLink | null {
+  if (source.signal_type === "well_report") {
+    const number = /tracking number (\d{1,9})$/.exec(text(source.reference));
+    if (number) {
+      return {
+        label: "Open this report on the board's viewer",
+        href: `https://www3.twdb.texas.gov/apps/waterdatainteractive/GetReports.aspx?Num=${number[1]}&Type=SDR-Well`,
+        note: "Press View Report there.",
+      };
+    }
+  }
+  const address = web(source.url);
+  if (!address) return null;
+  if (readable(address)) return { label: "Open the record at its source", href: address, note: "" };
+  return {
+    label: "Open the file the radar read",
+    href: address,
+    note: "It is a file for a program, not a page made for reading. The reference above finds the record on the government's own site.",
+  };
+}
+
+// --- the alert's words --------------------------------------------------------------------------
+
+/** Shown above the alert form. The first alerts were typed as if the fields were notes. */
+export const PUBLIC_TEXT_WARNING =
+  "This text is public. The headline and the body appear on the site, and in emails once sending is on, exactly as written. They are not a place for notes: a note for other reviewers goes with your decision. Say what the records say, and no more.";
+
+export interface DraftSignal {
+  signal_type: string;
+  event_date: string;
+  extracted: Record<string, unknown>;
+}
+
+function titled(value: string): string {
+  return value === value.toUpperCase()
+    ? value.toLowerCase().replace(/\b[a-z]/g, (c) => c.toUpperCase())
+    : value;
+}
+
+/**
+ * A first draft of an alert, made from the records and nothing else.
+ *
+ * It says who, how many, when and for what, in the records' own terms, and it says so when the
+ * records do not use the words "data center". The administrator edits it. It is never published
+ * by itself.
+ */
+export function draftAlert(signals: DraftSignal[]): { headline: string; body: string } {
+  if (signals.length === 0) return { headline: "", body: "" };
+  const sentences: string[] = [];
+  let headline = "";
+
+  const wells = signals.filter((s) => s.signal_type === "well_report");
+  if (wells.length > 0) {
+    const groups = new Map<string, { owner: string; use: string; city: string; date: string; n: number }>();
+    for (const well of wells) {
+      const row = record(record(well.extracted).row);
+      const group = {
+        owner: text(row.OwnerName),
+        use: text(row.ProposedUse),
+        city: titled(text(row.WellCity)),
+        date: day(well.event_date),
+      };
+      // "Example, Inc." and "Example, Inc" are one owner. The first spelling seen is kept.
+      const key = JSON.stringify({ ...group, owner: group.owner.toLowerCase().replace(/[.,\s]+/g, " ").trim() });
+      const seen = groups.get(key);
+      groups.set(key, seen ? { ...seen, n: seen.n + 1 } : { ...group, n: 1 });
+    }
+    for (const g of groups.values()) {
+      const reports = g.n === 1 ? "1 Texas well report" : `${g.n} Texas well reports`;
+      const names = g.n === 1 ? "names" : "name";
+      sentences.push(
+        `${reports}${g.date ? ` dated ${g.date}` : ""} ${names} ${g.owner || "an owner"} as the owner.`,
+      );
+      if (g.use) sentences.push(`Proposed use on the ${g.n === 1 ? "report" : "reports"}: ${g.use}.`);
+      if (g.city) sentences.push(`City on the ${g.n === 1 ? "report" : "reports"}: ${g.city}.`);
+    }
+    const first = [...groups.values()][0];
+    const owners = new Set(
+      [...groups.values()].map((g) => g.owner.toLowerCase().replace(/[.,\s]+/g, " ").trim()),
+    );
+    const count = wells.length === 1 ? "1 well report" : `${wells.length} well reports`;
+    const where = first.city ? ` in ${first.city}` : "";
+    headline =
+      owners.size === 1 && first.owner
+        ? `${count}${where} ${wells.length === 1 ? "names" : "name"} ${first.owner} as owner`
+        : `${count}${where}`;
+    const match = matchOf(record(wells[0].extracted));
+    const one = wells.length === 1;
+    const noWords = `The ${one ? "report does" : "reports do"} not use the words "data center".`;
+    if (match.basis === "listed" || match.basis === "loose") {
+      const onList =
+        match.basis === "loose"
+          ? "The owner's name is close to one on the Texas Comptroller's list of registered data centers."
+          : "The owner is on the Texas Comptroller's list of registered data centers.";
+      sentences.push(
+        `${noWords} ${onList} The ${one ? "report does" : "reports do"} not say what the ${one ? "well is" : "wells are"} for.`,
+      );
+    } else if (match.basis === "code") {
+      sentences.push(
+        `${noWords} ${one ? "It was" : "They were"} matched only on "${match.words}". No record here mentions data centers.`,
+      );
+    }
+  }
+
+  for (const agendaSignal of signals.filter((s) => s.signal_type === "agenda_keyword")) {
+    const extracted = record(agendaSignal.extracted);
+    const match = matchOf(extracted);
+    const meeting = text(extracted.meeting) || text(extracted.reference);
+    const snippets = (Array.isArray(extracted.snippets) ? extracted.snippets : []).filter(
+      (snippet): snippet is string => typeof snippet === "string" && snippet.trim() !== "",
+    );
+    if (!headline) {
+      headline =
+        match.basis === "words"
+          ? `Agenda of ${meeting} uses the words "${match.words || "data center"}"`
+          : `Agenda of ${meeting}`;
+    }
+    sentences.push(`${text(extracted.reference) || meeting}.`);
+    for (const snippet of snippets) sentences.push(`The agenda reads: "${snippet.trim()}"`);
+    if (match.basis === "code") {
+      sentences.push(
+        `The agenda does not use the words "data center". It was matched only on "${match.words}". No record here mentions data centers.`,
+      );
+    }
+  }
+  if (signals.some((s) => s.signal_type === "agenda_keyword")) {
+    sentences.push("An agenda shows what was listed. It does not show what was decided.");
+  }
+
+  for (const signal of signals) {
+    if (signal.signal_type === "well_report" || signal.signal_type === "agenda_keyword") continue;
+    const reference = text(record(signal.extracted).reference);
+    const dated = day(signal.event_date);
+    sentences.push(`${reference || "A record"}${dated ? `, dated ${dated}` : ""}.`);
+    if (!headline) headline = reference || "A public record on this site";
+  }
+
+  return { headline, body: sentences.join(" ") };
 }
