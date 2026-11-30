@@ -363,8 +363,10 @@ def test_the_pages_read_are_the_ones_michigans_inventory_clears():
     # 145 pages of 76 governments until the run by hand of November 23, 2026. It met 24 sites
     # whose agenda files sit on a host that bars them as the sites write their addresses.
     # 101 pages of 52 until November 25, 2026, when the owner cleared three sites whose terms
-    # allow non-commercial use: Keego Harbor, Southgate and Dearborn, nine pages.
-    assert (len(CLEARED), len(governments)) == (110, 55)
+    # allow non-commercial use: Keego Harbor, Southgate and Dearborn, nine pages. 110 of 55
+    # until November 30, 2026, when Bridgewater and Milan townships refused the collector's run
+    # from GitHub's servers: four pages.
+    assert (len(CLEARED), len(governments)) == (106, 53)
     assert {"Allegan city", "Novi city", "Oshtemo charter township"} <= governments
     assert {"Keego Harbor city", "Southgate city", "Dearborn city"} <= governments
     assert not governments & {"Chelsea city", "Pontiac city", "Allen Park city", "Milan city"}
@@ -376,6 +378,8 @@ def test_the_pages_read_are_the_ones_michigans_inventory_clears():
         "Detroit city",
         "Dexter township",
         "Rochester Hills city",
+        "Bridgewater township",
+        "Milan township",
     }
     # Ann Arbor's agendas are on Legistar. Its own site is not read for them.
     assert "Ann Arbor city" not in governments

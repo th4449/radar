@@ -2,6 +2,10 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## November 30, 2026 — Bridgewater and Milan townships taken off the automatic list
+
+**On the owner's word.** The Michigan run from GitHub's servers could not read either township's robots file and stopped asking both. Read again from elsewhere, both files allow every path, so the likely cause is the shared host refusing cloud servers, not a robots rule. Either way it is a refusal, and it is not worked around. Both are marked `refused` in `config/mi_agenda_site_terms.csv`. The collector reads 106 Michigan pages of 53 governments, and the site's Michigan agenda list drops them on the next pin. Tests: 1,475 pass.
+
 ## November 30, 2026 — Published: agenda lists, review queue, commission collector; Michigan scanned
 
 **On the owner's word: push and publish.** Pushed dd64a7d (CI passed). The site's pin moved to it (site commit 172839d) and Vercel deployed it.

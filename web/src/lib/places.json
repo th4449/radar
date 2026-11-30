@@ -1963,28 +1963,6 @@
         ]
       },
       {
-        "government": "Milan township",
-        "counties": [
-          "Monroe"
-        ],
-        "how": "own_site",
-        "url": "https://milantownship.org/agenda-and-minutes/",
-        "bodies": [
-          "Milan Township Board of Trustees"
-        ]
-      },
-      {
-        "government": "Milan township",
-        "counties": [
-          "Monroe"
-        ],
-        "how": "own_site",
-        "url": "https://milantownship.org/planning-commission-agenda-and-minutes/",
-        "bodies": [
-          "Milan Township Planning Commission"
-        ]
-      },
-      {
         "government": "Whiteford township",
         "counties": [
           "Monroe"
@@ -2420,28 +2398,6 @@
         "url": "https://augustatownship.org/planning-commission/",
         "bodies": [
           "Augusta Charter Township Planning Commission"
-        ]
-      },
-      {
-        "government": "Bridgewater township",
-        "counties": [
-          "Washtenaw"
-        ],
-        "how": "own_site",
-        "url": "https://twp-bridgewater.org/board-of-trustees/",
-        "bodies": [
-          "Bridgewater Township Board of Trustees"
-        ]
-      },
-      {
-        "government": "Bridgewater township",
-        "counties": [
-          "Washtenaw"
-        ],
-        "how": "own_site",
-        "url": "https://twp-bridgewater.org/planning-commission/",
-        "bodies": [
-          "Bridgewater Township Planning Commission"
         ]
       },
       {
