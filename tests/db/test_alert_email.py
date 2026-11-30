@@ -265,11 +265,24 @@ def test_real_sending_is_refused_until_the_address_and_site_are_set(db):
     assert scalar(db, "select count(*) from public.email_runs") == 0
 
 
-def test_real_sending_is_still_refused_with_the_settings_file_as_it_stands(db):
-    """The postal address is set. The site's address is not, so nothing can be sent."""
+def test_the_settings_file_as_it_stands_is_ready_and_each_setting_is_still_required(db):
+    """The file holds all three since November 29, 2026. Take any one away and nothing is sent.
+
+    The file was never the only lock: the owner's switch and the provider's key are checked
+    where the real sender is made, in tests/test_email_sender.py.
+    """
     World(db)
-    with pytest.raises(alert_email.NotReady, match="site_url"):
-        alert_email.run(db, kind="weekly", sender=Outbox(), settings=load_email())
+    outbox = Outbox()
+    report = alert_email.run(db, kind="weekly", sender=outbox, settings=load_email())
+    assert (report.not_set, report.dry_run, report.messages) == ([], False, 0)
+    for name in ("postal_address", "site_url", "from_address"):
+        with pytest.raises(alert_email.NotReady, match=name):
+            alert_email.run(
+                db,
+                kind="weekly",
+                sender=outbox,
+                settings=load_email().model_copy(update={name: None}),
+            )
 
 
 def test_a_sent_alert_is_not_sent_again(db):

@@ -53,7 +53,7 @@ The owner said on November 23, 2026 to build everything before putting anything 
 | `PUBLIC_SUPABASE_URL`, `PUBLIC_SUPABASE_ANON_KEY` | Site build | Sent to every browser. The anonymous key reads one view | No |
 | `RADAR_EMAIL_LIVE` | GitHub variable | The word true lets the email job send. **The owner's switch** | No |
 | `RESEND_API_KEY` | GitHub secret | Sending alerts | No |
-| `site_url`, `from_address` | `config/email.yaml` | The links in every email, and the address they are from. The provider sends only from a domain the owner has proved | Not set |
+| `site_url`, `from_address` | `config/email.yaml` | The links in every email, and the address they are from. The provider sends only from a domain the owner has proved | **Yes.** Set November 29, 2026, after the owner proved `standuptocorruption.org` to the provider. The file alone sends nothing |
 | `ANTHROPIC_API_KEY`, with `RADAR_TRIAGE` and `RADAR_TRIAGE_MONTHLY_CAP_USD` | GitHub secret and variables | Optional model triage. Off by default. The radar works without it | No |
 
 ## 4. Before the first real run

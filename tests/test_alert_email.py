@@ -31,15 +31,16 @@ SALINE = alert_email.AlertItem(
 
 
 # The settings file with nothing filled in by the owner.
-BLANK = load_email().model_copy(update={"site_url": None, "postal_address": None})
+BLANK = load_email().model_copy(
+    update={"site_url": None, "postal_address": None, "from_address": None}
+)
 
 
-def test_the_settings_file_loads_and_sending_is_not_ready():
+def test_the_settings_file_loads_with_nothing_missing():
     settings = load_email()
-    # The postal address is set. The site has no address until it is hosted.
     assert settings.postal_address.splitlines()[-1] == "Arlington VA 22206-9998"
-    # Nor an address to send from, until the owner proves a domain to the provider.
-    assert settings.missing() == ["site_url", "from_address"]
+    # The site is public and the owner has proved the sending domain to the provider.
+    assert settings.missing() == []
     assert BLANK.missing() == ["postal_address", "site_url", "from_address"]
     assert settings.batch_size <= settings.daily_limit
 

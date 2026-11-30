@@ -2,6 +2,22 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## November 29, 2026 — Real email: the sending domain is proved, and the email settings are set
+
+**The owner proved `standuptocorruption.org` to the email provider.** Resend's page for the domain reads verified, from the owner's screenshot: records verified at 7:52 PM, the domain at 7:59 PM, ready to send. How it got there, with one miss by this session on the way, is in the entry below.
+
+**Built, on the strength of that:**
+
+- `config/email.yaml` now holds the two settings it lacked. `site_url` is `https://www.standuptocorruption.org/radar`, the public site's address. `from_address` is `alerts@standuptocorruption.org`.
+- Three tests asserted the settings were missing. Two were rewritten first and seen to fail. The third, a database test, was found by the full run. They now assert that nothing is missing, what the two values are, that taking any one setting away still stops a send, and that the file alone sends nothing: with no switch the job refuses and names the switch, and with the switch and no key it names the key. 1,434 tests pass.
+- `docs/launch_checklist.md`: the settings row reads set.
+
+**This sends nothing.** Of the three locks on real email, this was the one in the repository. The other two are the owner's and neither is set: the provider's key as the GitHub secret `RESEND_API_KEY`, and the GitHub variable `RADAR_EMAIL_LIVE`. The email workflow has no schedule and is started by hand.
+
+**Verified live:** each kind of link an email carries was followed on the public site with a harmless value: the home page, an alert, the account page, unsubscribe and corrections. Each answers with one redirect that drops the closing slash and keeps the query, then 200.
+
+**Not verified:** that an email is delivered, since none has been sent. That anything receives mail at `alerts@standuptocorruption.org`: a reply to an alert bounces unless the owner adds that address to the domain's forwarding. The sign-in emails, which go through the hosted project's own mail settings, the owner's to fill in.
+
 ## November 27, 2026 — Real email: the sending domain is not proved, and that needs DNS
 
 **Nothing was changed.** The owner looked in Resend and found `standuptocorruption.org` not verified. An earlier note here said it very likely was, inferred from the organization's site's code. That inference was wrong.

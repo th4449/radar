@@ -139,10 +139,19 @@ def test_a_sender_exists_only_when_the_owner_has_set_every_lock():
         sender_from_env(SETTINGS.model_copy(update={"site_url": None}), READY)
 
 
-def test_the_settings_as_they_stand_today_cannot_send():
-    with pytest.raises(NotSent):
-        sender_from_env(load_email(), READY)
-    assert "from_address" in load_email().missing() and "site_url" in load_email().missing()
+def test_the_settings_as_they_stand_today_leave_only_the_owners_two_locks():
+    settings = load_email()
+    # The owner proved the domain to the provider on November 29, 2026, and the site is public.
+    assert settings.missing() == []
+    assert settings.site_url == "https://www.standuptocorruption.org/radar"
+    assert settings.from_address == "alerts@standuptocorruption.org"
+    # The file alone sends nothing: the switch and the key are the owner's, and are not in it.
+    with pytest.raises(NotSent, match="RADAR_EMAIL_LIVE"):
+        sender_from_env(settings, {})
+    with pytest.raises(NotSent, match="RADAR_EMAIL_LIVE"):
+        sender_from_env(settings, {"RESEND_API_KEY": KEY})
+    with pytest.raises(NotSent, match="RESEND_API_KEY"):
+        sender_from_env(settings, {"RADAR_EMAIL_LIVE": "true"})
 
 
 def test_the_command_is_a_dry_run_unless_asked_and_refuses_when_a_lock_is_open(monkeypatch, capsys):

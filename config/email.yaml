@@ -14,12 +14,14 @@ postal_address: |-
   Arlington VA 22206-9998
 
 # The public site's address, with no slash at the end. Links in emails are built from it.
-# Not set yet: the site is not hosted.
-site_url: null
+# The site has been public at this address, under the organization's own site, since
+# November 27, 2026.
+site_url: https://www.standuptocorruption.org/radar
 
-# The address every email is from, such as alerts@ a domain the organization owns. The email
-# provider sends only from a domain whose owner has proved it. Not set yet.
-from_address: null
+# The address every email is from. The email provider sends only from a domain whose owner
+# has proved it. The owner proved this domain to the provider on November 29, 2026.
+# Setting it sends nothing: the provider's key and the owner's switch are not in this file.
+from_address: alerts@standuptocorruption.org
 
 # Limits of the email provider's free tier, from https://resend.com/pricing on the date below:
 # 100 emails a day and 3,000 a month. The 20 dollar tier has no daily limit and allows 50,000
