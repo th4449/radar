@@ -147,6 +147,27 @@ On the owner's word, after the fixes: each of the 101 pages cleared now, up to t
 - **Three more faults, each fixed after the run and not run again.** A page can name a base address for its links: Allegan's does, and without it each of its files was a 404 on both runs. A link on Holly's list led to a download address, and what came back was kept as nothing. And the labels of three buttons were kept as the first words of one of Novi's agendas.
 - **Still differing, 13 pages,** for the reasons the first run showed: packets that nothing calls an agenda, names with no day or no year, and pages where the second read counted a notice or a file of minutes. Novi's corridor authority is one: old packet files on its list keep the collector from following it.
 
+## The third run by hand, November 30, 2026
+
+On the owner's word, the same way as the second: each of the 110 pages cleared now, up to two meeting pages from a list and one agenda file from each. Nothing stored. 17 minutes.
+
+| | |
+|---|---|
+| Pages asked for, and read | 110 and 110 |
+| Sites that refused | 0 |
+| Agenda files and agenda pages kept | 69, of 39 governments |
+| Scans read by character recognition | 4 |
+| Files that failed | 2 |
+| Pages with no agenda link, and meeting pages with no agenda | 4 and 3 |
+| Draft signals, stored nowhere | 18 |
+
+- **Allegan's files are fetched,** three of them. The base address fix of November 24 holds.
+- **Holly's download link is kept as the agenda.** That fix holds too.
+- **Leighton Township's file still fails,** as on November 23. The page writes the link without `https://` and the collector joins it to the page's own address. The file's name says the planning commission takes up a text amendment on data centers. Not fixed.
+- River Rouge's file for December 1 answered 404.
+- 14 of the 18 draft signals use the words "data center". 4 rest on a code word alone and none of those is about a data center.
+- The comparison with the second read's newest agenda was not made again.
+
 ## The pull of November 25, 2026: the three cleared sites
 
 On the owner's word the collector ran once, by hand, over the nine cleared pages of Keego Harbor, Southgate and Dearborn, with the limits an everyday run keeps. Nothing went to a database. The files are kept outside the repository, each under its hash, with its address and retrieval time in the run's report.

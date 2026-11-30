@@ -2,6 +2,43 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## November 30, 2026 — A third Michigan run by hand, and the page fixes are public
+
+**1. The page fixes are public, on the owner's word: push and publish.** Two commits pushed to the radar repository after a scan for secrets found none. CI passed. The public site's pin moved from `061be44` to `85a38de`, commit `3543045` in the organization's site repository, after that site's own build step was run by hand against the new commit. **Verified live:** the scripts the review page and the alert page load hold the new lines: how a record was matched, the reminder that the alert's text is public, the draft button, and the well report viewer link. My first check read only the scripts named in the page and missed the shared one. The second followed the imports.
+
+**2. The Michigan run, on the owner's word: run the Michigan test now.** Taken to mean a third run by hand of the two Michigan agenda collectors, as on November 23 and 24. Both sources are still `manual`. **Nothing was stored in a database.** The run log was in memory and the files are in a folder outside the repository.
+
+| | Second run, November 24 | This run |
+|---|---|---|
+| Pages cleared, and read | 101 and 101 | 110 and 110 |
+| Governments | 53 | 55 |
+| Sites that refused | 0 | 0 |
+| Agenda files and agenda pages kept | 62, of 38 governments | 69, of 39 governments |
+| Scans read by character recognition | not counted | 4 |
+| Files that failed | 4 | 2 |
+| Draft signals, stored nowhere | 16 | 18 |
+
+It took 17 minutes. Each page once, up to two meeting pages from a list and one agenda file from each. Ann Arbor on Legistar was run too: one list and four agendas, no draft signal.
+
+**The 18 draft signals.**
+
+- **14 use the words "data center".** Eleven governments have a rule on data centers on an agenda: a moratorium, a zoning amendment, an ordinance or a resolution. They are Augusta, Lodi, Oxford, Commerce, Highland, Oshtemo (two meetings), Richland and York charter or general townships, Erie Township, Luna Pier and Farmington Hills. The other three are a line in a list of bills, a line about generators deep in a 96-page packet, and a "check presentation". Each needs a person's read.
+- **4 rest on a code word alone** and none is about a data center: a subdivision's development agreement, a form's standing words, and a budget department named "data processing". The new line on the review page tells a reviewer to reject these.
+- **The set-aside for a government's own computers now catches the county contract** in Keego Harbor's packet that the November 25 pull did not.
+
+**Two fixes from November 24 are now shown live, one is not.** Allegan's files are fetched: three kept, where both earlier runs had none. Holly's download link is kept as the agenda. Whether the labels of Novi's buttons are gone from its agenda's first words was not looked at.
+
+**Two files failed.**
+
+- **Leighton Township's planning commission file, and it is a miss that matters.** The page writes the link without `https://`, and the collector joins it to the page's address, so it asks for an address that does not exist. This fault was named on November 23 and never fixed. The file's own name says the meeting takes up a text amendment on data centers. **The radar missed it.**
+- River Rouge's file for December 1 answered 404.
+
+**Not verified, or not done**
+
+- The comparison with the second read's newest agenda, which the first two runs made. It was not made again.
+- None of the 18 draft signals was opened and read. The lines above are the words the rules kept.
+- The 13 pages that differed on November 24 were not looked at again.
+
 ## November 30, 2026 — The three faults the first alerts exposed are fixed, not yet public
 
 **The owner took the two unsupported alerts down** and rejected both sites. Read from the hosted database: both alerts unpublished, both sites rejected, each step in the audit log. Six alerts remain public with their first wording.
