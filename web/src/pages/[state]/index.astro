@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Alerts from "../../components/Alerts";
+import HeatMaps from "../../components/HeatMap";
 import {
   AGENDAS,
   coverageOf,
@@ -40,8 +41,10 @@ const whole = state.code === "MI";
             : ` No ${state.name} record source is read yet, so there is no ${state.name} alert.`
       }
     </p>
+    <HeatMaps client:only="preact" state={state.code} figures />
+
     <p>
-      <a href={href("/subscribe/")}>Get {state.name} alerts by email.</a>{" "}
+      <a href={href("/subscribe/")}>Get alerts for your ZIP code.</a>{" "}
       <a href={href("/methodology/#sources")}>Which records the radar reads.</a>{" "}
       {
         (AGENDAS[state.code] ?? []).length > 0 && (

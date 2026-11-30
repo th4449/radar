@@ -20,6 +20,8 @@ interface Row {
   county_fips: string[] | null;
   frequency: Frequency;
   confirmed_at: string | null;
+  zip: string | null;
+  radius_miles: number | null;
 }
 
 function SignIn() {
@@ -44,15 +46,16 @@ function SignIn() {
   if (sent) {
     return (
       <p>
-        A sign-in link is on its way to <strong>{email.trim()}</strong>. Open it on this device.
+        A sign-in link is on its way to <strong>{email.trim()}</strong>. Open it
+        on this device.
       </p>
     );
   }
   return (
     <form class="plain" onSubmit={send}>
       <p>
-        To change or stop your alerts, sign in with the address they go to. New here?{" "}
-        <a href={href("/subscribe/")}>Sign up for alerts.</a>
+        To change or stop your alerts, sign in with the address they go to. New
+        here? <a href={href("/subscribe/")}>Sign up for alerts.</a>
       </p>
       <label for="email">Your email address</label>
       <input
@@ -63,7 +66,9 @@ function SignIn() {
         value={email}
         onInput={(e) => setEmail((e.target as HTMLInputElement).value)}
       />
-      <p class="note">We send a link that signs you in. There is no password.</p>
+      <p class="note">
+        We send a link that signs you in. There is no password.
+      </p>
       <div class="row">
         <button type="submit" disabled={busy || !email.trim()}>
           Send the sign-in link
@@ -86,7 +91,9 @@ function Manage({ userId, email }: { userId: string; email: string }) {
   async function load(): Promise<Row | null> {
     const { data, error: failed } = await supabase
       .from("subscribers")
-      .select("email, states, county_fips, frequency, confirmed_at")
+      .select(
+        "email, states, county_fips, frequency, confirmed_at, zip, radius_miles",
+      )
       .eq("user_id", userId)
       .maybeSingle();
     if (failed) throw failed;
@@ -178,7 +185,10 @@ function Manage({ userId, email }: { userId: string; email: string }) {
   async function stop() {
     setBusy(true);
     setError("");
-    const { error: failed } = await supabase.from("subscribers").delete().eq("user_id", userId);
+    const { error: failed } = await supabase
+      .from("subscribers")
+      .delete()
+      .eq("user_id", userId);
     setBusy(false);
     if (failed) {
       setError(problem(failed));
@@ -216,11 +226,20 @@ function Manage({ userId, email }: { userId: string; email: string }) {
           <h2>Choose your alerts</h2>
           <ChoiceFields value={choices} onChange={setChoices} />
           <div class="row">
-            <button type="submit" disabled={busy || choices.states.length === 0}>
+            <button
+              type="submit"
+              disabled={busy || choices.states.length === 0}
+            >
               Save my choices
             </button>
           </div>
-          {choices.states.length === 0 && <p class="note">Tick at least one state.</p>}
+          {choices.states.length === 0 && (
+            <p class="note">
+              {choices.zip != null
+                ? "Type a ZIP that reaches into Texas or Michigan."
+                : "Tick at least one state."}
+            </p>
+          )}
           {error && <p class="warn">{error}</p>}
         </form>
         {who}
@@ -238,7 +257,8 @@ function Manage({ userId, email }: { userId: string; email: string }) {
       )}
       {current ? (
         <p>
-          Alerts go to <strong>{email}</strong>. You verified it on {localDay(row.confirmed_at)}.
+          Alerts go to <strong>{email}</strong>. You verified it on{" "}
+          {localDay(row.confirmed_at)}.
         </p>
       ) : (
         <div class="step">
@@ -270,7 +290,11 @@ function Manage({ userId, email }: { userId: string; email: string }) {
           </button>
         </div>
         {choices.states.length === 0 && (
-          <p class="note">Tick at least one state, or stop all alerts below.</p>
+          <p class="note">
+            {choices.zip != null
+              ? "Type a ZIP that reaches into Texas or Michigan, or stop all alerts below."
+              : "Tick at least one state, or stop all alerts below."}
+          </p>
         )}
         {error && <p class="warn">{error}</p>}
       </form>
@@ -282,7 +306,11 @@ function Manage({ userId, email }: { userId: string; email: string }) {
           <button type="button" disabled={busy} onClick={stop}>
             Yes, stop them
           </button>
-          <button class="quiet" type="button" onClick={() => setStopping(false)}>
+          <button
+            class="quiet"
+            type="button"
+            onClick={() => setStopping(false)}
+          >
             Keep them
           </button>
         </div>
@@ -302,7 +330,11 @@ function Manage({ userId, email }: { userId: string; email: string }) {
 export default function AccountPage() {
   const user = useUser();
   if (!configured) {
-    return <p class="warn">This copy of the site was built without a database address.</p>;
+    return (
+      <p class="warn">
+        This copy of the site was built without a database address.
+      </p>
+    );
   }
   if (user.loading) return <p class="note">Loading.</p>;
   if (!user.userId || !user.email) return <SignIn />;

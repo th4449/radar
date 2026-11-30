@@ -1,50 +1,62 @@
 ---
 import Base from "../layouts/Base.astro";
 import Alerts from "../components/Alerts";
-import { coverageOf, STATES, stateIsRead } from "../lib/places";
+import HeatMaps from "../components/HeatMap";
+import { coverageOf, STATES } from "../lib/places";
 import { href } from "../lib/paths";
-
-const read = STATES.filter((s) => stateIsRead(s.code));
-const waiting = STATES.filter((s) => !stateIsRead(s.code));
 ---
 
-<Base title="Reviewed alerts">
+<Base title="Where the records point">
   <main>
-    <h1>Data Center Early Warning Radar</h1>
-    <p class="lede">
-      Public records can show that a data center may be coming before anyone announces it. The
-      radar reads those records and looks for several that point at the same site. It publishes
-      an alert only after a reviewer has checked each record against its source.
+    <section class="opening">
+      <div>
+        <h1>Early signs of data centers, county by county</h1>
+        <p class="lede">
+          Data centers leave a paper trail before they are announced: air permits, utility
+          filings, meeting agendas, notices. The radar reads those public records in Texas and
+          Michigan and shows where they have gathered.
+        </p>
+      </div>
+      <aside>
+        <strong>A place to watch, not a forecast</strong>
+        A darker county is worth keeping an eye on. It does not mean a data center is coming. The
+        radar says a data center is planned only where a record says so.
+      </aside>
+    </section>
+
+    <HeatMaps client:only="preact" figures />
+
+    <h2>Reviewed alerts</h2>
+    <p class="note">
+      An alert names a place where several records point at one site, or a government weighing a
+      rule on data centers. A reviewer has checked each record against its source.
     </p>
-    <p>
+    <Alerts client:only="preact" />
+
+    <section class="watch">
+      <div>
+        <h2>Watch your area</h2>
+        <p>
+          Type your ZIP code and choose how far around it to watch. We email you when a reviewed
+          alert is published there. Free, and you can stop at any time.
+        </p>
+      </div>
+      <a class="button" href={href("/subscribe/")}>Get alerts by ZIP code</a>
+    </section>
+
+    <h2>By state</h2>
+    <dl class="facts">
       {
-        [...read, ...waiting].map((s) => (
+        STATES.map((s) => (
           <>
-            {coverageOf(s)}{" "}
+            <dt>
+              <a href={href(`/${s.slug}/`)}>{s.name}</a>
+            </dt>
+            <dd>{coverageOf(s)}</dd>
           </>
         ))
       }
-      <a href={href("/methodology/")}>How it works.</a>
-    </p>
-
-    <h2>Reviewed alerts</h2>
-    <Alerts client:only="preact" />
-
-    <h2>Get alerts by email</h2>
-    <p>
-      Pick your states and get each reviewed alert, or a weekly digest. It is free.{" "}
-      <a href={href("/subscribe/")}>Sign up for alerts.</a>
-    </p>
-
-    <h2>By state</h2>
-    <ul class="plain-list">
-      {
-        STATES.map((s) => (
-          <li>
-            <a href={href(`/${s.slug}/`)}>{s.name}</a>
-          </li>
-        ))
-      }
-    </ul>
+    </dl>
+    <p><a href={href("/methodology/")}>How the radar works, and what it cannot tell you.</a></p>
   </main>
 </Base>

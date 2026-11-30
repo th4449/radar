@@ -1,6 +1,11 @@
 import { useState } from "preact/hooks";
 import { ChoiceFields } from "./ChoiceFields";
-import { DEFAULT_CHOICES, PENDING_KEY, type Choices, type Pending } from "../lib/choices";
+import {
+  DEFAULT_CHOICES,
+  PENDING_KEY,
+  type Choices,
+  type Pending,
+} from "../lib/choices";
 import { problem } from "../lib/format";
 import { useUser } from "../lib/session";
 import { configured, supabase } from "../lib/supabase";
@@ -36,7 +41,11 @@ export default function Subscribe() {
   }
 
   if (!configured) {
-    return <p class="warn">This copy of the site was built without a database address.</p>;
+    return (
+      <p class="warn">
+        This copy of the site was built without a database address.
+      </p>
+    );
   }
   if (user.loading) return <p class="note">Loading.</p>;
   if (user.userId) {
@@ -52,12 +61,12 @@ export default function Subscribe() {
       <>
         <h2>Now verify your address</h2>
         <p>
-          A link is on its way to <strong>{email.trim()}</strong>. Open it on this device to
-          verify it. You get no alert until you do.
+          A link is on its way to <strong>{email.trim()}</strong>. Open it on
+          this device to verify it. You get no alert until you do.
         </p>
         <p class="note">
-          If you open the link on another device, it asks for your states again and then
-          verifies it.
+          If you open the link on another device, it asks for your area again
+          and then verifies it.
         </p>
       </>
     );
@@ -75,11 +84,20 @@ export default function Subscribe() {
         onInput={(e) => setEmail((e.target as HTMLInputElement).value)}
       />
       <div class="row">
-        <button type="submit" disabled={busy || choices.states.length === 0 || !email.trim()}>
+        <button
+          type="submit"
+          disabled={busy || choices.states.length === 0 || !email.trim()}
+        >
           Send me the verification link
         </button>
       </div>
-      {choices.states.length === 0 && <p class="note">Tick at least one state.</p>}
+      {choices.states.length === 0 && (
+        <p class="note">
+          {choices.zip != null
+            ? "Type a ZIP that reaches into Texas or Michigan."
+            : "Tick at least one state."}
+        </p>
+      )}
       {error && <p class="warn">{error}</p>}
     </form>
   );

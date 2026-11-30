@@ -1,6 +1,5 @@
 import { useEffect, useState } from "preact/hooks";
-import { AlertMap } from "./AlertMap";
-import { fetchAlerts, pointOf, recordCount, type PublicAlert } from "../lib/alerts";
+import { fetchAlerts, recordCount, type PublicAlert } from "../lib/alerts";
 import { localDay, problem } from "../lib/format";
 import { countyName, whereLine } from "../lib/places";
 import { configured } from "../lib/supabase";
@@ -11,7 +10,13 @@ interface Props {
   county?: string;
 }
 
-export function AlertLine({ alert, county }: { alert: PublicAlert; county?: boolean }) {
+export function AlertLine({
+  alert,
+  county,
+}: {
+  alert: PublicAlert;
+  county?: boolean;
+}) {
   return (
     <li class="alert">
       <h3>
@@ -19,14 +24,17 @@ export function AlertLine({ alert, county }: { alert: PublicAlert; county?: bool
       </h3>
       <p>
         Reviewed. Published {localDay(alert.published_at)}.{" "}
-        {county ? countyName(alert.county_fips) : whereLine(alert.state, alert.county_fips)}.{" "}
-        {recordCount(alert.sources.length)}.
+        {county
+          ? countyName(alert.county_fips)
+          : whereLine(alert.state, alert.county_fips)}
+        . {recordCount(alert.sources.length)}.
       </p>
     </li>
   );
 }
 
-/** The reviewed alerts for the whole site, a state or a county: a map, then the list. */
+/** The reviewed alerts for the whole site, a state or a county, as a list. The heat map is
+ * drawn by the page. */
 export default function Alerts({ state, county }: Props) {
   const [alerts, setAlerts] = useState<PublicAlert[] | null>(null);
   const [error, setError] = useState("");
@@ -39,32 +47,27 @@ export default function Alerts({ state, county }: Props) {
   }, [state, county]);
 
   if (!configured) {
-    return <p class="warn">This copy of the site was built without a database address.</p>;
+    return (
+      <p class="warn">
+        This copy of the site was built without a database address.
+      </p>
+    );
   }
   if (error) return <p class="warn">The alerts did not load. {error}</p>;
   if (!alerts) return <p class="note">Loading.</p>;
   if (alerts.length === 0) {
     return (
       <p>
-        No reviewed alert has been published{county ? " for this county" : state ? " for this state" : ""}{" "}
-        yet. That does not mean nothing is planned. It means no cluster of records has passed
-        review.
+        No reviewed alert has been published
+        {county ? " for this county" : state ? " for this state" : ""} yet. That
+        does not mean nothing is planned. It means no cluster of records has
+        passed review.
       </p>
     );
   }
 
-  const located = alerts.filter((a) => pointOf(a) !== null).length;
   return (
     <>
-      {located > 0 && <AlertMap alerts={alerts} state={state} close={Boolean(county)} />}
-      {located < alerts.length && (
-        <p class="note">
-          {located === 0
-            ? "No alert here has a point on record, so there is no map."
-            : `${alerts.length - located} of these ${alerts.length} alerts have no point on record and are not on the map.`}{" "}
-          Each one names its county.
-        </p>
-      )}
       <ol class="alerts">
         {alerts.map((alert) => (
           <AlertLine alert={alert} county={Boolean(county)} />

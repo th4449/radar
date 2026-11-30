@@ -2,6 +2,19 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## November 30, 2026 — A county heat map, ZIP sign-ups and a redesign of the public site
+
+**On the owner's word:** shade counties by record counts in place of dots; let people sign up by ZIP and choose how many miles beyond it; say plainly that a dark county is worth watching and not that a data center is coming; make the site look human-built and sharp. The owner approved county counts of all records and asked not to say "most are not reviewed".
+
+- **Migration `20261201000001_county_counts_and_zip.sql`** (local only): `public.county_record_counts()` gives each Texas and Michigan county's number of records in the past 365 days, leaving out records on a site reviewers rejected. A number per county and nothing else. Subscribers gain `zip` and `radius_miles` (0, 10, 25, 50 or 100), and a ZIP row must name the counties it reaches. Tests first: 13 in `tests/db/test_county_counts_and_zip.py`, seen to fail. Policy tests with residents: 146 pass.
+- **Census outlines and ZIP points** for the map and the lookup: see `docs/sources/census_geo.md`. Built by `scripts/build_geo.py` into `web/public/geo/`. The ZIP lookup runs in the browser, so the hosted database holds no reference tables.
+- **The heat map** (`web/src/components/HeatMap.tsx`) shades each state's counties from light to deep red by count, fades everything outside the state, and names a county's count and reviewed alerts on a click. Grey counties are not watched yet. It replaces the dots on the home, state, county and alert pages. A key and a note say a darker county is worth keeping an eye on and does not mean a data center is coming.
+- **ZIP sign-up:** "By ZIP code" is the default. The form shows the counties a ZIP and its miles reach, and which the radar watches. "By state" stays. The account page edits either.
+- **Design:** self-hosted Source Serif 4 and Inter, a red hairline at the top, a serif masthead with the organization's name, an opening with the headline and a side note, three figures, ruled sections, square buttons, no pills, cards, shadows or gradients. Footer and methodology rewritten so they stay true now the map counts every record.
+- Site tests: 90 pass. Python: 1,488 pass.
+
+**Verified** on the local database with throwaway rows: the figures, both maps, the county popup, the county page framing, a ZIP sign-up through the emailed link to a stored row (ZIP 76048, 25 miles, 9 counties, verified) and back into the account form, and a phone width with no sideways scroll. The rows were removed and the local database reset. **Unverified:** on the hosted database, which needs the migration, and on the public site, which needs the pin.
+
 ## November 30, 2026 — Bridgewater and Milan townships taken off the automatic list
 
 **On the owner's word.** The Michigan run from GitHub's servers could not read either township's robots file and stopped asking both. Read again from elsewhere, both files allow every path, so the likely cause is the shared host refusing cloud servers, not a robots rule. Either way it is a refusal, and it is not worked around. Both are marked `refused` in `config/mi_agenda_site_terms.csv`. The collector reads 106 Michigan pages of 53 governments, and the site's Michigan agenda list drops them on the next pin. Tests: 1,475 pass.

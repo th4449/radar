@@ -1,6 +1,6 @@
 import { useEffect, useState } from "preact/hooks";
-import { AlertMap } from "./AlertMap";
-import { fetchAlert, pointOf, recordCount, type PublicAlert } from "../lib/alerts";
+import HeatMaps from "./HeatMap";
+import { fetchAlert, recordCount, type PublicAlert } from "../lib/alerts";
 import { publicLink } from "../lib/guidance";
 import { idFrom } from "../lib/choices";
 import {
@@ -22,12 +22,16 @@ function Records({ alert }: { alert: PublicAlert }) {
       {alert.sources.map((record) => {
         const link = publicLink(record);
         // Shown apart when the link above leads to a page for reading and not to what was fetched.
-        const fetched = /^https?:\/\//i.test(record.url) && link?.href !== record.url ? record.url : null;
+        const fetched =
+          /^https?:\/\//i.test(record.url) && link?.href !== record.url
+            ? record.url
+            : null;
         const isViewer = Boolean(link) && record.signal_type === "well_report";
         return (
           <li>
             <h3>
-              {signalName(record.signal_type)}, dated {longDate(record.event_date)}
+              {signalName(record.signal_type)}, dated{" "}
+              {longDate(record.event_date)}
             </h3>
             <p>
               {record.reference ? `${record.reference}. ` : ""}
@@ -44,8 +48,9 @@ function Records({ alert }: { alert: PublicAlert }) {
               )}
             </p>
             <p class="note">
-              The radar read it on {localDay(record.retrieved_at)} and kept a copy. The copy's
-              fingerprint is <span class="mono">{record.sha256}</span>.
+              The radar read it on {localDay(record.retrieved_at)} and kept a
+              copy. The copy's fingerprint is{" "}
+              <span class="mono">{record.sha256}</span>.
               {fetched && !isViewer && (
                 <>
                   {" "}
@@ -76,7 +81,9 @@ function Records({ alert }: { alert: PublicAlert }) {
 
 /** Payers in the QPQ Tracker's study whose name a record's company has. Nothing when none. */
 function Study({ alert }: { alert: PublicAlert }) {
-  const payers = (alert.study_payers ?? []).filter((p) => p.name && studyUrl(p.url));
+  const payers = (alert.study_payers ?? []).filter(
+    (p) => p.name && studyUrl(p.url),
+  );
   if (payers.length === 0) return null;
   return (
     <>
@@ -108,13 +115,18 @@ export default function AlertPage() {
     fetchAlert(id)
       .then((found) => {
         setAlert(found);
-        if (found) document.title = `${found.headline} · Data Center Early Warning Radar`;
+        if (found)
+          document.title = `${found.headline} · Data Center Early Warning Radar`;
       })
       .catch((failed) => setError(problem(failed)));
   }, [id]);
 
   if (!configured) {
-    return <p class="warn">This copy of the site was built without a database address.</p>;
+    return (
+      <p class="warn">
+        This copy of the site was built without a database address.
+      </p>
+    );
   }
   if (error) return <p class="warn">The alert did not load. {error}</p>;
   if (id === null || alert === null) {
@@ -122,8 +134,9 @@ export default function AlertPage() {
       <>
         <h1>No such alert</h1>
         <p>
-          There is no public alert at this address. An alert is taken down if a reviewer's
-          decision is reversed. <a href={href("/")}>See every reviewed alert.</a>
+          There is no public alert at this address. An alert is taken down if a
+          reviewer's decision is reversed.{" "}
+          <a href={href("/")}>See every reviewed alert.</a>
         </p>
       </>
     );
@@ -133,13 +146,16 @@ export default function AlertPage() {
   const state = stateByCode(alert.state);
   const county = countyPath(alert.county_fips);
   const reviewers =
-    alert.confirmed_by_count === 1 ? "1 reviewer" : `${alert.confirmed_by_count} reviewers`;
+    alert.confirmed_by_count === 1
+      ? "1 reviewer"
+      : `${alert.confirmed_by_count} reviewers`;
   return (
     <article>
       <p class="kicker">Reviewed alert</p>
       <h1>{alert.headline}</h1>
       <p class="lede">
-        Checked against its sources by {reviewers}. Published {localDay(alert.published_at)}.{" "}
+        Checked against its sources by {reviewers}. Published{" "}
+        {localDay(alert.published_at)}.{" "}
         {whereLine(alert.state, alert.county_fips)}.
       </p>
       {alert.body
@@ -151,38 +167,39 @@ export default function AlertPage() {
 
       <h2>The records</h2>
       <p>
-        This alert rests on {recordCount(alert.sources.length)}. Read them yourself. Each link
-        goes to the agency that published the record.
+        This alert rests on {recordCount(alert.sources.length)}. Read them
+        yourself. Each link goes to the agency that published the record.
       </p>
       <Records alert={alert} />
       <Study alert={alert} />
 
       <h2>Where</h2>
-      {pointOf(alert) ? (
-        <>
-          <AlertMap alerts={[alert]} state={alert.state} close />
-          <p class="note">
-            The point comes from the records. It marks where they place the site, not a
-            surveyed boundary.
-          </p>
-        </>
-      ) : (
-        <p>The records name the county and give no point, so there is no map.</p>
-      )}
+      <p>
+        {whereLine(alert.state, alert.county_fips)}, outlined on the map. The
+        shading shows how many public records the radar gathered in each county
+        in the past year.
+      </p>
+      <HeatMaps state={alert.state} county={alert.county_fips} />
       <p>
         {county && <a href={href(county)}>Every alert in this county</a>}
         {county && state && ". "}
-        {state && <a href={href(`/${state.slug}/`)}>Every alert in {state.name}</a>}.
+        {state && (
+          <a href={href(`/${state.slug}/`)}>Every alert in {state.name}</a>
+        )}
+        .
       </p>
 
       <h2>What reviewed means</h2>
       <p>
-        A reviewer approved by Dekleptocracy Alliance opened each record at its source and
-        checked that it says what this alert says. Reviewed does not mean a data center is
-        planned. <a href={href("/methodology/")}>Read how the radar works.</a>
+        A reviewer approved by Dekleptocracy Alliance opened each record at its
+        source and checked that it says what this alert says. Reviewed does not
+        mean a data center is planned.{" "}
+        <a href={href("/methodology/")}>Read how the radar works.</a>
       </p>
       <p>
-        <a href={href(`/corrections/?alert=${alert.alert_id}`)}>Send a correction about this alert</a>
+        <a href={href(`/corrections/?alert=${alert.alert_id}`)}>
+          Send a correction about this alert
+        </a>
       </p>
     </article>
   );

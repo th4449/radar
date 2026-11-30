@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Alerts from "../../components/Alerts";
+import HeatMaps from "../../components/HeatMap";
 import { STATES, type County, type StateInfo } from "../../lib/places";
 import { href } from "../../lib/paths";
 
@@ -24,17 +25,24 @@ const { state, county } = Astro.props;
     <p class="kicker"><a href={href(`/${state.slug}/`)}>{state.name}</a></p>
     <h1>{county.name} County</h1>
     <p class="lede">
-      Reviewed alerts for {county.name} County, {state.name}. Each one links to the public
-      records it rests on.
+      Where public records that come before a data center have gathered in and around{" "}
+      {county.name} County, and every reviewed alert here.
     </p>
+
+    <HeatMaps client:only="preact" state={state.code} county={county.fips} />
 
     <h2>Reviewed alerts</h2>
     <Alerts client:only="preact" state={state.code} county={county.fips} />
 
-    <h2>Get alerts for this county</h2>
-    <p>
-      <a href={href("/subscribe/")}>Sign up for {state.name} alerts.</a>{" "}
-      You can narrow them to {`${county.name} County`} on the form.
-    </p>
+    <section class="watch">
+      <div>
+        <h2>Watch {county.name} County</h2>
+        <p>
+          Type a ZIP code here and choose how far around it to watch. We email you when a
+          reviewed alert is published there.
+        </p>
+      </div>
+      <a class="button" href={href("/subscribe/")}>Get alerts by ZIP code</a>
+    </section>
   </main>
 </Base>

@@ -1,4 +1,6 @@
 ---
+import "@fontsource-variable/source-serif-4/opsz.css";
+import "@fontsource-variable/inter/index.css";
 import "../styles/site.css";
 import { href } from "../lib/paths";
 interface Props {
@@ -7,6 +9,9 @@ interface Props {
   desk?: boolean;
 }
 const { title, desk = false } = Astro.props;
+// The section a page belongs to, so the masthead can mark it.
+const path = Astro.url.pathname.replace(/^\/radar/, "");
+const here = (prefix: string) => (path.startsWith(prefix) ? "page" : undefined);
 ---
 
 <!doctype html>
@@ -24,13 +29,14 @@ const { title, desk = false } = Astro.props;
         <header class="masthead">
           <a class="name" href={href("/")}>
             Data Center Early Warning Radar
+            <small>Dekleptocracy Alliance</small>
           </a>
           <nav aria-label="Site">
-            <a href={href("/tx/")}>Texas</a>
-            <a href={href("/mi/")}>Michigan</a>
-            <a href={href("/subscribe/")}>Get alerts</a>
-            <a href={href("/methodology/")}>Methodology</a>
-            <a href={href("/corrections/")}>Corrections</a>
+            <a href={href("/tx/")} aria-current={here("/tx/")}>Texas</a>
+            <a href={href("/mi/")} aria-current={here("/mi/")}>Michigan</a>
+            <a href={href("/subscribe/")} aria-current={here("/subscribe/")}>Get alerts</a>
+            <a href={href("/methodology/")} aria-current={here("/methodology/")}>How it works</a>
+            <a href={href("/corrections/")} aria-current={here("/corrections/")}>Corrections</a>
           </nav>
         </header>
       )
@@ -38,8 +44,10 @@ const { title, desk = false } = Astro.props;
     <slot />
     <footer>
       <p>
-        Data Center Early Warning Radar, from Dekleptocracy Alliance. A signal is a public record,
-        not a finding. Nothing here is public until a reviewer has checked it against its source.
+        <span class="org">Data Center Early Warning Radar</span><br />
+        From Dekleptocracy Alliance. The map shows where public records have gathered. An alert
+        is published only after a reviewer checks each of its records against the source. A
+        record is a reason to keep watch, not proof that a data center is coming.
       </p>
       <p>
         <a href={href("/methodology/")}>Methodology</a>
