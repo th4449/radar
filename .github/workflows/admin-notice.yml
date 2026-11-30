@@ -1,0 +1,56 @@
+name: Tell administrators of applications
+
+# Emails each approved administrator when a person applies to review. See
+# pipeline/admin_notice.py. Asked for by the owner on November 30, 2026.
+#
+# **Sending is the owner's decision.** This is a dry run, which sends and records nothing and
+# prints no address, unless the owner has set:
+#   - the variable RADAR_ADMIN_NOTICE_LIVE to the word true, apart from RADAR_EMAIL_LIVE,
+#   - the secret RESEND_API_KEY,
+# and config/email.yaml gives the site's address and the address emails are from.
+# No commit can switch sending on.
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Each hour at 47 minutes past. GitHub may start it late.
+    - cron: "47 * * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: admin-notice
+  cancel-in-progress: false
+
+jobs:
+  notice:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: astral-sh/setup-uv@v10.3.3
+        with:
+          enable-cache: true
+
+      - name: Install dependencies
+        run: uv sync --locked --no-dev
+
+      - name: Tell administrators of new applications
+        env:
+          RADAR_LIVE: ${{ vars.RADAR_LIVE }}
+          RADAR_ADMIN_NOTICE_LIVE: ${{ vars.RADAR_ADMIN_NOTICE_LIVE }}
+          DATABASE_URL: ${{ secrets.RADAR_DATABASE_URL }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+        run: |
+          if [ "$RADAR_LIVE" != "true" ]; then
+            echo "Not launched: RADAR_LIVE is not set to true. Nothing was read."
+            exit 0
+          fi
+          if [ "$RADAR_ADMIN_NOTICE_LIVE" = "true" ]; then
+            uv run python -m pipeline.admin_notice --send
+          else
+            echo "Dry run: RADAR_ADMIN_NOTICE_LIVE is not set to true. Nothing is sent."
+            uv run python -m pipeline.admin_notice
+          fi

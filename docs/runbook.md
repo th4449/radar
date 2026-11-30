@@ -32,6 +32,7 @@ On a schedule since November 27, 2026, on the owner's go-ahead. The two Michigan
 | Michigan agendas on governments' own sites | Every day, 11:40 |
 | Processing | Every day, 13:20 |
 | The monitor | Every day, 14:30 |
+| Tell administrators of applications | Each hour, 47 minutes past. A dry run until the owner sets `RADAR_ADMIN_NOTICE_LIVE` |
 
 - **Each job can still be started by hand** from the Actions tab.
 - **Not on a schedule:** the email job, until real email is decided, and the policy tests on the hosted database, which run on the owner's word each time.

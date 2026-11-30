@@ -2,6 +2,21 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## November 30, 2026 — Administrators are told by email when a person applies to review
+
+**On the owner's word: build it.** Until now an application showed on the administrator's desk and nowhere else.
+
+- **A job, `pipeline/admin_notice.py`,** finds the applications still pending and not yet told, emails each approved administrator whose address is verified, and records that it did, in one transaction. A failure records nothing, so the next run tries again. Each application is told once. Two runs at once cannot tell one twice.
+- **The email names nobody.** It says how many applied and links the administrator's desk, which shows who. It does not use the word the owner ruled out.
+- **A migration, `20261130000002_reviewer_notices.sql`:** a private table of which applications were told and when. It names no administrator and no address. Nobody signed in or anonymous can read or write it.
+- **A workflow, `admin-notice.yml`,** each hour at 47 minutes past, and by hand.
+- **Its own switch,** `RADAR_ADMIN_NOTICE_LIVE`, apart from the switch for subscribers' alerts. Until the owner sets it the job is a dry run: it counts and sends and records nothing.
+- Tests first, seen to fail: 9 without a database, 6 against it. All 1,457 pass. The policy tests pass with residents.
+
+**Not done, and the owner's:** the migration is not on the hosted database. The workflow is not pushed, so nothing runs. The switch is not set. Sending email to the administrators is real email, which the build plan's stop list leaves to the owner.
+
+**Not verified:** an email through the provider. Whether GitHub runs an hourly schedule near the hour: its daily ones have run about eight hours late.
+
 ## November 30, 2026 — The utility commission answered: public filings may be read, if throttled
 
 **The owner forwarded the commission's reply** to the permission request of November 23, 2026. Its agency counsel wrote that public filings are for public access and use, with no limit beyond general law, and that automated downloads at a high rate may be blocked as malicious, so they must be throttled.
