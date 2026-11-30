@@ -290,7 +290,7 @@ function ReviewForm({ site, account, done }: { site: Site; account: Account; don
           Record my decision
         </button>
         {needsCheck && !checked && (
-          <span class="note">Tick the box above to confirm or reject.</span>
+          <span class="note">Tick the box above to accept or reject.</span>
         )}
       </div>
       {error && <p class="warn">{error}</p>}
@@ -576,8 +576,9 @@ function Page({ account }: { account: Account }) {
 
       <h2>Decisions so far</h2>
       <p>
-        {confirms} of {required} {required === 1 ? "confirmation" : "confirmations"} needed before
-        an alert can be published.
+        {confirms} of the {required} {required === 1 ? "reviewer" : "reviewers"} needed{" "}
+        {confirms === 1 ? "has" : "have"} accepted this site. An alert can be published when{" "}
+        {required === 1 ? "one has" : "they all have"}.
       </p>
       {reviews.length === 0 ? (
         <p>Nobody has reviewed this site.</p>

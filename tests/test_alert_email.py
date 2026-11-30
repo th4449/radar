@@ -1,6 +1,6 @@
 """The words of an alert email. See BUILD_PLAN.md section 7.
 
-Every email carries the word confirmed, a link to the alert page with its sources, an
+Every email carries the word reviewed, a link to the alert page with its sources, an
 unsubscribe link and the organization's postal address.
 """
 
@@ -62,8 +62,8 @@ def test_a_site_address_must_be_a_web_address_with_no_slash_at_the_end():
 
 def test_an_alert_email_carries_everything_section_7_asks_for():
     subject, text = alert_email.render_each(GRANBURY, SETTINGS, PLACES, "the-token")
-    assert subject == "Confirmed alert in Hood County, Texas: Signals near Granbury"
-    assert "Confirmed. Published November 20, 2026." in text
+    assert subject == "Reviewed alert in Hood County, Texas: Signals near Granbury"
+    assert "Reviewed. Published November 20, 2026." in text
     assert "Hood County, Texas." in text
     assert "Two records name this tract." in text
     assert "2 public records" in text
@@ -83,7 +83,7 @@ def test_an_alert_email_never_says_a_data_center_is_planned():
 def test_a_digest_lists_each_alert_with_its_link():
     second = alert_email.AlertItem(14, "TX", "48217", "Signals near Hillsboro", "Body.", WHEN, 3)
     subject, text = alert_email.render_weekly("TX", [GRANBURY, second], SETTINGS, PLACES, "tok")
-    assert subject == "Texas weekly digest: 2 confirmed alerts"
+    assert subject == "Texas weekly digest: 2 reviewed alerts"
     assert text.index("Signals near Granbury") < text.index("Signals near Hillsboro")
     for needed in (
         "https://radar.example.org/alert/?id=12",
@@ -112,7 +112,7 @@ def test_an_alerts_date_is_the_day_in_its_own_state():
 
 def test_a_digest_of_one_alert_reads_as_one():
     subject, text = alert_email.render_weekly("MI", [SALINE], SETTINGS, PLACES, "tok")
-    assert subject == "Michigan weekly digest: 1 confirmed alert"
+    assert subject == "Michigan weekly digest: 1 reviewed alert"
     assert "Washtenaw County. 1 public record." in text
 
 
@@ -125,3 +125,16 @@ def test_an_email_rendered_before_the_owner_sets_the_address_says_so():
 def test_a_county_outside_the_lists_is_shown_by_its_code():
     assert PLACES.county("48221") == "Hood County"
     assert PLACES.county("99999") == "County 99999"
+
+
+def test_no_email_uses_the_word_the_owner_ruled_out():
+    """The owner's instruction of November 30, 2026: do not use the word "confirmed". It reads
+    as if the radar had settled that a data center is coming. An alert a reviewer has checked
+    is "reviewed", and a subscriber "verifies" an address."""
+    import re
+
+    subject, text = alert_email.render_each(GRANBURY, load_email(), PLACES, "t")
+    digest_subject, digest = alert_email.render_weekly("TX", [GRANBURY], load_email(), PLACES, "t")
+    for words in (subject, text, digest_subject, digest, alert_email.STANDING):
+        assert not re.search("confirm", words, re.I), words
+    assert "Reviewed" in text and "verified your address" in text

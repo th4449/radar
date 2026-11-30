@@ -1,4 +1,4 @@
-// What a reviewer needs beside a record and beside a score: where to look, what to confirm,
+// What a reviewer needs beside a record and beside a score: where to look, what to check,
 // and what the score's columns mean. The words come from lib/guidance and lib/scorekey.
 
 import { signalName } from "../lib/format";
@@ -6,7 +6,7 @@ import type { Guide } from "../lib/guidance";
 import { SCORING } from "../lib/places";
 import { scoreKey, workedRow, type WorkedRow } from "../lib/scorekey";
 
-/** What to confirm for one record, and where to look. */
+/** What to check for one record, and where to look. */
 export function Check({ guide }: { guide: Guide }) {
   return (
     <div class="check">
@@ -33,10 +33,10 @@ export function Check({ guide }: { guide: Guide }) {
         </ul>
       )}
       <p>
-        <strong>Confirm.</strong>
+        <strong>Check.</strong>
       </p>
       <ul>
-        {guide.confirm.map((line) => (
+        {guide.check.map((line) => (
           <li>{line}</li>
         ))}
       </ul>

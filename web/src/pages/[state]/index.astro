@@ -44,7 +44,7 @@ const whole = state.code === "MI";
       <a href={href("/methodology/#sources")}>Which records the radar reads.</a>
     </p>
 
-    <h2>Confirmed alerts in {state.name}</h2>
+    <h2>Reviewed alerts in {state.name}</h2>
     <Alerts client:only="preact" state={state.code} />
 
     <h2>{whole ? "Counties" : "The counties the radar watches"}</h2>

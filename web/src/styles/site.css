@@ -36,7 +36,7 @@ dl.facts dt { color: var(--soft); }
 dl.facts dd { margin: 0; overflow-wrap: anywhere; }
 .signal { border-top: 1px solid var(--rule); padding: 0.9rem 0; }
 .signal h3 { margin-top: 0; }
-/* What a reviewer confirms for one record, and where. Set off by a rule, like a margin note. */
+/* What a reviewer checks for one record, and where. Set off by a rule, like a margin note. */
 .check { border-left: 2px solid var(--rule); padding-left: 0.9rem; margin: 0.9rem 0; }
 .check p { margin: 0.5rem 0 0.2rem; }
 /* The alert form's reminder that its text is public. A rule above and below, no box. */

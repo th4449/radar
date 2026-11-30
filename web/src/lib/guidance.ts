@@ -1,4 +1,4 @@
-// What a reviewer is told to confirm, and where to look.
+// What a reviewer is told to check, and where to look.
 //
 // The file the radar fetched is often not one a person can read: a state's whole download, or
 // the answer of a data service. Each signal already carries the handle that finds its record on
@@ -21,8 +21,8 @@ export interface Guide {
   links: GuideLink[];
   /** What finds the record there: a tracking number, an item, a page. */
   find: string[];
-  /** What to confirm once there. */
-  confirm: string[];
+  /** What to check once there. */
+  check: string[];
   /** What would make the record something else. */
   otherwise: string[];
   /** True when the address the radar fetched is a file for a machine, not a page to read. */
@@ -49,17 +49,21 @@ export const FOR_EVERY_RECORD: string[] = [
 /**
  * The reviewer's three choices, as the form words them.
  *
- * A rule on data centers is confirmed, not rejected. The first wording of Reject ended "or it
+ * A rule on data centers is accepted, not rejected. The first wording of Reject ended "or it
  * is something else", and an ordinance banning data centers was rejected on the strength of it.
+ *
+ * The first choice was worded with the stored value's own word until November 30, 2026, when
+ * the owner said not to use it: it reads as if the radar had settled that a data center is
+ * coming. The stored value is unchanged, since the database's rules read it.
  */
 export const DECISION_CHOICES: ["confirm" | "reject" | "unsure", string][] = [
   [
     "confirm",
-    "Confirm. The record is real and is about data centers here. That includes a rule a government is weighing: a ban, a moratorium or a zoning change.",
+    "Accept. The record is real and is about data centers here. That includes a rule a government is weighing: a ban, a moratorium or a zoning change.",
   ],
   [
     "reject",
-    "Reject. The record does not say this, or it is not about data centers. A rule on data centers is a confirm, not a reject.",
+    "Reject. The record does not say this, or it is not about data centers. A rule on data centers is accepted, not rejected.",
   ],
   ["unsure", "Unsure. Leave it for another reviewer."],
 ];
@@ -191,7 +195,7 @@ function matchedLine(match: Match): string {
       match.basis === "loose"
         ? "It is here because the owner's name is close to one on the Texas Comptroller's list of registered data centers. Check first that it is the same company."
         : "It is here because the owner is on the Texas Comptroller's list of registered data centers.";
-    return `The record does not use the words "data center". ${name} The list names that company${forWhat}. That shows the company has a data center somewhere. It does not show that this record is about one. Confirm only if the place, or another record, ties it to a data center.`;
+    return `The record does not use the words "data center". ${name} The list names that company${forWhat}. That shows the company has a data center somewhere. It does not show that this record is about one. Accept only if the place, or another record, ties it to a data center.`;
   }
   if (match.basis === "code") {
     return `The record does not use the words "data center". It is here only because it uses "${match.words}". That alone says nothing about data centers. Reject it unless the record itself, or another record on this site, ties it to a data center. Choose Unsure if you cannot tell.`;
@@ -248,7 +252,7 @@ function wellReport(extracted: Record<string, unknown>, source: GuideSource | un
         ]
       : [],
     find: number ? [`Tracking number ${number}`] : [text(extracted.reference)].filter(Boolean),
-    confirm: [
+    check: [
       first,
       "The county, the address and the coordinates on the report are the ones in the table above, and they are this place.",
       "The proposed use and the type of work read as in the table above. Note what they say: a soil boring or a monitor well is work on the ground, and a supply well is water for use.",
@@ -277,7 +281,7 @@ function agenda(extracted: Record<string, unknown>, source: GuideSource | undefi
   const ruleWords = Array.isArray(rule.words) ? rule.words.filter((w) => typeof w === "string") : [];
   const ruleLine =
     ruleWords.length > 0
-      ? `The record uses the word "${ruleWords[0]}". If the matter is a rule on data centers, such as a ban, a moratorium or a zoning change, confirm it. A rule needs no place named.`
+      ? `The record uses the word "${ruleWords[0]}". If the matter is a rule on data centers, such as a ban, a moratorium or a zoning change, accept it. A rule needs no place named.`
       : "";
   const words = anyMatch(extracted) || "the words quoted here";
 
@@ -297,7 +301,7 @@ function agenda(extracted: Record<string, unknown>, source: GuideSource | undefi
         : "Read the meeting's own page on the government's site. Find the meeting by its body and date, then the item by its number and file.",
       links: page ? [{ label: "Open the meeting's page", href: page }] : [],
       find,
-      confirm: [
+      check: [
         "The meeting is the one named: the body and the date.",
         `The item is on that agenda, and its title holds the words "${words}".`,
         "What the body is asked to do: hold a hearing, pass an ordinance, rezone land or approve an agreement.",
@@ -326,7 +330,7 @@ function agenda(extracted: Record<string, unknown>, source: GuideSource | undefi
       : "Read the agenda file on the government's meetings page. Find the meeting by its date, open its file and find the words quoted here.",
     links,
     find,
-    confirm: [
+    check: [
       "The file is for the meeting named: the government and the date.",
       `The quoted words, with "${words}", are on that page.`,
       "What the item is: a hearing, an ordinance, a rezoning, an agreement or a briefing.",
@@ -354,7 +358,7 @@ function airPermit(extracted: Record<string, unknown>, source: GuideSource | und
       "Read the agency's list of pending air permit applications. It is one long table. Find the row by its permit number, with the browser's find.",
     links,
     find: [text(extracted.reference), asOf ? `The list as of ${asOf}` : ""].filter(Boolean),
-    confirm: [
+    check: [
       "The row is on the list, with the company and the permit number in the table above.",
       "The county and the site on the row are this place.",
       applicationUrl
@@ -369,10 +373,10 @@ function airPermit(extracted: Record<string, unknown>, source: GuideSource | und
   };
 }
 
-const OTHER_KINDS: Record<string, { where: string; confirm: string[]; otherwise: string[] }> = {
+const OTHER_KINDS: Record<string, { where: string; check: string[]; otherwise: string[] }> = {
   abatement_notice: {
     where: "Read the notice or the agreement the government posted.",
-    confirm: [
+    check: [
       "The government, the company and the date read as they do here.",
       "The property the abatement covers is this place.",
       "What the notice says the abatement is for, in its own words.",
@@ -381,7 +385,7 @@ const OTHER_KINDS: Record<string, { where: string; confirm: string[]; otherwise:
   },
   transmission_filing: {
     where: "Read the planning file the grid operator posted.",
-    confirm: [
+    check: [
       "The project, the utility and the date read as they do here.",
       "The county or the substation named is this place.",
       "What load the file says the project serves, in its own words.",
@@ -390,7 +394,7 @@ const OTHER_KINDS: Record<string, { where: string; confirm: string[]; otherwise:
   },
   commission_docket: {
     where: "Read the docket on the commission's site.",
-    confirm: [
+    check: [
       "The docket number, the parties and the date read as they do here.",
       "The filing names this place, or a customer at it.",
     ],
@@ -398,7 +402,7 @@ const OTHER_KINDS: Record<string, { where: string; confirm: string[]; otherwise:
   },
   stormwater_notice: {
     where: "Read the notice on the agency's site.",
-    confirm: [
+    check: [
       "The operator, the site name and the date read as they do here.",
       "The address or the coordinates are this place.",
     ],
@@ -406,7 +410,7 @@ const OTHER_KINDS: Record<string, { where: string; confirm: string[]; otherwise:
   },
   entity_land_purchase: {
     where: "Read the deed or the appraisal district's record for the parcel.",
-    confirm: [
+    check: [
       "The buyer and the date read as they do here.",
       "The parcel is this place.",
       "The buyer is the company named, and not another with a like name.",
@@ -427,13 +431,13 @@ function other(
     where: known?.where ?? "Read the source record on the site of the government that holds it.",
     links: page ? [{ label: "Open the record", href: page }] : [],
     find: [text(extracted.reference)].filter(Boolean),
-    confirm: known?.confirm ?? FOR_EVERY_RECORD.slice(0, 2),
+    check: known?.check ?? FOR_EVERY_RECORD.slice(0, 2),
     otherwise: known?.otherwise ?? ["The record is about something that is not a data center."],
     storedOnly: source ? !readable(source.url) : false,
   };
 }
 
-/** What to confirm for one signal, and where. */
+/** What to check for one signal, and where. */
 export function guideFor(signal: GuideSignal, source: GuideSource | undefined): Guide {
   const extracted = record(signal.extracted);
   if (signal.signal_type === "well_report") return wellReport(extracted, source);

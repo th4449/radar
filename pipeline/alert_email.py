@@ -11,9 +11,9 @@ prints no address and no unsubscribe token, and it records nothing as sent.
 
 Who gets what:
 
-  Only confirmed alerts, read through the same public view the site reads.
-  Only subscribers who confirmed, and whose address still matches their account.
-  Only alerts published after the person confirmed. Nobody is sent the back catalog.
+  Only reviewed alerts, read through the same public view the site reads.
+  Only subscribers who verified their address, and whose address still matches their account.
+  Only alerts published after the person verified. Nobody is sent the back catalog.
   An alert reaches a person once. alert_sends is the record.
   A county list narrows a state only if it names a county in that state.
 
@@ -51,7 +51,7 @@ NOT_SET = "[not set]"
 
 # One disclaimer per email. The alert itself is written by an administrator.
 STANDING = (
-    "A signal is a public record, not a finding. Confirmed means a reviewer checked each "
+    "A signal is a public record, not a finding. Reviewed means a reviewer checked each "
     "record against its source. It does not mean a data center is planned."
 )
 
@@ -165,7 +165,7 @@ def _footer(settings: EmailFile, state: str, token: str) -> str:
         [
             "-- ",
             f"You get this email because you signed up for {state_name} alerts from the "
-            f"{PRODUCT} and confirmed your address.",
+            f"{PRODUCT} and verified your address.",
             f"Change what you get: {_site(settings)}/account/",
             f"Unsubscribe: {_site(settings)}/unsubscribe/?token={token}",
             "",
@@ -183,12 +183,12 @@ def render_each(
     alert: AlertItem, settings: EmailFile, places: Places, token: str
 ) -> tuple[str, str]:
     """The subject and text of the email for one alert."""
-    subject = f"Confirmed alert in {places.where(alert)}: {alert.headline}"
+    subject = f"Reviewed alert in {places.where(alert)}: {alert.headline}"
     text = "\n".join(
         [
             alert.headline,
             "",
-            f"Confirmed. Published {published_day(alert)}.",
+            f"Reviewed. Published {published_day(alert)}.",
             f"{places.where(alert)}.",
             "",
             alert.body.strip(),
@@ -212,12 +212,12 @@ def render_weekly(
 ) -> tuple[str, str]:
     """The subject and text of one state's digest."""
     state_name = STATE_NAMES.get(state, state)
-    count = "1 confirmed alert" if len(alerts) == 1 else f"{len(alerts)} confirmed alerts"
+    count = "1 reviewed alert" if len(alerts) == 1 else f"{len(alerts)} reviewed alerts"
     lines = [f"{state_name}: {count} this week.", ""]
     for alert in alerts:
         lines += [
             alert.headline,
-            f"Confirmed. Published {published_day(alert)}. "
+            f"Reviewed. Published {published_day(alert)}. "
             f"{places.county(alert.county_fips)}. {_sources_line(alert.sources).capitalize()}.",
             alert_url(settings, alert.alert_id),
             "",
@@ -419,8 +419,8 @@ def describe(report: Report) -> str:
         lines.append(f"Held for the next run by the daily limit: {report.held_over} messages.")
     if report.address_changed:
         lines.append(
-            "Confirmed subscribers who changed their account address and get nothing until "
-            f"they confirm again: {report.address_changed}."
+            "Subscribers who changed their account address and get nothing until "
+            f"they verify it again: {report.address_changed}."
         )
     if report.not_set:
         lines.append(f"Not set in config/email.yaml: {', '.join(report.not_set)}.")

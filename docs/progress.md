@@ -2,6 +2,31 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## November 30, 2026 — Readable sources on a public alert, and the word "confirmed" is gone
+
+**Two instructions from the owner, both while Michigan was being turned on.** Built and tested. **Nothing here is public or on the hosted database yet.**
+
+**1. "The source data needs to be in a readable format and user friendly."** The owner opened a public alert's source link for an agenda read from Legistar and got the data service's raw answer. This is the gap named two entries below and left.
+
+- **A migration, `20261130000001_public_readable_page.sql`:** the public view now passes on, for each record, the page a person can read. The pipeline already keeps it with every agenda signal: the meeting's own page on the government's site. It is passed on only when it is a web address. Nothing else about the view changes.
+- **The public alert page links the meeting's page** where what the radar fetched is a file for a program. An agenda file that can be read is still linked itself. A well report still links the board's viewer.
+- **Where the record was fetched from is still shown,** apart and named for what it is: the government's data service, or the state's download of every report. The fingerprint and the day stay.
+- Database tests first, seen to fail: the page is there, what was fetched is still there, and only a web address is ever passed on. The policy test that fixes what the public can read was updated to the new field.
+- **Not on the hosted database.** A dry run of the push names this one migration as the only one missing. Applying it changes what the public key can read, by one field, and waits for the owner's word.
+
+**2. "Don't use the word confirmed. Use something else."** This departs from the build plan, whose section 7 says every public alert carries "the word confirmed". The plan's text is left as written. The owner's instruction governs.
+
+- **An alert a reviewer has checked is now "reviewed."** Reviewed alerts, reviewed alert, "What reviewed means". An alert page reads "Checked against its sources by 1 reviewer."
+- **A reviewer "accepts" or rejects a site.** The site's status on the desk reads "Accepted". The guidance's list is headed "Check".
+- **A subscriber "verifies" an address.**
+- **The alert emails** say reviewed and verified, in their subjects and text.
+- **The stored values are unchanged:** the decision is still stored as `confirm` and the status as `confirmed`, since the database's rules read them. One refusal the database words with the old term is reworded by the page for the administrator who sees it.
+- A test reads every page and component and fails on the word wherever a person would see it. Another does the same for the emails. The built site was searched: the word is left only in names a program reads.
+
+**Tests:** 1,442 pass, and the site's 74. Both builds pass.
+
+**Not verified:** any of it in a browser. The readable link against a real alert, which needs the migration on the hosted database.
+
 ## November 30, 2026 — Michigan is turned on, and sign-in email works
 
 **The owner's words:** turn on Michigan, the email sign-in worked, forget about the first six public alerts.

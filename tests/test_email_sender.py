@@ -33,7 +33,7 @@ def message(n: int, kind: str = "each") -> alert_email.Message:
         kind=kind,
         state="TX",
         alert_ids=(12,),
-        subject="Confirmed alert: Signals near Granbury",
+        subject="Reviewed alert: Signals near Granbury",
         text=f"The body for person {n}.",
     )
 
@@ -66,7 +66,7 @@ def test_a_batch_goes_to_the_provider_as_one_request():
     first, second = json.loads(request.content)
     assert first["to"] == ["person1@example.com"] and second["to"] == ["person2@example.com"]
     assert first["from"] == "Dekleptocracy Alliance <alerts@radar.example.org>"
-    assert first["subject"] == "Confirmed alert: Signals near Granbury"
+    assert first["subject"] == "Reviewed alert: Signals near Granbury"
     assert first["text"] == "The body for person 1."
     assert "html" not in first  # plain words only
 

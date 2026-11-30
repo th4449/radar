@@ -97,7 +97,7 @@ function Study({ alert }: { alert: PublicAlert }) {
   );
 }
 
-/** One confirmed alert: what it says, the records it rests on and where to send a correction. */
+/** One reviewed alert: what it says, the records it rests on and where to send a correction. */
 export default function AlertPage() {
   const [alert, setAlert] = useState<PublicAlert | null | undefined>(undefined);
   const [error, setError] = useState("");
@@ -123,7 +123,7 @@ export default function AlertPage() {
         <h1>No such alert</h1>
         <p>
           There is no public alert at this address. An alert is taken down if a reviewer's
-          confirmation is reversed. <a href={href("/")}>See every confirmed alert.</a>
+          decision is reversed. <a href={href("/")}>See every reviewed alert.</a>
         </p>
       </>
     );
@@ -136,10 +136,10 @@ export default function AlertPage() {
     alert.confirmed_by_count === 1 ? "1 reviewer" : `${alert.confirmed_by_count} reviewers`;
   return (
     <article>
-      <p class="kicker">Confirmed alert</p>
+      <p class="kicker">Reviewed alert</p>
       <h1>{alert.headline}</h1>
       <p class="lede">
-        Confirmed by {reviewers}. Published {localDay(alert.published_at)}.{" "}
+        Checked against its sources by {reviewers}. Published {localDay(alert.published_at)}.{" "}
         {whereLine(alert.state, alert.county_fips)}.
       </p>
       {alert.body
@@ -175,10 +175,10 @@ export default function AlertPage() {
         {state && <a href={href(`/${state.slug}/`)}>Every alert in {state.name}</a>}.
       </p>
 
-      <h2>What confirmed means</h2>
+      <h2>What reviewed means</h2>
       <p>
         A reviewer approved by Dekleptocracy Alliance opened each record at its source and
-        checked that it says what this alert says. Confirmed does not mean a data center is
+        checked that it says what this alert says. Reviewed does not mean a data center is
         planned. <a href={href("/methodology/")}>Read how the radar works.</a>
       </p>
       <p>

@@ -50,14 +50,14 @@ export default function Subscribe() {
   if (sent) {
     return (
       <>
-        <h2>Now confirm your address</h2>
+        <h2>Now verify your address</h2>
         <p>
           A link is on its way to <strong>{email.trim()}</strong>. Open it on this device to
-          confirm. You get no alert until you do.
+          verify it. You get no alert until you do.
         </p>
         <p class="note">
           If you open the link on another device, it asks for your states again and then
-          confirms.
+          verifies it.
         </p>
       </>
     );
@@ -76,7 +76,7 @@ export default function Subscribe() {
       />
       <div class="row">
         <button type="submit" disabled={busy || choices.states.length === 0 || !email.trim()}>
-          Send me the confirmation link
+          Send me the verification link
         </button>
       </div>
       {choices.states.length === 0 && <p class="note">Tick at least one state.</p>}

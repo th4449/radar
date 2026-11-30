@@ -105,7 +105,7 @@ export function AlertMap({ alerts, state, close }: Props) {
         ref={holder}
         class="map-canvas"
         role="img"
-        aria-label="Map of confirmed alerts. Every alert on it is also in the list on this page."
+        aria-label="Map of reviewed alerts. Every alert on it is also in the list on this page."
       />
       {failed && (
         <figcaption class="note">The map did not load. Every alert is listed on this page.</figcaption>

@@ -13,7 +13,7 @@ export function longDate(value: string | null | undefined): string {
 
 /**
  * The day a moment fell on where the reader is, as "November 20, 2026". For when something was
- * published, read or confirmed. A plain date, such as a record's own date, is shown as written.
+ * published, read or signed up. A plain date, such as a record's own date, is shown as written.
  */
 export function localDay(value: string | null | undefined, timeZone?: string): string {
   if (!value) return "";
@@ -37,7 +37,7 @@ export const SIGNAL_NAMES: Record<string, string> = {
 export const STATUS_NAMES: Record<string, string> = {
   candidate: "Candidate",
   in_review: "In review",
-  confirmed: "Confirmed",
+  confirmed: "Accepted",
   rejected: "Rejected",
 };
 
@@ -55,10 +55,16 @@ export function signalName(kind: string): string {
 
 /** A message a person can act on, from whatever the database client threw. */
 export function problem(error: unknown): string {
-  if (error && typeof error === "object" && "message" in error) {
-    return String((error as { message: unknown }).message);
+  const message =
+    error && typeof error === "object" && "message" in error
+      ? String((error as { message: unknown }).message)
+      : String(error);
+  // One refusal the database words with a term the pages no longer use.
+  const short = /^site (\d+) has (\d+) of (\d+) confirmations needed$/.exec(message);
+  if (short) {
+    return `Site ${short[1]} has been accepted by ${short[2]} of the ${short[3]} reviewers needed.`;
   }
-  return String(error);
+  return message;
 }
 
 /** "WellReportTrackingNumber" and "permit_number" as words a person reads. */

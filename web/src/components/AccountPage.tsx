@@ -102,7 +102,7 @@ function Manage({ userId, email }: { userId: string; email: string }) {
   }
 
   // On arrival. If the person came from the signup form through the emailed link, their choices
-  // are waiting in this browser: save them and confirm. That link is the second opt in.
+  // are waiting in this browser: save them and verify. That link is the second opt in.
   useEffect(() => {
     let live = true;
     (async () => {
@@ -129,7 +129,7 @@ function Manage({ userId, email }: { userId: string; email: string }) {
         }
         if (live) {
           await load();
-          setSaved("Your address is confirmed and your alerts are set.");
+          setSaved("Your address is verified and your alerts are set.");
         }
       } catch (failed) {
         if (live) setError(problem(failed));
@@ -238,7 +238,7 @@ function Manage({ userId, email }: { userId: string; email: string }) {
       )}
       {current ? (
         <p>
-          Alerts go to <strong>{email}</strong>. You confirmed on {localDay(row.confirmed_at)}.
+          Alerts go to <strong>{email}</strong>. You verified it on {localDay(row.confirmed_at)}.
         </p>
       ) : (
         <div class="step">
@@ -247,15 +247,15 @@ function Manage({ userId, email }: { userId: string; email: string }) {
             {row.confirmed_at
               ? "Your account's address changed. "
               : "Your choices are saved, and no alert is sent yet. "}
-            Confirm that alerts should go to <strong>{email}</strong>.
+            Verify that alerts should go to <strong>{email}</strong>.
           </p>
           <div class="row">
             <button
               type="button"
               disabled={busy}
-              onClick={() => act(confirm, "Your address is confirmed.")}
+              onClick={() => act(confirm, "Your address is verified.")}
             >
-              Confirm and start my alerts
+              Verify and start my alerts
             </button>
           </div>
         </div>
@@ -298,7 +298,7 @@ function Manage({ userId, email }: { userId: string; email: string }) {
   );
 }
 
-/** A subscriber's own page: confirm, change what they get, or stop. */
+/** A subscriber's own page: verify the address, change what they get, or stop. */
 export default function AccountPage() {
   const user = useUser();
   if (!configured) {

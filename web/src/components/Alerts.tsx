@@ -18,7 +18,7 @@ export function AlertLine({ alert, county }: { alert: PublicAlert; county?: bool
         <a href={href(`/alert/?id=${alert.alert_id}`)}>{alert.headline}</a>
       </h3>
       <p>
-        Confirmed. Published {localDay(alert.published_at)}.{" "}
+        Reviewed. Published {localDay(alert.published_at)}.{" "}
         {county ? countyName(alert.county_fips) : whereLine(alert.state, alert.county_fips)}.{" "}
         {recordCount(alert.sources.length)}.
       </p>
@@ -26,7 +26,7 @@ export function AlertLine({ alert, county }: { alert: PublicAlert; county?: bool
   );
 }
 
-/** The confirmed alerts for the whole site, a state or a county: a map, then the list. */
+/** The reviewed alerts for the whole site, a state or a county: a map, then the list. */
 export default function Alerts({ state, county }: Props) {
   const [alerts, setAlerts] = useState<PublicAlert[] | null>(null);
   const [error, setError] = useState("");
@@ -46,7 +46,7 @@ export default function Alerts({ state, county }: Props) {
   if (alerts.length === 0) {
     return (
       <p>
-        No confirmed alert has been published{county ? " for this county" : state ? " for this state" : ""}{" "}
+        No reviewed alert has been published{county ? " for this county" : state ? " for this state" : ""}{" "}
         yet. That does not mean nothing is planned. It means no cluster of records has passed
         review.
       </p>

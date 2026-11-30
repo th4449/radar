@@ -14,7 +14,7 @@ export interface SourceRef {
   page?: string | null;
 }
 
-/** A confirmed, published alert. The only thing the anonymous key can read. */
+/** A reviewed, published alert. The only thing the anonymous key can read. */
 export interface PublicAlert {
   alert_id: number;
   site_id: number;

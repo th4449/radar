@@ -86,7 +86,7 @@ function People({ account }: { account: Account }) {
       {error && <p class="warn">{error}</p>}
       {people === null && !error && <p class="note">Loading.</p>}
       {asking && (
-        <div class="row" role="alertdialog" aria-label="Confirm the change">
+        <div class="row" role="alertdialog" aria-label="Make sure of the change">
           <span>
             {asking.status === "approved" ? "Approve" : "Suspend"}{" "}
             <strong>{asking.person.display_name}</strong> ({asking.person.email})?
@@ -234,7 +234,7 @@ function Pipeline() {
       <h2>Settings</h2>
       {settings && (
         <dl class="facts">
-          <dt>Confirmations needed to publish</dt>
+          <dt>Reviewers who must accept a site before its alert is published</dt>
           <dd>{settings.confirmations_required}</dd>
           <dt>Administrator approves each alert</dt>
           <dd>{settings.admin_gate_enabled ? "Yes" : "No"}</dd>

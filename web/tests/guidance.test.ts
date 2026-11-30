@@ -1,4 +1,4 @@
-// What a reviewer is told to confirm, and where. Written first.
+// What a reviewer is told to check, and where. Written first.
 //
 // The file the radar fetched is often not one a person can read: a state's whole download, or
 // the answer of a data service. The reviewer needs the page made for reading, the handle that
@@ -78,7 +78,7 @@ const AIR_SOURCE = {
 };
 
 function everyLine(guide: ReturnType<typeof guideFor>): string[] {
-  return [guide.where, ...guide.find, ...guide.confirm, ...guide.otherwise];
+  return [guide.where, ...guide.find, ...guide.check, ...guide.otherwise];
 }
 
 test("a file made for a machine is told apart from a page made for reading", () => {
@@ -103,10 +103,10 @@ test("a well report points at the board's viewer for that one report, not at the
   assert.match(guide.where, /View Report/);
   assert.deepEqual(guide.find, ["Tracking number 690590"]);
   // The rule matched the owner's name, so that is the first thing to read.
-  assert.match(guide.confirm[0], /owner/i);
-  assert.match(guide.confirm[0], /data center/);
-  assert.ok(guide.confirm.some((line) => /proposed use/i.test(line)));
-  assert.ok(guide.confirm.some((line) => /county|address|coordinates/i.test(line)));
+  assert.match(guide.check[0], /owner/i);
+  assert.match(guide.check[0], /data center/);
+  assert.ok(guide.check.some((line) => /proposed use/i.test(line)));
+  assert.ok(guide.check.some((line) => /county|address|coordinates/i.test(line)));
   assert.equal(guide.storedOnly, true);
 });
 
@@ -132,9 +132,9 @@ test("an agenda read from a data service points at the meeting's own page and na
     "File JPH 26-003",
     "Listed as: Joint Public Hearing",
   ]);
-  assert.ok(guide.confirm.some((line) => /title/i.test(line) && /data center/.test(line)));
-  // The item is about a rule: the reviewer is told that a rule can be confirmed too.
-  assert.ok(guide.confirm.some((line) => /ordinance/.test(line)));
+  assert.ok(guide.check.some((line) => /title/i.test(line) && /data center/.test(line)));
+  // The item is about a rule: the reviewer is told that a rule can be accepted too.
+  assert.ok(guide.check.some((line) => /ordinance/.test(line)));
   assert.ok(guide.otherwise.some((line) => /its own/i.test(line)));
   assert.equal(guide.storedOnly, true);
 });
@@ -157,7 +157,7 @@ test("an agenda file points at the file and at the pages the words are on", () =
     "Example County, meeting of November 11, 2026",
     "Pages 92 and 101 of 151",
   ]);
-  assert.ok(guide.confirm.some((line) => /quoted/i.test(line)));
+  assert.ok(guide.check.some((line) => /quoted/i.test(line)));
   assert.equal(guide.storedOnly, false);
 });
 
@@ -203,7 +203,7 @@ test("every kind of signal the radar scores has guidance, and so does one it doe
       { source_slug: "x", url: "https://example.gov/record/7" },
     );
     assert.ok(guide.where.length > 20, kind);
-    assert.ok(guide.confirm.length >= 2, kind);
+    assert.ok(guide.check.length >= 2, kind);
     assert.ok(guide.otherwise.length >= 1, kind);
     assert.ok(guide.find.includes("Record 7") || guide.find.length > 0, kind);
   }
@@ -212,7 +212,7 @@ test("every kind of signal the radar scores has guidance, and so does one it doe
 test("a signal with nothing beside it still tells the reviewer what to do", () => {
   const guide = guideFor({ signal_type: "well_report", extracted: {} }, undefined);
   assert.deepEqual(guide.links, []);
-  assert.ok(guide.confirm.length >= 2);
+  assert.ok(guide.check.length >= 2);
   assert.equal(guide.storedOnly, false);
 });
 
@@ -238,7 +238,7 @@ test("three questions are asked of every record", () => {
 // --- the decision -------------------------------------------------------------------------------
 // On November 30, 2026 the owner read an agenda with an ordinance banning data centers and
 // chose Reject, because Reject said "or it is something else". A ban is a rule a government is
-// weighing, which the radar confirms. The choices must say so.
+// weighing, which the radar accepts. The choices must say so.
 
 function choice(value: string): string {
   const found = DECISION_CHOICES.find(([v]) => v === value);
@@ -246,12 +246,12 @@ function choice(value: string): string {
   return found[1];
 }
 
-test("the three decisions are offered in order: confirm, reject, unsure", () => {
+test("the three decisions are offered in order, under the values the database stores", () => {
   assert.deepEqual(DECISION_CHOICES.map(([value]) => value), ["confirm", "reject", "unsure"]);
 });
 
-test("confirm says outright that a ban, a moratorium or a zoning change is confirmed", () => {
-  assert.match(choice("confirm"), /^Confirm\./);
+test("the first choice says outright that a ban, a moratorium or a zoning change is accepted", () => {
+  assert.match(choice("confirm"), /^Accept\./);
   for (const word of ["ban", "moratorium", "zoning change"]) {
     assert.match(choice("confirm"), new RegExp(`\\b${word}\\b`));
   }
@@ -262,15 +262,15 @@ test("reject is for a record that is wrong or not about data centers, and nothin
   assert.match(choice("reject"), /not about data centers/);
   assert.doesNotMatch(choice("reject"), /something else/i);
   // It tells the reviewer where a rule goes, since that is the mistake it once invited.
-  assert.match(choice("reject"), /rule .* is a confirm/i);
+  assert.match(choice("reject"), /rule .* is accepted, not rejected/i);
 });
 
-test("an agenda item about a rule tells the reviewer a ban is confirmed", () => {
+test("an agenda item about a rule tells the reviewer a ban is accepted", () => {
   const guide = guideFor(LEGISTAR, LEGISTAR_SOURCE);
-  const line = guide.confirm.find((l) => l.startsWith('The record uses the word "ordinance"'));
+  const line = guide.check.find((l) => l.startsWith('The record uses the word "ordinance"'));
   assert.ok(line);
   assert.match(line, /\bban\b/);
-  assert.match(line, /confirm it/i);
+  assert.match(line, /accept it/i);
 });
 
 // --- how a record was matched -------------------------------------------------------------------
@@ -314,8 +314,8 @@ test("a company on the Comptroller's list is not proof that this record is a dat
   assert.match(guide.matched, /Comptroller/);
   assert.match(guide.matched, /EX1 Data Center and EX2 Data Center/);
   assert.match(guide.matched, /does not show that this record is about one/);
-  assert.match(guide.confirm[0], /owner/i);
-  assert.doesNotMatch(guide.confirm[0], /holds the words/);
+  assert.match(guide.check[0], /owner/i);
+  assert.doesNotMatch(guide.check[0], /holds the words/);
   const loose = guideFor(
     { ...LISTED, extracted: { ...LISTED.extracted, reasons: [{ ...LISTED.extracted.reasons[0], rule: "listed_company_loose" }] } },
     WELL_SOURCE,
@@ -330,8 +330,8 @@ test("a code name or a code word alone says nothing about data centers, and the 
   assert.match(guide.matched, /"Project Kettle"/);
   assert.match(guide.matched, /says nothing about data centers/);
   assert.match(guide.matched, /Reject it unless/);
-  assert.match(guide.confirm[0], /"Project Kettle"/);
-  assert.match(guide.confirm[0], /location description/);
+  assert.match(guide.check[0], /"Project Kettle"/);
+  assert.match(guide.check[0], /location description/);
 });
 
 test("the strongest reason decides when a record has several", () => {
