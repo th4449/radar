@@ -2,6 +2,17 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## November 30, 2026 — The review page does not tell a reviewer what to confirm or where
+
+**Raised by the owner,** on opening the queue: the source files are hard to read and the page does not say what to look for. **Nothing was built. This is what was found.**
+
+- **The queue,** counted on the hosted database without names: seven sites in review. Five rest on Texas well reports, 49 signals in all. Two rest on agendas, one read from Legistar and one from a government's own PDF.
+- **"Open the source record" opens the file the collector fetched, which for two of the three kinds a person cannot read.** For a well report it is the board's whole statewide download, a 152 MB archive. For a Legistar agenda it is the answer of Legistar's data service, not a page. Only the own-site agenda opens something readable, the PDF itself.
+- **The readable place is already stored with each signal and the page does not show it.** Every signal carries a plain reference, such as the meeting, item and file number, or the well report's tracking number. Agenda signals also carry the address of the meeting's own page. The public alert page prints the reference. The reviewer's page prints neither.
+- **The page gives one instruction for every kind of record:** tick that each source was opened. It does not say which field, item or page holds the words, or what would make the record something else.
+
+**Not verified:** how a person opens one well report from its tracking number. The board's page points to a map viewer and to a search report on its `www3` host. Neither was opened.
+
 ## November 29, 2026 — Real email: the sending domain is proved, and the email settings are set
 
 **The owner proved `standuptocorruption.org` to the email provider.** Resend's page for the domain reads verified, from the owner's screenshot: records verified at 7:52 PM, the domain at 7:59 PM, ready to send. How it got there, with one miss by this session on the way, is in the entry below.
