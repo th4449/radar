@@ -78,3 +78,14 @@ Workday sitemaps would fit the same shape: one request per company per day, with
 - The Vantage sitemap. It was not fetched.
 - Oracle's terms and Digital Realty's listings. The listings page loads in a browser.
 - Which data center operators or builders use Greenhouse or Lever. Only three operators were checked, by the limit set for this review.
+
+## Requests on December 1, 2026, experiment
+
+107 requests between 16:57 and 17:05 UTC, each with the radar's user agent and at least 5.5 seconds apart on a host. No 403, 429, captcha or login. Findings: [2026-12-01-hiring-and-michigan-land.md](../experiments/2026-12-01-hiring-and-michigan-land.md).
+
+- **Greenhouse:** the API robots file (still closes only `/embed/`), 53 board lists and 2 postings. 16 boards answered and 37 names answered 404.
+- **Lever:** the API robots file (still `Allow: /`, crawl delay 1), 36 posting lists. 11 answered and 25 answered 404.
+- **Workday:** robots files for QTS, Vantage, NTT Global Data Centers, Aligned Data Centers and CyrusOne. Each allows only its career site paths and closes `/refreshFacet/`. None allows `/wday/cxs/`, so no JSON endpoint was called. Six sitemaps and three Aligned job pages under the allowed path.
+- **Every non-empty sitemap held exactly 100 addresses.** The QTS sitemap's 100 again. A sitemap may not list every opening.
+- **A Workday job page needs no script for its facts.** The page carries the description, the town and `datePosted` as structured data. The landing page is still a shell.
+- Board names came from web search results and from guesses, not from each company's career page. The collector step that has a person trace each board from the company's own page was not done.

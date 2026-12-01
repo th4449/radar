@@ -2,6 +2,20 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## December 1, 2026 — Published the tax break list and map layers; method experiments
+
+**On the owner's word:** publish, then run the collectors and the experiments.
+
+- **Published.** Commits through 1ac1153 pushed, CI green, hosted migration 20261202000003 applied, SAC pin moved (SAC commit fafef19). Each new collector ran once on GitHub: drought 2 copies, EIA 2 (the page and the reduced workbook), JETI 61 (the agreements page and J0001 to J0060, stopping after five empty numbers). Processing built all three sets. **Verified live** on /radar/tx/: drought for November 24, 1,116 running and 323 planned Texas plants, and the JETI list (21 signed agreements, $138 billion proposed, 21 waiting, none naming a data center). No console errors.
+- **Experiments.** Each allowed source read once, as its note describes, by four agents with the radar's user agent and at least five seconds between requests. 247 requests in all, none refused. Reports in `docs/experiments/`; each source note lists its requests.
+  - **Business filings** (franchise taxpayers): for 29 owners on the Comptroller's list, this file had the company a median of 105 days first. Recommended weekly, 2 requests.
+  - **Debt** (bond elections): no proposition names data centers. Useful as context only.
+  - **Lobbying** (Ethics Commission): data center and large-load registrations rose from 30 in 2024 to 92 in 2026, 20 companies new this year. Lead time mixed. Recommended daily, 1 request. Austin and lda.gov: no collector.
+  - **Land:** Harris's weekly ownership file shows EdgeConnex Operations 5D LLC buying land on July 16, 2026, not on the Comptroller's list. Lead time against the list looks like weeks, not months. Hood's yearly roll suits a backtest. Travis (510 MB) and Harris acreage (139 MB) were not read under the 50 MB rule.
+  - **Water:** no TCEQ, PUC or TWDB record names a data center. Adding water cases to the PUC collector would catch petitions to leave a water utility's area, such as Andiron TX 3 LLC in Wise.
+  - **Hiring:** postings came 12 to 24 months after the radar's first record for a known project. Leads: a hyperscale development near Vernon, Aligned codes in Lubbock and Mansfield. Michigan and Oakland parcels gave nothing. The boards were found by search and guessing, not from each company's careers page as the note requires; recorded in the report, and a collector must not work that way.
+- **Not built yet.** No experiment became a collector. That waits for the owner's choice.
+
 ## December 1, 2026 — Published the batch; a JETI tax break tracker; power and water on the map
 
 **On the owner's word:** push and publish the batch, then build features 5 (tax break tracker) and 6 (power and water layers). The owner also decided: the archive may keep whole lobby lists; Workday's terms do not bar reading postings on an operator's own career site; the radar may walk JETI pages by number. All three are recorded in their source notes.

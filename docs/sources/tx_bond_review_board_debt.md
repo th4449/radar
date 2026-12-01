@@ -72,3 +72,17 @@ The board also runs the state's private activity bond allocation. Its 2026 progr
 ## Requests made
 
 All with the radar's user agent on December 1, 2026: nine to `www.brb.texas.gov`, one to `brb.texas.gov`, two to `data.brb.texas.gov`, ten to `data.texas.gov` and two to `comptroller.texas.gov`. The web reading tool read the workbook once.
+
+## Requests on December 1, 2026, experiment
+
+Made for [the debt and business filings experiment](../experiments/2026-12-01-debt-and-business-filings.md), with the radar's user agent. Times are UTC. All answered 200. None was refused, challenged or rate limited.
+
+- 16:56:21, `data.texas.gov`: metadata for `kbmc-qmvg`.
+- 16:56:41, `data.texas.gov`: election rows since January 1, 2024 with a watched county name in the county text. 587 rows.
+- 16:57:41, `data.texas.gov`: non-school election rows statewide since January 1, 2023 with a data center, industrial, power or economic development term. 9 rows, all economic development.
+- 16:58:02, `data.texas.gov`: first election date for each water district in a watched county. 357 districts.
+- 16:58:12 to 16:59:04, `www.brb.texas.gov`, 10 seconds apart: robots file, sitemap, page sitemap, 2026 program year page, one HEAD (180,525 bytes) and one GET for `2026PABSUMMARY12.01.2026.xlsx`.
+- 16:59:26, `data.texas.gov`: one row of `3qmf-seku`.
+- 16:59:39, `data.texas.gov`: fiscal year 2025 issues in watched counties that closed on or after September 1, 2024. 497 rows.
+
+Two facts learned for the collector: the county text is joined with hyphens, commas and an ampersand, so split on all three. Election rows appear before their results are filled in.

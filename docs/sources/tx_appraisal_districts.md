@@ -82,3 +82,13 @@ For the four allowed districts only.
 - Whether Bexar, Milam or Ellis would send a periodic export on request, and at what fee.
 - The other 22 Texas counties' districts. Only these eight were read.
 - The clerks' deed searches in seven of the eight counties.
+
+## Requests on December 1, 2026, experiment
+
+Nine requests, for [the land and water experiment](../experiments/2026-12-01-land-and-water.md). Each size was read with a HEAD first. Nothing over 50 MB was downloaded.
+
+- **Harris.** HEAD and GET for `https://download.hcad.org/data/CAMA/2026/Real_acct_ownership_history.zip`, 30,830,561 bytes, 1,628,415 rows. HEAD for `Real_acct_owner.zip`, then one capped 64 KB range of its end. Inside it, `real_acct.txt` is 139,213,891 bytes compressed, so Harris acreage could not be read.
+- **Hood.** The Data Downloads page, then HEAD and GET for the certified roll, 18,244,858 bytes, tables dated July 21, 2026. Every confidential flag was blank or `N`.
+- **Travis.** The Public Information page, then HEAD for the supplemental export: 510,510,679 bytes. Not downloaded.
+- Both downloaded files were deleted after the extract was read. No owner who is a person was written anywhere.
+- Found: one data center company's purchase in Harris not yet on the Comptroller's list, and four companies that each bought 300 acres or more in Hood. See the experiment.

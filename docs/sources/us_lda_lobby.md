@@ -29,3 +29,14 @@ Not to be written yet. If the owner wants one: anonymous calls to `/api/v1/` at 
 - Whether lda.gov answers scripts from GitHub's servers.
 - The old host's terms page, read only in search snippets.
 - How often filings name bills or places.
+
+## Requests on December 1, 2026, experiment
+
+65 anonymous requests to `lda.gov/api/v1/filings/`, 17:00:38 to 17:09:21 UTC, at least 6 seconds apart, with the radar's user agent. **All answered 200. No 503, 403 or 429.** The robots rules recorded above were not fetched again.
+
+- One test query that joined "data center" and "Texas". It found nothing.
+- One page-size test. Pages hold 25 rows at most.
+- 51 pages of `filing_specific_lobbying_issues=data center` for 2024, 2025 and 2026.
+- 12 `client_name` queries, one page each.
+
+Without an `ordering` parameter, pages repeat rows: the API reported 1,244 filings and the pages gave 992 distinct ones. `filing_year__gte` seems to be ignored. Client name search matches parts of names ("Pacifico" returns PacifiCorp). Findings are in [the experiment](../experiments/2026-12-01-lobbying.md).

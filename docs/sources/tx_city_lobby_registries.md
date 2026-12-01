@@ -62,3 +62,12 @@ Dallas and San Antonio would need a script that posts search forms. That should 
 - A search on the Dallas or San Antonio forms. None was run.
 - Whether Houston publishes any current list.
 - Requests from GitHub's servers.
+
+## Requests on December 1, 2026, experiment
+
+Two requests to data.austintexas.gov, 32 seconds apart, with the radar's user agent. Both answered 200. Dallas, San Antonio and Houston were not touched.
+
+- 16:59:11 UTC. `/api/views/7ena-g23u.json`, the metadata (39,598 bytes). The clients table has 134,540 rows and **no date column**.
+- 16:59:43 UTC. One SoQL query on `/resource/7ena-g23u.json` for client names with data center, hyperscaler, power or AI words (777,920 bytes, 3,010 rows).
+
+Report dates can be read from the report ID, which starts `R` and eight digits that look like a date. Rows fall in January, April, July and October. That reading was not checked against a reports table. The entity code is spelled out ("ENTITY", "Individual"), so a filter on `'I'` does not work. Findings are in [the experiment](../experiments/2026-12-01-lobbying.md).

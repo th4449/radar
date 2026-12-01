@@ -44,3 +44,12 @@ An extension of `collectors/tx/puc_interchange.py`, not a new collector.
 - The size rule for expedited release. The statute is understood to require a tract of at least 25 acres. That was not read here.
 - Sewer cases, which may carry another utility type code.
 - Whether the commission's answer was meant to cover water filings. It spoke of public filings in general.
+
+## Requests on December 1, 2026, experiment
+
+Twelve requests, for [the land and water experiment](../experiments/2026-12-01-land-and-water.md), one every five seconds or slower.
+
+- Seven daily lists with `UtilityType=W`, November 24 to 30, 2026: 154 filings in 106 dockets.
+- Five docket searches for September 1 to November 30, 2026: "expedited release" 17, "decertif" 5, "certificate of convenience" 12, "data center" 0, "sale, transfer" 13. 43 dockets, 8 naming a watched county.
+- The pages were deleted after the case styles were read. Filers were not kept.
+- "Certificate of convenience" does not flood the search: 12 dockets in three months. It brings routine utility cases, so the experiment suggests leaving it out.

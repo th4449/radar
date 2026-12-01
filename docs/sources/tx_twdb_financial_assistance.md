@@ -31,3 +31,11 @@
 - How often the board replaces the file.
 - The board's State Revolving Fund intended use plans, which list each requested project with a description. They are yearly PDFs. One showed up in search results and was not opened.
 - Whether any commitment in a watched county is tied to a data center.
+
+## Requests on December 1, 2026, experiment
+
+Two requests, for [the land and water experiment](../experiments/2026-12-01-land-and-water.md).
+
+- HEAD and GET for the workbook: 1,244,876 bytes, last modified October 8, 2026.
+- It has three sheets. "Project Details" holds 6,533 rows, not about 491, from 1958 to September 10, 2026. "Payments Details" holds 3,492 and "Disbursement Details" 6,401.
+- No county column, as the note said. No project name holds "data center", "industrial", "hyperscale" or "cooling".

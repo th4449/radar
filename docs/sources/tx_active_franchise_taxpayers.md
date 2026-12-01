@@ -54,3 +54,14 @@ This note builds on [tx_comptroller_entity_lookup.md](tx_comptroller_entity_look
 - Why the newest charter date in the file is February 1, 2027. It may be a typing error or a set future date.
 - How soon a new company appears. A company enters this file when it is set up for franchise tax, which may lag the charter by days or weeks.
 - Whether the API sets a request limit without an app token.
+
+## Requests on December 1, 2026, experiment
+
+Made for [the debt and business filings experiment](../experiments/2026-12-01-debt-and-business-filings.md), with the radar's user agent, to `data.texas.gov`. Times are UTC. All answered 200. None was refused, challenged or rate limited.
+
+- 16:56:27: metadata for `9cir-efmm`. Rows last updated November 25, 2026.
+- 17:00:08: companies chartered since January 1, 2026 with a data center or computing term in the name. 1,436 rows, 128 with a strong term.
+- 17:01:17: companies chartered since January 1, 2025 whose name starts with a name in `config/entities.yaml` or `config/study_payers.yaml`. 227 rows.
+- 17:02:57: 35 owner names from the radar's saved copy of the Comptroller's registered data center list. 68 rows.
+
+Two facts learned for the collector: the county code is strict alphabetical, so Matagorda is 158 and 161 is McLennan. Rows seem to arrive over several weeks, so a weekly query should look back 30 days.

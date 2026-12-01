@@ -60,3 +60,14 @@ The stored file itself holds lobbyists' names. **Owner's decision, December 1, 2
 - Whether "Prinse LLC - D.B.A. PROSPR Aligned" is a data center company. It matched the word "Aligned" only.
 - Where any client's site is. Fermi America is reported to be building near Amarillo, which would be in Carson County. That was not checked here.
 - A run from GitHub's servers.
+
+## Requests on December 1, 2026, experiment
+
+Four requests to www.ethics.texas.gov, 16:56:19 to 16:56:38 UTC, at least 6 seconds apart, with the radar's user agent. All answered 200. The robots rules recorded above were not fetched again. The e-file host was not touched.
+
+- The lists page, to read the file links (160,303 bytes).
+- `/data/search/lobby/2024/2024LobbyGroupByClient.xlsx` (894,865 bytes, last modified November 17, 2026).
+- `/data/search/lobby/2025/2025LobbyGroupByClient.xlsx` (1,015,136 bytes, last modified November 17, 2026).
+- `/data/search/lobby/2026/2026LobbyGroupByClient.xlsx` (579,499 bytes, last modified December 1, 2026 at 10:38 GMT, SHA-256 `a35c59b5cba1dee738a7ac0acb1f1e104dcaeb9fc30e454c034c1c3919ced7cb`).
+
+Past years' files were regenerated on November 17, 2026, so their Last-Modified date is not the year's end. Findings are in [the experiment](../experiments/2026-12-01-lobbying.md).

@@ -42,3 +42,11 @@ About one row in five names a person, not a company or public body. Four of the 
 - The Commissioners' Integrated Database and its terms.
 - TCEQ's water rights database downloads and the Water Rights Viewer.
 - Groundwater. Texas regulates it through groundwater conservation districts, not TCEQ. None was checked. The board's well reports are covered in [tx_twdb_well_reports.md](tx_twdb_well_reports.md).
+
+## Requests on December 1, 2026, experiment
+
+Fourteen requests, for [the land and water experiment](../experiments/2026-12-01-land-and-water.md).
+
+- HEAD and GET for the page: 272,618 bytes, 115 rows, 27 in watched counties. No row names a data center or cooling.
+- HEAD for nine application PDFs in watched counties. Four were downloaded and read, 6.1 to 17.3 MB each. Four were over 50 MB and not fetched: Hartree Channelview, Texas Water Utilities, MVP Players and Arete Thomas Ranch Holdings. LCRA's, 30.7 MB, was skipped.
+- The PDFs were deleted after reading.

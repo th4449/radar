@@ -54,3 +54,12 @@ Oakland only.
 - The six registers of deeds. Most Michigan registers sell online access by subscription, but none was read.
 - Detroit's own open data parcels, which may name owners. Not read.
 - The State's GIS open data portal and its terms.
+
+## Requests on December 1, 2026, experiment
+
+15 requests to `gisservices.oakgov.com` between 17:00 and 17:02 UTC, each with the radar's user agent and at least 5.5 seconds apart. No 403, 429, captcha or login. The robots file was not read again. Findings: [2026-12-01-hiring-and-michigan-land.md](../experiments/2026-12-01-hiring-and-michigan-land.md).
+
+- **`NAME1` is blank in every record of "Tax Parcel Plus."** A count of records where it is not empty returned 0, and so did `NAME1 LIKE '%LLC%'`. The owner-change plan above cannot work on this layer. No household name was downloaded.
+- A filter on `Shape.area` in a query fails with a 400 inside a 200 answer. Area has to be filtered after download.
+- Layer 3, "Parcel History," has `KEYPIN`, `TYPE` (retired parcel or shape change), `ACRES` and `REVISIONDATE`, and no names. It held 1,608 changes since December 1, 2025, 181 of them 20 acres or more.
+- 4,740 parcels in layer 1 were revised since December 1, 2025 and 33 since November 17, 2026. Most large revised records are condominium units that share one shape.
