@@ -69,7 +69,7 @@ For Greenhouse and Lever only.
 4. Match the location text to a place in `config/tx_places.csv` or `config/mi_places.csv`. Keep only titles that meet terms in `config/keywords.yaml`.
 5. Flag a location a board has not used before.
 
-Workday sitemaps would fit the same shape: one request per company per day, with the location read from the address. That waits for the owner's decision on Workday's terms.
+Workday sitemaps would fit the same shape: one request per company per day, with the location read from the address. **Owner's decision, December 1, 2026: Workday's terms do not bar reading postings on an operator's own career site, such as QTS's or Vantage's.** Each tenant's robots file still applies, and the collector reads only what it allows.
 
 ## What was not verified
 

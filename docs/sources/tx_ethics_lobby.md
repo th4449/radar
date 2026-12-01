@@ -49,7 +49,7 @@ Only the registration lists on www.ethics.texas.gov. Never the e-file host.
 4. Report a client name seen for the first time, and a new start date for a known client.
 5. The yearly files for past years can be fetched once each as a baseline.
 
-The stored file itself holds lobbyists' names. Whether the archive may keep the whole file, or only the reduced rows, is the owner's call.
+The stored file itself holds lobbyists' names. **Owner's decision, December 1, 2026: the archive keeps the whole file.** The site still shows only client names and dates, never a lobbyist's name, address or phone. When a collector is built, the source is marked `personal_rows`, so its stored files are restricted to administrators.
 
 ## What was not verified
 
