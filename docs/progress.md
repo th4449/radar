@@ -2,6 +2,14 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## December 1, 2026 — Published the four collectors
+
+**On the owner's word:** publish.
+
+- Commits through 2921f6f pushed, CI green, hosted migration 20261202000004 applied. Each collector ran once on GitHub, all "ok": franchise taxpayers 1 copy, Ethics Commission 2 workbooks, Harris 1 extract, PUC 15 pages (14 new, now including the water lists). Processing built `new_companies` and `lobby_clients`. `water_releases` has no copy yet: no water filing this week mentioned expedited release or decertification, so no water docket search ran. Harris made no signal: no recent company buyer matched the Comptroller's list or used data center words.
+- **A false sentence, caught live and fixed.** The Texas page said the new companies were "formed in Texas in the past year", but one weekly read covers 30 days. The list now names the date its data starts, and a test holds it (f9e59fd). That commit failed CI on a missing import, which my local check missed because I filtered its output for "errors" and the summary said "1 error". Fixed in 604315f, CI green.
+- SAC pin moved twice: b3811cf, then f682ed1 for the fix. **Verified live** on /radar/tx/: "4 companies with data center names were formed in Texas since November 1, 2026", Lubbock Digital Infrastructure tied to Lubbock County, and 48 lobbying companies with 156 registrations, 24 not on last year's list. No console errors.
+
 ## December 1, 2026 — Four collectors from the experiments
 
 **On the owner's word:** build the four recommended collectors. Not published yet.
