@@ -3,7 +3,7 @@
 - Source id: `us_drought_monitor`
 - Page: https://droughtmonitor.unl.edu/DmData/DataDownload/WebServiceInfo.aspx
 - Checked: December 1, 2026
-- Result: **allowed.** County statistics come from a public web service with no robots limits, and the terms allow reuse with credit. The map's shape files are closed to scripts.
+- Result: **allowed, collected weekly from December 2026.** County statistics come from a public web service with no robots limits, and the terms allow reuse with credit. The map's shape files are closed to scripts.
 - Layer: context
 
 ## What was verified
@@ -25,14 +25,20 @@
 
 Counties shaded by the worst drought class covering at least half their area, D0 to D4, for the latest week. A tooltip gives the share of the county in each class. A second view could count weeks in D2 or worse over the past year. Drought is context for water stress. It is not a signal.
 
-## How the site would build it
+## How the radar builds it
 
-1. Once a week, after the new map date appears, make two calls to the statistics service, one for `TX` and one for `MI`, for the latest map date. Keep at least 3 seconds between them.
-2. Join rows to `web/public/geo/counties.json` by five-digit FIPS code.
-3. Write `web/public/data/drought.json`: FIPS, map date and the six percentages. About 15 KB.
-4. Show the credit line and the map date beside the legend.
+On the owner's word, December 1, 2026. See `collectors/us/drought_monitor.py` and `pipeline/context.py`.
+
+1. Once a week, on Friday after the Thursday release, make two calls to the statistics service, one for `TX` and one for `MI`, for the past two weeks. At least five seconds apart.
+2. Store each answer as it came. Keep the newest week in it.
+3. Processing writes both states to `public.context_sets` as `drought`, each county with its six shares and the worst class covering at least half of it.
+4. The map shades counties by that class when a reader picks drought, and shows the map date and "Data courtesy of NDMC" beside the key.
 
 No shape files are used, so the closed `/data/` folder is never touched.
+
+## Requests on December 1, 2026, after the first check
+
+- usdmdataservices.unl.edu: two calls, Texas and Michigan, November 17 to December 1, saved as test fixtures.
 
 ## What was not verified
 

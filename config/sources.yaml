@@ -321,7 +321,7 @@ sources:
     cadence: weekly
     robots_status: allowed
     verified_at: 2026-12-01
-    notes: On the owner's word, 2026-12-01. A feed the study's site publishes for the radar, read for Texas and Michigan, two requests a week. The site's robots file opens this one path to the radar's agent and keeps /api/ closed to every other agent, once the site's change is merged. Until then the robots file refuses the path and the fetcher stops. Scheduled weekly, Mondays at 09:40 UTC. See docs/sources/us_qpq_data_center_feed.md.
+    notes: On the owner's word, 2026-12-01. A feed the study's site publishes for the radar, read for Texas and Michigan, two requests a week. The site's robots file opens this one path to the radar's agent and keeps /api/ closed to every other agent. That change went live on 2026-12-01 and the first run stored both states. Scheduled weekly, Mondays at 09:40 UTC. See docs/sources/us_qpq_data_center_feed.md.
 
   - id: us_more_than_just_parks
     state: US
@@ -395,3 +395,51 @@ sources:
     robots_status: allowed
     verified_at: 2026-11-20
     notes: Public service with a documented REST interface. No key, no robots file, no stated request limit. Queried for one address or point at a time, never for a record that names a person. Every answer is archived and reused. See docs/sources/us_census_geocoder.md.
+
+  - id: tx_comptroller_jeti
+    state: TX
+    name: Comptroller JETI (Chapter 403) applications and current agreements
+    url: https://comptroller.texas.gov/economy/development/prop-tax/jeti/applications.php
+    layer: context
+    method: http
+    intended_method: http
+    cadence: monthly
+    robots_status: allowed
+    verified_at: 2026-12-01
+    notes: On the owner's word, 2026-12-01. The current agreements page and each application's detail page, read on the main Comptroller host, which robots allows. The detail pages are walked by number from J0001 until five numbers in a row hold no application, about 60 requests a month, five seconds apart. The application list's data service on api.comptroller.texas.gov and the documents on assets.comptroller.texas.gov are not fetched; both hosts answer 403 to robots. Scheduled monthly, the 3rd at 09:05 UTC. See docs/sources/tx_comptroller_jeti.md.
+
+  - id: tx_tea_district_counties
+    state: TX
+    name: TEA district and county list
+    url: https://schoolsdata2-tea-texas.opendata.arcgis.com/
+    layer: lookup
+    method: manual
+    intended_method: manual
+    cadence: once
+    robots_status: allowed
+    verified_at: 2026-12-01
+    notes: A public domain list of school district numbers and names, read once on 2026-12-01 and kept as config/tx_school_districts.csv. A district number's first three digits are its county's number in the state's alphabetical list. Used to give each JETI application a county. See docs/sources/tx_tea_district_counties.md.
+
+  - id: us_eia_power_plants
+    state: US
+    name: EIA Preliminary Monthly Electric Generator Inventory (Form EIA-860M)
+    url: https://www.eia.gov/electricity/data/eia860m/
+    layer: context
+    method: http
+    intended_method: http
+    cadence: monthly
+    robots_status: allowed
+    verified_at: 2026-12-01
+    notes: On the owner's word, 2026-12-01. The page and the newest monthly workbook it links, about 14 MB, two requests a month. The workbook is not kept. Each run stores the operating and planned plants in Texas and Michigan, one row per plant and status, with the workbook's address, size and hash. Public domain. Scheduled monthly, the 27th at 09:10 UTC, after EIA's release near the 24th. See docs/sources/us_eia_power_plants.md.
+
+  - id: us_drought_monitor
+    state: US
+    name: U.S. Drought Monitor county statistics
+    url: https://droughtmonitor.unl.edu/DmData/DataDownload/WebServiceInfo.aspx
+    layer: context
+    method: http
+    intended_method: http
+    cadence: weekly
+    robots_status: allowed
+    verified_at: 2026-12-01
+    notes: On the owner's word, 2026-12-01. Two calls a week to the statistics service, one for Texas and one for Michigan, for the past two weeks. The map's shape files under droughtmonitor.unl.edu/data/ are closed to scripts and are never fetched. Reuse allowed with credit to NDMC. Scheduled weekly, Fridays at 09:20 UTC, after the Thursday release. See docs/sources/us_drought_monitor.md.

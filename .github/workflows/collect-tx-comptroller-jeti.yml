@@ -1,0 +1,27 @@
+name: Collect tx_comptroller_jeti
+
+# Texas JETI applications and agreements on the Comptroller's main host. The current
+# agreements page, then the detail pages by number until five in a row hold no application,
+# about 60 requests a month. Cadence: monthly, on the owner's word of December 1, 2026.
+# See docs/sources/tx_comptroller_jeti.md.
+
+on:
+  workflow_dispatch:
+  schedule:
+    # The 3rd of each month at 09:05 UTC. GitHub may start it some minutes late.
+    - cron: "5 9 3 * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: collect-tx_comptroller_jeti
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    uses: ./.github/workflows/collect.yml
+    with:
+      source_id: tx_comptroller_jeti
+    # A real run reads the database address and the archive key. A dry run uses neither.
+    secrets: inherit

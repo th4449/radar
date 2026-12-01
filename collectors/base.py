@@ -460,6 +460,10 @@ class Collector:
     # A source that is many sites sets this. A refusal then closes that one site for the rest
     # of the run and the other sites go on. The refusal is still final: nothing is retried.
     refusal_closes_host_only: ClassVar[bool] = False
+    # A collector that finds its next page from the one it just read, such as a walk by
+    # number, sets this to False. A page that answers "not modified" has no body to read, so
+    # the walk would stop there.
+    conditional_requests: ClassVar[bool] = True
 
     @classmethod
     def history(cls, since: dt.date, **kwargs) -> Collector:
@@ -515,6 +519,8 @@ class Collector:
             # What earlier runs stored: validators for conditional requests, and content keys.
             known = sink.known(source)
             for url, meta in known.items():
+                if not self.conditional_requests:
+                    break
                 if meta.get("etag") or meta.get("last_modified"):
                     fetcher.validators.setdefault(
                         url, (meta.get("etag"), meta.get("last_modified"))

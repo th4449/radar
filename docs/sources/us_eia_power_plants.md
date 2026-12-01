@@ -3,7 +3,7 @@
 - Source id: `us_eia_power_plants`
 - Page: https://www.eia.gov/electricity/data/eia860m/
 - Checked: December 1, 2026
-- Result: **allowed.** EIA data is public domain and the monthly file is a plain download that robots rules leave open.
+- Result: **allowed, collected monthly from December 2026.** EIA data is public domain and the monthly file is a plain download that robots rules leave open.
 - Layer: context
 
 ## What was verified
@@ -33,15 +33,17 @@ MW is nameplate capacity summed over generators. A plant counts once per sheet.
 
 A dot for each operating plant, sized by MW and colored by fuel. A second, hollow dot for planned plants with their planned year. Planned gas plants near a cluster of signals are worth a look. The point is where power is made and where new power is coming. It is context, not a signal.
 
-## How the site would build it
+## How the radar builds it
 
-1. Read the EIA-860M page and take the link labeled as the newest month.
-2. Download the workbook, about 14 MB. Keep the Operating and Planned sheets. Keep rows for Texas and Michigan.
-3. Roll generators up to one point per plant: total MW, main technology, status and the earliest planned year.
-4. Write `web/public/geo/power_plants.json` with plant ID, name, county, MW, fuel, status and coordinates rounded to 4 places.
-5. Run monthly, after EIA's release.
+On the owner's word, December 1, 2026. See `collectors/us/eia_power_plants.py` and `pipeline/context.py`.
 
-About 1,770 points. The file should be well under 1 MB. Not built, so not measured.
+1. Once a month, on the 27th, read the EIA-860M page. Remove HTML comments, then take the newest month it links. On December 1, 2026 the links for November and December sat inside a comment.
+2. Download that workbook. Read the Operating and Planned sheets and keep rows for Texas and Michigan.
+3. Roll generators up to one row per plant and status: total MW, main technology, owner, county, coordinates to four places, and for planned plants the earliest planned year and the stage in plain words.
+4. Store that list in place of the workbook, with the workbook's address, size and hash. The workbook is not kept.
+5. Processing writes the newest list to `public.context_sets` as `power_plants`. The map fetches it only when a reader turns the layer on, and draws plants of 20 MW or more.
+
+Run by hand on the October 2026 workbook, the reader gave the counts in the table above: 1,768 rows in all, about 420 KB as JSON.
 
 ## What was not verified
 
@@ -52,3 +54,4 @@ About 1,770 points. The file should be well under 1 MB. Not built, so not measur
 ## Requests made
 
 - eia.gov: robots, the old maps page (a redirect), Copyrights and Reuse, the EIA-860M and EIA-860 pages, three header checks and one download of 14 MB. All at least 3 seconds apart.
+- On December 1, 2026, after the first check: the EIA-860M page once and the October workbook once, for the test fixtures. The workbook's hash matched the one above.

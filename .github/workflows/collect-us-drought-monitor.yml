@@ -1,0 +1,26 @@
+name: Collect us_drought_monitor
+
+# Drought Monitor county statistics for Texas and Michigan, two requests. The map's shape
+# files are closed to scripts and never fetched. Cadence: weekly, after the Thursday release,
+# on the owner's word of December 1, 2026. See docs/sources/us_drought_monitor.md.
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Fridays at 09:20 UTC. GitHub may start it some minutes late.
+    - cron: "20 9 * * 5"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: collect-us_drought_monitor
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    uses: ./.github/workflows/collect.yml
+    with:
+      source_id: us_drought_monitor
+    # A real run reads the database address and the archive key. A dry run uses neither.
+    secrets: inherit

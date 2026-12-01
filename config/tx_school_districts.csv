@@ -1,0 +1,1023 @@
+district_number,district_name,county,county_fips
+001902,Cayuga ISD,Anderson,48001
+001903,Elkhart ISD,Anderson,48001
+001904,Frankston ISD,Anderson,48001
+001906,Neches ISD,Anderson,48001
+001907,Palestine ISD,Anderson,48001
+001908,Westwood ISD,Anderson,48001
+001909,Slocum ISD,Anderson,48001
+002901,Andrews ISD,Andrews,48003
+003902,Hudson ISD,Angelina,48005
+003903,Lufkin ISD,Angelina,48005
+003904,Huntington ISD,Angelina,48005
+003905,Diboll ISD,Angelina,48005
+003906,Zavalla ISD,Angelina,48005
+003907,Central ISD,Angelina,48005
+004901,Aransas County ISD,Aransas,48007
+005901,Archer City ISD,Archer,48009
+005902,Holliday ISD,Archer,48009
+005904,Windthorst ISD,Archer,48009
+006902,Claude ISD,Armstrong,48011
+007901,Charlotte ISD,Atascosa,48013
+007902,Jourdanton ISD,Atascosa,48013
+007904,Lytle ISD,Atascosa,48013
+007905,Pleasanton ISD,Atascosa,48013
+007906,Poteet ISD,Atascosa,48013
+008901,Bellville ISD,Austin,48015
+008902,Sealy ISD,Austin,48015
+008903,Brazos ISD,Austin,48015
+009901,Muleshoe ISD,Bailey,48017
+010901,Medina ISD,Bandera,48019
+010902,Bandera ISD,Bandera,48019
+011901,Bastrop ISD,Bastrop,48021
+011902,Elgin ISD,Bastrop,48021
+011904,Smithville ISD,Bastrop,48021
+011905,McDade ISD,Bastrop,48021
+012901,Seymour ISD,Baylor,48023
+013901,Beeville ISD,Bee,48025
+013902,Pawnee ISD,Bee,48025
+013903,Pettus ISD,Bee,48025
+013905,Skidmore-Tynan ISD,Bee,48025
+014901,Academy ISD,Bell,48027
+014902,Bartlett ISD,Bell,48027
+014903,Belton ISD,Bell,48027
+014905,Holland ISD,Bell,48027
+014906,Killeen ISD,Bell,48027
+014907,Rogers ISD,Bell,48027
+014908,Salado ISD,Bell,48027
+014909,Temple ISD,Bell,48027
+014910,Troy ISD,Bell,48027
+015901,Alamo Heights ISD,Bexar,48029
+015904,Harlandale ISD,Bexar,48029
+015905,Edgewood ISD (Bexar),Bexar,48029
+015906,Randolph Field ISD,Bexar,48029
+015907,San Antonio ISD,Bexar,48029
+015908,South San Antonio ISD,Bexar,48029
+015909,Somerset ISD,Bexar,48029
+015910,North East ISD,Bexar,48029
+015911,East Central ISD,Bexar,48029
+015912,Southwest ISD,Bexar,48029
+015913,Lackland ISD,Bexar,48029
+015914,Fort Sam Houston ISD,Bexar,48029
+015915,Northside ISD (Bexar),Bexar,48029
+015916,Judson ISD,Bexar,48029
+015917,Southside ISD,Bexar,48029
+016901,Johnson City ISD,Blanco,48031
+016902,Blanco ISD,Blanco,48031
+017901,Borden County ISD,Borden,48033
+018901,Clifton ISD,Bosque,48035
+018902,Meridian ISD,Bosque,48035
+018903,Morgan ISD,Bosque,48035
+018904,Valley Mills ISD,Bosque,48035
+018905,Walnut Springs ISD,Bosque,48035
+018906,Iredell ISD,Bosque,48035
+018907,Kopperl ISD,Bosque,48035
+018908,Cranfills Gap ISD,Bosque,48035
+019901,De Kalb ISD,Bowie,48037
+019902,Hooks ISD,Bowie,48037
+019903,Maud ISD,Bowie,48037
+019905,New Boston ISD,Bowie,48037
+019906,Redwater ISD,Bowie,48037
+019907,Texarkana ISD,Bowie,48037
+019908,Liberty-Eylau ISD,Bowie,48037
+019909,Simms ISD,Bowie,48037
+019910,Malta ISD,Bowie,48037
+019911,Red Lick ISD,Bowie,48037
+019912,Pleasant Grove ISD,Bowie,48037
+019913,Hubbard ISD (Bowie),Bowie,48037
+019914,Leary ISD,Bowie,48037
+020901,Alvin ISD,Brazoria,48039
+020902,Angleton ISD,Brazoria,48039
+020904,Danbury ISD,Brazoria,48039
+020905,Brazosport ISD,Brazoria,48039
+020906,Sweeny ISD,Brazoria,48039
+020907,Columbia-Brazoria ISD,Brazoria,48039
+020908,Pearland ISD,Brazoria,48039
+020910,Damon ISD,Brazoria,48039
+021901,College Station ISD,Brazos,48041
+021902,Bryan ISD,Brazos,48041
+022004,Terlingua CSD,Brewster,48043
+022901,Alpine ISD,Brewster,48043
+022902,Marathon ISD,Brewster,48043
+022903,San Vicente ISD,Brewster,48043
+023902,Silverton ISD,Briscoe,48045
+024901,Brooks County ISD,Brooks,48047
+025901,Bangs ISD,Brown,48049
+025902,Brownwood ISD,Brown,48049
+025904,Blanket ISD,Brown,48049
+025905,May ISD,Brown,48049
+025906,Zephyr ISD,Brown,48049
+025908,Brookesmith ISD,Brown,48049
+025909,Early ISD,Brown,48049
+026901,Caldwell ISD,Burleson,48051
+026902,Somerville ISD,Burleson,48051
+026903,Snook ISD,Burleson,48051
+027903,Burnet Cons ISD,Burnet,48053
+027904,Marble Falls ISD,Burnet,48053
+028902,Lockhart ISD,Caldwell,48055
+028903,Luling ISD,Caldwell,48055
+028906,Prairie Lea ISD,Caldwell,48055
+029901,Calhoun County ISD,Calhoun,48057
+030901,Cross Plains ISD,Callahan,48059
+030902,Clyde Cons ISD,Callahan,48059
+030903,Baird ISD,Callahan,48059
+030906,Eula ISD,Callahan,48059
+031901,Brownsville ISD,Cameron,48061
+031903,Harlingen Cons ISD,Cameron,48061
+031905,La Feria ISD,Cameron,48061
+031906,Los Fresnos Cons ISD,Cameron,48061
+031909,Point Isabel ISD,Cameron,48061
+031911,Rio Hondo ISD,Cameron,48061
+031912,San Benito Cons ISD,Cameron,48061
+031913,Santa Maria ISD,Cameron,48061
+031914,Santa Rosa ISD,Cameron,48061
+032902,Pittsburg ISD,Camp,48063
+033901,Groom ISD,Carson,48065
+033902,Panhandle ISD,Carson,48065
+033904,White Deer ISD,Carson,48065
+034901,Atlanta ISD,Cass,48067
+034902,Avinger ISD,Cass,48067
+034903,Hughes Springs ISD,Cass,48067
+034905,Linden-Kildare Cons ISD,Cass,48067
+034906,McLeod ISD,Cass,48067
+034907,Queen City ISD,Cass,48067
+034909,Bloomburg ISD,Cass,48067
+035901,Dimmitt ISD,Castro,48069
+035902,Hart ISD,Castro,48069
+035903,Nazareth ISD,Castro,48069
+036901,Anahuac ISD,Chambers,48071
+036902,Barbers Hill ISD,Chambers,48071
+036903,East Chambers ISD,Chambers,48071
+037901,Alto ISD,Cherokee,48073
+037904,Jacksonville ISD,Cherokee,48073
+037907,Rusk ISD,Cherokee,48073
+037908,New Summerfield ISD,Cherokee,48073
+037909,Wells ISD,Cherokee,48073
+038901,Childress ISD,Childress,48075
+039902,Henrietta ISD,Clay,48077
+039903,Petrolia Cons ISD,Clay,48077
+039904,Bellevue ISD,Clay,48077
+039905,Midway ISD (Clay),Clay,48077
+040901,Morton ISD,Cochran,48079
+040902,Whiteface Cons ISD,Cochran,48079
+041901,Bronte ISD,Coke,48081
+041902,Robert Lee ISD,Coke,48081
+042901,Coleman ISD,Coleman,48083
+042903,Santa Anna ISD,Coleman,48083
+042905,Panther Creek Cons ISD,Coleman,48083
+043901,Allen ISD,Collin,48085
+043902,Anna ISD,Collin,48085
+043903,Celina ISD,Collin,48085
+043904,Farmersville ISD,Collin,48085
+043905,Frisco ISD,Collin,48085
+043907,McKinney ISD,Collin,48085
+043908,Melissa ISD,Collin,48085
+043910,Plano ISD,Collin,48085
+043911,Princeton ISD,Collin,48085
+043912,Prosper ISD,Collin,48085
+043914,Wylie ISD (Collin),Collin,48085
+043917,Blue Ridge ISD,Collin,48085
+043918,Community ISD,Collin,48085
+043919,Lovejoy ISD,Collin,48085
+044902,Wellington ISD,Collingsworth,48087
+045902,Columbus ISD,Colorado,48089
+045903,Rice Cons ISD,Colorado,48089
+045905,Weimar ISD,Colorado,48089
+046901,New Braunfels ISD,Comal,48091
+046902,Comal ISD,Comal,48091
+047901,Comanche ISD,Comanche,48093
+047902,De Leon ISD,Comanche,48093
+047903,Gustine ISD,Comanche,48093
+047905,Sidney ISD,Comanche,48093
+048901,Eden Cons ISD,Concho,48095
+048903,Paint Rock ISD,Concho,48095
+049901,Gainesville ISD,Cooke,48097
+049902,Muenster ISD,Cooke,48097
+049903,Valley View ISD (Cooke),Cooke,48097
+049905,Callisburg ISD,Cooke,48097
+049906,Era ISD,Cooke,48097
+049907,Lindsay ISD,Cooke,48097
+049908,Walnut Bend ISD,Cooke,48097
+049909,Sivells Bend ISD,Cooke,48097
+050901,Evant ISD,Coryell,48099
+050902,Gatesville ISD,Coryell,48099
+050904,Oglesby ISD,Coryell,48099
+050909,Jonesboro ISD,Coryell,48099
+050910,Copperas Cove ISD,Coryell,48099
+051901,Paducah ISD,Cottle,48101
+052901,Crane ISD,Crane,48103
+053001,Crockett County Cons CSD,Crockett,48105
+054901,Crosbyton Cons ISD,Crosby,48107
+054902,Lorenzo ISD,Crosby,48107
+054903,Ralls ISD,Crosby,48107
+055901,Culberson County-Allamore ISD,Culberson,48109
+056901,Dalhart ISD,Dallam,48111
+056902,Texline ISD,Dallam,48111
+057903,Carrollton-Farmers Branch ISD,Dallas,48113
+057904,Cedar Hill ISD,Dallas,48113
+057905,Dallas ISD,Dallas,48113
+057906,DeSoto ISD,Dallas,48113
+057907,Duncanville ISD,Dallas,48113
+057909,Garland ISD,Dallas,48113
+057910,Grand Prairie ISD,Dallas,48113
+057911,Highland Park ISD (Dallas),Dallas,48113
+057912,Irving ISD,Dallas,48113
+057913,Lancaster ISD,Dallas,48113
+057914,Mesquite ISD,Dallas,48113
+057916,Richardson ISD,Dallas,48113
+057919,Sunnyvale ISD,Dallas,48113
+057922,Coppell ISD,Dallas,48113
+058902,Dawson ISD (Dawson),Dawson,48115
+058905,Klondike ISD,Dawson,48115
+058906,Lamesa ISD,Dawson,48115
+058909,Sands Consolidated ISD,Dawson,48115
+059901,Hereford ISD,Deaf Smith,48117
+059902,Walcott ISD,Deaf Smith,48117
+060902,Cooper ISD,Delta,48119
+060914,Fannindel ISD,Delta,48119
+061901,Denton ISD,Denton,48121
+061902,Lewisville ISD,Denton,48121
+061903,Pilot Point ISD,Denton,48121
+061905,Krum ISD,Denton,48121
+061906,Ponder ISD,Denton,48121
+061907,Aubrey ISD,Denton,48121
+061908,Sanger ISD,Denton,48121
+061910,Argyle ISD,Denton,48121
+061911,Northwest ISD,Denton,48121
+061912,Lake Dallas ISD,Denton,48121
+061914,Little Elm ISD,Denton,48121
+062901,Cuero ISD,DeWitt,48123
+062902,Nordheim ISD,DeWitt,48123
+062903,Yoakum ISD,DeWitt,48123
+062904,Yorktown ISD,DeWitt,48123
+062905,Westhoff ISD,DeWitt,48123
+062906,Meyersville ISD,DeWitt,48123
+063903,Spur ISD,Dickens,48125
+063906,Patton Springs ISD,Dickens,48125
+064903,Carrizo Springs Cons ISD,Dimmit,48127
+065901,Clarendon ISD,Donley,48129
+065902,Hedley ISD,Donley,48129
+066005,Ramirez CSD,Duval,48131
+066901,Benavides ISD,Duval,48131
+066902,San Diego ISD,Duval,48131
+066903,Freer ISD,Duval,48131
+067902,Cisco ISD,Eastland,48133
+067903,Eastland ISD,Eastland,48133
+067904,Gorman ISD,Eastland,48133
+067907,Ranger ISD,Eastland,48133
+067908,Rising Star ISD,Eastland,48133
+068901,Ector County ISD,Ector,48135
+069901,Rocksprings ISD,Edwards,48137
+069902,Nueces Canyon Cons ISD,Edwards,48137
+070901,Avalon ISD,Ellis,48139
+070903,Ennis ISD,Ellis,48139
+070905,Ferris ISD,Ellis,48139
+070907,Italy ISD,Ellis,48139
+070908,Midlothian ISD,Ellis,48139
+070909,Milford ISD,Ellis,48139
+070910,Palmer ISD,Ellis,48139
+070911,Red Oak ISD,Ellis,48139
+070912,Waxahachie ISD,Ellis,48139
+070915,Maypearl ISD,Ellis,48139
+071901,Clint ISD,El Paso,48141
+071902,El Paso ISD,El Paso,48141
+071903,Fabens ISD,El Paso,48141
+071904,San Elizario ISD,El Paso,48141
+071905,Ysleta ISD,El Paso,48141
+071906,Anthony ISD,El Paso,48141
+071907,Canutillo ISD,El Paso,48141
+071908,Tornillo ISD,El Paso,48141
+071909,Socorro ISD,El Paso,48141
+072901,Three Way ISD,Erath,48143
+072902,Dublin ISD,Erath,48143
+072903,Stephenville ISD,Erath,48143
+072904,Bluff Dale ISD,Erath,48143
+072908,Huckabay ISD,Erath,48143
+072909,Lingleville ISD,Erath,48143
+072910,Morgan Mill ISD,Erath,48143
+073901,Chilton ISD,Falls,48145
+073903,Marlin ISD,Falls,48145
+073904,Westphalia ISD,Falls,48145
+073905,Rosebud-Lott ISD,Falls,48145
+074903,Bonham ISD,Fannin,48147
+074904,Dodd City ISD,Fannin,48147
+074905,Ector ISD,Fannin,48147
+074907,Honey Grove ISD,Fannin,48147
+074909,Leonard ISD,Fannin,48147
+074911,Savoy ISD,Fannin,48147
+074912,Trenton ISD,Fannin,48147
+074917,Sam Rayburn ISD,Fannin,48147
+075901,Flatonia ISD,Fayette,48149
+075902,La Grange ISD,Fayette,48149
+075903,Schulenburg ISD,Fayette,48149
+075906,Fayetteville ISD,Fayette,48149
+075908,Round Top-Carmine ISD,Fayette,48149
+076903,Roby Cons ISD,Fisher,48151
+076904,Rotan ISD,Fisher,48151
+077901,Floydada ISD,Floyd,48153
+077902,Lockney ISD,Floyd,48153
+078901,Crowell ISD,Foard,48155
+079901,Lamar Cons ISD,Fort Bend,48157
+079906,Needville ISD,Fort Bend,48157
+079907,Fort Bend ISD,Fort Bend,48157
+079910,Stafford MSD,Fort Bend,48157
+080901,Mount Vernon ISD,Franklin,48159
+081902,Fairfield ISD,Freestone,48161
+081904,Teague ISD,Freestone,48161
+081905,Wortham ISD,Freestone,48161
+081906,Dew ISD,Freestone,48161
+082902,Dilley ISD,Frio,48163
+082903,Pearsall ISD,Frio,48163
+083901,Seagraves ISD,Gaines,48165
+083902,Loop ISD,Gaines,48165
+083903,Seminole ISD,Gaines,48165
+084901,Dickinson ISD,Galveston,48167
+084902,Galveston ISD,Galveston,48167
+084903,High Island ISD,Galveston,48167
+084906,Texas City ISD,Galveston,48167
+084908,Hitchcock ISD,Galveston,48167
+084909,Santa Fe ISD,Galveston,48167
+084910,Clear Creek ISD,Galveston,48167
+084911,Friendswood ISD,Galveston,48167
+085902,Post ISD,Garza,48169
+085903,Southland ISD,Garza,48169
+086024,Doss Cons CSD,Gillespie,48171
+086901,Fredericksburg ISD,Gillespie,48171
+086902,Harper ISD,Gillespie,48171
+087901,Glasscock ISD,Glasscock,48173
+088902,Goliad ISD,Goliad,48175
+089901,Gonzales ISD,Gonzales,48177
+089903,Nixon-Smiley Cons ISD,Gonzales,48177
+089905,Waelder ISD,Gonzales,48177
+090902,Lefors ISD,Gray,48179
+090903,McLean ISD,Gray,48179
+090904,Pampa ISD,Gray,48179
+090905,Grandview-Hopkins ISD,Gray,48179
+091901,Bells ISD,Grayson,48181
+091902,Collinsville ISD,Grayson,48181
+091903,Denison ISD,Grayson,48181
+091905,Howe ISD,Grayson,48181
+091906,Sherman ISD,Grayson,48181
+091907,Tioga ISD,Grayson,48181
+091908,Van Alstyne ISD,Grayson,48181
+091909,Whitesboro ISD,Grayson,48181
+091910,Whitewright ISD,Grayson,48181
+091913,Pottsboro ISD,Grayson,48181
+091914,S and S Cons ISD,Grayson,48181
+091917,Gunter ISD,Grayson,48181
+091918,Tom Bean ISD,Grayson,48181
+092901,Gladewater ISD,Gregg,48183
+092902,Kilgore ISD,Gregg,48183
+092903,Longview ISD,Gregg,48183
+092904,Pine Tree ISD,Gregg,48183
+092906,Sabine ISD,Gregg,48183
+092907,Spring Hill ISD,Gregg,48183
+092908,White Oak ISD,Gregg,48183
+093901,Anderson-Shiro Cons ISD,Grimes,48185
+093903,Iola ISD,Grimes,48185
+093904,Navasota ISD,Grimes,48185
+093905,Richards ISD,Grimes,48185
+094901,Seguin ISD,Guadalupe,48187
+094902,Schertz-Cibolo-Universal City ISD,Guadalupe,48187
+094903,Navarro ISD,Guadalupe,48187
+094904,Marion ISD,Guadalupe,48187
+095901,Abernathy ISD,Hale,48189
+095902,Cotton Center ISD,Hale,48189
+095903,Hale Center ISD,Hale,48189
+095904,Petersburg ISD,Hale,48189
+095905,Plainview ISD,Hale,48189
+096904,Memphis ISD,Hall,48191
+096905,Turkey-Quitaque ISD,Hall,48191
+097902,Hamilton ISD,Hamilton,48193
+097903,Hico ISD,Hamilton,48193
+098901,Gruver ISD,Hansford,48195
+098903,Pringle-Morse Cons ISD,Hansford,48195
+098904,Spearman ISD,Hansford,48195
+099902,Chillicothe ISD,Hardeman,48197
+099903,Quanah ISD,Hardeman,48197
+100903,Kountze ISD,Hardin,48199
+100904,Silsbee ISD,Hardin,48199
+100905,Hardin-Jefferson ISD,Hardin,48199
+100907,Lumberton ISD,Hardin,48199
+100908,West Hardin County Cons ISD,Hardin,48199
+101902,Aldine ISD,Harris,48201
+101903,Alief ISD,Harris,48201
+101905,Channelview ISD,Harris,48201
+101906,Crosby ISD,Harris,48201
+101907,Cypress-Fairbanks ISD,Harris,48201
+101908,Deer Park ISD,Harris,48201
+101910,Galena Park ISD,Harris,48201
+101911,Goose Creek Consolidated ISD,Harris,48201
+101912,Houston ISD,Harris,48201
+101913,Humble ISD,Harris,48201
+101914,Katy ISD,Harris,48201
+101915,Klein ISD,Harris,48201
+101916,La Porte ISD,Harris,48201
+101917,Pasadena ISD,Harris,48201
+101919,Spring ISD,Harris,48201
+101920,Spring Branch ISD,Harris,48201
+101921,Tomball ISD,Harris,48201
+101924,Sheldon ISD,Harris,48201
+101925,Huffman ISD,Harris,48201
+102901,Karnack ISD,Harrison,48203
+102902,Marshall ISD,Harrison,48203
+102903,Waskom ISD,Harrison,48203
+102904,Hallsville ISD,Harrison,48203
+102905,Harleton ISD,Harrison,48203
+102906,Elysian Fields ISD,Harrison,48203
+103901,Channing ISD,Hartley,48205
+103902,Hartley ISD,Hartley,48205
+104901,Haskell Cons ISD,Haskell,48207
+104903,Rule ISD,Haskell,48207
+104907,Paint Creek ISD,Haskell,48207
+105902,San Marcos Cons ISD,Hays,48209
+105904,Dripping Springs ISD,Hays,48209
+105905,Wimberley ISD,Hays,48209
+105906,Hays Cons ISD,Hays,48209
+106901,Canadian ISD,Hemphill,48211
+107901,Athens ISD,Henderson,48213
+107902,Brownsboro ISD,Henderson,48213
+107904,Cross Roads ISD,Henderson,48213
+107905,Eustace ISD,Henderson,48213
+107906,Malakoff ISD,Henderson,48213
+107907,Trinidad ISD,Henderson,48213
+107908,Murchison ISD,Henderson,48213
+107910,Lapoynor ISD,Henderson,48213
+108902,Donna ISD,Hidalgo,48215
+108903,Edcouch-Elsa ISD,Hidalgo,48215
+108904,Edinburg Cons ISD,Hidalgo,48215
+108905,Hidalgo ISD,Hidalgo,48215
+108906,McAllen ISD,Hidalgo,48215
+108907,Mercedes ISD,Hidalgo,48215
+108908,Mission Cons ISD,Hidalgo,48215
+108909,Pharr-San Juan-Alamo ISD,Hidalgo,48215
+108910,Progreso ISD,Hidalgo,48215
+108911,Sharyland ISD,Hidalgo,48215
+108912,La Joya ISD,Hidalgo,48215
+108913,Weslaco ISD,Hidalgo,48215
+108914,La Villa ISD,Hidalgo,48215
+108915,Monte Alto ISD,Hidalgo,48215
+108916,Valley View ISD (Hidalgo),Hidalgo,48215
+109901,Abbott ISD,Hill,48217
+109902,Bynum ISD,Hill,48217
+109903,Covington ISD,Hill,48217
+109904,Hillsboro ISD,Hill,48217
+109905,Hubbard ISD (Hill),Hill,48217
+109907,Itasca ISD,Hill,48217
+109908,Malone ISD,Hill,48217
+109910,Mount Calm ISD,Hill,48217
+109911,Whitney ISD,Hill,48217
+109912,Aquilla ISD,Hill,48217
+109913,Blum ISD,Hill,48217
+109914,Penelope ISD,Hill,48217
+110901,Anton ISD,Hockley,48219
+110902,Levelland ISD,Hockley,48219
+110905,Ropes ISD,Hockley,48219
+110906,Smyer ISD,Hockley,48219
+110907,Sundown ISD,Hockley,48219
+110908,Whitharral ISD,Hockley,48219
+111901,Granbury ISD,Hood,48221
+111902,Lipan ISD,Hood,48221
+111903,Tolar ISD,Hood,48221
+112901,Sulphur Springs ISD,Hopkins,48223
+112905,Cumby ISD,Hopkins,48223
+112906,North Hopkins ISD,Hopkins,48223
+112907,Miller Grove ISD,Hopkins,48223
+112908,Como-Pickton Cons ISD,Hopkins,48223
+112909,Saltillo ISD,Hopkins,48223
+112910,Sulphur Bluff ISD,Hopkins,48223
+113901,Crockett ISD,Houston,48225
+113902,Grapeland ISD,Houston,48225
+113903,Lovelady ISD,Houston,48225
+113905,Latexo ISD,Houston,48225
+113906,Kennard ISD,Houston,48225
+114901,Big Spring ISD,Howard,48227
+114902,Coahoma ISD,Howard,48227
+114904,Forsan ISD,Howard,48227
+115901,Fort Hancock ISD,Hudspeth,48229
+115902,Sierra Blanca ISD,Hudspeth,48229
+115903,Dell City ISD,Hudspeth,48229
+116901,Caddo Mills ISD,Hunt,48231
+116902,Celeste ISD,Hunt,48231
+116903,Commerce ISD,Hunt,48231
+116905,Greenville ISD,Hunt,48231
+116906,Lone Oak ISD,Hunt,48231
+116908,Quinlan ISD,Hunt,48231
+116909,Wolfe City ISD,Hunt,48231
+116910,Campbell ISD,Hunt,48231
+116915,Bland ISD,Hunt,48231
+116916,Boles ISD,Hunt,48231
+117901,Borger ISD,Hutchinson,48233
+117903,Sanford-Fritch ISD,Hutchinson,48233
+117904,Plemons-Stinnett-Phillips Cons ISD,Hutchinson,48233
+117907,Spring Creek ISD,Hutchinson,48233
+118902,Irion County ISD,Irion,48235
+119901,Bryson ISD,Jack,48237
+119902,Jacksboro ISD,Jack,48237
+119903,Perrin-Whitt Cons ISD,Jack,48237
+120901,Edna ISD,Jackson,48239
+120902,Ganado ISD,Jackson,48239
+120905,Industrial ISD,Jackson,48239
+121902,Brookeland ISD,Jasper,48241
+121903,Buna ISD,Jasper,48241
+121904,Jasper ISD,Jasper,48241
+121905,Kirbyville Cons ISD,Jasper,48241
+121906,Evadale ISD,Jasper,48241
+122901,Fort Davis ISD,Jeff Davis,48243
+122902,Valentine ISD,Jeff Davis,48243
+123905,Nederland ISD,Jefferson,48245
+123907,Port Arthur ISD,Jefferson,48245
+123908,Port Neches-Groves ISD,Jefferson,48245
+123910,Beaumont ISD,Jefferson,48245
+123913,Sabine Pass ISD,Jefferson,48245
+123914,Hamshire-Fannett ISD,Jefferson,48245
+124901,Jim Hogg County ISD,Jim Hogg,48247
+125901,Alice ISD,Jim Wells,48249
+125902,Ben Bolt-Palito Blanco ISD,Jim Wells,48249
+125903,Orange Grove ISD,Jim Wells,48249
+125905,Premont ISD,Jim Wells,48249
+125906,La Gloria ISD,Jim Wells,48249
+126901,Alvarado ISD,Johnson,48251
+126902,Burleson ISD,Johnson,48251
+126903,Cleburne ISD,Johnson,48251
+126904,Grandview ISD,Johnson,48251
+126905,Joshua ISD,Johnson,48251
+126906,Keene ISD,Johnson,48251
+126907,Rio Vista ISD,Johnson,48251
+126908,Venus ISD,Johnson,48251
+126911,Godley ISD,Johnson,48251
+127901,Anson ISD,Jones,48253
+127903,Hamlin ISD,Jones,48253
+127904,Hawley ISD,Jones,48253
+127905,Lueders-Avoca ISD,Jones,48253
+127906,Stamford ISD,Jones,48253
+128901,Karnes City ISD,Karnes,48255
+128902,Kenedy ISD,Karnes,48255
+128903,Runge ISD,Karnes,48255
+128904,Falls City ISD,Karnes,48255
+129901,Crandall ISD,Kaufman,48257
+129902,Forney ISD,Kaufman,48257
+129903,Kaufman ISD,Kaufman,48257
+129904,Kemp ISD,Kaufman,48257
+129905,Mabank ISD,Kaufman,48257
+129906,Terrell ISD,Kaufman,48257
+129910,Scurry-Rosser ISD,Kaufman,48257
+130901,Boerne ISD,Kendall,48259
+130902,Comfort ISD,Kendall,48259
+131001,Kenedy County-Wide CSD,Kenedy,48261
+132902,Jayton-Girard ISD,Kent,48263
+133901,Center Point ISD,Kerr,48265
+133902,Hunt ISD,Kerr,48265
+133903,Kerrville ISD,Kerr,48265
+133904,Ingram ISD,Kerr,48265
+133905,Divide ISD,Kerr,48265
+134901,Junction ISD,Kimble,48267
+135001,Guthrie CSD,King,48269
+136901,Brackett ISD,Kinney,48271
+137901,Kingsville ISD,Kleberg,48273
+137902,Ricardo ISD,Kleberg,48273
+137903,Riviera ISD,Kleberg,48273
+137904,Santa Gertrudis ISD,Kleberg,48273
+138902,Knox City-O'Brien Cons ISD,Knox,48275
+138903,Munday Cons ISD,Knox,48275
+138904,Benjamin ISD,Knox,48275
+139905,Chisum ISD,Lamar,48277
+139908,Roxton ISD,Lamar,48277
+139909,Paris ISD,Lamar,48277
+139911,North Lamar ISD,Lamar,48277
+139912,Prairiland ISD,Lamar,48277
+140901,Amherst ISD,Lamb,48279
+140904,Littlefield ISD,Lamb,48279
+140905,Olton ISD,Lamb,48279
+140907,Springlake-Earth ISD,Lamb,48279
+140908,Sudan ISD,Lamb,48279
+141901,Lampasas ISD,Lampasas,48281
+141902,Lometa ISD,Lampasas,48281
+142901,Cotulla ISD,La Salle,48283
+143901,Hallettsville ISD,Lavaca,48285
+143902,Moulton ISD,Lavaca,48285
+143903,Shiner ISD,Lavaca,48285
+143904,Vysehrad ISD,Lavaca,48285
+143905,Sweet Home ISD,Lavaca,48285
+143906,Ezzell ISD,Lavaca,48285
+144901,Giddings ISD,Lee,48287
+144902,Lexington ISD,Lee,48287
+144903,Dime Box ISD,Lee,48287
+145901,Buffalo ISD,Leon,48289
+145902,Centerville ISD (Leon),Leon,48289
+145906,Normangee ISD,Leon,48289
+145907,Oakwood ISD,Leon,48289
+145911,Leon ISD,Leon,48289
+146901,Cleveland ISD,Liberty,48291
+146902,Dayton ISD,Liberty,48291
+146903,Devers ISD,Liberty,48291
+146904,Hardin ISD,Liberty,48291
+146905,Hull-Daisetta ISD,Liberty,48291
+146906,Liberty ISD,Liberty,48291
+146907,Tarkington ISD,Liberty,48291
+147901,Coolidge ISD,Limestone,48293
+147902,Groesbeck ISD,Limestone,48293
+147903,Mexia ISD,Limestone,48293
+148901,Booker ISD,Lipscomb,48295
+148902,Follett ISD,Lipscomb,48295
+148903,Higgins ISD,Lipscomb,48295
+148905,Darrouzett ISD,Lipscomb,48295
+149901,George West ISD,Live Oak,48297
+149902,Three Rivers ISD,Live Oak,48297
+150901,Llano ISD,Llano,48299
+152901,Lubbock ISD,Lubbock,48303
+152902,New Deal ISD,Lubbock,48303
+152903,Slaton ISD,Lubbock,48303
+152906,Lubbock-Cooper ISD,Lubbock,48303
+152907,Frenship ISD,Lubbock,48303
+152908,Roosevelt ISD,Lubbock,48303
+152909,Shallowater ISD,Lubbock,48303
+152910,Idalou ISD,Lubbock,48303
+153903,O'Donnell ISD,Lynn,48305
+153904,Tahoka ISD,Lynn,48305
+153905,New Home ISD,Lynn,48305
+153907,Wilson ISD,Lynn,48305
+154901,Madisonville Cons ISD,Madison,48313
+154903,North Zulch ISD,Madison,48313
+155901,Jefferson ISD,Marion,48315
+156902,Stanton ISD,Martin,48317
+156905,Grady ISD,Martin,48317
+157901,Mason ISD,Mason,48319
+158901,Bay City ISD,Matagorda,48321
+158902,Tidehaven ISD,Matagorda,48321
+158904,Matagorda ISD,Matagorda,48321
+158905,Palacios ISD,Matagorda,48321
+158906,Van Vleck ISD,Matagorda,48321
+159901,Eagle Pass ISD,Maverick,48323
+160901,Brady ISD,McCulloch,48307
+160904,Rochelle ISD,McCulloch,48307
+160905,Lohn ISD,McCulloch,48307
+161901,Crawford ISD,McLennan,48309
+161903,Midway ISD (McLennan),McLennan,48309
+161906,La Vega ISD,McLennan,48309
+161907,Lorena ISD,McLennan,48309
+161908,Mart ISD,McLennan,48309
+161909,McGregor ISD,McLennan,48309
+161910,Moody ISD,McLennan,48309
+161912,Riesel ISD,McLennan,48309
+161914,Waco ISD,McLennan,48309
+161916,West ISD,McLennan,48309
+161918,Axtell ISD,McLennan,48309
+161919,Bruceville-Eddy ISD,McLennan,48309
+161920,China Spring ISD,McLennan,48309
+161921,Connally ISD,McLennan,48309
+161922,Robinson ISD,McLennan,48309
+161923,Bosqueville ISD,McLennan,48309
+161924,Hallsburg ISD,McLennan,48309
+161925,Gholson ISD,McLennan,48309
+162904,McMullen County ISD,McMullen,48311
+163901,Devine ISD,Medina,48325
+163902,D'Hanis ISD,Medina,48325
+163903,Natalia ISD,Medina,48325
+163904,Hondo ISD,Medina,48325
+163908,Medina Valley ISD,Medina,48325
+164901,Menard ISD,Menard,48327
+165901,Midland ISD,Midland,48329
+165902,Greenwood ISD,Midland,48329
+166901,Cameron ISD,Milam,48331
+166902,Gause ISD,Milam,48331
+166903,Milano ISD,Milam,48331
+166904,Rockdale ISD,Milam,48331
+166905,Thorndale ISD,Milam,48331
+166907,Buckholts ISD,Milam,48331
+167901,Goldthwaite Cons ISD,Mills,48333
+167902,Mullin ISD,Mills,48333
+167904,Priddy ISD,Mills,48333
+168901,Colorado ISD,Mitchell,48335
+168902,Loraine ISD,Mitchell,48335
+168903,Westbrook ISD,Mitchell,48335
+169901,Bowie ISD,Montague,48337
+169902,Nocona ISD,Montague,48337
+169906,Gold-Burg ISD,Montague,48337
+169908,Montague ISD,Montague,48337
+169909,Prairie Valley ISD,Montague,48337
+169910,Forestburg ISD,Montague,48337
+169911,Saint Jo ISD,Montague,48337
+170902,Conroe ISD,Montgomery,48339
+170903,Montgomery ISD,Montgomery,48339
+170904,Willis ISD,Montgomery,48339
+170906,Magnolia ISD,Montgomery,48339
+170907,Splendora ISD,Montgomery,48339
+170908,New Caney ISD,Montgomery,48339
+171901,Dumas ISD,Moore,48341
+171902,Sunray ISD,Moore,48341
+172902,Daingerfield-Lone Star ISD,Morris,48343
+172905,Pewitt Cons ISD,Morris,48343
+173901,Motley County ISD,Motley,48345
+174901,Chireno ISD,Nacogdoches,48347
+174902,Cushing ISD,Nacogdoches,48347
+174903,Garrison ISD,Nacogdoches,48347
+174904,Nacogdoches ISD,Nacogdoches,48347
+174906,Woden ISD,Nacogdoches,48347
+174908,Central Heights ISD,Nacogdoches,48347
+174909,Martinsville ISD,Nacogdoches,48347
+174910,Etoile ISD,Nacogdoches,48347
+174911,Douglass ISD,Nacogdoches,48347
+175902,Blooming Grove ISD,Navarro,48349
+175903,Corsicana ISD,Navarro,48349
+175904,Dawson ISD (Navarro),Navarro,48349
+175905,Frost ISD,Navarro,48349
+175907,Kerens ISD,Navarro,48349
+175910,Mildred ISD,Navarro,48349
+175911,Rice ISD,Navarro,48349
+176901,Burkeville ISD,Newton,48351
+176902,Newton ISD,Newton,48351
+176903,Deweyville ISD,Newton,48351
+177901,Roscoe Collegiate ISD,Nolan,48353
+177902,Sweetwater ISD,Nolan,48353
+177903,Blackwell Cons ISD,Nolan,48353
+177905,Highland ISD,Nolan,48353
+178901,Agua Dulce ISD,Nueces,48355
+178902,Bishop Cons ISD,Nueces,48355
+178903,Calallen ISD,Nueces,48355
+178904,Corpus Christi ISD,Nueces,48355
+178905,Driscoll ISD,Nueces,48355
+178906,London ISD,Nueces,48355
+178908,Port Aransas ISD,Nueces,48355
+178909,Robstown ISD,Nueces,48355
+178912,Tuloso-Midway ISD,Nueces,48355
+178913,Banquete ISD,Nueces,48355
+178914,Flour Bluff ISD,Nueces,48355
+178915,West Oso ISD,Nueces,48355
+179901,Perryton ISD,Ochiltree,48357
+180901,Boys Ranch ISD,Oldham,48359
+180902,Vega ISD,Oldham,48359
+180903,Adrian ISD,Oldham,48359
+180904,Wildorado ISD,Oldham,48359
+181901,Bridge City ISD,Orange,48361
+181905,Orangefield ISD,Orange,48361
+181906,West Orange-Cove Cons ISD,Orange,48361
+181907,Vidor ISD,Orange,48361
+181908,Little Cypress-Mauriceville Cons ISD,Orange,48361
+182901,Gordon ISD,Palo Pinto,48363
+182902,Graford ISD,Palo Pinto,48363
+182903,Mineral Wells ISD,Palo Pinto,48363
+182904,Santo ISD,Palo Pinto,48363
+182905,Strawn ISD,Palo Pinto,48363
+182906,Palo Pinto ISD,Palo Pinto,48363
+183901,Beckville ISD,Panola,48365
+183902,Carthage ISD,Panola,48365
+183904,Gary ISD,Panola,48365
+184901,Poolville ISD,Parker,48367
+184902,Springtown ISD,Parker,48367
+184903,Weatherford ISD,Parker,48367
+184904,Millsap ISD,Parker,48367
+184907,Aledo ISD,Parker,48367
+184908,Peaster ISD,Parker,48367
+184909,Brock ISD,Parker,48367
+184911,Garner ISD,Parker,48367
+185901,Bovina ISD,Parmer,48369
+185902,Farwell ISD,Parmer,48369
+185903,Friona ISD,Parmer,48369
+185904,Lazbuddie ISD,Parmer,48369
+186901,Buena Vista ISD,Pecos,48371
+186902,Fort Stockton ISD,Pecos,48371
+186903,Iraan-Sheffield ISD,Pecos,48371
+187901,Big Sandy ISD (Polk),Polk,48373
+187903,Goodrich ISD,Polk,48373
+187904,Corrigan-Camden ISD,Polk,48373
+187906,Leggett ISD,Polk,48373
+187907,Livingston ISD,Polk,48373
+187910,Onalaska ISD,Polk,48373
+188901,Amarillo ISD,Potter,48375
+188902,River Road ISD,Potter,48375
+188903,Highland Park ISD (Potter),Potter,48375
+188904,Bushland ISD,Potter,48375
+189901,Marfa ISD,Presidio,48377
+189902,Presidio ISD,Presidio,48377
+190903,Rains ISD,Rains,48379
+191901,Canyon ISD,Randall,48381
+192901,Reagan County ISD,Reagan,48383
+193902,Leakey ISD,Real,48385
+194902,Avery ISD,Red River,48387
+194903,Rivercrest ISD,Red River,48387
+194904,Clarksville ISD,Red River,48387
+194905,Detroit ISD,Red River,48387
+195901,Pecos-Barstow-Toyah ISD,Reeves,48389
+195902,Balmorhea ISD,Reeves,48389
+196901,Austwell-Tivoli ISD,Refugio,48391
+196902,Woodsboro ISD,Refugio,48391
+196903,Refugio ISD,Refugio,48391
+197902,Miami ISD,Roberts,48393
+198901,Bremond ISD,Robertson,48395
+198902,Calvert ISD,Robertson,48395
+198903,Franklin ISD,Robertson,48395
+198905,Hearne ISD,Robertson,48395
+198906,Mumford ISD,Robertson,48395
+199901,Rockwall ISD,Rockwall,48397
+199902,Royse City ISD,Rockwall,48397
+200901,Ballinger ISD,Runnels,48399
+200902,Miles ISD,Runnels,48399
+200904,Winters ISD,Runnels,48399
+200906,Olfen ISD,Runnels,48399
+201902,Henderson ISD,Rusk,48401
+201903,Laneville ISD,Rusk,48401
+201904,Leveretts Chapel ISD,Rusk,48401
+201907,Mount Enterprise ISD,Rusk,48401
+201908,Overton ISD,Rusk,48401
+201910,Tatum ISD,Rusk,48401
+201913,Carlisle ISD,Rusk,48401
+201914,West Rusk County Cons ISD,Rusk,48401
+202903,Hemphill ISD,Sabine,48403
+202905,West Sabine ISD,Sabine,48403
+203901,San Augustine ISD,San Augustine,48405
+203902,Broaddus ISD,San Augustine,48405
+204901,Coldspring-Oakhurst Cons ISD,San Jacinto,48407
+204904,Shepherd ISD,San Jacinto,48407
+205901,Aransas Pass ISD,San Patricio,48409
+205902,Gregory-Portland ISD,San Patricio,48409
+205903,Ingleside ISD,San Patricio,48409
+205904,Mathis ISD,San Patricio,48409
+205905,Odem-Edroy ISD,San Patricio,48409
+205906,Sinton ISD,San Patricio,48409
+205907,Taft ISD,San Patricio,48409
+206901,San Saba ISD,San Saba,48411
+206902,Richland Springs ISD,San Saba,48411
+206903,Cherokee ISD,San Saba,48411
+207901,Schleicher ISD,Schleicher,48413
+208901,Hermleigh ISD,Scurry,48415
+208902,Snyder ISD,Scurry,48415
+208903,Ira ISD,Scurry,48415
+209901,Albany ISD,Shackelford,48417
+209902,Moran ISD,Shackelford,48417
+210901,Center ISD,Shelby,48419
+210902,Joaquin ISD,Shelby,48419
+210903,Shelbyville ISD,Shelby,48419
+210904,Tenaha ISD,Shelby,48419
+210905,Timpson ISD,Shelby,48419
+210906,Excelsior ISD,Shelby,48419
+211901,Texhoma ISD,Sherman,48421
+211902,Stratford ISD,Sherman,48421
+212901,Arp ISD,Smith,48423
+212902,Bullard ISD,Smith,48423
+212903,Lindale ISD,Smith,48423
+212904,Troup ISD,Smith,48423
+212905,Tyler ISD,Smith,48423
+212906,Whitehouse ISD,Smith,48423
+212909,Chapel Hill ISD (Smith),Smith,48423
+212910,Winona ISD,Smith,48423
+213901,Glen Rose ISD,Somervell,48425
+214901,Rio Grande City Cons ISD,Starr,48427
+214902,San Isidro ISD,Starr,48427
+214903,Roma ISD,Starr,48427
+215901,Breckenridge ISD,Stephens,48429
+216901,Sterling City ISD,Sterling,48431
+217901,Aspermont ISD,Stonewall,48433
+218901,Sonora ISD,Sutton,48435
+219901,Happy ISD,Swisher,48437
+219903,Tulia ISD,Swisher,48437
+219905,Kress ISD,Swisher,48437
+220901,Arlington ISD,Tarrant,48439
+220902,Birdville ISD,Tarrant,48439
+220904,Everman ISD,Tarrant,48439
+220905,Fort Worth ISD,Tarrant,48439
+220906,Grapevine-Colleyville ISD,Tarrant,48439
+220907,Keller ISD,Tarrant,48439
+220908,Mansfield ISD,Tarrant,48439
+220910,Lake Worth ISD,Tarrant,48439
+220912,Crowley ISD,Tarrant,48439
+220914,Kennedale ISD,Tarrant,48439
+220915,Azle ISD,Tarrant,48439
+220916,Hurst-Euless-Bedford ISD,Tarrant,48439
+220917,Castleberry ISD,Tarrant,48439
+220918,Eagle Mountain-Saginaw ISD,Tarrant,48439
+220919,Carroll ISD,Tarrant,48439
+220920,White Settlement ISD,Tarrant,48439
+221901,Abilene ISD,Taylor,48441
+221904,Merkel ISD,Taylor,48441
+221905,Trent ISD,Taylor,48441
+221911,Jim Ned Cons ISD,Taylor,48441
+221912,Wylie ISD (Taylor),Taylor,48441
+222901,Terrell County ISD,Terrell,48443
+223901,Brownfield ISD,Terry,48445
+223902,Meadow ISD,Terry,48445
+223904,Wellman-Union Cons ISD,Terry,48445
+224901,Throckmorton ISD,Throckmorton,48447
+224902,Woodson ISD,Throckmorton,48447
+225902,Mount Pleasant ISD,Titus,48449
+225905,Winfield ISD,Titus,48449
+225906,Chapel Hill ISD (Titus),Titus,48449
+225907,Harts Bluff ISD,Titus,48449
+226901,Christoval ISD,Tom Green,48451
+226903,San Angelo ISD,Tom Green,48451
+226905,Water Valley ISD,Tom Green,48451
+226906,Wall ISD,Tom Green,48451
+226907,Grape Creek ISD,Tom Green,48451
+226908,Veribest ISD,Tom Green,48451
+227901,Austin ISD,Travis,48453
+227904,Pflugerville ISD,Travis,48453
+227907,Manor ISD,Travis,48453
+227909,Eanes ISD,Travis,48453
+227910,Del Valle ISD,Travis,48453
+227912,Lago Vista ISD,Travis,48453
+227913,Lake Travis ISD,Travis,48453
+228901,Groveton ISD,Trinity,48455
+228903,Trinity ISD,Trinity,48455
+228904,Centerville ISD (Trinity),Trinity,48455
+228905,Apple Springs ISD,Trinity,48455
+229901,Colmesneil ISD,Tyler,48457
+229903,Woodville ISD,Tyler,48457
+229904,Warren ISD,Tyler,48457
+229905,Spurger ISD,Tyler,48457
+229906,Chester ISD,Tyler,48457
+230901,Big Sandy ISD (Upshur),Upshur,48459
+230902,Gilmer ISD,Upshur,48459
+230903,Ore City ISD,Upshur,48459
+230904,Union Hill ISD,Upshur,48459
+230905,Harmony ISD,Upshur,48459
+230906,New Diana ISD,Upshur,48459
+230908,Union Grove ISD,Upshur,48459
+231901,McCamey ISD,Upton,48461
+231902,Rankin ISD,Upton,48461
+232901,Knippa ISD,Uvalde,48463
+232902,Sabinal ISD,Uvalde,48463
+232903,Uvalde Cons ISD,Uvalde,48463
+232904,Utopia ISD,Uvalde,48463
+233901,San Felipe-Del Rio Cons ISD,Val Verde,48465
+233903,Comstock ISD,Val Verde,48465
+234902,Canton ISD,Van Zandt,48467
+234903,Edgewood ISD (Van Zandt),Van Zandt,48467
+234904,Grand Saline ISD,Van Zandt,48467
+234905,Martins Mill ISD,Van Zandt,48467
+234906,Van ISD,Van Zandt,48467
+234907,Wills Point ISD,Van Zandt,48467
+234909,Fruitvale ISD,Van Zandt,48467
+235901,Bloomington ISD,Victoria,48469
+235902,Victoria ISD,Victoria,48469
+235904,Nursery ISD,Victoria,48469
+236901,New Waverly ISD,Walker,48471
+236902,Huntsville ISD,Walker,48471
+237902,Hempstead ISD,Waller,48473
+237904,Waller ISD,Waller,48473
+237905,Royal ISD,Waller,48473
+238902,Monahans-Wickett-Pyote ISD,Ward,48475
+238904,Grandfalls-Royalty ISD,Ward,48475
+239901,Brenham ISD,Washington,48477
+239903,Burton ISD,Washington,48477
+240901,Laredo ISD,Webb,48479
+240903,United ISD,Webb,48479
+240904,Webb Cons ISD,Webb,48479
+241901,Boling ISD,Wharton,48481
+241902,East Bernard ISD,Wharton,48481
+241903,El Campo ISD,Wharton,48481
+241904,Wharton ISD,Wharton,48481
+241906,Louise ISD,Wharton,48481
+242902,Shamrock ISD,Wheeler,48483
+242903,Wheeler ISD,Wheeler,48483
+242905,Kelton ISD,Wheeler,48483
+242906,Fort Elliott Cons ISD,Wheeler,48483
+243901,Burkburnett ISD,Wichita,48485
+243902,Electra ISD,Wichita,48485
+243903,Iowa Park Cons ISD,Wichita,48485
+243905,Wichita Falls ISD,Wichita,48485
+243906,City View ISD,Wichita,48485
+244901,Harrold ISD,Wilbarger,48487
+244903,Vernon ISD,Wilbarger,48487
+244905,Northside ISD (Wilbarger),Wilbarger,48487
+245901,Lasara ISD,Willacy,48489
+245902,Lyford Cons ISD,Willacy,48489
+245903,Raymondville ISD,Willacy,48489
+245904,San Perlita ISD,Willacy,48489
+246902,Florence ISD,Williamson,48491
+246904,Georgetown ISD,Williamson,48491
+246905,Granger ISD,Williamson,48491
+246906,Hutto ISD,Williamson,48491
+246907,Jarrell ISD,Williamson,48491
+246908,Liberty Hill ISD,Williamson,48491
+246909,Round Rock ISD,Williamson,48491
+246911,Taylor ISD,Williamson,48491
+246912,Thrall ISD,Williamson,48491
+246913,Leander ISD,Williamson,48491
+246914,Coupland ISD,Williamson,48491
+247901,Floresville ISD,Wilson,48493
+247903,La Vernia ISD,Wilson,48493
+247904,Poth ISD,Wilson,48493
+247906,Stockdale ISD,Wilson,48493
+248901,Kermit ISD,Winkler,48495
+248902,Wink-Loving ISD,Winkler,48495
+249901,Alvord ISD,Wise,48497
+249902,Boyd ISD,Wise,48497
+249903,Bridgeport ISD,Wise,48497
+249904,Chico ISD,Wise,48497
+249905,Decatur ISD,Wise,48497
+249906,Paradise ISD,Wise,48497
+249908,Slidell ISD,Wise,48497
+250902,Hawkins ISD,Wood,48499
+250903,Mineola ISD,Wood,48499
+250904,Quitman ISD,Wood,48499
+250905,Yantis ISD,Wood,48499
+250906,Alba-Golden ISD,Wood,48499
+250907,Winnsboro ISD,Wood,48499
+251901,Denver City ISD,Yoakum,48501
+251902,Plains ISD,Yoakum,48501
+252901,Graham ISD,Young,48503
+252902,Newcastle ISD,Young,48503
+252903,Olney ISD,Young,48503
+253901,Zapata County ISD,Zapata,48505
+254901,Crystal City ISD,Zavala,48507
+254902,La Pryor ISD,Zavala,48507

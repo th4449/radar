@@ -1,0 +1,26 @@
+name: Collect us_eia_power_plants
+
+# EIA's monthly generator inventory: the page and the newest workbook, two requests. The
+# workbook is not kept; its Texas and Michigan plants are. Cadence: monthly, after EIA's release
+# near the 24th, on the owner's word of December 1, 2026. See docs/sources/us_eia_power_plants.md.
+
+on:
+  workflow_dispatch:
+  schedule:
+    # The 27th of each month at 09:10 UTC. GitHub may start it some minutes late.
+    - cron: "10 9 27 * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: collect-us_eia_power_plants
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    uses: ./.github/workflows/collect.yml
+    with:
+      source_id: us_eia_power_plants
+    # A real run reads the database address and the archive key. A dry run uses neither.
+    secrets: inherit

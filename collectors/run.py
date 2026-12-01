@@ -40,12 +40,15 @@ from collectors.mi.agenda_pages import MichiganAgendaPages
 from collectors.mi.legistar import MichiganLegistarAgendas
 from collectors.tx.agenda_pages import AgendaPages
 from collectors.tx.comptroller_data_centers import ComptrollerDataCenters
+from collectors.tx.comptroller_jeti import ComptrollerJeti
 from collectors.tx.ercot_large_load import ErcotLargeLoad
 from collectors.tx.ercot_rpg import ErcotRpg
 from collectors.tx.legistar import LegistarAgendas
 from collectors.tx.puc_interchange import PucInterchange
 from collectors.tx.tceq_air_pending_legacy import TceqAirPendingLegacy
 from collectors.tx.twdb_well_reports import TwdbWellReports
+from collectors.us.drought_monitor import DroughtMonitor
+from collectors.us.eia_power_plants import EiaPowerPlants
 from collectors.us.qpq_data_center_feed import QpqDataCenterFeed
 from collectors.us.qpq_data_center_payers import QpqDataCenterPayers
 from pipeline.config import Source, load_sources
@@ -66,6 +69,9 @@ REGISTRY: dict[str, type[Collector]] = {
         TwdbWellReports,
         QpqDataCenterPayers,
         QpqDataCenterFeed,
+        ComptrollerJeti,
+        EiaPowerPlants,
+        DroughtMonitor,
     )
 }
 

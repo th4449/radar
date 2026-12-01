@@ -804,6 +804,30 @@
       "read": true,
       "by_hand": false,
       "use": "baseline"
+    },
+    {
+      "name": "Comptroller JETI (Chapter 403) applications and current agreements",
+      "state": "TX",
+      "url": "https://comptroller.texas.gov/economy/development/prop-tax/jeti/applications.php",
+      "read": true,
+      "by_hand": false,
+      "use": "context"
+    },
+    {
+      "name": "EIA Preliminary Monthly Electric Generator Inventory (Form EIA-860M)",
+      "state": "US",
+      "url": "https://www.eia.gov/electricity/data/eia860m/",
+      "read": true,
+      "by_hand": false,
+      "use": "context"
+    },
+    {
+      "name": "U.S. Drought Monitor county statistics",
+      "state": "US",
+      "url": "https://droughtmonitor.unl.edu/DmData/DataDownload/WebServiceInfo.aspx",
+      "read": true,
+      "by_hand": false,
+      "use": "context"
     }
   ],
   "agendas": {
