@@ -4,6 +4,7 @@ import Alerts from "../../components/Alerts";
 import HeatMaps from "../../components/HeatMap";
 import Meetings from "../../components/Meetings";
 import StateMoney from "../../components/StateMoney";
+import TaxBreaks from "../../components/TaxBreaks";
 import {
   AGENDAS,
   coverageOf,
@@ -65,6 +66,12 @@ const whole = state.code === "MI";
 
     <h2>Data center money in {state.name} politics</h2>
     <StateMoney client:only="preact" state={state.code} />
+
+    {
+      state.code === "TX" && (
+        <TaxBreaks client:only="preact" title="Tax breaks under JETI" />
+      )
+    }
 
     <h2>{whole ? "Counties" : "The counties the radar watches"}</h2>
     <ul class="columns plain-list">

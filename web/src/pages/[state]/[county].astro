@@ -3,6 +3,7 @@ import Base from "../../layouts/Base.astro";
 import Alerts from "../../components/Alerts";
 import HeatMaps from "../../components/HeatMap";
 import Meetings from "../../components/Meetings";
+import TaxBreaks from "../../components/TaxBreaks";
 import { STATES, type County, type StateInfo } from "../../lib/places";
 import { href } from "../../lib/paths";
 
@@ -40,6 +41,16 @@ const { state, county } = Astro.props;
 
     <h2>Upcoming meetings</h2>
     <Meetings client:only="preact" state={state.code} county={county.fips} />
+
+    {
+      state.code === "TX" && (
+        <TaxBreaks
+          client:only="preact"
+          county={county.fips}
+          title={`Tax breaks under JETI in ${county.name} County`}
+        />
+      )
+    }
 
     <p class="see-also">
       <a href={href(`/${state.slug}/${county.slug}/brief/`)}>

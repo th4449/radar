@@ -88,6 +88,39 @@ const stateOf = (code: string) =>
       and its upcoming meetings, made to print or save as a PDF.
     </p>
 
+    <h2 id="layers">Power and water on the map</h2>
+    <p>
+      The map can shade counties by drought instead of records, and can show power plants. Both
+      are context. Neither is a sign of a data center.
+    </p>
+    <p>
+      Drought comes from the U.S. Drought Monitor, which maps it every week. The radar reads the
+      share of each county in each class, from abnormally dry to exceptional, and shades a county
+      by the worst class that covers at least half of it. Data courtesy of NDMC.
+    </p>
+    <p>
+      Power plants come from the Energy Information Administration's monthly inventory of
+      generators, Form EIA-860M. The radar keeps the plants in Texas and Michigan that run today
+      and those planned, with their size, kind, owner and planned year. Plants of 20 MW or more
+      are drawn. The counts under the map include every plant. EIA leaves out plants under 1 MW.
+    </p>
+
+    <h2 id="tax-breaks">Tax breaks under JETI</h2>
+    <p>
+      Texas's Jobs, Energy, Technology and Innovation Act lets a school district limit a
+      project's taxable value for ten years in return for jobs and investment. The Comptroller
+      posts each application, its documents and, once signed, its agreement. The radar reads the
+      table of current agreements and each application's page once a month, and lists them all on
+      the Texas page and on the page of each county the radar watches.
+    </p>
+    <p>
+      An application names a school district, not a county. The radar gives it the district's
+      home county from the Texas Education Agency's district list. A district can cross county
+      lines, so a project can sit in a neighboring county. The list says whether any application
+      names a data center. Power plants are marked, because new generation and large new loads go
+      together.
+    </p>
+
     <h2>Where it looks</h2>
     <p>
       The radar watches {texas.counties.length} Texas counties: {

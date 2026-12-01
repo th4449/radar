@@ -1,7 +1,22 @@
-import { useEffect, useRef, useState } from "preact/hooks";
+import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import "maplibre-gl/dist/maplibre-gl.css";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import { fetchAlerts, type PublicAlert } from "../lib/alerts";
+import {
+  DROUGHT_CLASSES,
+  NO_DROUGHT,
+  droughtByCounty,
+  droughtCredit,
+  droughtLevel,
+  droughtLine,
+  MIN_PLANT_MW,
+  plantFeatures,
+  plantLine,
+  plantTotals,
+  type CountyDrought,
+  type DroughtSet,
+  type PlantSet,
+} from "../lib/context";
 import type { CountyFeature } from "../lib/geo";
 import {
   countyLine,
@@ -25,6 +40,10 @@ import { STATE_BOX } from "./AlertMap";
 // The dark style, so the scale reads like a radar return on a night screen.
 export const STYLE = "https://tiles.openfreemap.org/styles/dark";
 const GROUND = "#0b1015";
+const DROUGHT_NOTE =
+  "Drought shows how short of water each county is this week. It is context for the records, not a sign of a data center.";
+const PLANT_NOTE =
+  "Power plants show where power is made and where new plants are planned. A plant is not a sign of a data center.";
 
 interface Shared {
   counties: CountyFeature[];
@@ -36,8 +55,23 @@ interface Shared {
 
 type Source = { setData: (data: unknown) => void };
 
+/** What the map shows over the counties: records or drought, and power plants or not. */
+interface Layers {
+  shade: "records" | "drought";
+  drought: Map<string, CountyDrought> | null;
+  plants: PlantSet | null;
+}
+
+const PLANT_RUNNING = "#8fe3f2";
+const PLANT_LAYERS = ["plants-running", "plants-planned"];
+
 /** The state's counties as map features, colored by the counts given. */
-function featuresFor(state: string, data: Shared, shown: Map<string, number>) {
+function featuresFor(
+  state: string,
+  data: Shared,
+  shown: Map<string, number>,
+  drought: Map<string, CountyDrought> | null = null,
+) {
   return data.counties
     .filter((c) => c.properties.state === state)
     .map((c) => {
@@ -51,9 +85,56 @@ function featuresFor(state: string, data: Shared, shown: Map<string, number>) {
           total: data.counts.get(fips) ?? 0,
           alerts: data.alerts.get(fips) ?? 0,
           watched: READ_FIPS.has(fips),
+          drought: droughtLevel(drought?.get(fips)?.worst ?? null),
         },
       };
     });
+}
+
+type MapLike = {
+  getLayer: (id: string) => unknown;
+  getSource: (id: string) => unknown;
+  setPaintProperty: (layer: string, name: string, value: unknown) => void;
+  setLayoutProperty: (layer: string, name: string, value: unknown) => void;
+};
+
+const recordFill = () => {
+  const steps: (string | number)[] = [];
+  for (const [from, color] of HEAT_STEPS) steps.push(from, color);
+  return [
+    "case",
+    ["!", ["get", "watched"]],
+    NOT_WATCHED,
+    ["step", ["get", "records"], NO_RECORDS, ...steps],
+  ];
+};
+
+const droughtFill = () => {
+  const steps: (string | number)[] = [];
+  DROUGHT_CLASSES.forEach(([, color], i) => steps.push(i + 1, color));
+  return ["step", ["get", "drought"], NO_DROUGHT, ...steps];
+};
+
+/** Recolor the counties and show or hide the plants, without drawing the map again. */
+function applyLayers(map: MapLike, state: string, layers: Layers) {
+  if (!map.getLayer("heat")) return;
+  const drought = layers.shade === "drought" && layers.drought !== null;
+  map.setPaintProperty(
+    "heat",
+    "fill-color",
+    drought ? droughtFill() : recordFill(),
+  );
+  map.setPaintProperty(
+    "heat",
+    "fill-opacity",
+    drought ? 0.78 : ["case", ["get", "watched"], 0.9, 0.7],
+  );
+  map.setLayoutProperty("glow", "visibility", drought ? "none" : "visible");
+  const plants = map.getSource("plants") as Source | undefined;
+  if (plants && layers.plants)
+    plants.setData(plantFeatures(layers.plants, state, MIN_PLANT_MW));
+  for (const id of PLANT_LAYERS)
+    map.setLayoutProperty(id, "visibility", layers.plants ? "visible" : "none");
 }
 
 let shapes: Promise<CountyFeature[]> | null = null;
@@ -69,15 +150,20 @@ function OneMap({
   county,
   data,
   shown,
+  layers,
 }: {
   state: string;
   county?: string;
   data: Shared;
   /** The counts to color by: the past year, or one frame of the loop. */
   shown: Map<string, number>;
+  layers: Layers;
 }) {
   const holder = useRef<HTMLDivElement>(null);
   const source = useRef<Source | null>(null);
+  const drawn = useRef<MapLike | null>(null);
+  const current = useRef(layers);
+  current.current = layers;
   const [failed, setFailed] = useState(false);
   const name = STATES.find((s) => s.code === state)?.name ?? state;
 
@@ -186,12 +272,7 @@ function OneMap({
               type: "fill",
               source: "counties",
               paint: {
-                "fill-color": [
-                  "case",
-                  ["!", ["get", "watched"]],
-                  NOT_WATCHED,
-                  ["step", ["get", "records"], NO_RECORDS, ...steps],
-                ] as never,
+                "fill-color": recordFill() as never,
                 "fill-opacity": ["case", ["get", "watched"], 0.9, 0.7] as never,
               },
             },
@@ -255,6 +336,90 @@ function OneMap({
               ] as never,
             },
           });
+          // Power plants, hidden until a reader turns them on. Size by megawatts.
+          made.addSource("plants", {
+            type: "geojson",
+            data: { type: "FeatureCollection", features: [] } as never,
+          });
+          const radius = [
+            "interpolate",
+            ["linear"],
+            ["sqrt", ["get", "mw"]],
+            0,
+            2.2,
+            10,
+            4,
+            45,
+            12,
+          ];
+          made.addLayer({
+            id: "plants-running",
+            type: "circle",
+            source: "plants",
+            filter: ["==", ["get", "status"], "operating"] as never,
+            layout: { visibility: "none" },
+            paint: {
+              "circle-radius": radius as never,
+              "circle-color": PLANT_RUNNING,
+              "circle-opacity": 0.72,
+              "circle-stroke-color": GROUND,
+              "circle-stroke-width": 0.6,
+            },
+          });
+          made.addLayer({
+            id: "plants-planned",
+            type: "circle",
+            source: "plants",
+            filter: ["==", ["get", "status"], "planned"] as never,
+            layout: { visibility: "none" },
+            paint: {
+              "circle-radius": radius as never,
+              "circle-color": "rgba(0, 0, 0, 0)",
+              "circle-stroke-color": "rgba(255, 255, 255, 0.85)",
+              "circle-stroke-width": 1.2,
+            },
+          });
+          drawn.current = made as unknown as MapLike;
+          applyLayers(drawn.current, state, current.current);
+          for (const id of PLANT_LAYERS) {
+            made.on("click", id, (e) => {
+              const p = e.features?.[0]?.properties as
+                | {
+                    name: string;
+                    owner: string;
+                    county: string;
+                    status: string;
+                    mw: number;
+                    technology: string;
+                    year: number | null;
+                    stage: string | null;
+                  }
+                | undefined;
+              if (!p) return;
+              const box = document.createElement("div");
+              box.className = "county-pop";
+              const title = document.createElement("p");
+              title.className = "pop-title";
+              title.textContent = p.name;
+              const line = document.createElement("p");
+              line.textContent = plantLine({
+                ...p,
+                mw: Number(p.mw),
+                year: p.year === null ? null : Number(p.year),
+              });
+              const who = document.createElement("p");
+              who.className = "pop-soft";
+              who.textContent = `${p.owner}. ${p.county} County.`;
+              box.append(title, line, who);
+              new Popup({ closeButton: true, maxWidth: "280px" })
+                .setLngLat(e.lngLat)
+                .setDOMContent(box)
+                .addTo(made);
+            });
+            made.on("mouseenter", id, () => {
+              made.getCanvas().style.cursor = "pointer";
+            });
+          }
           let hovered: number | null = null;
           made.on("mousemove", "heat", (e) => {
             const id = e.features?.[0]?.id as number | undefined;
@@ -278,6 +443,10 @@ function OneMap({
             made.getCanvas().style.cursor = "";
           });
           made.on("click", "heat", (e) => {
+            const onPlant = made
+              .queryRenderedFeatures(e.point)
+              .some((f) => PLANT_LAYERS.includes(f.layer.id));
+            if (onPlant) return;
             const p = e.features?.[0]?.properties as
               | {
                   fips: string;
@@ -298,6 +467,12 @@ function OneMap({
               Boolean(p.watched),
             );
             box.append(line);
+            const now = current.current;
+            if (now.shade === "drought" && now.drought) {
+              const dry = document.createElement("p");
+              dry.textContent = droughtLine(now.drought.get(p.fips));
+              box.append(dry);
+            }
             const path = countyPath(p.fips);
             if (p.watched && path) {
               const link = document.createElement("a");
@@ -317,17 +492,22 @@ function OneMap({
     return () => {
       gone = true;
       source.current = null;
+      drawn.current = null;
       map?.remove();
     };
   }, [state, county, data]);
 
-  // A frame of the loop recolors the counties without drawing the map again.
+  // A frame of the loop, or drought figures arriving, recolors the counties.
   useEffect(() => {
     source.current?.setData({
       type: "FeatureCollection",
-      features: featuresFor(state, data, shown),
+      features: featuresFor(state, data, shown, layers.drought),
     });
-  }, [shown]);
+  }, [shown, layers.drought]);
+
+  useEffect(() => {
+    if (drawn.current) applyLayers(drawn.current, state, layers);
+  }, [layers]);
 
   return (
     <figure class="heat">
@@ -335,7 +515,11 @@ function OneMap({
         ref={holder}
         class="heat-canvas"
         role="img"
-        aria-label={`Map of ${name} counties shaded by records gathered in the past year.`}
+        aria-label={
+          layers.shade === "drought"
+            ? `Map of ${name} counties shaded by drought this week.`
+            : `Map of ${name} counties shaded by records gathered in the past year.`
+        }
       />
       <figcaption>{name}</figcaption>
       {failed && (
@@ -344,6 +528,116 @@ function OneMap({
         </p>
       )}
     </figure>
+  );
+}
+
+function DroughtKey({ set, states }: { set: DroughtSet; states: string[] }) {
+  return (
+    <div class="heat-key drought" aria-label="Key">
+      <span class="heat-key-title">Drought this week</span>
+      <ol class="heat-scale">
+        {DROUGHT_CLASSES.map(([code, color, label]) => (
+          <li>
+            <i style={{ background: color }} />
+            {code} {label.toLowerCase()}
+          </li>
+        ))}
+      </ol>
+      <ul class="heat-other">
+        <li>
+          <i style={{ background: NO_DROUGHT }} />
+          None
+        </li>
+      </ul>
+      <p class="heat-credit">
+        {states
+          .map((s) => droughtCredit(set, s))
+          .filter((v, i, a) => a.indexOf(v) === i)
+          .join(" ")}{" "}
+        A county takes the worst class that covers at least half of it.
+      </p>
+    </div>
+  );
+}
+
+function PlantKey({ set, states }: { set: PlantSet; states: string[] }) {
+  const fmt = (n: number) => Math.round(n).toLocaleString("en-US");
+  return (
+    <div class="plant-key" aria-label="Power plant key">
+      <ul class="heat-other">
+        <li>
+          <b class="dot running" aria-hidden="true" />
+          Power plant running
+        </li>
+        <li>
+          <b class="dot planned" aria-hidden="true" />
+          Planned
+        </li>
+        <li class="plant-size">
+          Size shows megawatts. Plants of {MIN_PLANT_MW} MW or more are drawn.
+        </li>
+      </ul>
+      <p class="heat-credit">
+        {states
+          .map((s) => {
+            const t = plantTotals(set, s);
+            const name = STATES.find((x) => x.code === s)?.name ?? s;
+            return `${name}: ${fmt(t.running)} plants running, ${fmt(t.runningMw)} MW; ${fmt(t.planned)} planned, ${fmt(t.plannedMw)} MW.`;
+          })
+          .join(" ")}{" "}
+        {set.credit}
+      </p>
+    </div>
+  );
+}
+
+function LayerControls({
+  shade,
+  setShade,
+  plants,
+  setPlants,
+  waiting,
+  failed,
+}: {
+  shade: Layers["shade"];
+  setShade: (s: Layers["shade"]) => void;
+  plants: boolean;
+  setPlants: (on: boolean) => void;
+  waiting: boolean;
+  failed: boolean;
+}) {
+  return (
+    <fieldset class="layers">
+      <legend>Shade counties by</legend>
+      <label>
+        <input
+          type="radio"
+          name="shade"
+          checked={shade === "records"}
+          onChange={() => setShade("records")}
+        />
+        Records gathered
+      </label>
+      <label>
+        <input
+          type="radio"
+          name="shade"
+          checked={shade === "drought"}
+          onChange={() => setShade("drought")}
+        />
+        Drought this week
+      </label>
+      <label class="layers-plants">
+        <input
+          type="checkbox"
+          checked={plants}
+          onChange={(e) => setPlants((e.target as HTMLInputElement).checked)}
+        />
+        Show power plants
+      </label>
+      {waiting && <span class="layers-wait">Loading</span>}
+      {failed && <span class="layers-wait">That layer did not load.</span>}
+    </fieldset>
   );
 }
 
@@ -475,6 +769,47 @@ export default function HeatMaps({
   const [data, setData] = useState<Shared | null>(null);
   const [error, setError] = useState(false);
   const [frame, setFrame] = useState(12);
+  const [shade, setShade] = useState<Layers["shade"]>("records");
+  const [showPlants, setShowPlants] = useState(false);
+  const [droughtSet, setDroughtSet] = useState<DroughtSet | null>(null);
+  const [plantSet, setPlantSet] = useState<PlantSet | null>(null);
+  const [waiting, setWaiting] = useState(false);
+  const [layerFailed, setLayerFailed] = useState(false);
+
+  // A layer's figures are fetched the first time a reader asks for it, never before.
+  const fetchSet = async <T,>(want: string): Promise<T | null> => {
+    setWaiting(true);
+    setLayerFailed(false);
+    const { data, error } = await supabase.rpc("context_set", { want });
+    setWaiting(false);
+    if (error || !data) {
+      setLayerFailed(true);
+      return null;
+    }
+    return data as T;
+  };
+  const chooseShade = (s: Layers["shade"]) => {
+    setShade(s);
+    if (s === "drought" && !droughtSet)
+      fetchSet<DroughtSet>("drought").then((d) => d && setDroughtSet(d));
+  };
+  const choosePlants = (on: boolean) => {
+    setShowPlants(on);
+    if (on && !plantSet)
+      fetchSet<PlantSet>("power_plants").then((d) => d && setPlantSet(d));
+  };
+  const droughtMap = useMemo(
+    () => (droughtSet ? droughtByCounty(droughtSet) : null),
+    [droughtSet],
+  );
+  const layers = useMemo<Layers>(
+    () => ({
+      shade,
+      drought: shade === "drought" ? droughtMap : null,
+      plants: showPlants ? plantSet : null,
+    }),
+    [shade, droughtMap, showPlants, plantSet],
+  );
 
   useEffect(() => {
     if (!configured) return;
@@ -519,14 +854,36 @@ export default function HeatMaps({
       {figures && <Figures data={data} states={states} />}
       <div class="heat-grid">
         {states.map((s) => (
-          <OneMap state={s} county={county} data={data} shown={shown} />
+          <OneMap
+            state={s}
+            county={county}
+            data={data}
+            shown={shown}
+            layers={layers}
+          />
         ))}
       </div>
-      {data.months.length > 0 && (
+      <LayerControls
+        shade={shade}
+        setShade={chooseShade}
+        plants={showPlants}
+        setPlants={choosePlants}
+        waiting={waiting}
+        failed={layerFailed}
+      />
+      {data.months.length > 0 && shade === "records" && (
         <Loop months={months} frame={frame} setFrame={setFrame} />
       )}
-      <Key />
-      <p class="heat-note">{MAP_NOTE}</p>
+      {shade === "drought" && droughtSet ? (
+        <DroughtKey set={droughtSet} states={states} />
+      ) : (
+        <Key />
+      )}
+      {showPlants && plantSet && <PlantKey set={plantSet} states={states} />}
+      <p class="heat-note">
+        {shade === "drought" ? DROUGHT_NOTE : MAP_NOTE}
+        {showPlants ? ` ${PLANT_NOTE}` : ""}
+      </p>
     </section>
   );
 }

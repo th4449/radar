@@ -340,3 +340,41 @@ ol.money-list small { display: block; color: var(--soft); font-size: 0.84rem; }
 ol.money-list .num { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; }
 ol.measures p { margin: 0; }
 ol.measures li { padding: 0.8rem 0; }
+
+/* Map layers: how the counties are shaded, and power plants over them. */
+.layers { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem 1.6rem; margin: 1.4rem 0 0; padding: 0.85rem 0; border: 0; border-top: 1px solid var(--night-line); color: var(--night-ink); font-size: 0.95rem; }
+.layers legend { float: left; padding: 0; margin-right: 0.4rem; color: var(--night-soft); }
+.layers label { display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer; }
+.layers input { accent-color: var(--r1); width: 1rem; height: 1rem; margin: 0; }
+.layers-plants { margin-left: auto; }
+.layers-wait { color: var(--night-soft); }
+.layers + .loop { margin-top: 0; }
+.heat-key.drought { grid-template-columns: auto minmax(0, 38rem) auto; }
+.heat-credit { grid-column: 1 / -1; margin: 0.2rem 0 0; color: var(--night-soft); max-width: var(--measure); }
+.plant-key { margin: 1rem 0 0; font-size: 0.86rem; color: var(--night-soft); }
+.plant-key .heat-other li { gap: 0.55rem; }
+.plant-key .heat-credit { margin-top: 0.6rem; }
+.dot { display: inline-block; width: 0.7rem; height: 0.7rem; border-radius: 50%; vertical-align: -0.05rem; }
+.dot.running { background: #8fe3f2; }
+.dot.planned { border: 1.2px solid rgba(255, 255, 255, 0.85); }
+.county-pop .pop-title { font-weight: 600; }
+.county-pop .pop-soft { color: var(--soft); }
+@media (max-width: 40rem) { .layers-plants { margin-left: 0; } }
+
+/* Tax breaks under JETI. */
+.breaks .lede { margin-top: 0.4rem; }
+.breaks > .note { max-width: var(--measure); }
+ol.break-list { list-style: none; padding: 0; margin: 1rem 0 0.6rem; }
+ol.break-list li { padding: 0.75rem 0 0.7rem; border-top: 1px solid var(--hair); margin: 0; }
+ol.break-list li:first-child { border-top: 1px solid var(--ink); }
+ol.break-list .break-head { display: flex; justify-content: space-between; gap: 1rem; font-weight: 600; }
+ol.break-list .break-head .dot { margin-right: 0.55rem; background: #1f8aa3; }
+ol.break-list .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+ol.break-list .note { margin: 0.25rem 0 0; max-width: var(--measure); }
+.plant-key ul { list-style: none; padding: 0; margin: 0; }
+@media (max-width: 40rem) {
+  .heat-key.drought .heat-scale { grid-template-columns: 1fr; gap: 0.4rem; }
+  .heat-key.drought .heat-scale li { display: flex; align-items: center; gap: 0.6rem; }
+  .heat-key.drought .heat-scale i { width: 1.4rem; margin: 0; }
+}
+@media (max-width: 52rem) { .heat-key.drought { grid-template-columns: 1fr; } }
