@@ -51,7 +51,7 @@ export default function Meetings({
   if (!meetings) return <p class="note">Loading.</p>;
   return (
     <>
-      <p class="note">{MEETINGS_NOTE}</p>
+      {meetings.length > 0 && <p class="note">{MEETINGS_NOTE}</p>}
       {meetings.length === 0 ? (
         <p>
           No upcoming meeting

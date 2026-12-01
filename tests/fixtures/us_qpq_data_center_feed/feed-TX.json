@@ -1,0 +1,497 @@
+{
+    "source": "QPQ Tracker study: who paid for the data centers",
+    "study_url": "https://www.purchasingpolicy.org/data-centers",
+    "generated_at": "2026-11-30T05:00:00.099767+00:00",
+    "refreshed_at": "2026-11-30T05:00:00.099767+00:00",
+    "money": "Corporate and PAC direct giving reported in state filing systems, without transfers between a politician's own committees, conduit memo lines or counterweight gifts.",
+    "caution": "The tracker does not assert that any donation caused any outcome.",
+    "states": [
+        "AZ",
+        "CA",
+        "GA",
+        "IL",
+        "IN",
+        "LA",
+        "MI",
+        "MN",
+        "NC",
+        "OH",
+        "OR",
+        "PA",
+        "TN",
+        "TX",
+        "VA",
+        "WI"
+    ],
+    "state": {
+        "code": "TX",
+        "name": "Texas",
+        "page": "https://www.purchasingpolicy.org/data-centers/texas",
+        "amount": 6178562.35,
+        "contributions": 1313,
+        "donors": 20,
+        "recipients": 264,
+        "first_date": "2023-01-24",
+        "last_date": "2026-09-24",
+        "top_payers": [
+            {
+                "amount": 1491911.67,
+                "family": "Energy Transfer"
+            },
+            {
+                "amount": 1277258.84,
+                "family": "CenterPoint Energy"
+            },
+            {
+                "amount": 1274900,
+                "family": "Oncor"
+            },
+            {
+                "amount": 649500,
+                "family": "Vistra"
+            },
+            {
+                "amount": 557709.4,
+                "family": "NRG Energy"
+            },
+            {
+                "amount": 520000,
+                "family": "Black Mountain Power"
+            }
+        ],
+        "outcomes": 7,
+        "outcomes_enacted": 7,
+        "outcomes_blocked": 0
+    },
+    "recipients": [
+        {
+            "name": "Greg Abbott",
+            "office": "Governor of Texas",
+            "party": null,
+            "amount": 1087174.28,
+            "contributions": 18,
+            "url": "https://www.purchasingpolicy.org/entity/657667d9-0947-45ee-83f0-c3cd8ad2a2d9",
+            "payers": [
+                {
+                    "amount": 500000,
+                    "family": "Black Mountain Power"
+                },
+                {
+                    "amount": 300000,
+                    "family": "Oncor"
+                },
+                {
+                    "amount": 150000,
+                    "family": "Vistra"
+                },
+                {
+                    "amount": 75000,
+                    "family": "NRG Energy"
+                },
+                {
+                    "amount": 25000,
+                    "family": "Skybox Datacenters"
+                }
+            ],
+            "votes": []
+        },
+        {
+            "name": "Dade Phelan",
+            "office": null,
+            "party": null,
+            "amount": 122332.68,
+            "contributions": 12,
+            "url": "https://www.purchasingpolicy.org/entity/589419dd-e427-4542-a134-b6225058d2c0",
+            "payers": [
+                {
+                    "amount": 50000,
+                    "family": "Oncor"
+                },
+                {
+                    "amount": 31696.42,
+                    "family": "Energy Transfer"
+                },
+                {
+                    "amount": 20000,
+                    "family": "Vistra"
+                },
+                {
+                    "amount": 15000,
+                    "family": "NRG Energy"
+                },
+                {
+                    "amount": 5636.26,
+                    "family": "CenterPoint Energy"
+                }
+            ],
+            "votes": []
+        },
+        {
+            "name": "Ken King",
+            "office": null,
+            "party": null,
+            "amount": 93500,
+            "contributions": 23,
+            "url": "https://www.purchasingpolicy.org/entity/d0fbba64-758f-4fea-9e3f-49ea528cd4c1",
+            "payers": [
+                {
+                    "amount": 20000,
+                    "family": "Black Mountain Power"
+                },
+                {
+                    "amount": 18000,
+                    "family": "Oncor"
+                },
+                {
+                    "amount": 17000,
+                    "family": "NRG Energy"
+                },
+                {
+                    "amount": 14500,
+                    "family": "Vistra"
+                },
+                {
+                    "amount": 6000,
+                    "family": "CenterPoint Energy"
+                }
+            ],
+            "votes": []
+        },
+        {
+            "name": "Dustin R. Burrows",
+            "office": "State Representative, District 83",
+            "party": null,
+            "amount": 88000,
+            "contributions": 13,
+            "url": "https://www.purchasingpolicy.org/entity/4196a505-0ede-459c-8b21-abaedca5a442",
+            "payers": [
+                {
+                    "amount": 30000,
+                    "family": "Oncor"
+                },
+                {
+                    "amount": 24000,
+                    "family": "NRG Energy"
+                },
+                {
+                    "amount": 18000,
+                    "family": "Vistra"
+                },
+                {
+                    "amount": 10000,
+                    "family": "CenterPoint Energy"
+                },
+                {
+                    "amount": 5000,
+                    "family": "El Paso Electric"
+                }
+            ],
+            "votes": []
+        },
+        {
+            "name": "Dan Patrick",
+            "office": "Lieutenant Governor of Texas",
+            "party": null,
+            "amount": 70000,
+            "contributions": 4,
+            "url": "https://www.purchasingpolicy.org/entity/3abaded1-cc79-4abe-98b9-0301a777cd37",
+            "payers": [
+                {
+                    "amount": 30000,
+                    "family": "Oncor"
+                },
+                {
+                    "amount": 25000,
+                    "family": "Vistra"
+                },
+                {
+                    "amount": 10000,
+                    "family": "CenterPoint Energy"
+                },
+                {
+                    "amount": 5000,
+                    "family": "El Paso Electric"
+                }
+            ],
+            "votes": []
+        },
+        {
+            "name": "Todd Hunter",
+            "office": "Texas state representative (R-Corpus Christi, HD-32).",
+            "party": null,
+            "amount": 67000,
+            "contributions": 16,
+            "url": "https://www.purchasingpolicy.org/entity/feba162d-d545-4751-a3bf-6f147dd9ad31",
+            "payers": [
+                {
+                    "amount": 25000,
+                    "family": "Oncor"
+                },
+                {
+                    "amount": 20000,
+                    "family": "AEP"
+                },
+                {
+                    "amount": 12500,
+                    "family": "CenterPoint Energy"
+                },
+                {
+                    "amount": 6000,
+                    "family": "Energy Transfer"
+                },
+                {
+                    "amount": 3500,
+                    "family": "El Paso Electric"
+                }
+            ],
+            "votes": []
+        },
+        {
+            "name": "Phil King",
+            "office": "Texas state senator (R-Weatherford, SD-10), vice chair of Senate Business & Commerce; author of SB 6 (2025) and SB 1015 (2023).",
+            "party": null,
+            "amount": 56000,
+            "contributions": 13,
+            "url": "https://www.purchasingpolicy.org/entity/8ff57270-5113-4ab2-b758-89d6a9fb4fef",
+            "payers": [
+                {
+                    "amount": 30000,
+                    "family": "Oncor"
+                },
+                {
+                    "amount": 10000,
+                    "family": "NRG Energy"
+                },
+                {
+                    "amount": 7500,
+                    "family": "CenterPoint Energy"
+                },
+                {
+                    "amount": 7500,
+                    "family": "Vistra"
+                },
+                {
+                    "amount": 1000,
+                    "family": "Skybox Datacenters"
+                }
+            ],
+            "votes": []
+        },
+        {
+            "name": "Kelly Hancock",
+            "office": "Acting Comptroller of Texas (2025\u20132026); 2026 comptroller candidate",
+            "party": null,
+            "amount": 55000,
+            "contributions": 13,
+            "url": "https://www.purchasingpolicy.org/entity/829fc4a0-322a-497d-a90a-8161bded74b8",
+            "payers": [
+                {
+                    "amount": 20000,
+                    "family": "Oncor"
+                },
+                {
+                    "amount": 17500,
+                    "family": "Vistra"
+                },
+                {
+                    "amount": 7500,
+                    "family": "NRG Energy"
+                },
+                {
+                    "amount": 5000,
+                    "family": "CenterPoint Energy"
+                },
+                {
+                    "amount": 5000,
+                    "family": "Energy Transfer"
+                }
+            ],
+            "votes": []
+        },
+        {
+            "name": "Charles Schwertner",
+            "office": "Texas state senator (R-Georgetown, SD-5), chair of Senate Business & Commerce; joint author of SB 6 (2025).",
+            "party": null,
+            "amount": 47500,
+            "contributions": 11,
+            "url": "https://www.purchasingpolicy.org/entity/09b3acb8-b8c2-4cde-95e4-7959677547dd",
+            "payers": [
+                {
+                    "amount": 12500,
+                    "family": "Oncor"
+                },
+                {
+                    "amount": 12500,
+                    "family": "Vistra"
+                },
+                {
+                    "amount": 10000,
+                    "family": "CenterPoint Energy"
+                },
+                {
+                    "amount": 5500,
+                    "family": "El Paso Electric"
+                },
+                {
+                    "amount": 5000,
+                    "family": "NRG Energy"
+                }
+            ],
+            "votes": []
+        },
+        {
+            "name": "Charlie Geren",
+            "office": null,
+            "party": null,
+            "amount": 38500,
+            "contributions": 13,
+            "url": "https://www.purchasingpolicy.org/entity/6452efbf-7812-469e-b63b-58d2b660e4b8",
+            "payers": [
+                {
+                    "amount": 15000,
+                    "family": "Oncor"
+                },
+                {
+                    "amount": 10000,
+                    "family": "Vistra"
+                },
+                {
+                    "amount": 5000,
+                    "family": "CenterPoint Energy"
+                },
+                {
+                    "amount": 5000,
+                    "family": "NRG Energy"
+                },
+                {
+                    "amount": 2000,
+                    "family": "Energy Transfer"
+                }
+            ],
+            "votes": []
+        },
+        {
+            "name": "Rafael Anch\u00eda",
+            "office": null,
+            "party": null,
+            "amount": 37500,
+            "contributions": 14,
+            "url": "https://www.purchasingpolicy.org/entity/d3650dcf-a15e-4aa0-8ddd-667b04c3eef9",
+            "payers": [
+                {
+                    "amount": 13500,
+                    "family": "Oncor"
+                },
+                {
+                    "amount": 12000,
+                    "family": "Vistra"
+                },
+                {
+                    "amount": 5000,
+                    "family": "CenterPoint Energy"
+                },
+                {
+                    "amount": 4000,
+                    "family": "NRG Energy"
+                },
+                {
+                    "amount": 1500,
+                    "family": "El Paso Electric"
+                }
+            ],
+            "votes": []
+        },
+        {
+            "name": "Nathan Johnson (Texas Senate)",
+            "office": null,
+            "party": null,
+            "amount": 37500,
+            "contributions": 9,
+            "url": "https://www.purchasingpolicy.org/entity/ddd94bdf-cb83-4068-ac86-47408697f8c6",
+            "payers": [
+                {
+                    "amount": 15000,
+                    "family": "Oncor"
+                },
+                {
+                    "amount": 15000,
+                    "family": "Vistra"
+                },
+                {
+                    "amount": 5000,
+                    "family": "NRG Energy"
+                },
+                {
+                    "amount": 2500,
+                    "family": "CenterPoint Energy"
+                }
+            ],
+            "votes": []
+        }
+    ],
+    "measures": [
+        {
+            "title": "Gov. Abbott directive: TCEQ to halt data center permits pending the ERCOT and TWDB audits",
+            "type": "executive_action",
+            "status": "enacted",
+            "date": "2026-09-21",
+            "official_url": "https://gov.texas.gov/news/post/governor-abbott-directs-tceq-to-halt-data-center-permits",
+            "yeas": 0,
+            "nays": 0
+        },
+        {
+            "title": "Gov. Abbott directive: PUCT/ERCOT verification and audit of all data centers in the interconnection queue",
+            "type": "executive_action",
+            "status": "enacted",
+            "date": "2026-08-03",
+            "official_url": "https://gov.texas.gov/news/post/governor-abbott-directs-comprehensive-data-center-audit",
+            "yeas": 0,
+            "nays": 0
+        },
+        {
+            "title": "SB 6 (Texas, 89R): Large-load interconnection, curtailment and co-location rules for ERCOT",
+            "type": "legislation",
+            "status": "enacted",
+            "date": "2025-06-20",
+            "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=89R&Bill=SB6",
+            "yeas": 0,
+            "nays": 0
+        },
+        {
+            "title": "City of Abilene: property-tax abatement agreements with Lancium LLC for the Stargate data center site (2025)",
+            "type": "legislation",
+            "status": "enacted",
+            "date": "2025-02-13",
+            "official_url": "https://abilenetx.gov/DocumentCenter/View/39459",
+            "yeas": 0,
+            "nays": 0
+        },
+        {
+            "title": "SB 1015 (Texas, 88R): Periodic (semiannual) rate adjustments by electric utilities",
+            "type": "legislation",
+            "status": "enacted",
+            "date": "2023-06-18",
+            "official_url": "https://capitol.texas.gov/BillLookup/History.aspx?LegSess=88R&Bill=SB1015",
+            "yeas": 0,
+            "nays": 0
+        },
+        {
+            "title": "Texas Tax Code \u00a7151.3595: Sales-tax exemption for property used in certain large data center projects (2015)",
+            "type": "legislation",
+            "status": "enacted",
+            "date": "2015-06-10",
+            "official_url": "https://statutes.capitol.texas.gov/Docs/TX/htm/TX.151.htm#151.3595",
+            "yeas": 0,
+            "nays": 0
+        },
+        {
+            "title": "Texas Tax Code \u00a7151.359: Sales-tax exemption for property used in certain data centers (2013)",
+            "type": "legislation",
+            "status": "enacted",
+            "date": "2013-09-01",
+            "official_url": "https://statutes.capitol.texas.gov/Docs/TX/htm/TX.151.htm#151.359",
+            "yeas": 0,
+            "nays": 0
+        }
+    ]
+}

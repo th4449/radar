@@ -328,3 +328,15 @@ figure.months figcaption { margin-top: 2.2rem; font-size: 0.9rem; color: var(--s
   a { text-decoration: none; }
   figure.months li i { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
 }
+
+/* Data center money in a state's politics, from the QPQ Tracker's study. */
+.money .lede { margin-top: 0.4rem; }
+.money-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 3rem; margin-top: 1rem; }
+@media (max-width: 44rem) { .money-grid { grid-template-columns: 1fr; } }
+ol.money-list { list-style: none; padding: 0; margin: 0.4rem 0 0; }
+ol.money-list li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.55rem 0; border-top: 1px solid var(--hair); margin: 0; }
+ol.money-list li:first-child { border-top: 1px solid var(--ink); }
+ol.money-list small { display: block; color: var(--soft); font-size: 0.84rem; }
+ol.money-list .num { font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 600; }
+ol.measures p { margin: 0; }
+ol.measures li { padding: 0.8rem 0; }

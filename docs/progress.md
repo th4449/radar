@@ -2,6 +2,18 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## December 1, 2026 — Connected to the QPQ Tracker's study; a radar favicon
+
+**On the owner's word:** connect the radar to purchasingpolicy.org; the owner can change that site's robots rule. Also a radar favicon.
+
+- **On the study's side** (branch `feat/radar-data-feed` of the QPQ Tracker, commit 2a5f215, pushed as a branch only): a feed at `/api/v1/data-centers/feed`, one cached-row read, and a robots group that opens that one path to `DataCenterRadar` while `/api/` stays closed to every other agent. Checked on a local copy with the radar's robots parser. A push to the site's main branch was refused by the session's permission check, so the feed is not live.
+- **On the radar's side:** source `us_qpq_data_center_feed`, collector and parser (`collectors/us/qpq_data_center_feed.py`, 12 tests on fixtures from the local copy), processing into `public.study_state_money` (`pipeline/study_money.py`), and `public.study_money(state)` for anyone (migration `20261202000002_study_money.sql`, 5 tests written first). Weekly workflow, Mondays 09:40 UTC; until the site's change is live its robots file refuses the path.
+- **State pages** gain "Data center money in Texas politics": what the study's payers gave, the largest payers and recipients with links to the study, the state's data center measures with official links, and the study's caution.
+- **Favicon:** the radar mark as SVG, a 32-pixel PNG and an Apple touch icon.
+- Site tests: 103 pass. Python: 1,518 pass; with residents: 164.
+
+**Verified** locally: the Texas section with the fixture's figures. **Unverified:** the live feed, the hosted database (needs two migrations) and the public site.
+
 ## December 1, 2026 — Source checks for the new methods: debt, business filings, incentives, lobbying, land, water, hiring, map layers
 
 **On the owner's word:** experiment with every suggested method except import records. Before any collector, each source's robots file and terms were read and recorded. 32 new notes in `docs/sources/`. No collector was written.

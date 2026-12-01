@@ -1,0 +1,609 @@
+{
+    "source": "QPQ Tracker study: who paid for the data centers",
+    "study_url": "https://www.purchasingpolicy.org/data-centers",
+    "generated_at": "2026-11-30T05:00:00.099767+00:00",
+    "refreshed_at": "2026-11-30T05:00:00.099767+00:00",
+    "money": "Corporate and PAC direct giving reported in state filing systems, without transfers between a politician's own committees, conduit memo lines or counterweight gifts.",
+    "caution": "The tracker does not assert that any donation caused any outcome.",
+    "states": [
+        "AZ",
+        "CA",
+        "GA",
+        "IL",
+        "IN",
+        "LA",
+        "MI",
+        "MN",
+        "NC",
+        "OH",
+        "OR",
+        "PA",
+        "TN",
+        "TX",
+        "VA",
+        "WI"
+    ],
+    "state": {
+        "code": "MI",
+        "name": "Michigan",
+        "page": "https://www.purchasingpolicy.org/data-centers/michigan",
+        "amount": 2137150,
+        "contributions": 1689,
+        "donors": 9,
+        "recipients": 248,
+        "first_date": "2023-01-19",
+        "last_date": "2026-08-22",
+        "top_payers": [
+            {
+                "amount": 1084100,
+                "family": "DTE Energy"
+            },
+            {
+                "amount": 792480,
+                "family": "CMS / Consumers Energy"
+            },
+            {
+                "amount": 207450,
+                "family": "ITC Holdings"
+            },
+            {
+                "amount": 33000,
+                "family": "AEP"
+            },
+            {
+                "amount": 20070,
+                "family": "Google"
+            },
+            {
+                "amount": 50,
+                "family": "Walbridge"
+            }
+        ],
+        "outcomes": 9,
+        "outcomes_enacted": 6,
+        "outcomes_blocked": 1
+    },
+    "recipients": [
+        {
+            "name": "Aric Nesbitt",
+            "office": "State Senator, District 20; Senate Minority Leader",
+            "party": "Republican",
+            "amount": 57400,
+            "contributions": 37,
+            "url": "https://www.purchasingpolicy.org/entity/cd0048c0-06aa-487d-931b-2fca6ac3867b",
+            "payers": [
+                {
+                    "amount": 23500,
+                    "family": "CMS / Consumers Energy"
+                },
+                {
+                    "amount": 21000,
+                    "family": "DTE Energy"
+                },
+                {
+                    "amount": 6000,
+                    "family": "ITC Holdings"
+                },
+                {
+                    "amount": 4900,
+                    "family": "Google"
+                },
+                {
+                    "amount": 2000,
+                    "family": "AEP"
+                }
+            ],
+            "votes": [
+                {
+                    "title": "HB 4906 (Michigan, 2023-24): sales tax exemption for enterprise data centers, Public Act 207 of 2024",
+                    "position": "nay",
+                    "date": "2024-12-12",
+                    "status": "enacted"
+                },
+                {
+                    "title": "SB 237 (Michigan, 2024): use tax exemption for enterprise data centers, Public Act 181 of 2024",
+                    "position": "nay",
+                    "date": "2024-12-12",
+                    "status": "enacted"
+                }
+            ]
+        },
+        {
+            "name": "Winnie Brinks",
+            "office": "State Senator, District 29; Senate Majority Leader",
+            "party": "Democratic",
+            "amount": 53950,
+            "contributions": 31,
+            "url": "https://www.purchasingpolicy.org/entity/ab67c021-ee3d-49a9-81cd-f74b5ee01c02",
+            "payers": [
+                {
+                    "amount": 24500,
+                    "family": "CMS / Consumers Energy"
+                },
+                {
+                    "amount": 18500,
+                    "family": "DTE Energy"
+                },
+                {
+                    "amount": 7500,
+                    "family": "ITC Holdings"
+                },
+                {
+                    "amount": 2450,
+                    "family": "Google"
+                },
+                {
+                    "amount": 1000,
+                    "family": "AEP"
+                }
+            ],
+            "votes": [
+                {
+                    "title": "HB 4906 (Michigan, 2023-24): sales tax exemption for enterprise data centers, Public Act 207 of 2024",
+                    "position": "yea",
+                    "date": "2024-12-12",
+                    "status": "enacted"
+                },
+                {
+                    "title": "SB 237 (Michigan, 2024): use tax exemption for enterprise data centers, Public Act 181 of 2024",
+                    "position": "yea",
+                    "date": "2024-12-12",
+                    "status": "enacted"
+                }
+            ]
+        },
+        {
+            "name": "Matt Hall (Michigan)",
+            "office": "State Representative, District 42; House Minority Leader 2023-2024, Speaker of the House 2025-",
+            "party": "Republican",
+            "amount": 49725,
+            "contributions": 26,
+            "url": "https://www.purchasingpolicy.org/entity/4301a79e-5e23-4780-b675-ce9af00afa77",
+            "payers": [
+                {
+                    "amount": 24500,
+                    "family": "CMS / Consumers Energy"
+                },
+                {
+                    "amount": 17500,
+                    "family": "DTE Energy"
+                },
+                {
+                    "amount": 6000,
+                    "family": "ITC Holdings"
+                },
+                {
+                    "amount": 1225,
+                    "family": "Google"
+                },
+                {
+                    "amount": 500,
+                    "family": "AEP"
+                }
+            ],
+            "votes": [
+                {
+                    "title": "HB 4906 (Michigan, 2023-24): sales tax exemption for enterprise data centers, Public Act 207 of 2024",
+                    "position": "nay",
+                    "date": "2024-11-13",
+                    "status": "enacted"
+                },
+                {
+                    "title": "SB 237 (Michigan, 2024): use tax exemption for enterprise data centers, Public Act 181 of 2024",
+                    "position": "nay",
+                    "date": "2024-09-25",
+                    "status": "enacted"
+                }
+            ]
+        },
+        {
+            "name": "Joe Tate",
+            "office": "State Representative, District 9; Speaker of the House 2023-2024",
+            "party": "Democratic",
+            "amount": 44900,
+            "contributions": 12,
+            "url": "https://www.purchasingpolicy.org/entity/5e3357de-2a2f-4dd8-9e8c-4d8e300f4796",
+            "payers": [
+                {
+                    "amount": 23000,
+                    "family": "DTE Energy"
+                },
+                {
+                    "amount": 18000,
+                    "family": "CMS / Consumers Energy"
+                },
+                {
+                    "amount": 2900,
+                    "family": "ITC Holdings"
+                },
+                {
+                    "amount": 1000,
+                    "family": "AEP"
+                }
+            ],
+            "votes": [
+                {
+                    "title": "HB 4906 (Michigan, 2023-24): sales tax exemption for enterprise data centers, Public Act 207 of 2024",
+                    "position": "yea",
+                    "date": "2024-11-13",
+                    "status": "enacted"
+                },
+                {
+                    "title": "SB 237 (Michigan, 2024): use tax exemption for enterprise data centers, Public Act 181 of 2024",
+                    "position": "yea",
+                    "date": "2024-09-25",
+                    "status": "enacted"
+                }
+            ]
+        },
+        {
+            "name": "Sean McCann (Michigan)",
+            "office": "State Senator; chair, Senate Energy and Environment Committee",
+            "party": "Democratic",
+            "amount": 32000,
+            "contributions": 31,
+            "url": "https://www.purchasingpolicy.org/entity/1276a909-968b-425e-bf2c-c5accacd5214",
+            "payers": [
+                {
+                    "amount": 13000,
+                    "family": "CMS / Consumers Energy"
+                },
+                {
+                    "amount": 11000,
+                    "family": "DTE Energy"
+                },
+                {
+                    "amount": 6000,
+                    "family": "ITC Holdings"
+                },
+                {
+                    "amount": 2000,
+                    "family": "AEP"
+                }
+            ],
+            "votes": [
+                {
+                    "title": "HB 4906 (Michigan, 2023-24): sales tax exemption for enterprise data centers, Public Act 207 of 2024",
+                    "position": "yea",
+                    "date": "2024-12-12",
+                    "status": "enacted"
+                },
+                {
+                    "title": "SB 237 (Michigan, 2024): use tax exemption for enterprise data centers, Public Act 181 of 2024",
+                    "position": "yea",
+                    "date": "2024-12-12",
+                    "status": "enacted"
+                }
+            ]
+        },
+        {
+            "name": "Pauline Wendzel",
+            "office": "State Representative, District 39; chair, House Energy Committee 2025-2026",
+            "party": "Republican",
+            "amount": 24800,
+            "contributions": 22,
+            "url": "https://www.purchasingpolicy.org/entity/5954d008-71e7-4a06-8cfe-6a7be7e82464",
+            "payers": [
+                {
+                    "amount": 12000,
+                    "family": "DTE Energy"
+                },
+                {
+                    "amount": 10000,
+                    "family": "CMS / Consumers Energy"
+                },
+                {
+                    "amount": 1800,
+                    "family": "ITC Holdings"
+                },
+                {
+                    "amount": 1000,
+                    "family": "AEP"
+                }
+            ],
+            "votes": [
+                {
+                    "title": "HB 4906 (Michigan, 2023-24): sales tax exemption for enterprise data centers, Public Act 207 of 2024",
+                    "position": "yea",
+                    "date": "2024-11-13",
+                    "status": "enacted"
+                },
+                {
+                    "title": "SB 237 (Michigan, 2024): use tax exemption for enterprise data centers, Public Act 181 of 2024",
+                    "position": "yea",
+                    "date": "2024-09-25",
+                    "status": "enacted"
+                }
+            ]
+        },
+        {
+            "name": "Kevin Hertel",
+            "office": "State Senator, District 12; sponsor of SB 237 (PA 181 of 2024)",
+            "party": "Democratic",
+            "amount": 23425,
+            "contributions": 29,
+            "url": "https://www.purchasingpolicy.org/entity/f4669e9a-6ad4-4942-96eb-a7b8ecd66451",
+            "payers": [
+                {
+                    "amount": 10500,
+                    "family": "DTE Energy"
+                },
+                {
+                    "amount": 8500,
+                    "family": "CMS / Consumers Energy"
+                },
+                {
+                    "amount": 3250,
+                    "family": "ITC Holdings"
+                },
+                {
+                    "amount": 1175,
+                    "family": "Google"
+                }
+            ],
+            "votes": [
+                {
+                    "title": "HB 4906 (Michigan, 2023-24): sales tax exemption for enterprise data centers, Public Act 207 of 2024",
+                    "position": "yea",
+                    "date": "2024-12-12",
+                    "status": "enacted"
+                },
+                {
+                    "title": "SB 237 (Michigan, 2024): use tax exemption for enterprise data centers, Public Act 181 of 2024",
+                    "position": "yea",
+                    "date": "2024-12-12",
+                    "status": "enacted"
+                }
+            ]
+        },
+        {
+            "name": "Ranjeev Puri",
+            "office": "State Representative, District 24; House Minority Leader 2025-",
+            "party": "Democratic",
+            "amount": 23175,
+            "contributions": 22,
+            "url": "https://www.purchasingpolicy.org/entity/e53d9a9c-5652-4ec5-ab85-624585a2ed06",
+            "payers": [
+                {
+                    "amount": 11500,
+                    "family": "CMS / Consumers Energy"
+                },
+                {
+                    "amount": 7000,
+                    "family": "DTE Energy"
+                },
+                {
+                    "amount": 3500,
+                    "family": "ITC Holdings"
+                },
+                {
+                    "amount": 1175,
+                    "family": "Google"
+                }
+            ],
+            "votes": [
+                {
+                    "title": "HB 4906 (Michigan, 2023-24): sales tax exemption for enterprise data centers, Public Act 207 of 2024",
+                    "position": "yea",
+                    "date": "2024-11-13",
+                    "status": "enacted"
+                },
+                {
+                    "title": "SB 237 (Michigan, 2024): use tax exemption for enterprise data centers, Public Act 181 of 2024",
+                    "position": "yea",
+                    "date": "2024-09-25",
+                    "status": "enacted"
+                }
+            ]
+        },
+        {
+            "name": "Helena Scott (Michigan)",
+            "office": "State Representative, District 8; chair, House Energy, Communications and Technology Committee 2023-2024",
+            "party": "Democratic",
+            "amount": 22000,
+            "contributions": 23,
+            "url": "https://www.purchasingpolicy.org/entity/24777802-b232-434f-b1e8-7f108887ad79",
+            "payers": [
+                {
+                    "amount": 10000,
+                    "family": "CMS / Consumers Energy"
+                },
+                {
+                    "amount": 10000,
+                    "family": "DTE Energy"
+                },
+                {
+                    "amount": 2000,
+                    "family": "ITC Holdings"
+                }
+            ],
+            "votes": [
+                {
+                    "title": "HB 4906 (Michigan, 2023-24): sales tax exemption for enterprise data centers, Public Act 207 of 2024",
+                    "position": "yea",
+                    "date": "2024-11-13",
+                    "status": "enacted"
+                },
+                {
+                    "title": "SB 237 (Michigan, 2024): use tax exemption for enterprise data centers, Public Act 181 of 2024",
+                    "position": "yea",
+                    "date": "2024-09-25",
+                    "status": "enacted"
+                }
+            ]
+        },
+        {
+            "name": "Joey Andrews",
+            "office": "State Representative, District 38; sponsor of HB 4906 (PA 207 of 2024) and HB 6135 (2026)",
+            "party": "Democratic",
+            "amount": 18810,
+            "contributions": 27,
+            "url": "https://www.purchasingpolicy.org/entity/866bcede-b356-4ed5-abec-ba4e5ce4f60c",
+            "payers": [
+                {
+                    "amount": 8500,
+                    "family": "CMS / Consumers Energy"
+                },
+                {
+                    "amount": 7000,
+                    "family": "DTE Energy"
+                },
+                {
+                    "amount": 1500,
+                    "family": "AEP"
+                },
+                {
+                    "amount": 1000,
+                    "family": "ITC Holdings"
+                },
+                {
+                    "amount": 810,
+                    "family": "Google"
+                }
+            ],
+            "votes": [
+                {
+                    "title": "HB 4906 (Michigan, 2023-24): sales tax exemption for enterprise data centers, Public Act 207 of 2024",
+                    "position": "yea",
+                    "date": "2024-11-13",
+                    "status": "enacted"
+                },
+                {
+                    "title": "SB 237 (Michigan, 2024): use tax exemption for enterprise data centers, Public Act 181 of 2024",
+                    "position": "yea",
+                    "date": "2024-09-25",
+                    "status": "enacted"
+                }
+            ]
+        },
+        {
+            "name": "John Cherry",
+            "office": "State Senator",
+            "party": "Democratic Party",
+            "amount": 18500,
+            "contributions": 15,
+            "url": "https://www.purchasingpolicy.org/entity/2fb1294a-70d9-4603-b81c-c30d465f711f",
+            "payers": [
+                {
+                    "amount": 9500,
+                    "family": "CMS / Consumers Energy"
+                },
+                {
+                    "amount": 9000,
+                    "family": "DTE Energy"
+                }
+            ],
+            "votes": []
+        },
+        {
+            "name": "Joseph Bellino Jr.",
+            "office": "State Senator",
+            "party": "Republican Party",
+            "amount": 17750,
+            "contributions": 24,
+            "url": "https://www.purchasingpolicy.org/entity/cacb9753-336a-4aa0-baaa-1f7dbb6880ef",
+            "payers": [
+                {
+                    "amount": 7500,
+                    "family": "CMS / Consumers Energy"
+                },
+                {
+                    "amount": 7500,
+                    "family": "DTE Energy"
+                },
+                {
+                    "amount": 2250,
+                    "family": "ITC Holdings"
+                },
+                {
+                    "amount": 500,
+                    "family": "AEP"
+                }
+            ],
+            "votes": []
+        }
+    ],
+    "measures": [
+        {
+            "title": "MPSC U-22058: DTE Electric's contracts for Google's Van Buren Township data center, approved after a contested case",
+            "type": "regulation",
+            "status": "enacted",
+            "date": "2026-10-01",
+            "official_url": "https://www.michigan.gov/mpsc/commission/news-releases/2026/10/01/mpsc-approves-dte-electric-google-data-center-and-contracts-protects-customers-from-project-cost",
+            "yeas": 0,
+            "nays": 0
+        },
+        {
+            "title": "SB 1047 and HB 6135 (Michigan, 2026): bills to create a large-load rate class for data centers",
+            "type": "legislation",
+            "status": "introduced",
+            "date": "2026-06-18",
+            "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2026-SB-1047",
+            "yeas": 0,
+            "nays": 0
+        },
+        {
+            "title": "MPSC U-21990: ex parte approval of DTE Electric's contracts for the Saline Township Stargate campus (1,383 MW)",
+            "type": "regulation",
+            "status": "enacted",
+            "date": "2025-12-18",
+            "official_url": "https://www.michigan.gov/mpsc/commission/news-releases/2025/12/18/mpsc-approves-dte-electric-energy-contracts-for-data-center",
+            "yeas": 0,
+            "nays": 0
+        },
+        {
+            "title": "HB 5396-5398 (Michigan, 2025): bills to repeal the data center sales and use tax exemptions",
+            "type": "legislation",
+            "status": "introduced",
+            "date": "2025-12-17",
+            "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2025-HB-5396",
+            "yeas": 0,
+            "nays": 0
+        },
+        {
+            "title": "MPSC U-21859: Consumers Energy large-load terms for data centers (100 MW, 15-year minimum, 80% minimum bill)",
+            "type": "regulation",
+            "status": "enacted",
+            "date": "2025-11-06",
+            "official_url": "https://www.michigan.gov/mpsc/commission/news-releases/2025/11/06/mpsc-approves-terms-of-service-between-consumers-energy-and-data-centers",
+            "yeas": 0,
+            "nays": 0
+        },
+        {
+            "title": "Saline Township settles the exclusionary-zoning suit; consent judgment lets the Stargate campus proceed",
+            "type": "court_ruling",
+            "status": "enacted",
+            "date": "2025-10-15",
+            "official_url": "https://planetdetroit.org/2025/10/saline-data-center-settlement/",
+            "yeas": 0,
+            "nays": 0
+        },
+        {
+            "title": "Saline Township Board denies rezoning for the Stargate data center campus (4-1)",
+            "type": "legislation",
+            "status": "failed",
+            "date": "2025-09-10",
+            "official_url": "https://planetdetroit.org/2025/09/saline-township-data-center-lawsuit/",
+            "yeas": 0,
+            "nays": 0
+        },
+        {
+            "title": "HB 4906 (Michigan, 2023-24): sales tax exemption for enterprise data centers, Public Act 207 of 2024",
+            "type": "legislation",
+            "status": "enacted",
+            "date": "2025-01-17",
+            "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2023-HB-4906",
+            "yeas": 8,
+            "nays": 3
+        },
+        {
+            "title": "SB 237 (Michigan, 2024): use tax exemption for enterprise data centers, Public Act 181 of 2024",
+            "type": "legislation",
+            "status": "enacted",
+            "date": "2024-12-30",
+            "official_url": "https://www.legislature.mi.gov/Bills/Bill?ObjectName=2024-SB-0237",
+            "yeas": 8,
+            "nays": 3
+        }
+    ]
+}

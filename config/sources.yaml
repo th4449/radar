@@ -311,6 +311,18 @@ sources:
     verified_at: 2026-11-24
     notes: Milestone M12. A list of companies, not of sites. One public page holds a table of the payers the study counts. The radar checks whether a company it has on record has the same name as a payer. The site's robots file allows the page and bars /api/, so the site's API is not called. No endpoint of that API returns the list in any case. The site has no terms of use page. The owner said on 2026-11-24 to build from the page and on 2026-11-25 to switch the source on. One request a month. Like every workflow, its job is a dry run until the owner sets RADAR_LIVE. See docs/sources/us_qpq_data_center_payers.md.
 
+  - id: us_qpq_data_center_feed
+    state: US
+    name: QPQ Tracker study of who paid for the data centers, its feed of money figures for Texas and Michigan
+    url: https://www.purchasingpolicy.org/api/v1/data-centers/feed
+    layer: baseline
+    method: http
+    intended_method: http
+    cadence: weekly
+    robots_status: allowed
+    verified_at: 2026-12-01
+    notes: On the owner's word, 2026-12-01. A feed the study's site publishes for the radar, read for Texas and Michigan, two requests a week. The site's robots file opens this one path to the radar's agent and keeps /api/ closed to every other agent, once the site's change is merged. Until then the robots file refuses the path and the fetcher stops. Scheduled weekly, Mondays at 09:40 UTC. See docs/sources/us_qpq_data_center_feed.md.
+
   - id: us_more_than_just_parks
     state: US
     name: More Than Just Parks data center tracker

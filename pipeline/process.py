@@ -34,7 +34,7 @@ import psycopg
 from collectors.base import ArchiveStore, Fetcher, LayoutChanged, NotPermitted
 from collectors.hosted_archive import NotConfigured as ArchiveNotConfigured
 from collectors.hosted_archive import archive_from_env
-from pipeline import study, tceq_applications
+from pipeline import study, study_money, tceq_applications
 from pipeline.config import CONFIG_DIR, ScoringFile, load_sources
 from pipeline.entities import canonical_name, match_key
 from pipeline.geocode import ArchivedLookup
@@ -211,6 +211,9 @@ def run(
         # collector's own run has already failed on that copy, which is what a person sees.
         with conn.transaction():
             summary.detail["study"] = study.update(conn, store)
+        # The study's money figures for each state, from the newest stored feed.
+        with conn.transaction():
+            summary.detail["study_money"] = study_money.update(conn, store)
         if triager is not None:
             summary.detail["triage"] = {
                 "calls": triager.calls,

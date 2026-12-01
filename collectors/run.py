@@ -46,6 +46,7 @@ from collectors.tx.legistar import LegistarAgendas
 from collectors.tx.puc_interchange import PucInterchange
 from collectors.tx.tceq_air_pending_legacy import TceqAirPendingLegacy
 from collectors.tx.twdb_well_reports import TwdbWellReports
+from collectors.us.qpq_data_center_feed import QpqDataCenterFeed
 from collectors.us.qpq_data_center_payers import QpqDataCenterPayers
 from pipeline.config import Source, load_sources
 from pipeline.store import MemorySink, PostgresSink
@@ -64,6 +65,7 @@ REGISTRY: dict[str, type[Collector]] = {
         TceqAirPendingLegacy,
         TwdbWellReports,
         QpqDataCenterPayers,
+        QpqDataCenterFeed,
     )
 }
 
