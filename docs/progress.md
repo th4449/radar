@@ -2,6 +2,14 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## November 30, 2026 — Published: heat map, ZIP sign-up, redesign
+
+**On the owner's word: push and publish.** Pushed 06ed41c (CI passed). Migration `20261201000001` applied to the hosted database. The site's pin moved to 06ed41c (site commit 748f35b) and Vercel deployed it.
+
+**Verified live:** the home page shows the new opening and figures (89 records in the past year, 12 counties, 6 reviewed alerts). Both maps load counts from the hosted database through the anonymous key under the site's security policy, with no console errors. `/radar/geo/` serves both Census files. On the sign-up page, ZIP 48104 within 25 miles names 8 counties. Nothing was submitted on the live site.
+
+**Found:** the form says "The radar watches all of them" for Michigan counties, because Michigan is set up for all 83. The radar reads agendas in only 6 today. The sentence should name the counties read, not the counties set up. Not fixed yet.
+
 ## November 30, 2026 — A county heat map, ZIP sign-ups and a redesign of the public site
 
 **On the owner's word:** shade counties by record counts in place of dots; let people sign up by ZIP and choose how many miles beyond it; say plainly that a dark county is worth watching and not that a data center is coming; make the site look human-built and sharp. The owner approved county counts of all records and asked not to say "most are not reviewed".
