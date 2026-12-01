@@ -28,7 +28,7 @@ export default function NewCompanies({
       <p class="lede">
         {county
           ? `${rows.length} ${rows.length === 1 ? "company" : "companies"} with a data center name may belong here.`
-          : `${set.total.toLocaleString("en-US")} companies with data center names were formed in Texas in the past year. ${rows.length} may belong to a county the radar watches.`}
+          : `${set.total.toLocaleString("en-US")} companies with data center names were formed in Texas since ${dayName(set.since)}. ${rows.length} may belong to a county the radar watches.`}
       </p>
       <p class="note">
         A project is often formed as its own company months before any other

@@ -144,9 +144,13 @@ def test_new_companies_lists_only_those_that_may_belong_to_a_watched_county(db, 
 
     archive = LocalArchive(tmp_path)
     body = (FIXTURES / "tx_active_franchise_taxpayers/strong-terms-2026.json").read_bytes()
+    # A copy read in January and one read today: the list covers from the first copy's window.
+    store_copy(db, archive, "tx_active_franchise_taxpayers", query_url(dt.date(2026, 1, 15)),
+               json.dumps(json.loads(body)).encode(), "2026-01-15T09:25:00Z")  # fmt: skip
     store_copy(db, archive, "tx_active_franchise_taxpayers", query_url(dt.date(2026, 12, 1)),
                body, "2026-12-01T09:25:00Z")  # fmt: skip
     built = context.new_companies(db, archive)
+    assert built["since"] == "2025-12-16"
     names = {c["name"]: c for c in built["companies"]}
     assert "THREE FORKS DATA CENTER, LLC" in names
     assert names["DB DATA CENTER RED OAK 9, LLC"]["county"] == "Ellis"
@@ -155,6 +159,18 @@ def test_new_companies_lists_only_those_that_may_belong_to_a_watched_county(db, 
     assert built["total"] > len(built["companies"])
     assert all(c["url"].startswith("https://data.texas.gov/resource/9cir-efmm.json?")
                for c in built["companies"])  # fmt: skip
+
+
+def test_one_weekly_copy_covers_thirty_days_not_a_year(db, tmp_path):
+    from collectors.tx.franchise_taxpayers import query_url
+
+    archive = LocalArchive(tmp_path)
+    body = (FIXTURES / "tx_active_franchise_taxpayers/strong-terms-2026.json").read_bytes()
+    store_copy(db, archive, "tx_active_franchise_taxpayers", query_url(dt.date(2026, 12, 1)),
+               body, "2026-12-01T09:25:00Z")  # fmt: skip
+    built = context.new_companies(db, archive)
+    assert built["since"] == "2026-11-01"
+    assert all(c["charter_date"] >= "2026-11-01" for c in built["companies"])
 
 
 def test_lobby_clients_gives_names_dates_and_counts_never_lobbyists(db, tmp_path):

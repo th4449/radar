@@ -213,7 +213,13 @@ def new_companies(conn: psycopg.Connection, store: ArchiveStore) -> dict | None:
     ).fetchall()
     if not copies:
         return None
-    since = (copies[-1][3].date() - dt.timedelta(days=365)).isoformat()
+    # What the stored copies cover: a year at most, and no further back than the first copy's
+    # 30-day window. The page names this date, never "the past year" unless it is true.
+    newest, oldest = copies[-1][3].date(), copies[0][3].date()
+    since = max(
+        newest - dt.timedelta(days=365),
+        oldest - dt.timedelta(days=franchise_taxpayers.LOOKBACK_DAYS),
+    ).isoformat()
     first: dict[str, tuple[dict, tuple]] = {}
     for row in copies:
         for company in franchise_taxpayers.parse(store.get(row[2])):
