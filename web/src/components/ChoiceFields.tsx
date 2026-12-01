@@ -12,7 +12,13 @@ import {
   type NearCounty,
 } from "../lib/geo";
 import { href } from "../lib/paths";
-import { coverageOf, partlyRead, STATES, stateIsRead } from "../lib/places";
+import {
+  coverageOf,
+  partlyRead,
+  READ_FIPS,
+  STATES,
+  stateIsRead,
+} from "../lib/places";
 
 interface Props {
   value: Choices;
@@ -23,7 +29,6 @@ function toggle(list: string[], item: string, on: boolean): string[] {
   return on ? [...new Set([...list, item])] : list.filter((x) => x !== item);
 }
 
-const WATCHED = new Set(STATES.flatMap((s) => s.counties.map((c) => c.fips)));
 const STATE_ORDER = STATES.map((s) => s.code);
 
 function names(list: NearCounty[]): string {
@@ -95,7 +100,7 @@ function ZipFields({ value, onChange }: Props) {
     };
   }, [zip, miles]);
 
-  const watched = (found ?? []).filter((c) => WATCHED.has(c.fips));
+  const read = (found ?? []).filter((c) => READ_FIPS.has(c.fips));
   return (
     <fieldset>
       <legend>Where</legend>
@@ -141,11 +146,11 @@ function ZipFields({ value, onChange }: Props) {
             : `This covers ${found.length} counties: `}
           {names(found)}
           {found.length === 1 ? " County" : ""}.{" "}
-          {watched.length === found.length
-            ? "The radar watches all of them."
-            : watched.length === 0
-              ? "The radar does not watch any of them yet. You will hear from us when it does."
-              : `The radar watches ${names(watched)} today.`}
+          {read.length === found.length
+            ? "The radar reads records for all of them today."
+            : read.length === 0
+              ? "The radar does not read records for any of them yet. Alerts start when it does."
+              : `The radar reads records for ${names(read)} today, not yet for the others.`}
         </p>
       )}
     </fieldset>

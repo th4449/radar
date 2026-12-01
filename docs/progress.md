@@ -8,7 +8,7 @@ Newest first. Each entry says what was built, what was verified live and what is
 
 **Verified live:** the home page shows the new opening and figures (89 records in the past year, 12 counties, 6 reviewed alerts). Both maps load counts from the hosted database through the anonymous key under the site's security policy, with no console errors. `/radar/geo/` serves both Census files. On the sign-up page, ZIP 48104 within 25 miles names 8 counties. Nothing was submitted on the live site.
 
-**Found:** the form says "The radar watches all of them" for Michigan counties, because Michigan is set up for all 83. The radar reads agendas in only 6 today. The sentence should name the counties read, not the counties set up. Not fixed yet.
+**Found:** the form said "The radar watches all of them" for Michigan counties, because Michigan is set up for all 83. The radar reads agendas in only 6 today. **Fixed the same day on the owner's word:** the form and the map now count a county only where records are read (`READ_FIPS` in `web/src/lib/places.ts`: Texas' 30, Michigan's 6). The form says "The radar reads records for Washtenaw, Wayne, Oakland and Monroe today, not yet for the others." The map greys the 77 Michigan counties not read and its key says "Not read yet". Site tests: 91 pass.
 
 ## November 30, 2026 — A county heat map, ZIP sign-ups and a redesign of the public site
 

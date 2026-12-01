@@ -13,13 +13,12 @@ import {
   type CountyCount,
 } from "../lib/heat";
 import { href } from "../lib/paths";
-import { countyPath, STATES } from "../lib/places";
+import { countyPath, READ_FIPS, STATES } from "../lib/places";
 import { configured, supabase } from "../lib/supabase";
 import { STATE_BOX } from "./AlertMap";
 
 // Tiles and style from OpenFreeMap. See docs/services/openfreemap.md for its terms.
 const STYLE = "https://tiles.openfreemap.org/styles/positron";
-const WATCHED = new Set(STATES.flatMap((s) => s.counties.map((c) => c.fips)));
 
 interface Shared {
   counties: CountyFeature[];
@@ -62,7 +61,7 @@ function OneMap({
             ...c.properties,
             records: data.counts.get(fips) ?? 0,
             alerts: data.alerts.get(fips) ?? 0,
-            watched: WATCHED.has(fips),
+            watched: READ_FIPS.has(fips),
           },
         };
       });
@@ -303,7 +302,7 @@ function Key() {
         </li>
         <li>
           <i style={{ background: NOT_WATCHED }} />
-          Not watched yet
+          Not read yet
         </li>
       </ol>
     </div>

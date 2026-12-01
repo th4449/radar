@@ -65,6 +65,16 @@ export function agendasByCounty(code: string): [string, AgendaGovernment[]][] {
 /** The scoring numbers, for the key beside a site's score on the reviewer's page. */
 export const SCORING: ScoringInfo = data.scoring;
 
+/** The counties where the radar reads records today. A state set up for more counties than it
+ * reads, such as Michigan, counts only these. */
+export const READ_FIPS: Set<string> = new Set(
+  STATES.flatMap((s) =>
+    s.counties
+      .filter((c) => s.read_counties.includes(c.name))
+      .map((c) => c.fips),
+  ),
+);
+
 const BY_FIPS = new Map<string, { county: County; state: StateInfo }>();
 for (const state of STATES) {
   for (const county of state.counties)

@@ -13,6 +13,7 @@ import {
   countyName,
   countyPath,
   coverage,
+  READ_FIPS,
   stateIsRead,
   whereLine,
 } from "../src/lib/places.ts";
@@ -212,4 +213,12 @@ test("a state with nothing read says so", () => {
     coverage({ name: "Ohio", counties: 88, read: [] }),
     "No Ohio record source is read yet.",
   );
+});
+
+test("a county counts as read only where the radar reads records today", () => {
+  // All 30 Texas counties it watches. In Michigan, the 6 whose agendas it reads.
+  assert.equal([...READ_FIPS].filter((f) => f.startsWith("48")).length, 30);
+  assert.equal([...READ_FIPS].filter((f) => f.startsWith("26")).length, 6);
+  assert.ok(READ_FIPS.has(WASHTENAW));
+  assert.ok(!READ_FIPS.has("26065"), "Ingham County is set up but not read");
 });
