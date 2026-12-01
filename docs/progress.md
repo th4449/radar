@@ -2,6 +2,16 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## December 1, 2026 — Source checks for the new methods: debt, business filings, incentives, lobbying, land, water, hiring, map layers
+
+**On the owner's word:** experiment with every suggested method except import records. Before any collector, each source's robots file and terms were read and recorded. 32 new notes in `docs/sources/`. No collector was written.
+
+- **Allowed or partly allowed (13):** Texas Bond Review Board data, including bond elections with a county field (`tx_bond_review_board_debt`); the Comptroller's active franchise taxpayers file (`tx_active_franchise_taxpayers`); JETI application detail pages, though their list and PDFs sit on hosts whose robots files answer 403 (`tx_comptroller_jeti_applications`); Texas Ethics Commission yearly client lists (`tx_ethics_lobby`); Austin's lobby registry (`tx_city_lobby_registries`); four appraisal districts, Hood, Dallas, Harris and Travis (`tx_appraisal_districts`); Oakland County parcels (`mi_parcels`); TCEQ pending water rights (`tx_tceq_water_rights`); PUC water and sewer CCN cases (`tx_puc_water_ccn`); TWDB planning and financial assistance; EIA-860M power plants, Drought Monitor county statistics, and WRI Aqueduct and TWDB water layers; Greenhouse and Lever job APIs; lda.gov.
+- **Manual (9):** Texas SOS (paid), Michigan's business registry, MSF board and bond packets (bot screens), WorkInTexas, Pure Michigan Talent Connect, Michigan lobby search, statewide Texas parcels, transmission lines (HIFLD Open closed in August 2025), grid zone outlines.
+- **Restricted (10):** MSRB EMMA, Michigan Treasury, Michigan's data center exemption (secret by law, MCL 205.94cc(7)), EGLE water withdrawals, Detroit's lobby lists, NLx, Indeed, LinkedIn and Glassdoor.
+- **Two slips, recorded in their notes.** One HEAD request to a Texas Ethics Commission file host before its robots file was read; no body fetched. Three requests to a Dallas appraisal file meant to read under 70 KB each pulled the whole 171.5 MB file because the server ignores byte ranges; all copies were deleted.
+- **For the owner:** whether the archive may keep whole lobby lists, which name lobbyists; whether Workday's terms reach operators' career sites; whether to walk JETI detail pages by number.
+
 ## December 1, 2026 — Radar loop, upcoming meetings, paper-trail stages and county briefs
 
 **On the owner's word**, four of the ten suggested features (1, 2, 3 and 10). Not published yet.
