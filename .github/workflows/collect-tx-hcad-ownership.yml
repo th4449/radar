@@ -1,0 +1,25 @@
+name: Collect tx_hcad_ownership
+
+# Harris County's weekly ownership file, 31 MB, read with a conditional request and not kept. Only recent company purchases are stored.
+# Cadence: weekly, on the owner's word of December 1, 2026. See docs/sources.
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Mondays at 09:45 UTC. GitHub may start it some minutes late.
+    - cron: "45 9 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: collect-tx_hcad_ownership
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    uses: ./.github/workflows/collect.yml
+    with:
+      source_id: tx_hcad_ownership
+    # A real run reads the database address and the archive key. A dry run uses neither.
+    secrets: inherit

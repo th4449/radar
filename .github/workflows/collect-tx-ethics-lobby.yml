@@ -1,0 +1,25 @@
+name: Collect tx_ethics_lobby
+
+# The Ethics Commission's lobbyists-by-client workbooks for this year and last, with conditional requests. Stored restricted; the site shows only clients and dates.
+# Cadence: daily, on the owner's word of December 1, 2026. See docs/sources.
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Every day at 09:30 UTC. GitHub may start it some minutes late.
+    - cron: "30 9 * * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: collect-tx_ethics_lobby
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    uses: ./.github/workflows/collect.yml
+    with:
+      source_id: tx_ethics_lobby
+    # A real run reads the database address and the archive key. A dry run uses neither.
+    secrets: inherit

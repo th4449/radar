@@ -1,0 +1,93 @@
+# Lobby clients the radar lists on the Texas page. See collectors/tx/ethics_lobby.py.
+#
+# From the lobbying experiment of December 1, 2026, docs/experiments/2026-12-01-lobbying.md.
+# Each company's group comes from its name or general knowledge of its business. None was
+# checked against the company's own filings. A client matches a name when its normalized name
+# starts with that name as whole words: "Vantage Data Centers" matches "Vantage Data Centers
+# Management Company, LLC" and not "Vantage Point Realty". A line may list several spellings of
+# one company in brackets; the site counts them as one. Never add a person's name.
+#
+# A client also matches when its name holds one of the terms, whatever group it is in.
+
+terms:
+  - data center
+  - data centers
+  - datacenter
+  - datacenters
+  - data centre
+  - digital infrastructure
+  - hyperscale
+
+groups:
+  operators:
+    label: Data center operator or developer
+    names:
+      - 5C Data Centers
+      - Cardinal Data Power
+      - Compass Datacenters
+      - CyrusOne
+      - Digital Realty
+      - Equinix
+      - Fermi America
+      - LSP Digital Infrastructure
+      - New Era Energy & Digital
+      - Prime Data Centers
+      - QTS
+      - Rowan Digital Infrastructure
+      - Sabey
+      - Skybox Datacenters
+      - Starwood Digital Ventures
+      - Stream U.S. Data Centers
+      - Switch
+      - Tract
+      - Vantage Data Centers
+      - Vector Datacenters
+      - Yondr
+      - Aligned Data Centers
+      - EdgeConnex
+      - DataBank
+  compute:
+    label: Compute host or miner with a large load
+    names:
+      - Bitdeer
+      - Cipher Digital
+      - Cipher Mining
+      - Core Scientific
+      - Crusoe
+      - Giga Energy
+      - Hut 8
+      - Ionic Digital
+      - Lancium
+      - Riot Platforms
+  power:
+    label: Power supplier aimed at large loads
+    names:
+      - Black Mountain Energy
+      - Bloom Energy
+      - Fort Worth Power Core
+      - Intersect Power
+      - Pacifico Energy
+      - Power Infrastructure Partners
+      - VoltaGrid
+  hyperscalers:
+    label: Cloud company or AI lab
+    # Whole names only: "Apple" must not match "Apple Leisure Group". Each line is one company,
+    # with every spelling the lists use for it.
+    exact: true
+    names:
+      - [Amazon, Amazon.com, Amazon.com Services, Amazon Web Services]
+      - [Apple]
+      - [Google, Google LLC and its Affiliates, Google Public Sector]
+      - [Meta Platforms]
+      - [Microsoft]
+      - [Oracle, Oracle America]
+      - [OpenAI, OpenAI OpCo]
+      - [Anthropic, Anthropic PBC]
+      - [SoftBank Group]
+  trade:
+    label: Trade group
+    names:
+      - Data Center Coalition
+      - Digital Infrastructure Network
+      - Texas Data Center Association
+      - AI Infrastructure Association

@@ -53,3 +53,7 @@ Twelve requests, for [the land and water experiment](../experiments/2026-12-01-l
 - Five docket searches for September 1 to November 30, 2026: "expedited release" 17, "decertif" 5, "certificate of convenience" 12, "data center" 0, "sale, transfer" 13. 43 dockets, 8 naming a watched county.
 - The pages were deleted after the case styles were read. Filers were not kept.
 - "Certificate of convenience" does not flood the search: 12 dockets in three months. It brings routine utility cases, so the experiment suggests leaving it out.
+
+## Added to the PUC collector, December 1, 2026
+
+On the owner's word. `collectors/tx/puc_interchange.py` now reads a week of daily water and sewer lists beside the electric ones, and searches the dockets of a day whose water filings mention "expedited release" or "decertif". A water docket makes a commission docket signal only for the radar's usual reasons, read from its case style and petitioner, and only in the county its "in ... County" phrase names. Every water petition by a company in a watched county also feeds the water petitions list on county pages (`water_releases` in `pipeline/context.py`). Petitions by people are never shown.

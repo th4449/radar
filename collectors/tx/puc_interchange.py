@@ -45,6 +45,14 @@ TERMS: tuple[tuple[re.Pattern[str], str], ...] = (
     (re.compile(r"\blarge\s+loads?\b", re.I), "large load"),
 )
 
+# Water and sewer filings, on the owner's word of December 1, 2026: a landowner asking to leave
+# a water utility's area. A developer files once it controls the land and before it builds.
+# Most are homebuilders. See docs/experiments/2026-12-01-land-and-water.md.
+WATER_TERMS: tuple[tuple[re.Pattern[str], str], ...] = (
+    (re.compile(r"\bexpedited\s+release\b", re.I), "expedited release"),
+    (re.compile(r"\bdecertif", re.I), "decertif"),
+)
+
 _DAILY_COLUMNS = (
     "Control Number",
     "Item Number",
@@ -79,16 +87,21 @@ class Docket:
     case_style: str
 
 
-def daily_url(day: dt.date) -> str:
+def daily_url(day: dt.date, utility: str = "E") -> str:
+    """One day's filing list: E for electric, W for water and sewer."""
     iso = day.isoformat()
-    return f"{DAILY}?DateFiledFrom={iso}&DateFiledTo={iso}&UtilityType=E"
+    return f"{DAILY}?DateFiledFrom={iso}&DateFiledTo={iso}&UtilityType={utility}"
 
 
-def docket_search_url(day: dt.date, term: str) -> str:
+def is_water(url: str) -> bool:
+    return httpx.URL(url).params.get("UtilityType") == "W"
+
+
+def docket_search_url(day: dt.date, term: str, utility: str = "A") -> str:
     """The dockets that had a filing on this day whose description holds the term."""
     stamp = f"{day:%m/%d/%Y} 00:00:00"
     params = {
-        "UtilityType": "A",
+        "UtilityType": utility,
         "ItemMatch": "0",
         "DateFiledFrom": stamp,
         "DateFiledTo": stamp,
@@ -103,8 +116,17 @@ def docket_page(control: str) -> str:
     return f"{HOST}/search/filings/?ControlNumber={control}"
 
 
-def terms_in(text: str) -> list[str]:
-    return [term for pattern, term in TERMS if pattern.search(text)]
+_IN_COUNTY = re.compile(r"\bIN\s+([A-Z][A-Z .'&-]*?\s+COUNT(?:Y|IES))\b", re.I)
+
+
+def county_phrase(case_style: str) -> str | None:
+    """The last "in ... County" phrase of a case style: "IN HAYS AND TRAVIS COUNTIES"."""
+    found = _IN_COUNTY.findall(case_style)
+    return found[-1] if found else None
+
+
+def terms_in(text: str, water: bool = False) -> list[str]:
+    return [term for pattern, term in (WATER_TERMS if water else TERMS) if pattern.search(text)]
 
 
 def _cell(node) -> str:
@@ -182,7 +204,8 @@ def search_of(url: str) -> tuple[dt.date, str] | None:
 
 
 class PucInterchange(Collector):
-    """The last week of daily electric filing lists, then a docket search for each term found."""
+    """The last week of daily electric and water filing lists, then a docket search for each
+    term found."""
 
     source_id = "tx_puc_interchange"
     back_days: ClassVar[int] = 7
@@ -194,21 +217,24 @@ class PucInterchange(Collector):
             self.back_days = back_days
 
     def urls(self) -> Iterable[str]:
-        return [daily_url(self.today - dt.timedelta(days=n)) for n in range(self.back_days)]
+        days = [self.today - dt.timedelta(days=n) for n in range(self.back_days)]
+        return [daily_url(d) for d in days] + [daily_url(d, "W") for d in days]
 
     def _matches(self, result: FetchResult) -> list[Filing] | None:
         if not result.url.startswith(DAILY):
             return None
-        return [f for f in parse_daily(result.body) if terms_in(f.description)]
+        water = is_water(result.url)
+        return [f for f in parse_daily(result.body) if terms_in(f.description, water)]
 
     def follow(self, result: FetchResult) -> Iterable[str]:
         hits = self._matches(result)
         if not hits:
             return []
+        water = is_water(result.url)
         out: list[str] = []
         for filing in hits:
-            for term in terms_in(filing.description):
-                url = docket_search_url(filing.filed, term)
+            for term in terms_in(filing.description, water):
+                url = docket_search_url(filing.filed, term, "W" if water else "A")
                 if url not in out:
                     out.append(url)
         return out
@@ -219,6 +245,7 @@ class PucInterchange(Collector):
         if not result.url.startswith(DAILY):
             return None
         rows = parse_daily(result.body)
+        water = is_water(result.url)
         day = httpx.URL(result.url).params["DateFiledFrom"]
         kept = {
             "date": day,
@@ -230,10 +257,10 @@ class PucInterchange(Collector):
                     "item_type": f.item_type,
                     "filed": f.filed.isoformat(),
                     "description": f.description,
-                    "terms": terms_in(f.description),
+                    "terms": terms_in(f.description, water),
                 }
                 for f in rows
-                if terms_in(f.description)
+                if terms_in(f.description, water)
             ],
         }
         body = json.dumps(kept, indent=1, ensure_ascii=False).encode()

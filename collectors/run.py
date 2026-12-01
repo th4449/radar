@@ -43,6 +43,9 @@ from collectors.tx.comptroller_data_centers import ComptrollerDataCenters
 from collectors.tx.comptroller_jeti import ComptrollerJeti
 from collectors.tx.ercot_large_load import ErcotLargeLoad
 from collectors.tx.ercot_rpg import ErcotRpg
+from collectors.tx.ethics_lobby import EthicsLobby
+from collectors.tx.franchise_taxpayers import FranchiseTaxpayers
+from collectors.tx.hcad_ownership import HcadOwnership
 from collectors.tx.legistar import LegistarAgendas
 from collectors.tx.puc_interchange import PucInterchange
 from collectors.tx.tceq_air_pending_legacy import TceqAirPendingLegacy
@@ -72,6 +75,9 @@ REGISTRY: dict[str, type[Collector]] = {
         ComptrollerJeti,
         EiaPowerPlants,
         DroughtMonitor,
+        FranchiseTaxpayers,
+        EthicsLobby,
+        HcadOwnership,
     )
 }
 

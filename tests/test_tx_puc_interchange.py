@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import re
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
@@ -18,6 +19,7 @@ import pytest
 from collectors.base import Fetcher, FetchResult, LayoutChanged, LocalArchive
 from collectors.tx.puc_interchange import (
     PucInterchange,
+    county_phrase,
     daily_url,
     docket_search_url,
     parse_daily,
@@ -149,10 +151,11 @@ def test_the_addresses_are_the_ones_the_site_serves():
     assert query["UtilityType"] == ["A"]
 
 
-def test_a_run_reads_the_last_week_of_daily_lists():
+def test_a_run_reads_the_last_week_of_daily_electric_and_water_lists():
     collector = PucInterchange(today=dt.date(2026, 11, 30))
     urls = list(collector.urls())
-    assert urls == [daily_url(dt.date(2026, 11, 30) - dt.timedelta(days=n)) for n in range(7)]
+    days = [dt.date(2026, 11, 30) - dt.timedelta(days=n) for n in range(7)]
+    assert urls == [daily_url(d) for d in days] + [daily_url(d, "W") for d in days]
 
 
 # --- end to end ---------------------------------------------------------------------------------
@@ -188,6 +191,9 @@ def test_a_run_reads_the_day_then_the_one_search_it_leads_to_slowly(tmp_path):
         {
             daily_url(day): html(read("daily_2026-09-28_E.html")),
             daily_url(day + dt.timedelta(days=1)): html(read("daily_2026-11-24_E.html")),
+            # Water lists with no petition words lead nowhere.
+            daily_url(day, "W"): html(read("daily_2026-11-24_E.html")),
+            daily_url(day + dt.timedelta(days=1), "W"): html(read("daily_2026-11-24_E.html")),
             docket_search_url(day, "data center"): html(
                 read("dockets_data_center_2026-09-28.html")
             ),
@@ -200,6 +206,8 @@ def test_a_run_reads_the_day_then_the_one_search_it_leads_to_slowly(tmp_path):
     assert web.page_urls() == [
         daily_url(day + dt.timedelta(days=1)),
         daily_url(day),
+        daily_url(day + dt.timedelta(days=1), "W"),
+        daily_url(day, "W"),
         docket_search_url(day, "data center"),
     ]
     assert all(pause >= 5 for pause in clock.sleeps)
@@ -270,3 +278,85 @@ def test_a_daily_list_makes_no_signal_of_its_own():
         doc(daily_url(day), reduced.body), Rules(listings={}, known_organizations=[])
     )
     assert out.drafts == [] and out.records == 0
+
+
+# --- water and sewer, on the owner's word of December 1, 2026 -----------------------------------
+
+WATER_DAY = dt.date(2026, 9, 1)
+
+
+def water_search(term: str) -> str:
+    return docket_search_url(WATER_DAY, term, "W")
+
+
+def test_a_water_filing_that_mentions_expedited_release_leads_to_a_water_docket_search():
+    day = dt.date(2026, 11, 24)
+    body = read("daily_2026-11-24_E.html")
+    # A water list has the same layout. Make one row's description a water petition's words.
+    water = re.sub(
+        rb"(<td[^>]*>)([^<]*)(</td>\s*</tr>)",
+        rb"\1Petition for streamlined expedited release\3",
+        body,
+        count=1,
+    )
+    collector = PucInterchange(today=day)
+    follow = list(collector.follow(result(daily_url(day, "W"), water)))
+    assert follow == [docket_search_url(day, "expedited release", "W")]
+    # The same words in an electric list lead nowhere.
+    assert "expedited" not in " ".join(collector.follow(result(daily_url(day), water)))
+
+
+def test_county_phrase_is_the_last_in_county_phrase_of_a_case_style():
+    assert county_phrase("PETITION OF X LLC TO AMEND Y'S CERTIFICATE IN WISE COUNTY") == (
+        "WISE COUNTY"
+    )
+    assert (
+        county_phrase(
+            "PETITION OF WBW LLC TO AMEND THE BELL-MILAM-FALLS WATER SUPPLY CORPORATION'S "
+            "CERTIFICATE IN WILLIAMSON COUNTY BY STREAMLINED EXPEDITED RELEASE"
+        )
+        == "WILLIAMSON COUNTY"
+    )
+    assert county_phrase("APPLICATION OF THE CITY OF BUDA IN HAYS AND TRAVIS COUNTIES") == (
+        "HAYS AND TRAVIS COUNTIES"
+    )
+
+
+def test_a_routine_water_petition_makes_no_signal():
+    """Most petitioners are homebuilders. The words of a petition are no reason by themselves."""
+    rules = Rules(listings={}, known_organizations=[])
+    for term, name in (
+        ("expedited release", "water_dockets_expedited_release_2026-09-01_to_11-30.html"),
+        ("decertif", "water_dockets_decertif_2026-09-01_to_11-30.html"),
+    ):
+        out = puc_docket_search(doc(water_search(term), read(name)), rules)
+        assert out.drafts == []
+        assert out.records > 0 and out.no_reason == out.records
+
+
+def test_a_water_petition_by_a_listed_company_makes_a_docket_signal_in_its_county_only():
+    from pipeline.signals import Listing
+
+    listing = Listing("ANDIRON TX 3 LLC", "owner", "Example DC 1", "data center")
+    rules = Rules(listings={"ANDIRON TX 3 LLC": [listing]}, known_organizations=[])
+    out = puc_docket_search(
+        doc(water_search("decertif"), read("water_dockets_decertif_2026-09-01_to_11-30.html")),
+        rules,
+    )
+    (draft,) = out.drafts
+    assert rules.counties["TX"].name(draft.county_fips) == "Wise"
+    assert draft.signal_type == "commission_docket"
+    assert draft.extracted["water"] is True
+    assert draft.summary.endswith("It is a water service case.")
+
+
+def test_a_water_petition_by_people_is_held_back():
+    from pipeline.signals import Listing
+
+    name = "JOHN Q. EXAMPLE AND THE ESTATE OF JANE EXAMPLE"
+    rules = Rules(listings={name: [Listing(name, "owner", "x", "y")]}, known_organizations=[])
+    out = puc_docket_search(
+        doc(water_search("decertif"), read("water_dockets_decertif_2026-09-01_to_11-30.html")),
+        rules,
+    )
+    assert out.drafts == [] and out.held_back == 1

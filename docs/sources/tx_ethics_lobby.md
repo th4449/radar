@@ -71,3 +71,12 @@ Four requests to www.ethics.texas.gov, 16:56:19 to 16:56:38 UTC, at least 6 seco
 - `/data/search/lobby/2026/2026LobbyGroupByClient.xlsx` (579,499 bytes, last modified December 1, 2026 at 10:38 GMT, SHA-256 `a35c59b5cba1dee738a7ac0acb1f1e104dcaeb9fc30e454c034c1c3919ced7cb`).
 
 Past years' files were regenerated on November 17, 2026, so their Last-Modified date is not the year's end. Findings are in [the experiment](../experiments/2026-12-01-lobbying.md).
+
+## The collector, December 1, 2026
+
+On the owner's word. See `collectors/tx/ethics_lobby.py` and `lobby_clients` in `pipeline/context.py`.
+
+- This year's and last year's client workbooks, every day at 09:30 UTC, with conditional requests. Two requests a day; an unchanged file answers 304.
+- The workbook's only sheet is named for the time it was made, so the reader takes the first sheet. The list ends with lobbyists registered with no client; those rows are skipped.
+- The whole file is stored, restricted, under the owner's decision. The parser returns only client names, start dates and stop dates.
+- Processing matches clients against `config/lobby_watch.yaml`, a list of data center, compute, power, cloud and trade group names from the experiment, joins one company's spellings, and marks a company absent from last year's list. Makes no signal. The list shows on the Texas page.

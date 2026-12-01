@@ -54,6 +54,16 @@ def _sheet_part(archive: zipfile.ZipFile, name: str) -> str:
     raise LayoutChanged(f"sheet {name!r} points to no part")
 
 
+def sheet_names(body: bytes) -> list[str]:
+    """The workbook's sheet names, in order."""
+    try:
+        archive = zipfile.ZipFile(io.BytesIO(body))
+        book = parse(archive.open("xl/workbook.xml"), forbid_dtd=True).getroot()
+    except (zipfile.BadZipFile, KeyError, ParseError, DefusedXmlException) as exc:
+        raise LayoutChanged(f"the workbook could not be read: {exc}") from exc
+    return [s.get("name", "") for s in book.iter(_NS + "sheet")]
+
+
 def sheet_rows(body: bytes, name: str) -> Iterator[list[str]]:
     """Each row of the named sheet as a list of cell text, with "" for an empty cell."""
     try:

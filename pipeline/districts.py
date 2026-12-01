@@ -38,6 +38,20 @@ def name_key(name: str) -> str:
 
 
 @lru_cache(maxsize=1)
+def county_by_number(config_dir: Path | None = None) -> dict[int, dict]:
+    """TEA's and the Comptroller's county numbers, 1 to 254: alphabetical with spaces ignored.
+
+    Checked against TEA's district list by scripts/build_school_districts.py, and against the
+    Comptroller's franchise taxpayer file in the experiment of December 1, 2026.
+    """
+    import yaml
+
+    counties = yaml.safe_load(((config_dir or CONFIG_DIR) / "counties_tx_all.yaml").read_text())
+    ordered = sorted(counties["counties"], key=lambda c: c["name"].upper().replace(" ", ""))
+    return {i + 1: c for i, c in enumerate(ordered)}
+
+
+@lru_cache(maxsize=1)
 def _by_key(path: Path) -> dict[str, list[tuple[str, str]]]:
     out: dict[str, list[tuple[str, str]]] = {}
     with open(path, newline="") as f:

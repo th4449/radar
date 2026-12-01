@@ -94,7 +94,7 @@ sources:
     cadence: daily
     robots_status: allowed
     verified_at: 2026-11-30
-    notes: The commission answered the owner's permission request on 2026-11-30. Public filings are for public use, with no limit beyond general law. Downloads must be throttled or the site may block them. The collector reads a week of daily electric filing lists, one request every five seconds, keeps only the rows whose description holds a term and never the filer, and searches the dockets of those rows for their case style. It downloads no filing. See docs/sources/tx_puc_interchange.md.
+    notes: The commission answered the owner's permission request on 2026-11-30. Public filings are for public use, with no limit beyond general law. Downloads must be throttled or the site may block them. The collector reads a week of daily electric filing lists, one request every five seconds, keeps only the rows whose description holds a term and never the filer, and searches the dockets of those rows for their case style. It downloads no filing. See docs/sources/tx_puc_interchange.md. On the owner's word of 2026-12-01 it also reads a week of daily water and sewer lists and searches the dockets of water filings that mention expedited release or decertification. A water docket makes a signal only for the radar's usual reasons; the rest feed the water petitions list on county pages.
 
   - id: tx_twdb_well_reports
     state: TX
@@ -443,3 +443,41 @@ sources:
     robots_status: allowed
     verified_at: 2026-12-01
     notes: On the owner's word, 2026-12-01. Two calls a week to the statistics service, one for Texas and one for Michigan, for the past two weeks. The map's shape files under droughtmonitor.unl.edu/data/ are closed to scripts and are never fetched. Reuse allowed with credit to NDMC. Scheduled weekly, Fridays at 09:20 UTC, after the Thursday release. See docs/sources/us_drought_monitor.md.
+
+  - id: tx_active_franchise_taxpayers
+    state: TX
+    name: Comptroller active franchise taxpayers, new companies with data center names
+    url: https://data.texas.gov/dataset/Active-Franchise-Tax-Permit-Holders/9cir-efmm
+    layer: context
+    method: http
+    intended_method: http
+    cadence: weekly
+    robots_status: allowed
+    verified_at: 2026-12-01
+    notes: On the owner's word, 2026-12-01. One query a week to the open data API for companies chartered in the last 30 days whose names hold a strong term such as "data center". Public domain. Feeds the new companies list on the Texas page and on county pages. Makes no signal. Scheduled weekly, Tuesdays at 09:25 UTC. See docs/sources/tx_active_franchise_taxpayers.md.
+
+  - id: tx_ethics_lobby
+    state: TX
+    name: Texas Ethics Commission registered lobbyists by client
+    url: https://www.ethics.texas.gov/data-reports/lobby/lobby-registration-lists/
+    layer: context
+    method: http
+    intended_method: http
+    cadence: daily
+    robots_status: allowed
+    verified_at: 2026-12-01
+    personal_rows: true
+    notes: On the owner's word, 2026-12-01. This year's and last year's client workbooks, read daily with conditional requests. The workbooks name lobbyists; the owner decided the archive keeps the whole file, stored restricted. The site shows only client names, start dates and counts. Makes no signal. Scheduled daily at 09:30 UTC. See docs/sources/tx_ethics_lobby.md.
+
+  - id: tx_hcad_ownership
+    state: TX
+    name: Harris Central Appraisal District ownership history
+    url: https://hcad.org/hcad-resources/hcad-appraisal-codes/hcad-property-downloads/
+    layer: signal
+    method: http
+    intended_method: http
+    cadence: weekly
+    robots_status: allowed
+    verified_at: 2026-12-01
+    personal_rows: true
+    notes: On the owner's word, 2026-12-01. One 31 MB file a week, read with a conditional request. The file is not kept. Each run stores the purchases of the last 180 days by owners whose names show a company; every other name is dropped first. A purchase makes an entity land purchase signal only for the radar's usual reasons. Scheduled weekly, Mondays at 09:45 UTC. See docs/sources/tx_hcad_ownership.md.

@@ -609,10 +609,15 @@ def puc_docket_search(doc: Doc, rules: Rules) -> Outcome:
     if found is None:
         return out
     day, term = found
+    water = puc_interchange.is_water(doc.url)
     counties = rules.counties["TX"]
     for docket in puc_interchange.parse_dockets(doc.body):
         out.records += 1
-        reasons = rules.reasons({"filing description": term}, docket.utility)
+        # A water petition's words are routine, so they are no reason. Its case style and its
+        # petitioner must give the radar's usual one. Its place is only the "in ... County"
+        # phrase, never a utility's name such as Bell-Milam-Falls.
+        fields = {"case style": docket.case_style} if water else {"filing description": term}
+        reasons = rules.reasons(fields, docket.utility)
         if not reasons:
             out.no_reason += 1
             continue
@@ -621,7 +626,8 @@ def puc_docket_search(doc: Doc, rules: Rules) -> Outcome:
             out.held_back += 1
             out.held_refs.append(f"PUC docket {docket.control}")
             continue
-        named = counties.mentions(docket.case_style)
+        place = puc_interchange.county_phrase(docket.case_style) if water else docket.case_style
+        named = counties.mentions(place or "")
         names = list(dict.fromkeys(m.name for m in named))
         in_scope = sorted({m.fips for m in named if m.in_scope})
         if not named:
@@ -630,9 +636,9 @@ def puc_docket_search(doc: Doc, rules: Rules) -> Outcome:
         if not in_scope:
             out.out_of_scope += 1
             continue
-        kind = (
-            "transmission_filing" if _CERTIFICATE.search(docket.case_style) else "commission_docket"
-        )
+        # A water certificate is not a transmission line, whatever its case style says.
+        transmission = not water and _CERTIFICATE.search(docket.case_style)
+        kind = "transmission_filing" if transmission else "commission_docket"
         sure = rules.how_sure(reasons) * (1.0 if len(names) <= _FEW_COUNTIES else 0.5)
         placement = (
             "the docket's case style names this county"
@@ -649,7 +655,8 @@ def puc_docket_search(doc: Doc, rules: Rules) -> Outcome:
                         f"A filing dated {_long_date(day)} in Public Utility Commission docket "
                         f'{docket.control} is described with the words "{term}". The docket\'s '
                         f'case style names {counties.name(fips)} County: "{docket.case_style}".'
-                    ),
+                    )
+                    + (" It is a water service case." if water else ""),
                     confidence=round(sure, 4),
                     county_fips=fips,
                     party=docket.utility,
@@ -660,6 +667,7 @@ def puc_docket_search(doc: Doc, rules: Rules) -> Outcome:
                         "party_basis": party.basis,
                         "case_style": docket.case_style,
                         "term": term,
+                        **({"water": True} if water else {}),
                         "filings_that_day": docket.filings,
                         "counties_named": names,
                         "placement": placement,
@@ -1070,11 +1078,80 @@ def agenda_file(doc: Doc, rules: Rules) -> Outcome:
     return out
 
 
+# --- Harris County ownership --------------------------------------------------------------------
+
+_HARRIS = "48201"
+_HCAD_FILE = "https://download.hcad.org/data/CAMA/"
+
+
+def hcad_ownership_extract(doc: Doc, rules: Rules) -> Outcome:
+    """One signal for each recent company purchase whose owner gives a reason.
+
+    The stored copy holds only purchases by companies. A reason is the radar's usual one: the
+    name says "data center" or a code word, or the owner is on the Comptroller's list. A
+    company buying land is never by itself a signal.
+    """
+    if not doc.url.startswith(_HCAD_FILE) or not doc.url.endswith(".zip"):
+        raise LayoutChanged(f"not the Harris ownership file: {doc.url}")
+    try:
+        kept = json.loads(doc.body)
+        purchases = kept["purchases"]
+    except (ValueError, KeyError, TypeError) as exc:
+        raise LayoutChanged(f"the stored Harris extract cannot be read: {exc}") from exc
+    out = Outcome(county_fips=_HARRIS)
+    for row in purchases:
+        out.records += 1
+        owner = row["owner"]
+        reasons = rules.reasons({"owner": owner}, owner)
+        if not reasons:
+            out.no_reason += 1
+            continue
+        party = rules.party(owner)
+        if not party.usable:
+            out.held_back += 1
+            out.held_refs.append(f"HCAD account {row['account']}")
+            continue
+        bought = _iso_date(row.get("purchase_date") or "")
+        if bought is None:
+            out.undated += 1
+            continue
+        where = f" at {row['site_address']}" if row.get("site_address") else ""
+        out.drafts.append(
+            Draft(
+                signal_type="entity_land_purchase",
+                key=f"hcad:{row['account']}:{bought.isoformat()}",
+                event_date=bought,
+                summary=(
+                    f"The Harris Central Appraisal District's ownership file shows {owner} "
+                    f"buying account {row['account']}{where}, Harris County, on "
+                    f"{_long_date(bought)}."
+                ),
+                confidence=rules.how_sure(reasons),
+                county_fips=_HARRIS,
+                party=owner,
+                party_kind=party.kind,
+                extracted={
+                    "reasons": reasons,
+                    "reference": f"HCAD account {row['account']}",
+                    "party_basis": party.basis,
+                    "row": {
+                        "account": row["account"],
+                        "purchase_date": row["purchase_date"],
+                        "owner": owner,
+                        "site_address": row.get("site_address"),
+                    },
+                },
+            )
+        )
+    return out
+
+
 PROCESSORS: dict[str, Processor] = {
     "tx_tceq_air_pending_legacy": tceq_air_pending,
     "tx_twdb_well_reports": twdb_well_reports_extract,
     "tx_ercot_rpg": ercot_rpg_file,
     "tx_puc_interchange": puc_docket_search,
+    "tx_hcad_ownership": hcad_ownership_extract,
     "tx_agendas_legistar": legistar_agenda,
     "tx_agendas_own_sites": agenda_file,
     # Michigan's agendas are read by the same two processors. BUILD_PLAN.md milestone M11.

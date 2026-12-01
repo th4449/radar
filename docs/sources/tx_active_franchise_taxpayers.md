@@ -65,3 +65,12 @@ Made for [the debt and business filings experiment](../experiments/2026-12-01-de
 - 17:02:57: 35 owner names from the radar's saved copy of the Comptroller's registered data center list. 68 rows.
 
 Two facts learned for the collector: the county code is strict alphabetical, so Matagorda is 158 and 161 is McLennan. Rows seem to arrive over several weeks, so a weekly query should look back 30 days.
+
+## The collector, December 1, 2026
+
+On the owner's word. See `collectors/tx/franchise_taxpayers.py` and `new_companies` in `pipeline/context.py`.
+
+- One query a week, Tuesdays at 09:25 UTC: companies chartered in the last 30 days whose names hold a strong term. "Digital", "compute", "GPU" and "HPC" alone are left out. The query by known operator names the experiment suggested is not built: 226 of its 227 rows were noise.
+- Each answer is stored as it came. Processing keeps companies formed in the past year, leaves out groups such as "Parker County Data Center Watch" and trade associations, and ties a company to a watched county only by a watched town or "<name> County" in its name, or a mailing address in a rural watched county. Travis, Harris, Dallas, Bexar, Lubbock, Potter, Taylor, Tom Green and Bowie addresses tie nothing: lawyers and head offices sit there.
+- The county code follows TEA's order, alphabetical with spaces ignored. On December 1, 2026 every code in the experiment's rows matched it, including Ellis 70, El Paso 71 and Matagorda 158. The note's earlier rule, (FIPS + 1) / 2, was wrong for counties from McCulloch to Maverick and is not used.
+- Makes no signal. The list shows on the Texas page and on county pages.

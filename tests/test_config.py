@@ -218,6 +218,10 @@ def test_the_lists_that_name_people_are_marked():
         # Michigan's agendas name people as Texas's do. Neither source is read yet.
         "mi_agendas_legistar",
         "mi_agendas_own_sites",
+        # The lobby workbooks name lobbyists, kept whole on the owner's word of 2026-12-01.
+        "tx_ethics_lobby",
+        # Harris purchases by companies. A company can be named for a person.
+        "tx_hcad_ownership",
     }
 
 

@@ -1,0 +1,25 @@
+name: Collect tx_active_franchise_taxpayers
+
+# New Texas companies with data center names, one open data query a week. Public domain. Makes no signal.
+# Cadence: weekly, on the owner's word of December 1, 2026. See docs/sources.
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Tuesdays at 09:25 UTC. GitHub may start it some minutes late.
+    - cron: "25 9 * * 2"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: collect-tx_active_franchise_taxpayers
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    uses: ./.github/workflows/collect.yml
+    with:
+      source_id: tx_active_franchise_taxpayers
+    # A real run reads the database address and the archive key. A dry run uses neither.
+    secrets: inherit

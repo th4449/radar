@@ -828,6 +828,30 @@
       "read": true,
       "by_hand": false,
       "use": "context"
+    },
+    {
+      "name": "Comptroller active franchise taxpayers, new companies with data center names",
+      "state": "TX",
+      "url": "https://data.texas.gov/dataset/Active-Franchise-Tax-Permit-Holders/9cir-efmm",
+      "read": true,
+      "by_hand": false,
+      "use": "context"
+    },
+    {
+      "name": "Texas Ethics Commission registered lobbyists by client",
+      "state": "TX",
+      "url": "https://www.ethics.texas.gov/data-reports/lobby/lobby-registration-lists/",
+      "read": true,
+      "by_hand": false,
+      "use": "context"
+    },
+    {
+      "name": "Harris Central Appraisal District ownership history",
+      "state": "TX",
+      "url": "https://hcad.org/hcad-resources/hcad-appraisal-codes/hcad-property-downloads/",
+      "read": true,
+      "by_hand": false,
+      "use": "signal"
     }
   ],
   "agendas": {
