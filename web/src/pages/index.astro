@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import Alerts from "../components/Alerts";
 import HeatMaps from "../components/HeatMap";
+import Meetings from "../components/Meetings";
 import { coverageOf, STATES } from "../lib/places";
 import { href } from "../lib/paths";
 ---
@@ -58,6 +59,9 @@ import { href } from "../lib/paths";
       rule on data centers. A reviewer has checked each record against its source.
     </p>
     <Alerts client:only="preact" />
+
+    <h2>Upcoming meetings</h2>
+    <Meetings client:only="preact" />
 
     <h2>By state</h2>
     <dl class="facts states">

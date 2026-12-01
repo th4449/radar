@@ -2,6 +2,7 @@ import { useEffect, useState } from "preact/hooks";
 import { fetchAlerts, recordCount, type PublicAlert } from "../lib/alerts";
 import { localDay, problem } from "../lib/format";
 import { countyName, whereLine } from "../lib/places";
+import { stageLine } from "../lib/stages";
 import { configured } from "../lib/supabase";
 import { href } from "../lib/paths";
 
@@ -27,7 +28,8 @@ export function AlertLine({
         {county
           ? countyName(alert.county_fips)
           : whereLine(alert.state, alert.county_fips)}
-        . {recordCount(alert.sources.length)}.
+        . {recordCount(alert.sources.length)}.{" "}
+        {stageLine(alert.sources.map((r) => r.signal_type))}
       </p>
     </li>
   );

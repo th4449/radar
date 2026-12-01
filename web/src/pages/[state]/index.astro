@@ -2,6 +2,7 @@
 import Base from "../../layouts/Base.astro";
 import Alerts from "../../components/Alerts";
 import HeatMaps from "../../components/HeatMap";
+import Meetings from "../../components/Meetings";
 import {
   AGENDAS,
   coverageOf,
@@ -57,6 +58,9 @@ const whole = state.code === "MI";
 
     <h2>Reviewed alerts in {state.name}</h2>
     <Alerts client:only="preact" state={state.code} />
+
+    <h2>Upcoming meetings in {state.name}</h2>
+    <Meetings client:only="preact" state={state.code} />
 
     <h2>{whole ? "Counties" : "The counties the radar watches"}</h2>
     <ul class="columns plain-list">

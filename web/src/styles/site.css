@@ -276,3 +276,55 @@ table.desk td.num { font-family: var(--serif); font-size: 1.3rem; font-variant-n
   table.queue tr.due { border-left: 2px solid var(--mark); padding-left: 0.6rem; }
   table.queue td:first-child { font-weight: 600; }
 }
+
+/* The radar loop: a play button, a month slider and the month in words. */
+.loop { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(13rem, auto); gap: 0.6rem 1.4rem; align-items: center; margin: 1.4rem 0 0; padding: 0.9rem 0; border-top: 1px solid var(--night-line); border-bottom: 1px solid var(--night-line); }
+.loop-play { background: transparent; color: var(--night-ink); border-color: #3d5566; padding: 0.7rem 1.1rem; min-width: 11.5rem; }
+.loop-play:hover:not(:disabled) { background: var(--r1); border-color: var(--r1); color: var(--night); }
+.loop input[type="range"] { width: 100%; accent-color: var(--r1); }
+.loop output { color: var(--night-ink); font-variant-numeric: tabular-nums; font-size: 0.95rem; }
+@media (max-width: 40rem) { .loop { grid-template-columns: 1fr; } }
+
+/* Upcoming meetings: the date in the margin, the government and its words beside it. */
+ol.meetings { list-style: none; padding: 0; margin: 1rem 0; }
+ol.meetings li { display: grid; grid-template-columns: 9rem minmax(0, 1fr); gap: 0.2rem 1.6rem; padding: 1.1rem 0; border-top: 1px solid var(--hair); margin: 0; }
+ol.meetings li:first-child { border-top: 0; }
+ol.meetings .when { margin: 0; color: var(--soft); font-size: 0.92rem; }
+ol.meetings .when strong { display: block; font-family: var(--serif); font-size: 1.3rem; font-weight: 600; color: var(--ink); line-height: 1.15; }
+ol.meetings h3 { margin: 0 0 0.25rem; font-size: 1.2rem; }
+ol.meetings p { margin: 0; color: var(--soft); font-size: 0.94rem; }
+ol.meetings a { color: var(--ink); text-decoration-color: var(--mark); }
+@media (max-width: 34rem) { ol.meetings li { grid-template-columns: 1fr; } }
+
+/* How far an alert's paper trail reaches: five stages on one rule. */
+figure.stages { margin: 1.2rem 0 0.4rem; }
+figure.stages ol { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+figure.stages li { margin: 0; padding-right: 0.8rem; font-size: 0.92rem; color: var(--faint); }
+figure.stages li i { display: block; height: 6px; background: var(--hair); margin-bottom: 0.6rem; }
+figure.stages li strong { display: block; font-family: var(--serif); font-size: 1.05rem; color: var(--faint); font-weight: 600; }
+figure.stages li.reached, figure.stages li.reached strong { color: var(--ink); }
+figure.stages figcaption { margin-top: 0.9rem; font-size: 0.92rem; color: var(--soft); max-width: var(--measure); }
+@media (max-width: 40rem) { figure.stages ol { grid-template-columns: 1fr; gap: 0.5rem; } figure.stages li { display: grid; grid-template-columns: 3rem 1fr auto; gap: 0.8rem; align-items: center; } figure.stages li i { margin: 0; } }
+
+/* The county brief. On paper it is black on white with no screen around it. */
+.brief-figures { border-color: var(--hair); margin-top: 1rem; }
+.brief-figures div + div { border-left-color: var(--hair); }
+.brief-figures dd { color: var(--ink); }
+.brief-figures dt { color: var(--soft); }
+figure.months { margin: 1rem 0; }
+figure.months ol { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(13, minmax(0, 1fr)); gap: 0.4rem; height: 10rem; align-items: end; border-bottom: 1px solid var(--ink); }
+figure.months li { margin: 0; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: stretch; position: relative; }
+figure.months li i { display: block; background: var(--r4); min-height: 0; }
+figure.months .n { font-size: 0.8rem; text-align: center; color: var(--soft); font-variant-numeric: tabular-nums; }
+figure.months .m { position: absolute; bottom: -1.5rem; left: 0; right: 0; text-align: center; font-size: 0.78rem; color: var(--soft); }
+figure.months figcaption { margin-top: 2.2rem; font-size: 0.9rem; color: var(--soft); }
+@media print {
+  html, body { background: #fff; }
+  .band, .foot, .no-print, .maplibregl-map { display: none !important; }
+  body > main { max-width: none; padding: 0; }
+  h1 { font-size: 26pt; margin-top: 0; }
+  h2 { break-after: avoid; }
+  li, figure { break-inside: avoid; }
+  a { text-decoration: none; }
+  figure.months li i { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+}

@@ -56,5 +56,43 @@ export function countyLine(
   return `${name}. ${gathered}${reviewed}`;
 }
 
+export interface MonthCount extends CountyCount {
+  /** The first day of the month, as the database gives it: "2026-03-01". */
+  month: string;
+}
+
+/** The months of the loop, oldest first: the twelve before this one, and this one. */
+export function loopMonths(today: Date): string[] {
+  const out: string[] = [];
+  for (let back = 12; back >= 0; back--) {
+    const d = new Date(
+      Date.UTC(today.getUTCFullYear(), today.getUTCMonth() - back, 1),
+    );
+    out.push(d.toISOString().slice(0, 10));
+  }
+  return out;
+}
+
+/** Each county's records from the start of the loop through the given month. */
+export function countsThrough(
+  rows: MonthCount[],
+  month: string,
+): Map<string, number> {
+  const out = new Map<string, number>();
+  for (const r of rows)
+    if (r.month <= month)
+      out.set(r.county_fips, (out.get(r.county_fips) ?? 0) + r.records);
+  return out;
+}
+
+/** "March 2026". */
+export function monthName(month: string): string {
+  return new Date(`${month}T12:00:00Z`).toLocaleDateString("en-US", {
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
+
 export const MAP_NOTE =
   "Each county is shaded by how many public records the radar gathered there in the past twelve months: permits, filings, agendas and notices of the kind that come before a data center. The scale runs from green for one record to violet for sixteen or more. A county high on the scale is worth keeping an eye on. It does not mean a data center is coming.";

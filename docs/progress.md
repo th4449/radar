@@ -2,6 +2,19 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## December 1, 2026 — Radar loop, upcoming meetings, paper-trail stages and county briefs
+
+**On the owner's word**, four of the ten suggested features (1, 2, 3 and 10). Not published yet.
+
+- **Migration `20261202000001_loop_and_meetings.sql`** (local only). `public.county_record_counts_by_month()` splits the same records as the yearly counts by month. `public.upcoming_meetings()` lists meetings from today through 180 days whose agenda records use "data center" itself, not set aside and not on a rejected site, one row per meeting with its date, county, the government's reference, its page, the words and whether the words sit beside rule making. No summary, snippet, site or score. Tests first: 13 in `tests/db/test_loop_and_meetings.py`, seen to fail; one test then fixed to use the database's date, which is UTC's.
+- **Radar loop** under the maps: a play button, a month slider and the month in words. Each frame recolors the counties without redrawing the map. Popups keep the year's count.
+- **Upcoming meetings** on the home, state and county pages: date, government, county, the words and a link to the agenda, with a note that an item can use the words and be about something else.
+- **Paper-trail stages** on each alert page, and a line in each alert list entry: land, local approval, power and water, state permits, site work. Every signal type in `config/scoring.yaml` sits at exactly one stage; a test holds that.
+- **County briefs** at `/<state>/<county>/brief/`: figures, the year by month as bars, alerts with their stages, meetings, the sources read, and a print button. Print hides the screen around it.
+- Methodology gains four short sections. Site tests: 100 pass. Python: 1,501 pass; with residents: 159.
+
+**Verified** on the local database with throwaway rows: the loop plays and stops on the full year, two meetings list in date order with the rule-making line, an alert shows 3 of 5 stages, and the Hood County brief draws its bars. The rows were removed. **Unverified:** the hosted database (needs the migration) and the public site (needs the pin).
+
 ## December 1, 2026 — Published: the radar screen
 
 **On the owner's word: push and publish.** Pushed 2cd9f01 (CI passed). The site's pin moved to 2cd9f01 (site commit fc748db) and Vercel deployed it.

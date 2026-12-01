@@ -9,8 +9,12 @@ import {
   MAP_NOTE,
   NO_RECORDS,
   NOT_WATCHED,
+  countsThrough,
+  loopMonths,
+  monthName,
   stepLabel,
   type CountyCount,
+  type MonthCount,
 } from "../lib/heat";
 import { href } from "../lib/paths";
 import { countyPath, READ_FIPS, STATES } from "../lib/places";
@@ -26,6 +30,30 @@ interface Shared {
   counties: CountyFeature[];
   counts: Map<string, number>;
   alerts: Map<string, number>;
+  /** Records by county and month, for the loop. Empty where the database has no such list. */
+  months: MonthCount[];
+}
+
+type Source = { setData: (data: unknown) => void };
+
+/** The state's counties as map features, colored by the counts given. */
+function featuresFor(state: string, data: Shared, shown: Map<string, number>) {
+  return data.counties
+    .filter((c) => c.properties.state === state)
+    .map((c) => {
+      const fips = c.properties.fips;
+      return {
+        ...c,
+        id: Number(fips),
+        properties: {
+          ...c.properties,
+          records: shown.get(fips) ?? 0,
+          total: data.counts.get(fips) ?? 0,
+          alerts: data.alerts.get(fips) ?? 0,
+          watched: READ_FIPS.has(fips),
+        },
+      };
+    });
 }
 
 let shapes: Promise<CountyFeature[]> | null = null;
@@ -40,33 +68,23 @@ function OneMap({
   state,
   county,
   data,
+  shown,
 }: {
   state: string;
   county?: string;
   data: Shared;
+  /** The counts to color by: the past year, or one frame of the loop. */
+  shown: Map<string, number>;
 }) {
   const holder = useRef<HTMLDivElement>(null);
+  const source = useRef<Source | null>(null);
   const [failed, setFailed] = useState(false);
   const name = STATES.find((s) => s.code === state)?.name ?? state;
 
   useEffect(() => {
     let map: { remove: () => void } | null = null;
     let gone = false;
-    const features = data.counties
-      .filter((c) => c.properties.state === state)
-      .map((c) => {
-        const fips = c.properties.fips;
-        return {
-          ...c,
-          id: Number(fips),
-          properties: {
-            ...c.properties,
-            records: data.counts.get(fips) ?? 0,
-            alerts: data.alerts.get(fips) ?? 0,
-            watched: READ_FIPS.has(fips),
-          },
-        };
-      });
+    const features = featuresFor(state, data, data.counts);
 
     import("maplibre-gl")
       .then(({ Map, NavigationControl, LngLatBounds, Popup, setWorkerUrl }) => {
@@ -121,6 +139,7 @@ function OneMap({
             type: "geojson",
             data: { type: "FeatureCollection", features } as never,
           });
+          source.current = made.getSource("counties") as unknown as Source;
           // A veil over everything outside the state: the world with the state's counties cut out.
           const holes: number[][][] = [];
           for (const f of features) {
@@ -263,7 +282,7 @@ function OneMap({
               | {
                   fips: string;
                   name: string;
-                  records: number;
+                  total: number;
                   alerts: number;
                   watched: boolean;
                 }
@@ -274,7 +293,7 @@ function OneMap({
             const line = document.createElement("p");
             line.textContent = countyLine(
               `${p.name} County`,
-              Number(p.records),
+              Number(p.total),
               Number(p.alerts),
               Boolean(p.watched),
             );
@@ -297,9 +316,18 @@ function OneMap({
 
     return () => {
       gone = true;
+      source.current = null;
       map?.remove();
     };
   }, [state, county, data]);
+
+  // A frame of the loop recolors the counties without drawing the map again.
+  useEffect(() => {
+    source.current?.setData({
+      type: "FeatureCollection",
+      features: featuresFor(state, data, shown),
+    });
+  }, [shown]);
 
   return (
     <figure class="heat">
@@ -341,6 +369,55 @@ function Key() {
           Not read yet
         </li>
       </ul>
+    </div>
+  );
+}
+
+function Loop({
+  months,
+  frame,
+  setFrame,
+}: {
+  months: string[];
+  frame: number;
+  setFrame: (f: number) => void;
+}) {
+  const [playing, setPlaying] = useState(false);
+  const last = months.length - 1;
+  useEffect(() => {
+    if (!playing) return;
+    const timer = window.setInterval(() => {
+      setFrame(frame >= last ? last : frame + 1);
+      if (frame + 1 >= last) setPlaying(false);
+    }, 900);
+    return () => window.clearInterval(timer);
+  }, [playing, frame]);
+  const play = () => {
+    if (frame >= last) setFrame(0);
+    setPlaying(!playing);
+  };
+  return (
+    <div class="loop">
+      <button type="button" class="loop-play" onClick={play}>
+        {playing ? "Pause" : "Play the past year"}
+      </button>
+      <input
+        type="range"
+        min={0}
+        max={last}
+        value={frame}
+        aria-label="Month"
+        aria-valuetext={monthName(months[frame])}
+        onInput={(e) => {
+          setPlaying(false);
+          setFrame(Number((e.target as HTMLInputElement).value));
+        }}
+      />
+      <output>
+        {frame === last
+          ? "The past twelve months"
+          : `${monthName(months[0])} through ${monthName(months[frame])}`}
+      </output>
     </div>
   );
 }
@@ -397,6 +474,7 @@ export default function HeatMaps({
 }) {
   const [data, setData] = useState<Shared | null>(null);
   const [error, setError] = useState(false);
+  const [frame, setFrame] = useState(12);
 
   useEffect(() => {
     if (!configured) return;
@@ -407,8 +485,13 @@ export default function HeatMaps({
         return (data ?? []) as CountyCount[];
       }),
       fetchAlerts({}).catch(() => [] as PublicAlert[]),
+      supabase
+        .rpc("county_record_counts_by_month")
+        .then(({ data, error }) =>
+          error ? [] : ((data ?? []) as MonthCount[]),
+        ),
     ])
-      .then(([counties, counts, alerts]) => {
+      .then(([counties, counts, alerts, months]) => {
         const byAlert = new Map<string, number>();
         for (const a of alerts)
           byAlert.set(a.county_fips, (byAlert.get(a.county_fips) ?? 0) + 1);
@@ -416,6 +499,7 @@ export default function HeatMaps({
           counties,
           counts: new Map(counts.map((c) => [c.county_fips, c.records])),
           alerts: byAlert,
+          months,
         });
       })
       .catch(() => setError(true));
@@ -425,14 +509,22 @@ export default function HeatMaps({
   if (error) return <p class="note">The map did not load.</p>;
   if (!data) return <div class="heat-wait" aria-hidden="true" />;
   const states = state ? [state] : ["TX", "MI"];
+  const months = loopMonths(new Date());
+  const looping = data.months.length > 0 && frame < months.length - 1;
+  const shown = looping
+    ? countsThrough(data.months, months[frame])
+    : data.counts;
   return (
     <section class={states.length > 1 ? "heat-maps two" : "heat-maps"}>
       {figures && <Figures data={data} states={states} />}
       <div class="heat-grid">
         {states.map((s) => (
-          <OneMap state={s} county={county} data={data} />
+          <OneMap state={s} county={county} data={data} shown={shown} />
         ))}
       </div>
+      {data.months.length > 0 && (
+        <Loop months={months} frame={frame} setFrame={setFrame} />
+      )}
       <Key />
       <p class="heat-note">{MAP_NOTE}</p>
     </section>

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "preact/hooks";
+import { StageTrack } from "./Stages";
 import HeatMaps from "./HeatMap";
 import { fetchAlert, recordCount, type PublicAlert } from "../lib/alerts";
 import { publicLink } from "../lib/guidance";
@@ -165,6 +166,9 @@ export default function AlertPage() {
           <p class="body">{part.trim()}</p>
         ))}
 
+      <h2>How far the paper trail reaches</h2>
+      <StageTrack types={alert.sources.map((r) => r.signal_type)} />
+
       <h2>The records</h2>
       <p>
         This alert rests on {recordCount(alert.sources.length)}. Read them
@@ -176,8 +180,8 @@ export default function AlertPage() {
       <h2>Where</h2>
       <p>
         {whereLine(alert.state, alert.county_fips)}, outlined on the map. The
-        shading shows how many public records the radar gathered in each county
-        in the past year.
+        colors show how many public records the radar gathered in each county in
+        the past year.
       </p>
       <HeatMaps state={alert.state} county={alert.county_fips} />
       <p>

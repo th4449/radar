@@ -1,0 +1,92 @@
+---
+import Base from "../../../layouts/Base.astro";
+import CountyBrief, { PrintButton } from "../../../components/CountyBrief";
+import {
+  AGENDAS,
+  READ_FIPS,
+  SOURCES,
+  sourceLink,
+  STATES,
+  type County,
+  type StateInfo,
+} from "../../../lib/places";
+import { href } from "../../../lib/paths";
+
+export function getStaticPaths() {
+  return STATES.flatMap((state) =>
+    state.counties.map((county) => ({
+      params: { state: state.slug, county: county.slug },
+      props: { state, county },
+    })),
+  );
+}
+interface Props {
+  state: StateInfo;
+  county: County;
+}
+const { state, county } = Astro.props;
+const name = `${county.name} County`;
+const read = READ_FIPS.has(county.fips);
+const sources = SOURCES.filter((s) => s.state === state.code && s.read);
+const agendas = (AGENDAS[state.code] ?? []).filter((a) => a.counties.includes(county.name));
+---
+
+<Base title={`${name} brief`}>
+  <main class="brief">
+    <p class="kicker">
+      <a href={href(`/${state.slug}/${county.slug}/`)}>{name}, {state.name}</a>
+    </p>
+    <h1>{name}: what the public records show</h1>
+    <p class="lede">
+      A one-page brief from the Data Center Early Warning Radar. It counts the public records of
+      the kind that come before a data center, lists every reviewed alert and every upcoming
+      meeting whose agenda uses the words "data center". It does not say a data center is
+      coming.
+    </p>
+    <div class="row no-print"><PrintButton client:only="preact" /></div>
+
+    {
+      read ? (
+        <CountyBrief client:only="preact" state={state.code} county={county.fips} name={name} />
+      ) : (
+        <p>
+          The radar does not read records for {name} yet, so this brief has no figures. The
+          state-wide sources below still cover it where they apply.
+        </p>
+      )
+    }
+
+    <h2>What the radar reads here</h2>
+    {
+      agendas.length > 0 && (
+        <p>
+          Meeting agendas of{" "}
+          {agendas.map((a, i) => (
+            <>
+              {i > 0 && (i === agendas.length - 1 ? " and " : ", ")}
+              <a href={a.url}>{a.government}</a>
+            </>
+          ))}
+          .
+        </p>
+      )
+    }
+    <ul>
+      {
+        sources.map((s) => (
+          <li>
+            <a href={sourceLink(s.url, href)}>{s.name}</a>
+          </li>
+        ))
+      }
+    </ul>
+
+    <h2>How to read this brief</h2>
+    <p>
+      A record is a reason to keep watch, not proof that a data center is coming. Many records
+      that use these words are about something else. An alert is published only after a reviewer
+      checks each of its records at the source. The radar's method and its limits:
+      <a href={href("/methodology/")}>standuptocorruption.org/radar/methodology</a>.
+    </p>
+  </main>
+</Base>
