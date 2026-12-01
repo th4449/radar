@@ -25,7 +25,7 @@ const whole = state.code === "MI";
 ---
 
 <Base title={`${state.name} alerts`}>
-  <main>
+  <Fragment slot="lead">
     <h1>{state.name}</h1>
     <p class="lede">
       {
@@ -42,8 +42,10 @@ const whole = state.code === "MI";
       }
     </p>
     <HeatMaps client:only="preact" state={state.code} figures />
+  </Fragment>
 
-    <p>
+  <main>
+    <p class="see-also">
       <a href={href("/subscribe/")}>Get alerts for your ZIP code.</a>{" "}
       <a href={href("/methodology/#sources")}>Which records the radar reads.</a>{" "}
       {

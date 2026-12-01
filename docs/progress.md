@@ -2,6 +2,20 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## November 30, 2026 — The public site redesigned as a radar screen
+
+**On the owner's word:** more color, the feel of a Doppler radar, more polish, no signs of a machine-made site.
+
+- **A night screen at the top** of every public page: the masthead, and on the home, state and county pages the headline and the maps. A strip in the scale's colors runs along the top. The reading below stays on paper, and the footer closes on the night ground.
+- **The scale is a weather radar's:** green for one record, then yellow, orange and red, violet for 16 or more. Counties with records get a soft bloom. Read counties with nothing gathered are slate blue; counties not read yet sit close to the ground. The maps use OpenFreeMap's dark style (`docs/services/openfreemap.md`).
+- **A slow sweep and range rings** over each map, under its buttons and popups. Off for visitors who ask for reduced motion.
+- **The key** is a ruled scale bar. The map note, the home page aside and the methodology now speak of "high on the scale" in place of "darker".
+- **A ZIP field on the home page.** It opens the sign-up form with the ZIP filled in (`?zip=`).
+- A small radar mark beside the name. Reviewed alerts carry a red rule. The alert map uses the dark style too.
+- Site tests: 91 pass. Both builds pass.
+
+**Verified** on the local database with throwaway rows: home, state and county pages at desktop and phone width with no sideways scroll, the sweep, the key, and the home ZIP field opening the form with 48104 filled in and its 8 counties named. The rows were removed. **Unverified:** the public site, which needs a push and the pin.
+
 ## November 30, 2026 — Published: heat map, ZIP sign-up, redesign
 
 **On the owner's word: push and publish.** Pushed 06ed41c (CI passed). Migration `20261201000001` applied to the hosted database. The site's pin moved to 06ed41c (site commit 748f35b) and Vercel deployed it.

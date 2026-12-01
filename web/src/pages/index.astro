@@ -7,7 +7,7 @@ import { href } from "../lib/paths";
 ---
 
 <Base title="Where the records point">
-  <main>
+  <Fragment slot="lead">
     <section class="opening">
       <div>
         <h1>Early signs of data centers, county by county</h1>
@@ -19,20 +19,14 @@ import { href } from "../lib/paths";
       </div>
       <aside>
         <strong>A place to watch, not a forecast</strong>
-        A darker county is worth keeping an eye on. It does not mean a data center is coming. The
-        radar says a data center is planned only where a record says so.
+        A county high on the scale is worth keeping an eye on. It does not mean a data center is
+        coming. The radar says a data center is planned only where a record says so.
       </aside>
     </section>
-
     <HeatMaps client:only="preact" figures />
+  </Fragment>
 
-    <h2>Reviewed alerts</h2>
-    <p class="note">
-      An alert names a place where several records point at one site, or a government weighing a
-      rule on data centers. A reviewer has checked each record against its source.
-    </p>
-    <Alerts client:only="preact" />
-
+  <main>
     <section class="watch">
       <div>
         <h2>Watch your area</h2>
@@ -41,11 +35,32 @@ import { href } from "../lib/paths";
           alert is published there. Free, and you can stop at any time.
         </p>
       </div>
-      <a class="button" href={href("/subscribe/")}>Get alerts by ZIP code</a>
+      <form class="zip-go" action={href("/subscribe/")} method="get">
+        <label for="home-zip">ZIP code</label>
+        <div>
+          <input
+            id="home-zip"
+            name="zip"
+            inputmode="numeric"
+            pattern="[0-9]{5}"
+            maxlength="5"
+            autocomplete="postal-code"
+            required
+          />
+          <button type="submit">Watch this area</button>
+        </div>
+      </form>
     </section>
 
+    <h2>Reviewed alerts</h2>
+    <p class="note">
+      An alert names a place where several records point at one site, or a government weighing a
+      rule on data centers. A reviewer has checked each record against its source.
+    </p>
+    <Alerts client:only="preact" />
+
     <h2>By state</h2>
-    <dl class="facts">
+    <dl class="facts states">
       {
         STATES.map((s) => (
           <>

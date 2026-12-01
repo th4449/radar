@@ -1,6 +1,6 @@
 # OpenFreeMap map tiles
 
-- Used by: the public site's maps, `web/src/components/AlertMap.tsx`
+- Used by: the public site's maps, `web/src/components/HeatMap.tsx` and `web/src/components/AlertMap.tsx`
 - Service: https://openfreemap.org/
 - Terms: https://openfreemap.org/tos/, last updated October 14, 2026
 - Checked: November 20, 2026
@@ -17,7 +17,7 @@
 
 ## What the site does
 
-- Loads the style `https://tiles.openfreemap.org/styles/positron` in MapLibre GL JS 6.19.0.
+- Loads the style `https://tiles.openfreemap.org/styles/dark` in MapLibre GL JS 6.19.0. It used `positron` until November 30, 2026. The dark style answered 200 from the same host on that day, so the site's security policy needs no change.
 - Loads the map library only on a page that has a located alert to show.
 - Shows every alert in a list under the map. If the map fails, the page says so and loses nothing.
 

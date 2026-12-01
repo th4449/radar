@@ -21,7 +21,7 @@ const { state, county } = Astro.props;
 ---
 
 <Base title={`${county.name} County, ${state.name}`}>
-  <main>
+  <Fragment slot="lead">
     <p class="kicker"><a href={href(`/${state.slug}/`)}>{state.name}</a></p>
     <h1>{county.name} County</h1>
     <p class="lede">
@@ -30,6 +30,9 @@ const { state, county } = Astro.props;
     </p>
 
     <HeatMaps client:only="preact" state={state.code} county={county.fips} />
+  </Fragment>
+
+  <main>
 
     <h2>Reviewed alerts</h2>
     <Alerts client:only="preact" state={state.code} county={county.fips} />

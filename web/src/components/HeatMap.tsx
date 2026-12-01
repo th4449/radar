@@ -18,7 +18,9 @@ import { configured, supabase } from "../lib/supabase";
 import { STATE_BOX } from "./AlertMap";
 
 // Tiles and style from OpenFreeMap. See docs/services/openfreemap.md for its terms.
-const STYLE = "https://tiles.openfreemap.org/styles/positron";
+// The dark style, so the scale reads like a radar return on a night screen.
+export const STYLE = "https://tiles.openfreemap.org/styles/dark";
+const GROUND = "#0b1015";
 
 interface Shared {
   counties: CountyFeature[];
@@ -102,6 +104,15 @@ function OneMap({
         );
         made.on("error", () => setFailed(true));
         made.on("load", () => {
+          // The sweep and range rings, over the map and under its buttons and popups.
+          const sweep = document.createElement("div");
+          sweep.className = "sweep";
+          sweep.setAttribute("aria-hidden", "true");
+          made.getCanvasContainer().insertAdjacentElement("afterend", sweep);
+          // Credits folded to their button, as on a narrow screen. They open on a click.
+          holder.current
+            ?.querySelector(".maplibregl-ctrl-attrib")
+            ?.classList.remove("maplibregl-compact-show");
           // Under the place names, so towns stay readable on a dark county.
           const firstLabel = made
             .getStyle()
@@ -144,7 +155,7 @@ function OneMap({
               id: "outside",
               type: "fill",
               source: "outside",
-              paint: { "fill-color": "#faf8f3", "fill-opacity": 0.72 },
+              paint: { "fill-color": GROUND, "fill-opacity": 0.8 },
             },
             firstLabel,
           );
@@ -162,22 +173,50 @@ function OneMap({
                   NOT_WATCHED,
                   ["step", ["get", "records"], NO_RECORDS, ...steps],
                 ] as never,
-                "fill-opacity": [
-                  "case",
-                  ["get", "watched"],
-                  0.88,
-                  0.55,
-                ] as never,
+                "fill-opacity": ["case", ["get", "watched"], 0.9, 0.7] as never,
               },
             },
             firstLabel,
+          );
+          // A soft bloom around each county with records, like a return on a radar screen.
+          made.addLayer(
+            {
+              id: "glow",
+              type: "line",
+              source: "counties",
+              filter: [
+                "all",
+                ["get", "watched"],
+                [">", ["get", "records"], 0],
+              ] as never,
+              paint: {
+                "line-color": [
+                  "step",
+                  ["get", "records"],
+                  NO_RECORDS,
+                  ...steps,
+                ] as never,
+                "line-width": 7,
+                "line-blur": 6,
+                "line-opacity": 0.55,
+              },
+            },
+            "heat",
           );
           made.addLayer(
             {
               id: "edges",
               type: "line",
               source: "counties",
-              paint: { "line-color": "#ffffff", "line-width": 0.6 },
+              paint: {
+                "line-color": [
+                  "case",
+                  ["get", "watched"],
+                  "rgba(196, 226, 240, 0.34)",
+                  "rgba(196, 226, 240, 0.12)",
+                ] as never,
+                "line-width": 0.6,
+              },
             },
             firstLabel,
           );
@@ -186,7 +225,7 @@ function OneMap({
             type: "line",
             source: "counties",
             paint: {
-              "line-color": "#111111",
+              "line-color": "#ffffff",
               "line-width": [
                 "case",
                 ["==", ["get", "fips"], county ?? ""],
@@ -284,27 +323,24 @@ function Key() {
   return (
     <div class="heat-key" aria-label="Key">
       <span class="heat-key-title">Records in the past year</span>
-      <ol>
+      <ol class="heat-scale">
         {HEAT_STEPS.map(([, color], i) => (
           <li>
             <i style={{ background: color }} />
             {stepLabel(i)}
           </li>
         ))}
+      </ol>
+      <ul class="heat-other">
         <li>
-          <i
-            style={{
-              background: NO_RECORDS,
-              boxShadow: "inset 0 0 0 1px #d8d3c7",
-            }}
-          />
+          <i style={{ background: NO_RECORDS }} />
           None
         </li>
         <li>
-          <i style={{ background: NOT_WATCHED }} />
+          <i class="unread" style={{ background: NOT_WATCHED }} />
           Not read yet
         </li>
-      </ol>
+      </ul>
     </div>
   );
 }

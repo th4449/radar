@@ -7,16 +7,19 @@ export interface CountyCount {
   records: number;
 }
 
-/** The shade steps, lightest first. Each is used from its number of records up. */
+/** The steps of the scale, fewest records first, in the colors of a weather radar's return:
+ * green, yellow, orange, red, violet. Each is used from its number of records up. */
 export const HEAT_STEPS: [number, string][] = [
-  [1, "#f3dcc4"],
-  [2, "#e9b48c"],
-  [4, "#d9825a"],
-  [8, "#bb4a33"],
-  [16, "#8c1d1d"],
+  [1, "#36c27b"],
+  [2, "#dccf3a"],
+  [4, "#f2972c"],
+  [8, "#e6432f"],
+  [16, "#cf3aa6"],
 ];
-export const NO_RECORDS = "#f6f3ec";
-export const NOT_WATCHED = "#e9e6de";
+/** A county the radar reads, with nothing gathered in the past year. */
+export const NO_RECORDS = "#28465c";
+/** A county the radar does not read yet. Close to the ground of the map. */
+export const NOT_WATCHED = "#121b24";
 
 /** The shade for a count. */
 export function shade(records: number): string {
@@ -54,4 +57,4 @@ export function countyLine(
 }
 
 export const MAP_NOTE =
-  "Each county is shaded by how many public records the radar gathered there in the past twelve months: permits, filings, agendas and notices of the kind that come before a data center. A darker county is worth keeping an eye on. It does not mean a data center is coming.";
+  "Each county is shaded by how many public records the radar gathered there in the past twelve months: permits, filings, agendas and notices of the kind that come before a data center. The scale runs from green for one record to violet for sixteen or more. A county high on the scale is worth keeping an eye on. It does not mean a data center is coming.";

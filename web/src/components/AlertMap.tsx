@@ -5,7 +5,7 @@ import { pointOf, type PublicAlert } from "../lib/alerts";
 import { href } from "../lib/paths";
 
 // Tiles and style from OpenFreeMap. See docs/services/openfreemap.md for its terms.
-const STYLE = "https://tiles.openfreemap.org/styles/positron";
+const STYLE = "https://tiles.openfreemap.org/styles/dark";
 
 export type Box = [number, number, number, number];
 export const STATE_BOX: Record<string, Box> = {
@@ -22,7 +22,7 @@ interface Props {
   close?: boolean;
 }
 
-/** The alerts that have a point on record, one ink, on a quiet map. */
+/** The alerts that have a point on record, in the scale's red, on the dark map. */
 export function AlertMap({ alerts, state, close }: Props) {
   const holder = useRef<HTMLDivElement>(null);
   const [failed, setFailed] = useState(false);
@@ -32,7 +32,9 @@ export function AlertMap({ alerts, state, close }: Props) {
     let gone = false;
     const points = alerts
       .map((alert) => ({ alert, at: pointOf(alert) }))
-      .filter((p): p is { alert: PublicAlert; at: [number, number] } => p.at !== null);
+      .filter(
+        (p): p is { alert: PublicAlert; at: [number, number] } => p.at !== null,
+      );
 
     import("maplibre-gl")
       .then(({ Map, NavigationControl, LngLatBounds, setWorkerUrl }) => {
@@ -54,7 +56,10 @@ export function AlertMap({ alerts, state, close }: Props) {
           attributionControl: { compact: false },
         });
         map = made;
-        made.addControl(new NavigationControl({ showCompass: false }), "top-right");
+        made.addControl(
+          new NavigationControl({ showCompass: false }),
+          "top-right",
+        );
         made.on("error", () => setFailed(true));
         made.on("load", () => {
           made.addSource("alerts", {
@@ -74,8 +79,8 @@ export function AlertMap({ alerts, state, close }: Props) {
             source: "alerts",
             paint: {
               "circle-radius": 7,
-              "circle-color": "#1b1b18",
-              "circle-stroke-color": "#fbfaf6",
+              "circle-color": "#e6432f",
+              "circle-stroke-color": "#ffffff",
               "circle-stroke-width": 2,
             },
           });
@@ -108,7 +113,9 @@ export function AlertMap({ alerts, state, close }: Props) {
         aria-label="Map of reviewed alerts. Every alert on it is also in the list on this page."
       />
       {failed && (
-        <figcaption class="note">The map did not load. Every alert is listed on this page.</figcaption>
+        <figcaption class="note">
+          The map did not load. Every alert is listed on this page.
+        </figcaption>
       )}
     </figure>
   );

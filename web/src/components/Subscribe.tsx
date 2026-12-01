@@ -11,10 +11,16 @@ import { useUser } from "../lib/session";
 import { configured, supabase } from "../lib/supabase";
 import { absolute, href } from "../lib/paths";
 
+/** The choices to start from. A ZIP typed on the home page arrives as ?zip=. */
+function startingChoices(): Choices {
+  const zip = new URLSearchParams(window.location.search).get("zip") ?? "";
+  return /^\d{5}$/.test(zip) ? { ...DEFAULT_CHOICES, zip } : DEFAULT_CHOICES;
+}
+
 /** Step one of two. The person chooses and gives an address. The emailed link is step two. */
 export default function Subscribe() {
   const user = useUser();
-  const [choices, setChoices] = useState<Choices>(DEFAULT_CHOICES);
+  const [choices, setChoices] = useState<Choices>(startingChoices);
   const [email, setEmail] = useState("");
   const [sent, setSent] = useState(false);
   const [busy, setBusy] = useState(false);
