@@ -21,6 +21,9 @@ const lead = Astro.slots.has("lead");
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0b1015" />
+    <link rel="icon" type="image/svg+xml" href={href("/favicon.svg")} />
+    <link rel="icon" type="image/png" sizes="32x32" href={href("/favicon-32.png")} />
+    <link rel="apple-touch-icon" href={href("/apple-touch-icon.png")} />
     <!-- Stays until the owner decides to make the site public. See BUILD_PLAN.md section 11. -->
     <meta name="robots" content="noindex" />
     <title>{title} · Data Center Early Warning Radar</title>
