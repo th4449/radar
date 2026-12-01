@@ -13,15 +13,24 @@ the set as it was and says why. See tests/db/test_context_sets.py for who may re
 
 from __future__ import annotations
 
+import csv
+import datetime as dt
 import json
+import re
+from functools import lru_cache
 
 import psycopg
+import yaml
 from psycopg.types.json import Jsonb
 
 from collectors.base import ArchiveStore, LayoutChanged
 from collectors.tx import comptroller_jeti as jeti
+from collectors.tx import ethics_lobby, franchise_taxpayers, puc_interchange
 from collectors.us import drought_monitor, eia_power_plants
-from pipeline.districts import district_home
+from pipeline.config import CONFIG_DIR
+from pipeline.counties import CountyIndex
+from pipeline.districts import county_by_number, district_home
+from pipeline.entities import classify_party, match_key
 
 
 def _newest(conn: psycopg.Connection, slug: str, url_like: str) -> list[tuple]:
@@ -131,7 +140,251 @@ def tax_breaks(conn: psycopg.Connection, store: ArchiveStore) -> dict | None:
     }
 
 
-BUILDERS = {"power_plants": power_plants, "drought": drought, "tax_breaks": tax_breaks}
+# --- new companies --------------------------------------------------------------------------
+
+# Words in a company name that mark a group about data centers, not a project.
+_NOT_A_PROJECT = re.compile(
+    r"\b(WATCH|ASSOCIATION|AWARENESS|COALITION|ALLIANCE|COUNCIL|INSTITUTE|FOUNDATION|ACADEMY|"
+    r"CONSULTING|CONSULTANTS|STAFFING|SERVICES|SOLUTIONS|SUPPLY|CONSTRUCTION|HIRING)\b"
+)
+# Town names in the watched counties that are also ordinary words, surnames or names of
+# places elsewhere. A company name holding one of these is not tied to the town.
+_AMBIGUOUS_TOWNS = frozenset(
+    {
+        "AUSTIN", "CAMERON", "CHANDLER", "COMBINE", "COOL", "GARRETT", "IMPACT", "INDUSTRY",
+        "ITALY", "LANCASTER", "LAWN", "MALONE", "MANOR", "MAUD", "MERIDIAN", "MESQUITE",
+        "MORGAN", "NASH", "PARADISE", "PUTNAM", "RENO", "SANCTUARY", "SCOTLAND", "TOOL",
+        "TRENT", "VENUS", "WEBSTER", "AURORA", "HOUSTON", "DALLAS", "KATY", "CONVERSE",
+    }
+)  # fmt: skip
+# Watched counties where lawyers and head offices sit. A mailing address there says nothing.
+_OFFICE_COUNTIES = frozenset(
+    {"48453", "48201", "48113", "48029", "48303", "48375", "48441", "48451", "48037"}
+)
+
+
+@lru_cache(maxsize=1)
+def _towns() -> dict[str, list[str]]:
+    """Watched-county towns by name in capitals, with their counties' codes."""
+    index = CountyIndex.for_state("TX")
+    out: dict[str, list[str]] = {}
+    with open(CONFIG_DIR / "tx_places.csv", newline="") as f:
+        rows = [r for r in csv.reader(line for line in f if not line.startswith("#"))]
+    for place, _fips, counties in rows[1:]:
+        name = re.sub(r" (city|town|village)$", "", place).upper()
+        if name in _AMBIGUOUS_TOWNS:
+            continue
+        codes = [m.fips for c in counties.split(";") for m in index.mentions(f"{c} County")]
+        if codes:
+            out[name] = codes
+    return out
+
+
+def company_tie(name: str, county_code: str | None) -> dict | None:
+    """Why a company may belong to a watched county, or None."""
+    upper = " ".join(re.sub(r"[^A-Z0-9 ]", " ", name.upper()).split())
+    index = CountyIndex.for_state("TX")
+    for m in index.mentions(name.title()):
+        if m.in_scope:
+            return {"county_fips": m.fips, "county": m.name, "how": "name", "place": None}
+    for town, codes in sorted(_towns().items(), key=lambda kv: -len(kv[0])):
+        if re.search(rf"\b{re.escape(town)}\b", upper):
+            fips = codes[0]
+            return {"county_fips": fips, "county": index.name(fips), "how": "name",
+                    "place": town.title()}  # fmt: skip
+    if county_code and county_code.isdigit():
+        home = county_by_number().get(int(county_code))
+        watched = home is not None and any(
+            m.in_scope for m in index.mentions(f"{home['name']} County")
+        )
+        if watched and home["fips"] not in _OFFICE_COUNTIES:
+            return {"county_fips": home["fips"], "county": home["name"], "how": "mailing",
+                    "place": None}  # fmt: skip
+    return None
+
+
+def new_companies(conn: psycopg.Connection, store: ArchiveStore) -> dict | None:
+    copies = conn.execute(
+        """select d.id, d.url, d.storage_path, d.retrieved_at, d.sha256, d.raw_meta
+             from public.documents d join public.sources s on s.id = d.source_id
+            where s.slug = %s and d.url like %s
+            order by d.retrieved_at, d.id""",
+        [franchise_taxpayers.FranchiseTaxpayers.source_id, f"{franchise_taxpayers.BASE}%"],
+    ).fetchall()
+    if not copies:
+        return None
+    since = (copies[-1][3].date() - dt.timedelta(days=365)).isoformat()
+    first: dict[str, tuple[dict, tuple]] = {}
+    for row in copies:
+        for company in franchise_taxpayers.parse(store.get(row[2])):
+            first.setdefault(company["number"], (company, row))
+    tied, by_month, groups = [], {}, 0
+    for company, row in first.values():
+        if not company["charter_date"] or company["charter_date"] < since:
+            continue
+        if _NOT_A_PROJECT.search(company["name"].upper()):
+            groups += 1
+            continue
+        month = company["charter_date"][:7]
+        by_month[month] = by_month.get(month, 0) + 1
+        tie = company_tie(company["name"], company["county_code"])
+        if tie is None:
+            continue
+        tied.append(
+            {
+                "number": company["number"],
+                "name": company["name"],
+                "charter_date": company["charter_date"],
+                "city": company["city"],
+                **tie,
+                "url": franchise_taxpayers.row_url(company["number"]),
+                "first_seen": row[3].isoformat(),
+            }
+        )
+    tied.sort(key=lambda r: (r["charter_date"], r["name"]), reverse=True)
+    return {
+        "since": since,
+        "companies": tied,
+        "by_month": dict(sorted(by_month.items())),
+        "total": sum(by_month.values()),
+        "groups_left_out": groups,
+        "sources": [_source(r) for r in copies[-8:]],
+    }
+
+
+# --- lobby clients ----------------------------------------------------------------------------
+
+
+@lru_cache(maxsize=1)
+def _lobby_watch() -> tuple[tuple[str, ...], list[tuple[str, str, bool, str]]]:
+    """Terms, and (name key, group label, exact, company key) for every spelling listed."""
+    data = yaml.safe_load((CONFIG_DIR / "lobby_watch.yaml").read_text())
+    terms = tuple(t.upper() for t in data["terms"])
+    names = []
+    for group in data["groups"].values():
+        for entry in group["names"]:
+            spellings = entry if isinstance(entry, list) else [entry]
+            company = match_key(spellings[0])
+            for s in spellings:
+                names.append((match_key(s), group["label"], bool(group.get("exact")), company))
+    return terms, sorted(names, key=lambda n: -len(n[0]))
+
+
+def lobby_match(client: str) -> tuple[str, str] | None:
+    """(group label, company key) of a lobby client, or None. The key joins its spellings."""
+    terms, names = _lobby_watch()
+    key = match_key(client)
+    for prefix, label, exact, company in names:
+        if key == prefix or (not exact and key.startswith(prefix + " ")):
+            return label, company
+    upper = " ".join(re.sub(r"[^A-Z0-9 ]", " ", client.upper()).split())
+    if any(re.search(rf"\b{re.escape(t)}\b", upper) for t in terms):
+        return "Name says data centers", key
+    return None
+
+
+def lobby_group(client: str) -> str | None:
+    """The watch group a lobby client belongs to, or None."""
+    found = lobby_match(client)
+    return found[0] if found else None
+
+
+def lobby_clients(conn: psycopg.Connection, store: ArchiveStore) -> dict | None:
+    rows = _newest(conn, ethics_lobby.EthicsLobby.source_id, f"{ethics_lobby.BASE}/%")
+    if not rows:
+        return None
+    by_year = {ethics_lobby.year_of(r[1]): r for r in rows}
+    year = max(by_year)
+    seen_before: set[str] = set()
+    if year - 1 in by_year:
+        for reg in ethics_lobby.parse(store.get(by_year[year - 1][2])):
+            found = lobby_match(reg["client"])
+            seen_before.add(found[1] if found else match_key(reg["client"]))
+    clients: dict[str, dict] = {}
+    for reg in ethics_lobby.parse(store.get(by_year[year][2])):
+        found = lobby_match(reg["client"])
+        if found is None:
+            continue
+        group, company = found
+        # One company, however its name is spelled: "Google LLC" and "Google Public Sector".
+        c = clients.setdefault(
+            company,
+            {"client": reg["client"], "group": group, "registrations": 0, "starts": [],
+             "company": company},
+        )  # fmt: skip
+        c["registrations"] += 1
+        if reg["start"]:
+            c["starts"].append(reg["start"])
+    out = []
+    for c in clients.values():
+        starts = sorted(c.pop("starts"))
+        c["first_start"] = starts[0] if starts else None
+        c["latest_start"] = starts[-1] if starts else None
+        c["new_this_year"] = c.pop("company") not in seen_before
+        out.append(c)
+    out.sort(key=lambda c: (c["latest_start"] or "", c["client"]), reverse=True)
+    return {
+        "year": year,
+        "list_url": ethics_lobby.list_url(year),
+        "clients": out,
+        "sources": [_source(by_year[y]) for y in sorted(by_year)],
+    }
+
+
+# --- water service petitions ------------------------------------------------------------------
+
+
+def water_releases(conn: psycopg.Connection, store: ArchiveStore) -> dict | None:
+    copies = conn.execute(
+        """select d.id, d.url, d.storage_path, d.retrieved_at, d.sha256, d.raw_meta
+             from public.documents d join public.sources s on s.id = d.source_id
+            where s.slug = %s and d.url like %s and d.url like %s
+            order by d.retrieved_at, d.id""",
+        ["tx_puc_interchange", f"{puc_interchange.DOCKETS}%", "%UtilityType=W%"],
+    ).fetchall()
+    if not copies:
+        return None
+    index = CountyIndex.for_state("TX")
+    found: dict[str, dict] = {}
+    held = 0
+    sources: dict[int, dict] = {}
+    for row in copies:
+        searched = puc_interchange.search_of(row[1])
+        if searched is None:
+            continue
+        day, term = searched
+        for docket in puc_interchange.parse_dockets(store.get(row[2])):
+            if docket.control in found:
+                continue
+            phrase = puc_interchange.county_phrase(docket.case_style) or ""
+            counties = sorted({m.fips for m in index.mentions(phrase) if m.in_scope})
+            if not counties:
+                continue
+            if classify_party(docket.utility).kind != "company":
+                held += 1  # a person or an unclear name: never shown
+                continue
+            found[docket.control] = {
+                "docket": docket.control,
+                "petitioner": docket.utility,
+                "case_style": docket.case_style,
+                "counties": counties,
+                "term": term,
+                "filed": day.isoformat(),
+                "page": puc_interchange.docket_page(docket.control),
+            }
+            sources[row[0]] = _source(row)
+    out = sorted(found.values(), key=lambda r: (r["filed"], r["docket"]), reverse=True)
+    return {"petitions": out, "held_back": held, "sources": list(sources.values())}
+
+
+BUILDERS = {
+    "power_plants": power_plants,
+    "drought": drought,
+    "tax_breaks": tax_breaks,
+    "new_companies": new_companies,
+    "lobby_clients": lobby_clients,
+    "water_releases": water_releases,
+}
 
 
 def update(conn: psycopg.Connection, store: ArchiveStore) -> dict:

@@ -286,3 +286,104 @@ export function monthYear(d: string): string {
     timeZone: "UTC",
   });
 }
+
+// --- new companies, lobby clients and water petitions -------------------------------------------
+
+export interface NewCompany {
+  number: string;
+  name: string;
+  charter_date: string;
+  city: string | null;
+  county_fips: string;
+  county: string;
+  how: "name" | "mailing";
+  place: string | null;
+  url: string;
+  first_seen: string;
+}
+
+export interface NewCompanySet {
+  since: string;
+  companies: NewCompany[];
+  by_month: Record<string, number>;
+  total: number;
+  sources: StoredCopy[];
+}
+
+/** "Its name holds Red Oak, in Ellis County." or "It mails from Weatherford, Parker County." */
+export function tieLine(c: NewCompany): string {
+  if (c.how === "mailing")
+    return `It gives a mailing address in ${c.city ? `${c.city}, ` : ""}${c.county} County, which may be a lawyer's.`;
+  return c.place
+    ? `Its name holds ${c.place}, in ${c.county} County.`
+    : `Its name holds ${c.county} County.`;
+}
+
+/** "Formed June 16, 2026." */
+export function formedLine(c: NewCompany): string {
+  return `Formed ${dayName(c.charter_date)}.`;
+}
+
+export interface LobbyClient {
+  client: string;
+  group: string;
+  registrations: number;
+  first_start: string | null;
+  latest_start: string | null;
+  new_this_year: boolean;
+}
+
+export interface LobbySet {
+  year: number;
+  list_url: string;
+  clients: LobbyClient[];
+  sources: StoredCopy[];
+}
+
+/** "3 registrations, the latest November 18, 2026. New this year." */
+export function lobbyLine(c: LobbyClient): string {
+  const n =
+    c.registrations === 1
+      ? "1 registration"
+      : `${c.registrations} registrations`;
+  const when = c.latest_start
+    ? c.registrations === 1
+      ? `, starting ${dayName(c.latest_start)}`
+      : `, the latest starting ${dayName(c.latest_start)}`
+    : "";
+  return `${c.group}. ${n}${when}.${c.new_this_year ? " First time on the list since last year." : ""}`;
+}
+
+export function newLobbyClients(clients: LobbyClient[]): number {
+  return clients.filter((c) => c.new_this_year).length;
+}
+
+export interface WaterPetition {
+  docket: string;
+  petitioner: string;
+  case_style: string;
+  counties: string[];
+  term: string;
+  filed: string;
+  page: string;
+}
+
+export interface WaterSet {
+  petitions: WaterPetition[];
+  held_back: number;
+  sources: StoredCopy[];
+}
+
+export function petitionsIn(set: WaterSet, county: string): WaterPetition[] {
+  return set.petitions.filter((p) => p.counties.includes(county));
+}
+
+/** "Asks to take land out of a water utility's area by expedited release. Docket 60337, a
+ * filing of November 2, 2026." */
+export function waterLine(p: WaterPetition): string {
+  const how =
+    p.term === "expedited release"
+      ? "Asks to take land out of a water utility's service area by expedited release"
+      : "Asks to take land out of a water utility's service area";
+  return `${how}. Docket ${p.docket}, a filing of ${dayName(p.filed)}.`;
+}

@@ -275,3 +275,90 @@ test("signed totals read as billions or millions", () => {
   assert.equal(bigDollars(1.7e9), "$1.7 billion");
   assert.equal(bigDollars(2e9), "$2 billion");
 });
+
+import {
+  formedLine,
+  lobbyLine,
+  newLobbyClients,
+  petitionsIn,
+  tieLine,
+  type LobbyClient,
+  type NewCompany,
+  waterLine,
+} from "../src/lib/context.ts";
+
+const company = (over: Partial<NewCompany>): NewCompany => ({
+  number: "32106596581",
+  name: "THREE FORKS DATA CENTER, LLC",
+  charter_date: "2026-06-16",
+  city: "Weatherford",
+  county_fips: "48367",
+  county: "Parker",
+  how: "mailing",
+  place: null,
+  url: "u",
+  first_seen: "2026-12-07T09:30:00+00:00",
+  ...over,
+});
+
+test("a new company says why it may belong to the county and how weak that is", () => {
+  assert.equal(
+    tieLine(company({})),
+    "It gives a mailing address in Weatherford, Parker County, which may be a lawyer's.",
+  );
+  assert.equal(
+    tieLine(company({ how: "name", place: "Red Oak", county: "Ellis" })),
+    "Its name holds Red Oak, in Ellis County.",
+  );
+  assert.equal(formedLine(company({})), "Formed June 16, 2026.");
+});
+
+const client = (over: Partial<LobbyClient>): LobbyClient => ({
+  client: "Prime Data Centers, LLC",
+  group: "Data center operator or developer",
+  registrations: 2,
+  first_start: "2026-11-10",
+  latest_start: "2026-11-10",
+  new_this_year: true,
+  ...over,
+});
+
+test("a lobby client's line gives its group, count and latest start, never a lobbyist", () => {
+  assert.equal(
+    lobbyLine(client({})),
+    "Data center operator or developer. 2 registrations, the latest starting November 10, 2026. First time on the list since last year.",
+  );
+  assert.equal(
+    lobbyLine(client({ registrations: 1, new_this_year: false })),
+    "Data center operator or developer. 1 registration, starting November 10, 2026.",
+  );
+  assert.equal(
+    newLobbyClients([client({}), client({ new_this_year: false })]),
+    1,
+  );
+});
+
+test("water petitions are listed in each county they name", () => {
+  const set = {
+    held_back: 0,
+    sources: [],
+    petitions: [
+      {
+        docket: "60337",
+        petitioner: "ANDIRON TX 3 LLC",
+        case_style:
+          "PETITION OF ANDIRON TX 3 LLC TO AMEND AQUA TEXAS, INC.'S CERTIFICATE IN WISE COUNTY",
+        counties: ["48497"],
+        term: "decertif",
+        filed: "2026-11-02",
+        page: "p",
+      },
+    ],
+  };
+  assert.equal(petitionsIn(set, "48497").length, 1);
+  assert.equal(petitionsIn(set, "48201").length, 0);
+  assert.equal(
+    waterLine(set.petitions[0]),
+    "Asks to take land out of a water utility's service area. Docket 60337, a filing of November 2, 2026.",
+  );
+});

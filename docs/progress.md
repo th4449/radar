@@ -2,6 +2,22 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## December 1, 2026 — Four collectors from the experiments
+
+**On the owner's word:** build the four recommended collectors. Not published yet.
+
+- **No score changed.** Harris purchases use the existing `entity_land_purchase` signal and water dockets the existing `commission_docket` signal, each only for the radar's usual reasons: a data center term or code word, or a company on the Comptroller's list. New companies and lobby registrations have no signal type. Giving them points would change scores, which section 11 leaves to the owner, so they are public lists instead.
+- **`tx_active_franchise_taxpayers`**, weekly: new companies with strong data center terms in their names, from data.texas.gov. A company is tied to a watched county only by a watched town or county in its name, or a rural watched mailing county. The experiment's fixture gives 9 ties: the four Red Oak companies (Ellis), Nexus Hubbard (Hill), Three Forks (Parker, by address), Lubbock Digital Infrastructure and the two Round Rock companies (Travis by the place list, though Round Rock lies mostly in Williamson).
+- **`tx_ethics_lobby`**, daily, conditional: this year's and last year's lobbyists-by-client workbooks, stored whole and restricted. `config/lobby_watch.yaml` holds the watch names; one company's spellings count as one. On the real 2026 list: 56 companies, 156 registrations, 30 not on last year's list. Lobbyists never leave the parser.
+- **`tx_hcad_ownership`**, weekly, conditional: Harris's 31 MB file reduced to company purchases of the last 180 days (8,908 on December 1), stored restricted. People, trusts and estates are dropped before storage.
+- **PUC water:** the PUC collector also reads seven daily water lists and searches water dockets that mention expedited release or decertification. A water case style's certificate is never read as a transmission line.
+- **Context:** migration `20261202000004_more_context_sets.sql` allows `new_companies`, `lobby_clients` and `water_releases`; policy test first. The Texas page gains the new companies and lobbying lists; Texas county pages gain new companies and water petitions where any exist. Methodology gains a section.
+- Fixtures keep real company rows. Every lobbyist, every Harris person and one petition by people were replaced with invented names before saving.
+- Schedules: franchise Tuesdays 09:25 UTC, lobby daily 09:30, Harris Mondays 09:45.
+- Site tests: 117 pass. Python: 1,614 pass; with residents: 173.
+
+**Verified** locally with the real copies from the experiments: the Texas lists (96 new companies in a year, 9 tied; 56 lobbying companies), Wise County's Andiron petition and Parker County's Three Forks company. The rows were removed. **Unverified:** the collectors have not run on GitHub; the hosted database needs migration 20261202000004; the public site needs the pin. Whether the Harris 2027 folder exists in January was not tested.
+
 ## December 1, 2026 — Published the tax break list and map layers; method experiments
 
 **On the owner's word:** publish, then run the collectors and the experiments.

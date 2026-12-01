@@ -4,6 +4,8 @@ import Alerts from "../../components/Alerts";
 import HeatMaps from "../../components/HeatMap";
 import Meetings from "../../components/Meetings";
 import TaxBreaks from "../../components/TaxBreaks";
+import NewCompanies from "../../components/NewCompanies";
+import WaterPetitions from "../../components/WaterPetitions";
 import { STATES, type County, type StateInfo } from "../../lib/places";
 import { href } from "../../lib/paths";
 
@@ -48,6 +50,26 @@ const { state, county } = Astro.props;
           client:only="preact"
           county={county.fips}
           title={`Tax breaks under JETI in ${county.name} County`}
+        />
+      )
+    }
+
+    {
+      state.code === "TX" && (
+        <NewCompanies
+          client:only="preact"
+          county={county.fips}
+          title={`New companies that may belong to ${county.name} County`}
+        />
+      )
+    }
+
+    {
+      state.code === "TX" && (
+        <WaterPetitions
+          client:only="preact"
+          county={county.fips}
+          title={`Water service petitions in ${county.name} County`}
         />
       )
     }

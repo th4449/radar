@@ -134,3 +134,67 @@ def test_a_tax_break_page_never_names_its_held_documents_as_fetched():
     assert all(
         d["url"].startswith("https://assets.comptroller.texas.gov/") for d in app["documents"]
     )
+
+
+# --- the lists from the method experiments ------------------------------------------------------
+
+
+def test_new_companies_lists_only_those_that_may_belong_to_a_watched_county(db, tmp_path):
+    from collectors.tx.franchise_taxpayers import query_url
+
+    archive = LocalArchive(tmp_path)
+    body = (FIXTURES / "tx_active_franchise_taxpayers/strong-terms-2026.json").read_bytes()
+    store_copy(db, archive, "tx_active_franchise_taxpayers", query_url(dt.date(2026, 12, 1)),
+               body, "2026-12-01T09:25:00Z")  # fmt: skip
+    built = context.new_companies(db, archive)
+    names = {c["name"]: c for c in built["companies"]}
+    assert "THREE FORKS DATA CENTER, LLC" in names
+    assert names["DB DATA CENTER RED OAK 9, LLC"]["county"] == "Ellis"
+    assert "PARKER COUNTY DATA CENTER WATCH, INC." not in names  # a group, not a project
+    assert "TEXAS DATA CENTER ASSOCIATION" not in names
+    assert built["total"] > len(built["companies"])
+    assert all(c["url"].startswith("https://data.texas.gov/resource/9cir-efmm.json?")
+               for c in built["companies"])  # fmt: skip
+
+
+def test_lobby_clients_gives_names_dates_and_counts_never_lobbyists(db, tmp_path):
+    from collectors.tx.ethics_lobby import list_url
+
+    archive = LocalArchive(tmp_path)
+    for year in (2025, 2026):
+        body = (FIXTURES / f"tx_ethics_lobby/{year}LobbyGroupByClient-cut.xlsx").read_bytes()
+        store_copy(db, archive, "tx_ethics_lobby", list_url(year), body, "2026-12-01T09:30:00Z")
+    built = context.lobby_clients(db, archive)
+    assert built["year"] == 2026
+    by = {c["client"]: c for c in built["clients"]}
+    prime = by["Prime Data Centers, LLC"]
+    assert prime["group"] == "Data center operator or developer"
+    assert prime["new_this_year"] is True
+    assert prime["latest_start"] == "2026-11-10"
+    skybox = next(c for name, c in by.items() if name.startswith("Skybox"))
+    assert skybox["new_this_year"] is False  # on last year's list too
+    assert not any(name.startswith("1-800") for name in by)
+    assert "Lobbyist" not in json.dumps(built)
+    assert len(built["sources"]) == 2
+
+
+def test_water_releases_lists_company_petitions_in_watched_counties(db, tmp_path):
+    from collectors.tx.puc_interchange import docket_search_url
+
+    archive = LocalArchive(tmp_path)
+    day = dt.date(2026, 9, 1)
+    for term, name in (
+        ("expedited release", "water_dockets_expedited_release_2026-09-01_to_11-30.html"),
+        ("decertif", "water_dockets_decertif_2026-09-01_to_11-30.html"),
+    ):
+        store_copy(db, archive, "tx_puc_interchange", docket_search_url(day, term, "W"),
+                   (FIXTURES / "tx_puc_interchange" / name).read_bytes(),
+                   "2026-12-01T09:55:00Z")  # fmt: skip
+    built = context.water_releases(db, archive)
+    by = {p["docket"]: p for p in built["petitions"]}
+    assert by["60337"]["petitioner"] == "ANDIRON TX 3 LLC"
+    assert by["60337"]["counties"] == ["48497"]  # Wise
+    assert "60320" in by  # Mustang Ridge LLC, Travis
+    assert "59953" not in by  # Williamson is not watched, whatever the utility's name says
+    assert "59264" not in by  # Brazoria, and a petition by people: never shown
+    assert all(p["page"].endswith(p["docket"]) for p in built["petitions"])

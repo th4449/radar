@@ -6,7 +6,8 @@ copies of its sources, and each carries the address, retrieval time and hash of 
 was built from.
 
   public.context_sets        written by the pipeline only. No one reads the table directly.
-  public.context_set(name)   anyone. One set: power_plants, drought or tax_breaks.
+  public.context_set(name)   anyone. One set: power_plants, drought, tax_breaks, new_companies,
+                             lobby_clients or water_releases.
 """
 
 from __future__ import annotations
@@ -48,9 +49,16 @@ def test_a_set_not_built_yet_gives_nothing(db):
         assert db.execute("select public.context_set('power_plants')").fetchone()[0] is None
 
 
-def test_only_the_three_named_sets_exist(db):
+def test_only_the_named_sets_exist(db):
     with pytest.raises(psycopg.errors.CheckViolation):
         put(db, "subscribers")
+
+
+@pytest.mark.parametrize("name", ["new_companies", "lobby_clients", "water_releases"])
+def test_the_lists_from_the_method_experiments_can_be_stored_and_read(db, name):
+    put(db, name, {"sources": [SOURCE], "rows": []})
+    with as_anon(db):
+        assert db.execute("select public.context_set(%s)", [name]).fetchone()[0]["rows"] == []
 
 
 def test_a_set_must_name_its_sources(db):

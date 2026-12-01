@@ -5,6 +5,8 @@ import HeatMaps from "../../components/HeatMap";
 import Meetings from "../../components/Meetings";
 import StateMoney from "../../components/StateMoney";
 import TaxBreaks from "../../components/TaxBreaks";
+import NewCompanies from "../../components/NewCompanies";
+import LobbyClients from "../../components/LobbyClients";
 import {
   AGENDAS,
   coverageOf,
@@ -70,6 +72,24 @@ const whole = state.code === "MI";
     {
       state.code === "TX" && (
         <TaxBreaks client:only="preact" title="Tax breaks under JETI" />
+      )
+    }
+
+    {
+      state.code === "TX" && (
+        <NewCompanies
+          client:only="preact"
+          title="New companies with data center names"
+        />
+      )
+    }
+
+    {
+      state.code === "TX" && (
+        <LobbyClients
+          client:only="preact"
+          title="Data center companies lobbying the Legislature"
+        />
       )
     }
 
