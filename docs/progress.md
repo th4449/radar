@@ -2,6 +2,12 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## December 1, 2026 — Published: the radar screen
+
+**On the owner's word: push and publish.** Pushed 2cd9f01 (CI passed). The site's pin moved to 2cd9f01 (site commit fc748db) and Vercel deployed it.
+
+**Verified live:** the night screen, both maps on the dark style with the scale colors and the sweep, the figures from the hosted database (88 records in the past year, 12 counties, 7 reviewed alerts), and no console errors under the site's security policy.
+
 ## November 30, 2026 — The public site redesigned as a radar screen
 
 **On the owner's word:** more color, the feel of a Doppler radar, more polish, no signs of a machine-made site.
