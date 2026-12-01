@@ -1,5 +1,10 @@
 import { safeUrl } from "../lib/alerts";
-import { formedLine, tieLine, type NewCompanySet } from "../lib/context";
+import {
+  dayName,
+  formedLine,
+  tieLine,
+  type NewCompanySet,
+} from "../lib/context";
 import { localDay } from "../lib/format";
 import { configured } from "../lib/supabase";
 import { useContextSet } from "../lib/useContextSet";
