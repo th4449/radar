@@ -21,7 +21,7 @@ export default function Unsubscribe() {
   }
 
   if (!configured) {
-    return <p class="warn">This copy of the site was built without a database address.</p>;
+    return <p class="warn">This version of the site is not connected to the alert database.</p>;
   }
   if (!token) {
     return (

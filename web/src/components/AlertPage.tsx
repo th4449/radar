@@ -49,23 +49,23 @@ function Records({ alert }: { alert: PublicAlert }) {
               )}
             </p>
             <p class="note">
-              The radar read it on {localDay(record.retrieved_at)} and kept a
-              copy. The copy's fingerprint is{" "}
+              Read on {localDay(record.retrieved_at)}. We keep a copy, and its
+              digital fingerprint (SHA-256) is{" "}
               <span class="mono">{record.sha256}</span>.
               {fetched && !isViewer && (
                 <>
                   {" "}
-                  It read the record from{" "}
+                  The radar read it from{" "}
                   <a href={fetched} rel="noopener noreferrer">
-                    the government's data service
+                    the government's data feed
                   </a>
-                  , which answers in a form made for programs.
+                  , which is meant for software rather than for reading.
                 </>
               )}
               {fetched && isViewer && (
                 <>
                   {" "}
-                  It read the record from{" "}
+                  The radar read it from{" "}
                   <a href={fetched} rel="noopener noreferrer">
                     the state's download of every report
                   </a>
@@ -125,7 +125,7 @@ export default function AlertPage() {
   if (!configured) {
     return (
       <p class="warn">
-        This copy of the site was built without a database address.
+        This version of the site is not connected to the alert database.
       </p>
     );
   }
@@ -171,8 +171,9 @@ export default function AlertPage() {
 
       <h2>The records</h2>
       <p>
-        This alert rests on {recordCount(alert.sources.length)}. Read them
-        yourself. Each link goes to the agency that published the record.
+        This alert is based on {recordCount(alert.sources.length)}. Each
+        link goes to the agency that published the record, so you can read it
+        yourself.
       </p>
       <Records alert={alert} />
       <Study alert={alert} />

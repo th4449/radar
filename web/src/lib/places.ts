@@ -125,7 +125,7 @@ export function coverage(state: {
     read.length === 1
       ? read[0]
       : `${read.slice(0, -1).join(", ")} and ${read[read.length - 1]}`;
-  return `The radar reads local meeting agendas in ${read.length} of ${counties} ${name} counties today: ${named}. It reads nothing in the other ${counties - read.length} yet.`;
+  return `The radar reads local meeting agendas in ${read.length} of ${counties} ${name} counties today: ${named}. It does not cover the other ${counties - read.length} yet.`;
 }
 
 /** The same, for one of the site's states. */

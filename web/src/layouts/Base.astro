@@ -13,6 +13,8 @@ const { title, desk = false } = Astro.props;
 const path = Astro.url.pathname.replace(/^\/radar/, "");
 const here = (prefix: string) => (path.startsWith(prefix) ? "page" : undefined);
 const lead = Astro.slots.has("lead");
+// The robots tag below stays until the owner decides the site may be indexed. See BUILD_PLAN.md
+// section 11. This note lives here and not in the page, so it never reaches a visitor.
 ---
 
 <!doctype html>
@@ -24,7 +26,6 @@ const lead = Astro.slots.has("lead");
     <link rel="icon" type="image/svg+xml" href={href("/favicon.svg")} />
     <link rel="icon" type="image/png" sizes="32x32" href={href("/favicon-32.png")} />
     <link rel="apple-touch-icon" href={href("/apple-touch-icon.png")} />
-    <!-- Stays until the owner decides to make the site public. See BUILD_PLAN.md section 11. -->
     <meta name="robots" content="noindex" />
     <title>{title} · Data Center Early Warning Radar</title>
   </head>

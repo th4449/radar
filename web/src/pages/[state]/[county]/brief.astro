@@ -38,9 +38,9 @@ const agendas = (AGENDAS[state.code] ?? []).filter((a) => a.counties.includes(co
     </p>
     <h1>{name}: what the public records show</h1>
     <p class="lede">
-      A one-page brief from the Data Center Early Warning Radar. It counts the public records of
-      the kind that come before a data center, lists every reviewed alert and every upcoming
-      meeting whose agenda uses the words "data center". It does not say a data center is
+      A one-page brief from the Data Center Early Warning Radar. It counts public records of the
+      kind that often come before a data center and lists every reviewed alert and every upcoming
+      meeting whose agenda uses the phrase "data center." It does not say a data center is
       coming.
     </p>
     <div class="row no-print"><PrintButton client:only="preact" /></div>
@@ -50,8 +50,8 @@ const agendas = (AGENDAS[state.code] ?? []).filter((a) => a.counties.includes(co
         <CountyBrief client:only="preact" state={state.code} county={county.fips} name={name} />
       ) : (
         <p>
-          The radar does not read records for {name} yet, so this brief has no figures. The
-          state-wide sources below still cover it where they apply.
+          We do not read local records for {name} yet, so this brief has no figures. The statewide
+          sources below still cover it where they apply.
         </p>
       )
     }

@@ -49,7 +49,7 @@ export default function Subscribe() {
   if (!configured) {
     return (
       <p class="warn">
-        This copy of the site was built without a database address.
+        This version of the site is not connected to the alert database.
       </p>
     );
   }

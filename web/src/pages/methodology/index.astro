@@ -20,141 +20,142 @@ const stateOf = (code: string) =>
     <h1>How the radar works</h1>
     <p class="lede">
       The radar reads public records for early signs that a data center may be coming to a
-      county. It publishes an alert only after a person has checked the records against their
-      sources.
+      county. We publish an alert only after a person has checked each record against its
+      source.
     </p>
 
     <h2>What an alert is</h2>
     <p>
-      An alert says one of two things. Public records point at one site. Or a government is
-      weighing a rule on data centers, such as a moratorium or a zoning change. An alert links
-      every record. Read them yourself.
+      An alert says one of two things: public records point at one site, or a government is
+      weighing a rule on data centers, such as a moratorium or a zoning change. Every alert links
+      to the records behind it, so you can read them yourself.
     </p>
     <p>
-      An alert carries the word reviewed. Reviewed means a reviewer opened each record at its
-      source and checked that it says what the alert says. It does not mean a data center is
-      planned. The radar says a data center is planned only where a record says so.
+      Every alert is marked reviewed. That means a reviewer opened each record at its source and
+      checked that it says what the alert says. It does not mean a data center is planned. We
+      only call a data center planned when a record says so.
     </p>
 
     <h2 id="map">What the map shows</h2>
     <p>
       The map colors each county by how many public records the radar gathered there in the past
-      twelve months. The colors are a weather radar's: green for one record, then yellow, orange
-      and red, and violet for sixteen or more. It counts every record with a county, except records on a site that
-      reviewers rejected. It shows a number for each county and nothing else: no record, no
-      place inside the county and no name.
+      twelve months. The colors follow a weather radar: green for one record, then yellow, orange
+      and red, and violet for sixteen or more. Every record tied to a county counts, except
+      records on a site that reviewers rejected. The map shows only a number for each county. It
+      does not show the records themselves, where in the county they point or any names.
     </p>
     <p>
-      A county high on the scale is a place worth keeping an eye on. It is not a finding, and it does not
-      mean a data center is coming. Records gather for many reasons. A county with many
-      meetings online can show more records than a quiet one. Read the reviewed alerts for what
-      the records say.
+      A county high on the scale is worth keeping an eye on. That is all it means. Records pile up
+      for many reasons, and a county that posts a lot of meetings online can show more than a
+      quiet one. The reviewed alerts say what the records actually contain.
     </p>
     <p>
-      Counties in slate blue are read, with nothing gathered in the past year. Counties left
-      nearly black are ones where the radar does not read records yet. The outlines are the Census
-      Bureau's.
+      Slate blue counties are ones we cover that had no records in the past year. Counties left
+      nearly black are ones we do not cover yet. County outlines come from the Census Bureau.
     </p>
 
     <h2 id="loop">The past year, month by month</h2>
     <p>
-      The play button under the map runs the year from its first month to this one. Each frame
-      colors a county by the records gathered from the start of the year through that month, so
-      the last frame is the map as it stands. The months come from each record's own date.
+      The play button under the map steps through the past year one month at a time. Each frame
+      colors a county by the records gathered from the start of that year through that month, so
+      the last frame matches the map as it stands today. Months are taken from each record's own
+      date.
     </p>
 
     <h2 id="meetings">Upcoming meetings</h2>
     <p>
-      The meetings list holds every meeting from today on whose agenda, among those the radar
-      reads, uses the words "data center" itself. A code word alone does not put a meeting on
-      the list, and neither does an agenda where the words describe a government's own computer
-      room. Each entry gives the date, the government, the words found and a link to the agenda.
-      An item can use the words and be about something else, so read the agenda before you go.
+      This list shows every upcoming meeting whose agenda, among those we read, uses the phrase
+      "data center." A code word alone does not put a meeting on the list, and neither does an
+      agenda that uses the phrase for a government's own computer room. Each entry gives the
+      date, the government, the words found and a link to the agenda. An item can mention data
+      centers and be about something else, so read the agenda before you go.
     </p>
 
     <h2 id="stages">How far a paper trail reaches</h2>
     <p>
       Each reviewed alert shows five stages: land, local approval, power and water, state permits
-      and site work. A stage is marked when the alert holds a record of that kind: a land
+      and site work. A stage is marked when the alert includes a record of that kind: a land
       purchase by a company on record; a city or county agenda or a tax abatement notice; a
-      utility filing, a transmission case or a water well; an air permit; a stormwater notice,
-      which is filed before ground is broken. A marked stage means such a record exists. It does
-      not mean the project has passed that point, or that there is a project.
+      utility filing, a transmission case or a water well; an air permit; or a stormwater notice,
+      which is filed before ground is broken. A marked stage only means such a record exists. It
+      does not mean a project has passed that point, or that there is a project at all.
     </p>
 
     <h2 id="briefs">County briefs</h2>
     <p>
-      Each county has a one-page brief with its figures, its year by month, its reviewed alerts
-      and its upcoming meetings, made to print or save as a PDF.
+      Each county has a one-page brief with its figures, a month-by-month view of the past year,
+      its reviewed alerts and its upcoming meetings. It is laid out to print or save as a PDF.
     </p>
 
     <h2 id="layers">Power and water on the map</h2>
     <p>
-      The map can shade counties by drought instead of records, and can show power plants. Both
-      are context. Neither is a sign of a data center.
+      The map can also shade counties by drought and show power plants. Both are background
+      information. Neither is a sign of a data center.
     </p>
     <p>
-      Drought comes from the U.S. Drought Monitor, which maps it every week. The radar reads the
-      share of each county in each class, from abnormally dry to exceptional, and shades a county
+      Drought data comes from the U.S. Drought Monitor, which is updated every week. We take the
+      share of each county in each class, from abnormally dry to exceptional, and shade a county
       by the worst class that covers at least half of it. Data courtesy of NDMC.
     </p>
     <p>
       Power plants come from the Energy Information Administration's monthly inventory of
-      generators, Form EIA-860M. The radar keeps the plants in Texas and Michigan that run today
-      and those planned, with their size, kind, owner and planned year. Plants of 20 MW or more
-      are drawn. The counts under the map include every plant. EIA leaves out plants under 1 MW.
+      generators, Form EIA-860M. We keep the Texas and Michigan plants that are running or
+      planned, with their size, type, owner and planned year. Plants of 20 MW or more appear on
+      the map, and the counts under the map include every plant. EIA does not list plants under
+      1 MW.
     </p>
 
     <h2 id="tax-breaks">Tax breaks under JETI</h2>
     <p>
       Texas's Jobs, Energy, Technology and Innovation Act lets a school district limit a
       project's taxable value for ten years in return for jobs and investment. The Comptroller
-      posts each application, its documents and, once signed, its agreement. The radar reads the
-      table of current agreements and each application's page once a month, and lists them all on
-      the Texas page and on the page of each county the radar watches.
+      posts each application, its documents and, once signed, its agreement. Once a month we read
+      the table of current agreements and each application's page, and list them all on the
+      Texas page and on the page of each county we watch.
     </p>
     <p>
-      An application names a school district, not a county. The radar gives it the district's
-      home county from the Texas Education Agency's district list. A district can cross county
-      lines, so a project can sit in a neighboring county. The list says whether any application
-      names a data center. Power plants are marked, because new generation and large new loads go
-      together.
+      An application names a school district, not a county, so we place it in the district's
+      home county using the Texas Education Agency's district list. Districts can cross county
+      lines, so a project may sit in a neighboring county. The list notes whether any application
+      names a data center. Power plants are marked because new generation and large new power
+      users tend to go together.
     </p>
 
     <h2 id="companies-lobbying-water">New companies, lobbying and water petitions</h2>
     <p>
-      Three lists come from experiments with new kinds of record. None of them changes a score.
+      These three lists draw on newer kinds of records. None of them affects a score.
     </p>
     <p>
-      New companies come from the Comptroller's list of active franchise taxpayers, read
-      weekly. The radar keeps companies formed in the past year whose names hold a strong term,
-      such as "data center" or "powered land", and ties one to a watched county only when its
-      name holds a watched town or county, or it mails from a rural watched county. A company
-      is not a site.
+      New companies come from the Comptroller's list of active franchise taxpayers, which we read
+      weekly. We keep companies formed in the past year whose names include a strong term, such
+      as "data center" or "powered land." A company is tied to a watched county only when its
+      name includes a watched town or county, or its mailing address is in a rural watched
+      county. A company is not a site.
     </p>
     <p>
-      Lobbying comes from the Texas Ethics Commission's lists of lobbyists by client, read
-      daily. The radar lists data center, compute, power and cloud companies by name, with how
-      many registrations each holds and when the latest began. Lobbyists' names are never shown.
+      Lobbying comes from the Texas Ethics Commission's lists of lobbyists by client, which we
+      read daily. We list data center, computing, power and cloud companies by name, with how
+      many registrations each holds and when the latest one began. Lobbyists' names are never
+      shown.
     </p>
     <p>
-      Water petitions come from the Public Utility Commission. A company asking to take its
-      land out of a water utility's service area files before it builds. Most are homebuilders.
-      Only petitioners whose names show a company are listed. A petition makes a signal only
-      when the radar's usual reasons hold, as with any other filing.
+      Water petitions come from the Public Utility Commission. A company that wants its land
+      taken out of a water utility's service area files before it builds. Most petitioners are
+      homebuilders. Only petitioners whose names show a company are listed. A petition becomes a
+      signal only for the same reasons as any other filing.
     </p>
     <p>
-      Harris County's weekly ownership file is read for recent purchases by companies. A
-      purchase makes a signal only when the owner's name says "data center" or the owner is on
-      the Comptroller's list of registered data centers.
+      We also check Harris County's weekly ownership file for recent land purchases by companies.
+      A purchase becomes a signal only when the buyer's name includes "data center" or the buyer
+      is on the Comptroller's list of registered data centers.
     </p>
 
     <h2>Where it looks</h2>
     <p>
       The radar watches {texas.counties.length} Texas counties: {
         texas.counties.map((c) => c.name).join(", ")
-      }. It does not watch the rest of Texas. Dekleptocracy Alliance chose 25 of them for
-      documented conflict over data centers and 5 for the number of facilities.
+      }. It does not cover the rest of Texas. Dekleptocracy Alliance chose 25 of them for
+      documented conflict over data centers and 5 for their number of facilities.
     </p>
     <p>
       The radar is built to cover all {michigan.counties.length} Michigan counties.{" "}
@@ -162,7 +163,7 @@ const stateOf = (code: string) =>
     </p>
 
     <h2 id="sources">Which records it reads</h2>
-    <p>The radar reads these sources today.</p>
+    <p>These are the sources the radar reads today.</p>
     <ul>
       {
         read.map((s) => (
@@ -171,16 +172,16 @@ const stateOf = (code: string) =>
               {s.name}
             </a>
             , {stateOf(s.state)}.
-            {s.use === "baseline" && " A list of companies, used to recognize a name in other records."}
-            {s.use === "context" && " Statewide totals, kept for context. It names no site."}
-            {s.by_hand && " A person reads this by hand. No program asks the site for it."}
+            {s.use === "baseline" && " A list of companies, used to recognize names in other records."}
+            {s.use === "context" && " Statewide totals, kept as background. It names no site."}
+            {s.by_hand && " Saved by hand from the agency's site rather than read by a program."}
           </li>
         ))
       }
     </ul>
     <p>
-      The radar does not read these sources yet. Some bar automated readers in their terms. The
-      radar does not work around a block, a captcha or a login.
+      We do not read these sources yet. Some bar automated readers in their terms, and we never
+      work around a block, a captcha or a login.
     </p>
     <ul>
       {
@@ -192,72 +193,75 @@ const stateOf = (code: string) =>
       }
     </ul>
     <p>
-      The radar keeps a copy of every record it reads, with the address, the time and a
-      fingerprint of the file. An alert page shows all three.
+      We keep a copy of every record we read, along with its web address, the time it was read
+      and a digital fingerprint of the file that shows whether it has changed. An alert page
+      shows all three.
     </p>
 
     <h2>How a record becomes a signal</h2>
     <p>
       A signal is one dated public record. A record becomes a signal only for a stated reason,
-      and the reason is kept with it. The reasons are these.
+      and that reason is kept with it. There are four.
     </p>
     <ul>
-      <li>The record uses the words data center.</li>
+      <li>The record uses the phrase "data center."</li>
       <li>
         The record uses a term that often stands in for one, such as large load, technology
         campus or reinvestment zone.
       </li>
-      <li>The record names a project by a code name, such as Project and a capitalized word.</li>
+      <li>The record names a project by a code name, such as "Project" followed by a capitalized word.</li>
       <li>
         The record names a company on the Texas Comptroller's list of registered data centers.
       </li>
     </ul>
     <p>
       Most records that use these words are not about data centers. A light industrial rezoning
-      is usually a warehouse, and a county buys data center services for its own computers. The
-      radar sets aside an agenda item that is plainly about a government's own computers. No
-      signal is an alert until reviewers have read the record.
+      is usually a warehouse, and counties buy data center services for their own computers. We
+      set aside agenda items that are plainly about a government's own computers. No signal
+      becomes an alert until reviewers have read the record.
     </p>
 
     <h2>People are left out</h2>
     <p>
-      The radar does not publish the names of private individuals. Many records name a person: a
-      well owner, a permit applicant. The radar uses a record only when the named party is
-      plainly a company or a public body. Anything else is held back and counted. Companies and
-      public officials acting in office are in scope.
+      We do not publish the names of private individuals. Many records name a person, such as a
+      well owner or a permit applicant. The radar uses a record only when the named party is
+      plainly a company or a public body. Anything else is held back and only counted. Companies
+      and public officials acting in office are in scope.
     </p>
 
     <h2>How signals become a site</h2>
     <p>
-      Signals join into one site only inside one county. They join when they name the same
-      project, name the same company or sit within about a kilometer of each other. Records
-      from the agenda of one meeting that uses the words data center also join. Such a site
-      says where the record is, not where a project is. The radar never merges two sites by
-      itself. An administrator decides.
+      Signals are grouped into a site only within a single county. They are grouped when they name
+      the same project or the same company, or sit within about a kilometer of each other.
+      Records from one meeting's agenda that uses the phrase "data center" are grouped too. Such a
+      site shows where the record is, not where a project is. Sites are never merged
+      automatically. An administrator decides.
     </p>
 
     <h2>How a site is scored</h2>
     <p>
-      Each kind of signal has points. A tax abatement notice, an air permit application and a
-      transmission filing weigh the most. A well report weighs less. A keyword in an agenda
-      weighs least. Points fade with age: they halve each year. A site gets a bonus when two or
-      more kinds of signal, from different sources, land within 12 months.
+      Each kind of signal is worth a set number of points. A tax abatement notice, an air permit
+      application and a transmission filing count the most. A well report counts less, and a
+      keyword in an agenda counts least. Points fade with age and are cut in half each year. A
+      site gets a bonus when two or more kinds of signal, from different sources, fall within 12
+      months of each other.
     </p>
     <p>
-      A site that scores high enough goes to the reviewers. The numbers are placeholders. A
-      backtest against known Texas projects ran in November 2026 and could not bear them out:
-      of 73 projects it judged, one had a signal before it was public. The bar is set low for
-      now, so that a record that uses the words data center reaches a reviewer by itself.
+      A site that scores high enough goes to the reviewers. The point values are provisional. We
+      tested them in November 2026 against known Texas projects, and the test could not support
+      them: of the 73 projects it could judge, two had a signal before they became public. The
+      bar is set low for now, so a single record that uses the phrase "data center" reaches a
+      reviewer on its own.
     </p>
 
     <h2>How a site is reviewed</h2>
     <p>
       Reviewers are approved by Dekleptocracy Alliance. A reviewer opens every record behind a
       site at its source, then accepts or rejects the site. An administrator writes the alert
-      and approves it before it is public. Every decision is logged.
+      and approves it before it goes public. Every decision is logged.
     </p>
     <p>
-      If that decision is reversed, the alert comes down the same moment. Email already sent
+      If a decision is reversed, the alert comes down at once. Email that has already gone out
       cannot be recalled.
     </p>
 
@@ -276,21 +280,19 @@ const stateOf = (code: string) =>
 
     <h2>What the radar cannot tell you</h2>
     <p>
-      No alert for your county does not mean nothing is planned. The radar reads a few sources,
-      and many early steps leave no public record. Records also arrive late. A signal can be a
-      week or a year behind the event it records.
+      No alert for your county does not mean nothing is planned. The radar reads a limited set of
+      sources, and many early steps leave no public record. Records can also arrive late,
+      sometimes a week and sometimes a year after the event they describe.
     </p>
 
     <h2>Corrections</h2>
     <p>
-      If an alert is wrong, <a href={href("/corrections/")}>send a correction</a>. You do not need an
-      account.
+      If an alert is wrong, <a href={href("/corrections/")}>send us a correction</a>. You do not
+      need an account.
     </p>
 
-    <h2>The code</h2>
+    <h2>Map credits</h2>
     <p>
-      The collectors, the rules and the scoring are public at{" "}
-      <a href="https://github.com/th4449/radar" rel="noopener noreferrer">github.com/th4449/radar</a>.
       The map uses{" "}
       <a href="https://openfreemap.org/" rel="noopener noreferrer">OpenFreeMap</a>{" "}
       tiles and OpenStreetMap data.

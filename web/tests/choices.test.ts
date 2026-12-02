@@ -200,11 +200,11 @@ test("a state read in some of its counties names them and says the rest are not 
       counties: 83,
       read: ["Allegan", "Kalamazoo", "Monroe"],
     }),
-    "The radar reads local meeting agendas in 3 of 83 Michigan counties today: Allegan, Kalamazoo and Monroe. It reads nothing in the other 80 yet.",
+    "The radar reads local meeting agendas in 3 of 83 Michigan counties today: Allegan, Kalamazoo and Monroe. It does not cover the other 80 yet.",
   );
   assert.equal(
     coverage({ name: "Michigan", counties: 83, read: ["Wayne"] }),
-    "The radar reads local meeting agendas in 1 of 83 Michigan counties today: Wayne. It reads nothing in the other 82 yet.",
+    "The radar reads local meeting agendas in 1 of 83 Michigan counties today: Wayne. It does not cover the other 82 yet.",
   );
 });
 

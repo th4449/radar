@@ -36,7 +36,7 @@ test("a chosen county says what was gathered, never that a data center is coming
   );
   assert.equal(
     countyLine("Pecos County", 0, 0, false),
-    "Pecos County. The radar does not read records here yet.",
+    "Pecos County. The radar does not cover this county yet.",
   );
   for (const words of [MAP_NOTE, countyLine("Hood County", 9, 1, true)]) {
     assert.doesNotMatch(words, /will be built|planned|not reviewed/i);

@@ -23,7 +23,7 @@ test("a meeting names the government and the words its agenda uses", () => {
       terms: ["data center", "hyperscale"],
       rule_making: true,
     }),
-    /"data center" and "hyperscale"\. The words sit beside the language of a rule/,
+    /"data center" and "hyperscale"\. They appear next to rule-making language/,
   );
 });
 

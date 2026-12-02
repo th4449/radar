@@ -29,8 +29,8 @@ const { state, county } = Astro.props;
     <p class="kicker"><a href={href(`/${state.slug}/`)}>{state.name}</a></p>
     <h1>{county.name} County</h1>
     <p class="lede">
-      Where public records that come before a data center have gathered in and around{" "}
-      {county.name} County, and every reviewed alert here.
+      Public records of the kind that often come before a data center, mapped in and around{" "}
+      {county.name} County, with every reviewed alert here.
     </p>
 
     <HeatMaps client:only="preact" state={state.code} county={county.fips} />
@@ -84,7 +84,7 @@ const { state, county } = Astro.props;
       <div>
         <h2>Watch {county.name} County</h2>
         <p>
-          Type a ZIP code here and choose how far around it to watch. We email you when a
+          Give us a ZIP code and choose how far around it to watch. We will email you when a
           reviewed alert is published there.
         </p>
       </div>

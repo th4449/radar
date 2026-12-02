@@ -51,7 +51,7 @@ export default function Alerts({ state, county }: Props) {
   if (!configured) {
     return (
       <p class="warn">
-        This copy of the site was built without a database address.
+        This version of the site is not connected to the alert database.
       </p>
     );
   }
@@ -62,7 +62,7 @@ export default function Alerts({ state, county }: Props) {
       <p>
         No reviewed alert has been published
         {county ? " for this county" : state ? " for this state" : ""} yet. That
-        does not mean nothing is planned. It means no cluster of records has
+        does not mean nothing is planned, only that no group of records has
         passed review.
       </p>
     );

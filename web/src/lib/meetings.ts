@@ -7,7 +7,8 @@ export interface Meeting {
   state: string;
   /** "City of Granbury, meeting of December 3, 2026". */
   reference: string;
-  page: string;
+  /** The government's page for the meeting. Null when it gives none. */
+  page: string | null;
   terms: string[];
   rule_making: boolean;
 }
@@ -37,10 +38,10 @@ export function meetingLine(m: Meeting): string {
       ? (words[0] ?? '"data center"')
       : `${words.slice(0, -1).join(", ")} and ${words[words.length - 1]}`;
   const rule = m.rule_making
-    ? " The words sit beside the language of a rule, such as a moratorium or zoning change."
+    ? " They appear next to rule-making language, such as a moratorium or a zoning change."
     : "";
   return `The agenda uses the words ${list}.${rule}`;
 }
 
 export const MEETINGS_NOTE =
-  'Each agenda below uses the words "data center". An item can use them and be about something else, so read the agenda before you go. Meetings are open to the public, and most take public comment. The agenda says how.';
+  'Each agenda below uses the phrase "data center." An item can mention data centers and be about something else, so read the agenda before you go. These meetings are open to the public, and most take public comment. The agenda usually says how.';

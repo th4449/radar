@@ -44,7 +44,7 @@ export function countyLine(
   alerts: number,
   watched: boolean,
 ): string {
-  if (!watched) return `${name}. The radar does not read records here yet.`;
+  if (!watched) return `${name}. The radar does not cover this county yet.`;
   const gathered =
     records === 0
       ? "No records gathered here in the past year."

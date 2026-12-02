@@ -41,7 +41,7 @@ import { STATE_BOX } from "./AlertMap";
 export const STYLE = "https://tiles.openfreemap.org/styles/dark";
 const GROUND = "#0b1015";
 const DROUGHT_NOTE =
-  "Drought shows how short of water each county is this week. It is context for the records, not a sign of a data center.";
+  "Drought shows how short of water each county is this week. It is background, not a sign of a data center.";
 const PLANT_NOTE =
   "Power plants show where power is made and where new plants are planned. A plant is not a sign of a data center.";
 
