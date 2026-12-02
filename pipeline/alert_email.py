@@ -213,7 +213,9 @@ def render_weekly(
     """The subject and text of one state's digest."""
     state_name = STATE_NAMES.get(state, state)
     count = "1 reviewed alert" if len(alerts) == 1 else f"{len(alerts)} reviewed alerts"
-    lines = [f"{state_name}: {count} this week.", ""]
+    # Not "this week": a digest holds every alert not yet sent to this person, which can be
+    # older when they first sign up or a run is missed. December 2, 2026.
+    lines = [f"{state_name}: {count} not yet sent to you.", ""]
     for alert in alerts:
         lines += [
             alert.headline,

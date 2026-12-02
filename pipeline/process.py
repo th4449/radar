@@ -223,10 +223,18 @@ def run(
                 "skipped_for_cap": triager.skipped_for_cap,
                 "cap_usd": str(triager.cap_usd),
             }
+        # A list the public pages read that could not be rebuilt stays as it was, stale. That
+        # needs a person as much as a document that could not be read. December 2, 2026: these
+        # errors were kept in the detail and the run still said "ok".
+        stale = _step_errors(summary.detail)
+        if stale:
+            summary.errors += len(stale)
+            summary.error = summary.error or "; ".join(stale)[:500]
+            summary.detail["stale_lists"] = stale
         if summary.errors == 0:
             summary.status = "ok"
         else:
-            summary.status = "partial" if summary.documents else "failed"
+            summary.status = "partial" if summary.documents or stale else "failed"
     except Exception as exc:
         summary.status = "failed"
         summary.error = repr(exc)
@@ -241,6 +249,22 @@ def run(
              summary.errors, summary.error, json.dumps(summary.detail), run_id],
         )  # fmt: skip
     return summary
+
+
+def _step_errors(detail: dict) -> list[str]:
+    """The errors of the steps that rebuild public lists: the study's payers, its money figures
+    and the context sets. Each reports an error as text and leaves its list as it was."""
+    found: list[str] = []
+    study_detail = detail.get("study")
+    if isinstance(study_detail, dict) and study_detail.get("error"):
+        found.append(f"study: {study_detail['error']}")
+    for step in ("study_money", "context"):
+        values = detail.get(step)
+        if isinstance(values, dict):
+            for name, value in values.items():
+                if isinstance(value, str) and value.startswith("error"):
+                    found.append(f"{step} {name}: {value}")
+    return found
 
 
 def main(argv: list[str] | None = None) -> int:

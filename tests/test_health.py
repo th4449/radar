@@ -177,10 +177,42 @@ def test_the_runbook_says_what_to_do_for_every_state():
     from pathlib import Path
 
     runbook = (Path(__file__).parents[1] / "docs" / "runbook.md").read_text()
-    states = ("ok", "failing", "blocked", "stuck", "stale", "never_run", "due_by_hand")
+    states = (
+        "ok", "failing", "blocked", "stuck", "stale", "never_run", "due_by_hand", "empty",
+        "expiring",
+    )  # fmt: skip
     for state in states:
         assert f"| `{state}` |" in runbook, state
     # And the monitor gives no state the runbook does not know.
     sources = [source("tx_a")]
     for runs in ([], [run(1)], [run(1, "failed")], [run(1, "blocked")], [run(1, "running")]):
         assert one(sources, runs).state in states
+
+
+def test_a_run_that_read_nothing_needs_a_person():
+    # December 2, 2026: a collector whose list of pages had run out finished "ok" with nothing
+    # read, and the monitor said so.
+    found = one([source()], [run(1, documents_seen=0)])
+    assert found.state == "empty" and found.needs_a_person
+
+
+def test_agenda_pages_whose_checks_run_out_within_a_month_are_named_ahead(monkeypatch):
+    # December 2, 2026: the checks that confirmed nearly every agenda page were all made in
+    # November 2026, so every page would stop being read on one day in May 2027 with no warning.
+    from pipeline import agenda_checks, agenda_inventory
+
+    last_day = {"TX": dt.date(2027, 5, 20), "MI": dt.date(2027, 9, 1)}
+    monkeypatch.setattr(agenda_inventory, "load_platform_terms", lambda: {})
+    monkeypatch.setattr(agenda_inventory, "load_site_terms", lambda state: [])
+    monkeypatch.setattr(agenda_inventory, "load_inventory", lambda state: [state, state])
+    monkeypatch.setattr(agenda_checks, "load_checks", lambda state: [])
+    monkeypatch.setattr(agenda_checks, "Checks", lambda rows: None)
+    monkeypatch.setattr(
+        agenda_checks,
+        "collectable",
+        lambda body, checks, day, platforms, sites, state: day <= last_day[state],
+    )
+    assert health.agenda_checks_expiring(dt.date(2027, 4, 1)) == []
+    (found,) = health.agenda_checks_expiring(dt.date(2027, 5, 1))
+    assert found.source_id == "agenda_checks_tx" and found.needs_a_person
+    assert "2 of 2 agenda pages" in found.note and "May 21, 2027" in found.note

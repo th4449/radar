@@ -275,6 +275,14 @@ def test_no_website_holds_only_when_a_second_search_also_found_none():
     assert earned(row, elsewhere) == "agreed_none"
 
 
+@pytest.mark.parametrize("result", ["empty", "blocked", "error"])
+def test_a_search_for_a_website_that_could_not_finish_is_no_agreement(result):
+    # December 2, 2026: a failed search counted as finding nothing.
+    row = body(**NOSITE)
+    failed = check(**SEARCH, result=result, opened="", bodies_listed=(), names_state="unknown")
+    assert earned(row, failed) == "unreadable"
+
+
 def test_a_row_with_no_agenda_page_is_undetermined_until_a_read_finds_one():
     row = body(
         agenda_url="", platform="not_determined", evidence="", status="not_found", notes="Blocked."

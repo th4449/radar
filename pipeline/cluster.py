@@ -105,11 +105,15 @@ def _link(item: Item, group: Group, rules: Clustering) -> str | None:
     if item.meeting is not None and any(m.meeting == item.meeting for m in group.members):
         return "the same meeting's agenda"
     nearest = _nearest(item, group)
-    same_company = item.entity_id is not None and any(
-        m.entity_id == item.entity_id for m in group.members
-    )
-    if same_company and (nearest is None or nearest <= rules.same_company_m):
-        return "the same company"
+    company = [
+        m for m in group.members if item.entity_id is not None and m.entity_id == item.entity_id
+    ]
+    if company:
+        # Measured to the company's own records on the site, not to any record there. December
+        # 2, 2026: an unrelated well close by joined two of one company's sites 41 km apart.
+        own = _nearest(item, Group(group.key, group.county_fips, company))
+        if own is None or own <= rules.same_company_m:
+            return "the same company"
     if nearest is not None and nearest <= rules.near_m:
         return f"coordinates within {rules.near_m:g} m"
     return None

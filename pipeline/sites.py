@@ -68,6 +68,10 @@ def _label(group: Group, entity_names: dict[int, str]) -> str:
     return f"Unnamed site, {county} County"
 
 
+# A site whose alert reviewers accepted. No job adds a signal to it.
+CLOSED = frozenset({"confirmed"})
+
+
 def _centroid(members: list[Item]) -> tuple[float, float] | None:
     points = [m.point for m in members if m.point is not None]
     if not points:
@@ -84,7 +88,14 @@ def update_sites(
     scoring = scoring or load_scoring()
     as_of = as_of or dt.datetime.now(dt.UTC).date()
 
-    site_county = dict(conn.execute("select id, county_fips from public.sites").fetchall())
+    site_county: dict[int, str] = {}
+    closed: set[int] = set()
+    for site_id, fips, status in conn.execute(
+        "select id, county_fips, status from public.sites"
+    ).fetchall():
+        site_county[site_id] = fips
+        if status in CLOSED:
+            closed.add(site_id)
     rows = conn.execute(
         """select sg.id, sg.site_id, sg.county_fips, sg.entity_id, sg.event_date, sg.signal_type,
                   sg.confidence, sg.extracted, src.slug, e.name
@@ -122,7 +133,11 @@ def update_sites(
         else:
             groups.setdefault(site_id, Group(site_id, county, [])).members.append(item)
 
-    plan = assign(waiting, groups.values(), scoring.clustering)
+    # An accepted site is closed. A new record never joins it, or its published alert would list
+    # a record no reviewer read. Such a record starts a site of its own, which goes to reviewers
+    # like any other. A rejected site still takes new records, so an administrator sees what
+    # arrived. December 2, 2026.
+    plan = assign(waiting, [g for k, g in groups.items() if k not in closed], scoring.clustering)
 
     # New sites, oldest first, then every waiting signal onto its site.
     stored_key: dict[int | str, int] = {key: key for key in groups}

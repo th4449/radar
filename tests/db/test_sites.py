@@ -300,3 +300,19 @@ def test_at_the_files_bar_one_well_of_a_named_company_reaches_a_reviewer(radar):
     assert load_scoring().thresholds.review_threshold == 3
     assert summary.detail["sites"]["moved_to_review"] == 2
     assert {status for _, _, _, status, _, _ in radar.sites()} == {"in_review"}
+
+
+def test_an_accepted_site_takes_no_new_record_and_a_new_site_starts_beside_it(radar):
+    # A published alert lists every record on its site. A record no reviewer read must never
+    # join it. December 2, 2026.
+    radar.run()
+    site_id = radar.site("NTT%")
+    radar.conn.execute("update public.sites set status = 'confirmed' where id = %s", [site_id])
+    radar.add_signal("NTT%", "transmission_filing", days_ago=5)
+    summary = radar.run()
+    ntt = [s for s in radar.sites() if s[1].startswith("NTT")]
+    assert sorted((status, n) for _, _, _, status, _, n in ntt) == [
+        ("candidate", 1),
+        ("confirmed", 2),
+    ]
+    assert summary.detail["sites"]["sites_new"] == 1

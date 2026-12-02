@@ -251,6 +251,10 @@ def verdict(body: AgendaBody, checks: Checks, today: dt.date) -> tuple[Verdict, 
             return "expired", f"Last checked {check.checked_on}."
         if check.result == "read" and check.opened and check.names_state != "no":
             return "contradicted", f"A second search found a site: {check.opened}"
+        if check.result in ("empty", "blocked", "error"):
+            # A search that could not load is no finding. December 2, 2026: it counted as a
+            # second search that found nothing, and the government left coverage for good.
+            return "unreadable", f"The second search could not finish: {check.result}."
         return "agreed_none", "Two searches found no official website."
 
     if not body.agenda_url:

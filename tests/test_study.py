@@ -258,3 +258,20 @@ def test_a_payer_labeled_with_a_legal_form_is_kept_apart_from_its_namesake():
 def test_the_file_is_checked_when_it_is_read(bad):
     with pytest.raises(ValueError):
         file(**bad)
+
+
+def test_a_list_that_could_not_be_rebuilt_counts_against_the_processing_run():
+    # December 2, 2026: an unreadable study page left the payer list stale and the run said ok.
+    from pipeline.process import _step_errors
+
+    detail = {
+        "study": {"error": "document 9: 'Georgia Power' would lead to two payers"},
+        "study_money": {"TX": "error: document 4: no table"},
+        "context": {"drought": {"rows": 3}, "power_plants": "error: no workbook"},
+    }
+    assert _step_errors(detail) == [
+        "study: document 9: 'Georgia Power' would lead to two payers",
+        "study_money TX: error: document 4: no table",
+        "context power_plants: error: no workbook",
+    ]
+    assert _step_errors({"study": {"payers": 3}, "context": {"drought": {"rows": 3}}}) == []

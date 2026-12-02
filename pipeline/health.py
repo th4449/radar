@@ -159,6 +159,15 @@ def _judge(
         return health(
             "failing", f"{count} did not finish clean. The newest: {newest.error or 'no error'}."
         )
+    if newest.status == "ok" and getattr(newest, "documents_seen", None) == 0:
+        # A run with nothing to read finishes clean. December 2, 2026: the agenda collectors
+        # take only pages a check confirmed in the last 180 days, and when the checks run out
+        # their runs read nothing and still said "ok".
+        return health(
+            "empty",
+            "The newest run finished but read nothing. Its list of pages may have run out: for "
+            "an agenda source, see whether its agenda checks are still current.",
+        )
     if allowance is not None and last_ok is not None and now - last_ok > allowance:
         return health("stale", f"No clean run for {_days(now - last_ok)}.")
     return health("ok", "Read cleanly." if last_ok else "No clean run yet.")
@@ -175,6 +184,45 @@ def check(sources: Iterable[Source], runs: Iterable[Run], now: dt.datetime) -> l
         if watched(s)
     ]
     return sorted(found, key=lambda h: (not h.needs_a_person, h.source_id))
+
+
+def agenda_checks_expiring(today: dt.date, within_days: int = 30) -> list[Health]:
+    """A warning for each state whose agenda collectors will lose pages within the days given,
+    because the checks that confirm those pages grow too old. Reads config files only."""
+    from pipeline import agenda_checks, agenda_inventory
+
+    platforms = agenda_inventory.load_platform_terms()
+    found: list[Health] = []
+    for state in ("TX", "MI"):
+        bodies = agenda_inventory.load_inventory(state=state)
+        checks = agenda_checks.Checks(agenda_checks.load_checks(state=state))
+        sites = agenda_inventory.load_site_terms(state=state)
+
+        def readable(day: dt.date, bodies=bodies, checks=checks, sites=sites, state=state) -> int:
+            return sum(
+                agenda_checks.collectable(b, checks, day, platforms, sites, state) for b in bodies
+            )
+
+        now_count = readable(today)
+        if now_count == 0:
+            continue
+        for ahead in range(1, within_days + 1):
+            day = today + dt.timedelta(days=ahead)
+            later = readable(day)
+            if later < now_count:
+                found.append(
+                    Health(
+                        f"agenda_checks_{state.lower()}",
+                        "expiring",
+                        None,
+                        None,
+                        f"{now_count - later} of {now_count} agenda pages read today stop being "
+                        f"read on {day:%B} {day.day}, {day.year}, when their checks pass "
+                        f"{agenda_checks.RECHECK_DAYS} days. Check them again before then.",
+                    )
+                )
+                break
+    return found
 
 
 def check_processing(steps: Iterable[Step], now: dt.datetime) -> Health:
@@ -238,6 +286,7 @@ def main(argv: list[str] | None = None) -> int:
         conn.read_only = True
         found = check(load_sources().sources, load_runs(conn), now)
         processing = check_processing(load_steps(conn), now)
+    found = [*agenda_checks_expiring(now.date()), *found]
     if args.json:
         rows = [dataclasses.asdict(h) | {"needs_a_person": h.needs_a_person} for h in found]
         rows.append(dataclasses.asdict(processing) | {"needs_a_person": processing.needs_a_person})

@@ -191,6 +191,16 @@ def test_a_new_signal_joins_the_site_that_already_holds_its_company():
     assert [g.members[0].signal_id for g in plan.new_sites] == [3]
 
 
+def test_the_same_company_is_measured_to_its_own_records_not_to_another_company_close_by():
+    # December 2, 2026: the distance was taken to any record on the site. Company 7 at HERE and
+    # company 9 at FAR shared a site; company 7's new record near FAR, 11 km from its own
+    # record, joined "as the same company" because company 9's well was close.
+    existing = [Group(41, HOOD, [item(1, entity=7, point=HERE), item(2, entity=9, point=FAR)])]
+    plan = assign([item(3, entity=7, point=(FAR[0] + 0.03, FAR[1]), day=30)], existing, RULES)
+    assert plan.reasons.get(3) != "the same company"
+    assert 3 not in plan.attach or plan.attach[3] != 41
+
+
 def test_signals_already_on_a_site_are_never_moved():
     existing = [
         Group(41, HOOD, [item(1, entity=7)]),
