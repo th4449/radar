@@ -31,11 +31,14 @@ export interface StudyMoney {
   }[];
 }
 
-/** "$6.2M", "$520K", "$950". */
+/** "$1.2B", "$6.2M", "$520K", "$5.6K", "$950". The unit is chosen after rounding, so
+ * $999,999 is "$1.0M", not "$1000K". */
 export function dollars(n: number): string {
-  if (n >= 1_000_000) return `$${(n / 1_000_000).toFixed(1)}M`;
-  if (n >= 10_000) return `$${Math.round(n / 1000)}K`;
-  if (n >= 1000) return `$${(n / 1000).toFixed(1)}K`;
+  const tenth = (v: number) => Number(v.toFixed(1));
+  if (tenth(n / 1e9) >= 1) return `$${(n / 1e9).toFixed(1)}B`;
+  if (tenth(n / 1e6) >= 1) return `$${(n / 1e6).toFixed(1)}M`;
+  if (tenth(n / 1e3) >= 10) return `$${Math.round(n / 1e3)}K`;
+  if (tenth(n / 1e3) >= 1) return `$${(n / 1e3).toFixed(1)}K`;
   return `$${Math.round(n)}`;
 }
 

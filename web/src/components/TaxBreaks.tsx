@@ -3,6 +3,7 @@ import { safeUrl } from "../lib/alerts";
 import {
   bigDollars,
   isPowerPlant,
+  pricedCount,
   signedTotal,
   sortTaxBreaks,
   stageLine,
@@ -21,11 +22,27 @@ function where(a: TaxBreak): string {
   return `${a.number}, ${place}`;
 }
 
+/** "2 signed agreements in Texas propose $2 billion in investment". When some give no amount
+ * yet, the total says how many it covers. December 2, 2026: an agreement "to be decided" added
+ * nothing and the sentence did not say so. */
+function signedSentence(signed: number, priced: number, scope: string, total: string): string {
+  const agreements = `${signed} signed ${signed === 1 ? "agreement" : "agreements"} ${scope}`;
+  if (priced === signed) {
+    return `${agreements} ${signed === 1 ? "proposes" : "propose"} ${total} in investment`;
+  }
+  if (priced === 0) return `${agreements}, none giving an amount yet`;
+  return `${agreements}. The ${priced} that give an amount propose ${total} in investment`;
+}
+
 function terms(a: TaxBreak): string {
   if (!a.agreement) return "";
+  // The Comptroller writes N/A where no job count applies, as for a power plant. Say a power plant
+  // only when the project is one.
   const jobs =
     a.agreement.jobs === "N/A"
-      ? "No job rule, as a power plant"
+      ? isPowerPlant(a)
+        ? "No jobs required for a power plant"
+        : "No job count listed"
       : `${a.agreement.jobs} jobs required`;
   return `${a.agreement.project_type}. Taxable value limited by ${a.agreement.limitation}. ${jobs}.`;
 }
@@ -105,7 +122,7 @@ export default function TaxBreaks({
       <h2>{title}</h2>
       <p class="lede">
         {signed.length > 0
-          ? `${signed.length} signed ${signed.length === 1 ? "agreement" : "agreements"} ${scope} ${signed.length === 1 ? "proposes" : "propose"} ${bigDollars(signedTotal(signed))} in investment`
+          ? signedSentence(signed.length, pricedCount(signed), scope, bigDollars(signedTotal(signed)))
           : `No signed agreement ${scope} yet`}
         {waiting > 0
           ? `, and ${waiting} more ${waiting === 1 ? "application waits" : "applications wait"}.`
@@ -115,11 +132,11 @@ export default function TaxBreaks({
           : `${dataCenters} ${dataCenters === 1 ? "names" : "name"} a data center.`}
       </p>
       <p class="note">
-        JETI limits a project's school district taxable value for ten years in
-        return for jobs and investment. The radar lists every application as
-        context: what the state gives up, and where new power plants apply. A
-        teal dot marks a power plant. The county is the school district's home
-        county, and a district can cross county lines.
+        JETI lets a school district limit a project's taxable value for ten
+        years in return for jobs and investment. We list every application as
+        background: what the state gives up, and where new power plants are
+        applying. A teal dot marks a power plant. The county shown is the
+        school district's home county, and a district can cross county lines.
       </p>
       <ol class="break-list">
         {apps.map((a) => (

@@ -395,7 +395,7 @@ test("a draft for well reports says who, how many, when and for what, and nothin
   assert.match(draft.body, /do not say what the wells are for/);
 });
 
-test("a draft for an agenda quotes the record and says it shows no decision", () => {
+test("a draft for an agenda never quotes the record and says it shows no decision", () => {
   const draft = draftAlert([
     {
       signal_type: "agenda_keyword",
@@ -407,7 +407,9 @@ test("a draft for an agenda quotes the record and says it shows no decision", ()
     },
   ]);
   assert.equal(draft.headline, 'Agenda of Example County, meeting of November 11, 2026 uses the words "data center"');
-  assert.match(draft.body, /The agenda reads: "\u2026 adopt an ordinance banning all Data Center\(s\)/);
+  // An agenda can name a person, and an unedited draft becomes the public alert.
+  assert.doesNotMatch(draft.body, /banning all Data Center/);
+  assert.doesNotMatch(draft.body, /The agenda reads/);
   assert.match(draft.body, /does not show what was decided/);
 });
 

@@ -583,9 +583,6 @@ export function draftAlert(signals: DraftSignal[]): { headline: string; body: st
     const extracted = record(agendaSignal.extracted);
     const match = matchOf(extracted);
     const meeting = text(extracted.meeting) || text(extracted.reference);
-    const snippets = (Array.isArray(extracted.snippets) ? extracted.snippets : []).filter(
-      (snippet): snippet is string => typeof snippet === "string" && snippet.trim() !== "",
-    );
     if (!headline) {
       headline =
         match.basis === "words"
@@ -593,7 +590,9 @@ export function draftAlert(signals: DraftSignal[]): { headline: string; body: st
           : `Agenda of ${meeting}`;
     }
     sentences.push(`${text(extracted.reference) || meeting}.`);
-    for (const snippet of snippets) sentences.push(`The agenda reads: "${snippet.trim()}"`);
+    // The draft never quotes the agenda. An agenda can name a person, and a draft left as it is
+    // becomes the public alert. The reviewer reads the passage on the site's page. December 2,
+    // 2026.
     if (match.basis === "code") {
       sentences.push(
         `The agenda does not use the words "data center". It was matched only on "${match.words}". No record here mentions data centers.`,

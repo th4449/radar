@@ -47,11 +47,11 @@ test("a county's drought line names the worst class covering half of it", () => 
   );
   assert.equal(
     droughtLine(county({ d0: 99.99, d1: 32, worst: "D0" })),
-    "Abnormally dry conditions cover 100 percent of the county.",
+    "Abnormally dry conditions or worse cover 100 percent of the county.",
   );
   assert.equal(
     droughtLine(county({ d0: 20 })),
-    "20 percent of the county is abnormally dry. No class covers half of it.",
+    "20 percent of the county is abnormally dry or worse. No class covers half of it.",
   );
   assert.equal(droughtLine(county({ none: 100 })), "No drought this week.");
   assert.equal(droughtLine(undefined), "No drought figure for this county.");
@@ -274,6 +274,10 @@ test("signed totals read as billions or millions", () => {
   assert.equal(bigDollars(155.3e9), "$155 billion");
   assert.equal(bigDollars(1.7e9), "$1.7 billion");
   assert.equal(bigDollars(2e9), "$2 billion");
+  // December 2, 2026: the unit was chosen before rounding.
+  assert.equal(bigDollars(999.6e6), "$1 billion");
+  assert.equal(bigDollars(400e3), "$400,000");
+  assert.equal(bigDollars(9.97e9), "$10 billion");
 });
 
 import {

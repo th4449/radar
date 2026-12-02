@@ -117,13 +117,13 @@ export function droughtLine(c: CountyDrought | undefined): string {
   if (!c) return "No drought figure for this county.";
   if (!c.worst) {
     return c.d0 > 0
-      ? `${pct(c.d0)} of the county is abnormally dry. No class covers half of it.`
+      ? `${pct(c.d0)} of the county is abnormally dry or worse. No class covers half of it.`
       : "No drought this week.";
   }
   const key = c.worst.toLowerCase() as "d0" | "d1" | "d2" | "d3" | "d4";
   const name = DROUGHT_CLASSES.find(([k]) => k === c.worst)?.[2] ?? "";
   const words =
-    c.worst === "D0" ? "Abnormally dry conditions" : `${name} drought or worse`;
+    c.worst === "D0" ? "Abnormally dry conditions or worse" : `${name} drought or worse`;
   const verb = c.worst === "D0" ? "cover" : "covers";
   return `${words} ${verb} ${pct(c[key])} of the county.`;
 }
@@ -246,26 +246,40 @@ export function stageOf(a: TaxBreak): string {
 
 /** "Applied July 2026" or "Signed October 2024". */
 export function stageLine(a: TaxBreak): string {
-  const signed = a.documents
-    .filter((d) => d.phase.startsWith("Agreement"))
-    .map((d) => d.posted)
-    .sort()[0];
-  const date = signed ?? a.first_posted;
-  return `${stageOf(a)}, ${monthYear(date)}`;
+  const stage = stageOf(a);
+  const first = (docs: TaxBreak["documents"]) => docs.map((d) => d.posted).sort()[0];
+  const signed = first(a.documents.filter((d) => d.phase.startsWith("Agreement")));
+  // A recommendation is dated by its own document, not by the application. December 2, 2026.
+  const recommended = first(a.documents.filter((d) => /recommendation/i.test(d.name)));
+  const date =
+    stage === "Recommended"
+      ? (recommended ?? a.first_posted)
+      : stage.startsWith("Signed")
+        ? (signed ?? a.first_posted)
+        : a.first_posted;
+  return `${stage}, ${monthYear(date)}`;
 }
 
-/** Total proposed investment in signed agreements, for the sentence above the list. */
+/** Total proposed investment in signed agreements, for the sentence above the list. An
+ * agreement whose amount is still to be decided adds nothing: see `pricedCount`. */
 export function signedTotal(apps: TaxBreak[]): number {
   return apps.reduce((s, a) => s + (a.agreement?.investment_dollars ?? 0), 0);
 }
 
+/** How many of these agreements give an amount, so the total can say what it covers. */
+export function pricedCount(apps: TaxBreak[]): number {
+  return apps.filter((a) => typeof a.agreement?.investment_dollars === "number").length;
+}
+
 /** "$155 billion", "$825 million". */
 export function bigDollars(n: number): string {
-  if (n >= 1e9) {
-    const b = n / 1e9;
-    return `$${b >= 10 ? Math.round(b) : b.toFixed(1).replace(/\.0$/, "")} billion`;
+  // The unit is chosen after rounding: $999.6 million is "$1 billion", not "$1000 million".
+  const b = n / 1e9;
+  if (Number(b.toFixed(1)) >= 1) {
+    return `$${b >= 9.95 ? Math.round(b) : b.toFixed(1).replace(/\.0$/, "")} billion`;
   }
-  return `$${Math.round(n / 1e6)} million`;
+  if (n >= 0.5e6) return `$${Math.round(n / 1e6)} million`;
+  return `$${Math.round(n).toLocaleString("en-US")}`;
 }
 
 // --- dates --------------------------------------------------------------------------------------

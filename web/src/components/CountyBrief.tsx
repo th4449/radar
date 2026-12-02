@@ -1,5 +1,5 @@
 import { useEffect, useState } from "preact/hooks";
-import { fetchAlerts, recordCount, type PublicAlert } from "../lib/alerts";
+import { fetchAlerts, recordCount, safeUrl, type PublicAlert } from "../lib/alerts";
 import { localDay, problem } from "../lib/format";
 import {
   loopMonths,
@@ -116,8 +116,8 @@ export default function CountyBrief({
       <h2>Reviewed alerts</h2>
       {brief.alerts.length === 0 ? (
         <p>
-          None yet. That does not mean nothing is planned. It means no cluster
-          of records here has passed review.
+          None yet. That does not mean nothing is planned, only that no group of
+          records here has passed review.
         </p>
       ) : (
         <ol class="records">
@@ -154,7 +154,8 @@ export default function CountyBrief({
                 )}
               </h3>
               <p>
-                {meetingLine(m)} <span class="mono">{m.page}</span>
+                {meetingLine(m)}{" "}
+                {safeUrl(m.page) && <span class="mono">{safeUrl(m.page)}</span>}
               </p>
             </li>
           ))}

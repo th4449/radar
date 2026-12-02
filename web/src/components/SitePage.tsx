@@ -2,11 +2,13 @@ import { useEffect, useState } from "preact/hooks";
 import { Frame } from "./Frame";
 import {
   fieldName,
+  localDay,
   longDate,
   pagesNote,
   problem,
   ruleMakingNote,
   RULE_NAMES,
+  DECISION_NAMES,
   signalName,
   STATUS_NAMES,
   studyNote,
@@ -207,7 +209,7 @@ function SignalBlock({ signal, source }: { signal: Signal; source: DocumentRef |
               {guide.storedOnly ? "The file as fetched" : "Open the source record"}
             </a>
             {guide.storedOnly && " is a file for a program, not a page to read. Use the link under Where to look"}
-            . Retrieved {longDate(source.retrieved_at)}. SHA-256 <span class="mono">{source.sha256}</span>.
+            . Retrieved {localDay(source.retrieved_at)}. SHA-256 <span class="mono">{source.sha256}</span>.
             {source.restricted && (
               <>
                 {" "}
@@ -326,7 +328,7 @@ function AlertForm({ data, done }: { data: Loaded; done: () => void }) {
     <form class="plain" onSubmit={(e) => e.preventDefault()}>
       <p>
         {published
-          ? `Published ${longDate(data.alert?.published_at)}.`
+          ? `Published ${localDay(data.alert?.published_at)}.`
           : data.alert
             ? "A draft is saved. It is not public."
             : "No alert is drafted for this site."}
@@ -597,13 +599,13 @@ function Page({ account }: { account: Account }) {
             <tbody>
               {reviews.map((r) => (
                 <tr>
-                  <td>{r.decision}</td>
+                  <td>{DECISION_NAMES[r.decision] ?? r.decision}</td>
                   <td>{r.reviewer_id === account.userId ? "You" : "Another reviewer"}</td>
-                  <td>{longDate(r.created_at)}</td>
+                  <td>{localDay(r.created_at)}</td>
                   <td>{r.note}</td>
                   <td>
                     {r.reversed_at ? (
-                      <>Reversed {longDate(r.reversed_at)}: {r.reversal_note}</>
+                      <>Reversed {localDay(r.reversed_at)}: {r.reversal_note}</>
                     ) : account.admin ? (
                       <button type="button" class="quiet" onClick={() => setReversing(r.id)}>
                         Reverse
@@ -643,7 +645,8 @@ function Page({ account }: { account: Account }) {
       <h2>Your review</h2>
       {mine ? (
         <p>
-          You recorded <strong>{mine.decision}</strong> on {longDate(mine.created_at)}. Only an
+          You recorded <strong>{DECISION_NAMES[mine.decision] ?? mine.decision}</strong> on{" "}
+          {localDay(mine.created_at)}. Only an
           administrator can reverse it.
         </p>
       ) : (

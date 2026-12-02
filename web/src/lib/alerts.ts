@@ -70,6 +70,6 @@ export function recordCount(count: number): string {
 }
 
 /** Only a web address is ever made into a link. */
-export function safeUrl(url: string): string | null {
-  return /^https?:\/\//i.test(url) ? url : null;
+export function safeUrl(url: string | null | undefined): string | null {
+  return url && /^https?:\/\//i.test(url) ? url : null;
 }

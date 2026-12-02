@@ -34,6 +34,13 @@ export const SIGNAL_NAMES: Record<string, string> = {
   agenda_keyword: "Agenda item",
 };
 
+/** A reviewer's decision as the desk shows it. The stored values are the database's. */
+export const DECISION_NAMES: Record<string, string> = {
+  confirm: "Accepted",
+  reject: "Rejected",
+  unsure: "Unsure",
+};
+
 export const STATUS_NAMES: Record<string, string> = {
   candidate: "Candidate",
   in_review: "In review",

@@ -9,6 +9,10 @@ test("dollars are compact", () => {
   assert.equal(dollars(520000), "$520K");
   assert.equal(dollars(5636.26), "$5.6K");
   assert.equal(dollars(950), "$950");
+  // December 2, 2026: the unit was chosen before rounding, and there was no billions step.
+  assert.equal(dollars(1234567890), "$1.2B");
+  assert.equal(dollars(999999), "$1.0M");
+  assert.equal(dollars(9999), "$10K");
 });
 
 test("a date is a calendar day in any time zone", () => {
