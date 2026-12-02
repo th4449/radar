@@ -18,6 +18,32 @@ def test_the_sites_copy_is_current():
     assert json.loads(export.OUT.read_text(encoding="utf-8")) == export.build(), (
         "run: uv run python scripts/export_web_data.py"
     )
+    assert json.loads(export.SCORING_OUT.read_text(encoding="utf-8")) == export.scoring(), (
+        "run: uv run python scripts/export_web_data.py"
+    )
+
+
+def test_the_public_copy_holds_no_scoring_number():
+    """On the owner's word of December 2, 2026: scoring is for reviewers. The file every public
+    page loads holds none of it. The reviewers' pages load their own file."""
+    data = export.build()
+    assert "scoring" not in data
+    text = json.dumps(data).lower()
+    for word in ("points", "half_life", "threshold", "confidence", "bonus"):
+        assert word not in text, word
+
+
+def test_every_listed_source_says_who_publishes_it_and_what_a_record_cannot_say():
+    data = export.build()
+    kinds = {k["id"] for k in data["source_kinds"]}
+    for s in data["sources"]:
+        assert s["kind"] in kinds
+        for field in ("publisher", "record", "cannot"):
+            assert len(s[field]) > 10, (s["id"], field)
+        assert s["status"] in ("read", "allowed", "restricted", "blocked", "not_checked")
+        # A source that is not read never claims to be, in its own words either.
+        if not s["read"]:
+            assert s["status"] != "read"
 
 
 def test_every_county_has_its_own_page_address():
@@ -55,7 +81,7 @@ def test_the_site_gets_the_scoring_numbers_its_key_explains():
     """The reviewer's page explains points, confidence, decay and the bonus from these."""
     from pipeline.config import load_scoring
 
-    scoring = export.build()["scoring"]
+    scoring = export.scoring()
     real = load_scoring()
     assert scoring["placeholder"] is real.placeholder
     assert scoring["points"] == {k: v.points for k, v in real.signal_types.items()}
@@ -125,3 +151,30 @@ def test_the_agenda_sources_link_to_the_sites_own_list_not_a_file_for_programs()
         == "/mi/agendas/#own-sites"
     )
     assert all("webapi.legistar.com" not in s["url"] for s in data["sources"])
+
+
+def test_citizen_portal_links_come_only_from_rows_a_person_checked(tmp_path):
+    """The site links to Citizen Portal and never reads it. A link needs a checked row."""
+    import pytest
+
+    assert export.build()["transcripts"] == {}  # nobody has checked a page yet
+    head = "county_fips,url,checked_on,checked_by\n"
+    known = {"48221"}
+
+    def rows(text: str) -> dict:
+        path = tmp_path / "places.csv"
+        path.write_text("# a comment\n" + head + text, encoding="utf-8")
+        return export.transcripts(known, path)
+
+    good = "48221,https://citizenportal.ai/feed/1/hood-county,2026-12-03,owner\n"
+    assert rows(good) == {"48221": "https://citizenportal.ai/feed/1/hood-county"}
+    for bad, why in (
+        ("48999,https://citizenportal.ai/feed/1/x,2026-12-03,owner\n", "not a county"),
+        ("48221,https://example.com/feed/1/x,2026-12-03,owner\n", "not a page on"),
+        ("48221,https://citizenportal.ai/auth/login,2026-12-03,owner\n", "closed by"),
+        ("48221,https://citizenportal.ai/x?fromTopic=1,2026-12-03,owner\n", "closed by"),
+        ("48221,https://citizenportal.ai/feed/1/x,,\n", "no record of who"),
+        (good + good, "listed twice"),
+    ):
+        with pytest.raises(ValueError, match=why):
+            rows(bad)

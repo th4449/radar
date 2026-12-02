@@ -46,6 +46,7 @@ test("a chosen county says what was gathered, never that a data center is coming
       /is coming/i,
     );
   }
-  assert.match(MAP_NOTE, /worth keeping an eye on/);
+  // On the owner's word of December 2, 2026: the site counts, and says so.
+  assert.match(MAP_NOTE, /The shade is a count\. It is not a forecast/);
   assert.match(MAP_NOTE, /does not mean a data center is coming/);
 });

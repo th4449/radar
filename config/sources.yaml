@@ -481,3 +481,15 @@ sources:
     verified_at: 2026-12-01
     personal_rows: true
     notes: On the owner's word, 2026-12-01. One 31 MB file a week, read with a conditional request. The file is not kept. Each run stores the purchases of the last 180 days by owners whose names show a company; every other name is dropped first. A purchase makes an entity land purchase signal only for the radar's usual reasons. Scheduled weekly, Mondays at 09:45 UTC. See docs/sources/tx_hcad_ownership.md.
+
+  - id: us_citizenportal
+    state: US
+    name: Citizen Portal meeting transcripts and summaries
+    url: https://citizenportal.ai/
+    layer: lookup
+    method: manual
+    intended_method: manual
+    cadence: on_demand
+    robots_status: blocked
+    verified_at: 2026-12-02
+    notes: An outside service with transcripts and summaries of public meetings. On 2026-12-02 its robots file allowed the home page and its site answered the radar's identified reader with a bot challenge, so no page was read and its terms were not read on its own site. The radar never reads it. County pages link to it from config/citizenportal_places.csv, a list a person fills after opening each page in a browser. An API, a feed or an embed needs the owner to ask the company. See docs/sources/us_citizenportal.md.

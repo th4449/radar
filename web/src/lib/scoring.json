@@ -1,0 +1,36 @@
+{
+  "placeholder": true,
+  "points": {
+    "abatement_notice": 30.0,
+    "air_permit": 30.0,
+    "transmission_filing": 30.0,
+    "commission_docket": 30.0,
+    "well_report": 15.0,
+    "stormwater_notice": 15.0,
+    "entity_land_purchase": 5.0,
+    "agenda_keyword": 5.0
+  },
+  "half_life_days": {
+    "abatement_notice": 365,
+    "air_permit": 365,
+    "transmission_filing": 365,
+    "commission_docket": 365,
+    "well_report": 365,
+    "stormwater_notice": 365,
+    "entity_land_purchase": 365,
+    "agenda_keyword": 365
+  },
+  "confidence": {
+    "direct_term": 0.9,
+    "listed_company": 0.5,
+    "listed_company_loose": 0.3,
+    "project_code_name": 0.3,
+    "code_word": 0.3
+  },
+  "bonus": {
+    "min_signal_types": 2,
+    "window_days": 365,
+    "points": 20.0
+  },
+  "review_threshold": 3.0
+}

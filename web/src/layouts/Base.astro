@@ -49,6 +49,7 @@ const lead = Astro.slots.has("lead");
               <a href={href("/tx/")} aria-current={here("/tx/")}>Texas</a>
               <a href={href("/mi/")} aria-current={here("/mi/")}>Michigan</a>
               <a href={href("/subscribe/")} aria-current={here("/subscribe/")}>Get alerts</a>
+              <a href={href("/sources/")} aria-current={here("/sources/")}>Sources</a>
               <a href={href("/methodology/")} aria-current={here("/methodology/")}>How it works</a>
               <a href={href("/corrections/")} aria-current={here("/corrections/")}>Corrections</a>
             </nav>
@@ -66,11 +67,12 @@ const lead = Astro.slots.has("lead");
       <div class="wrap">
         <p>
           <span class="org">Data Center Early Warning Radar</span>
-          From Dekleptocracy Alliance. The map shows where public records have gathered. An alert
-          is published only after a reviewer checks each of its records against the source. A
-          record is a reason to keep watch, not proof that a data center is coming.
+          From Dekleptocracy Alliance. The site counts public records by county. It does not
+          predict. An alert is published only after a reviewer checks each of its records against
+          the source. A record is not proof that a data center is coming.
         </p>
         <p>
+          <a href={href("/sources/")}>Sources</a>
           <a href={href("/methodology/")}>Methodology</a>
           <a href={href("/corrections/")}>Send a correction</a>
           <a href={href("/account/")}>Your alerts</a>

@@ -1,0 +1,93 @@
+---
+import Base from "../../layouts/Base.astro";
+import { sourceLink, SOURCE_KINDS, SOURCES, STATES } from "../../lib/places";
+import { href } from "../../lib/paths";
+import { cadenceLine, notReadLine, placeOf } from "../../lib/sources";
+
+const read = SOURCES.filter((s) => s.read);
+const waiting = SOURCES.filter((s) => !s.read);
+const states = STATES.map((s) => ({ code: s.code, name: s.name }));
+---
+
+<Base title="Sources">
+  <main class="prose sources">
+    <h1>What the site reads</h1>
+    <p class="lede">
+      The site reads {read.length} public sources today. Each one is listed here with who
+      publishes it, what one record says and what it cannot say.
+    </p>
+    <p>
+      The same rules hold for every source. Its terms and robots rules are read before any
+      program asks it for a page. The program names itself and gives a contact address. It
+      asks slowly. It never works around a block, a captcha or a login. Every copy is kept
+      with its address, the time it was read and a fingerprint of the file.
+    </p>
+    <p>
+      A record here is a signal, and the site counts signals. It does not predict.{" "}
+      <a href={href("/methodology/#counting")}>Why the site counts and does not predict.</a>
+    </p>
+
+    {
+      SOURCE_KINDS.map((kind) => {
+        const mine = read.filter((s) => s.kind === kind.id);
+        return (
+          mine.length > 0 && (
+            <section>
+              <h2 id={kind.id}>{kind.name}</h2>
+              {mine.map((s) => (
+                <article class="source">
+                  <h3>
+                    <a href={sourceLink(s.url, href)} rel="noopener noreferrer">
+                      {s.name}
+                    </a>
+                  </h3>
+                  <dl class="key">
+                    <dt>Publisher</dt>
+                    <dd>
+                      {s.publisher}. {placeOf(s.state, states)}.
+                    </dd>
+                    <dt>One record says</dt>
+                    <dd>{s.record}</dd>
+                    <dt>It cannot say</dt>
+                    <dd>{s.cannot}</dd>
+                    <dt>How it is read</dt>
+                    <dd>{cadenceLine(s)}</dd>
+                  </dl>
+                </article>
+              ))}
+            </section>
+          )
+        );
+      })
+    }
+
+    <h2 id="not-read">Listed and not read</h2>
+    <p>
+      These {waiting.length} sources would add to the picture. The site does not read them. A
+      county's count holds nothing from them, so a low count can mean a closed source.
+    </p>
+    <ul class="plain-list not-read">
+      {
+        waiting.map((s) => (
+          <li>
+            <strong>{s.name}</strong>, {placeOf(s.state, states)}. {notReadLine(s.status)}
+          </li>
+        ))
+      }
+    </ul>
+
+    <h2>Meeting agendas, government by government</h2>
+    <p>
+      Agendas come from each government's own pages. The governments read today are listed
+      for{" "}
+      {
+        STATES.map((s, i) => (
+          <>
+            {i > 0 && " and "}
+            <a href={href(`/${s.slug}/agendas/`)}>{s.name}</a>
+          </>
+        ))
+      }.
+    </p>
+  </main>
+</Base>

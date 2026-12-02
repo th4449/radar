@@ -1,7 +1,6 @@
-// The states, counties, record sources and scoring numbers the site shows. A copy of config/, written by
+// The states, counties and record sources the site shows. A copy of config/, written by
 // scripts/export_web_data.py and checked by tests/test_web_data.py.
 import data from "./places.json" with { type: "json" };
-import type { ScoringInfo } from "./scorekey";
 
 export interface County {
   fips: string;
@@ -19,9 +18,21 @@ export interface StateInfo {
 }
 
 export interface SourceInfo {
+  id: string;
   name: string;
   state: string;
   url: string;
+  /** daily, weekly, monthly, yearly, once or on_demand. */
+  cadence: string;
+  /** "read", or why not: "restricted" and "blocked" by the source, or "not_checked" yet. */
+  status: string;
+  /** The record type the Sources page groups by. */
+  kind: string;
+  publisher: string;
+  /** What one record says. */
+  record: string;
+  /** What it cannot say. */
+  cannot: string;
   /** True when the radar holds this source today: a collector reads it, or a person saves it. */
   read: boolean;
   /** True when a person saves the page or the record by hand and no program asks the site. */
@@ -42,6 +53,11 @@ export interface AgendaGovernment {
 
 export const STATES: StateInfo[] = data.states;
 export const SOURCES: SourceInfo[] = data.sources;
+export const SOURCE_KINDS: { id: string; name: string; about: string }[] =
+  data.source_kinds;
+/** County code to its page on Citizen Portal, an outside service the site links to and never
+ * reads. Only pages a person opened and checked. See config/citizenportal_places.csv. */
+export const TRANSCRIPTS: Record<string, string> = data.transcripts;
 export const AGENDAS: Record<string, AgendaGovernment[]> =
   data.agendas as Record<string, AgendaGovernment[]>;
 
@@ -62,8 +78,6 @@ export function agendasByCounty(code: string): [string, AgendaGovernment[]][] {
   }
   return [...groups.entries()].sort((a, b) => a[0].localeCompare(b[0]));
 }
-/** The scoring numbers, for the key beside a site's score on the reviewer's page. */
-export const SCORING: ScoringInfo = data.scoring;
 
 /** The counties where the radar reads records today. A state set up for more counties than it
  * reads, such as Michigan, counts only these. */

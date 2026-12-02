@@ -3,25 +3,28 @@ import Base from "../layouts/Base.astro";
 import Alerts from "../components/Alerts";
 import HeatMaps from "../components/HeatMap";
 import Meetings from "../components/Meetings";
-import { coverageOf, STATES } from "../lib/places";
+import { coverageOf, SOURCE_KINDS, SOURCES, STATES } from "../lib/places";
 import { href } from "../lib/paths";
+
+const readSources = SOURCES.filter((s) => s.read);
 ---
 
-<Base title="Where the records point">
+<Base title="Public records, counted by county">
   <Fragment slot="lead">
     <section class="opening">
       <div>
-        <h1>Early signs of data centers, county by county</h1>
+        <h1>Local signals of data centers, counted county by county</h1>
         <p class="lede">
-          Data centers leave a paper trail before they are announced: air permits, utility
-          filings, meeting agendas, notices. The radar reads those public records in Texas and
-          Michigan and shows where they have gathered.
+          Data centers leave a paper trail before they are announced: permits, utility filings,
+          meeting agendas, notices. This site gathers those public records in Texas and Michigan,
+          counts them by county and shows each one with its source.
         </p>
       </div>
       <aside>
-        <strong>A place to watch, not a forecast</strong>
-        A county high on the scale is worth keeping an eye on. It does not mean a data center is
-        coming. The radar says a data center is planned only where a record says so.
+        <strong>A count, not a forecast</strong>
+        The site counts records. It does not predict. A county high on the scale has more
+        records, and that is all the shade says. The site says a data center is planned only
+        where a record says so.
       </aside>
     </section>
     <HeatMaps client:only="preact" figures />
@@ -55,7 +58,7 @@ import { href } from "../lib/paths";
 
     <h2>Reviewed alerts</h2>
     <p class="note">
-      An alert names a place where several records point at one site, or a government weighing a
+      An alert names a place where several records name one site, or a government weighing a
       rule on data centers. A reviewer has checked each record against its source.
     </p>
     <Alerts client:only="preact" />
@@ -76,6 +79,38 @@ import { href } from "../lib/paths";
         ))
       }
     </dl>
-    <p><a href={href("/methodology/")}>How the radar works, and what it cannot tell you.</a></p>
+    <h2>Pull the thread</h2>
+    <p>
+      Choose a county and follow its records end to end: what was filed, in which process, by
+      whom, and the political giving on record for a company with the same name.{" "}
+      <a href={href("/thread/")}>Choose a county.</a>
+    </p>
+
+    <h2>What the site reads</h2>
+    <p class="note">
+      {readSources.length} sources today. Each record is kept with its address, the time it was
+      read and a fingerprint of the file.
+    </p>
+    <dl class="facts kinds">
+      {
+        SOURCE_KINDS.map((k) => {
+          const mine = readSources.filter((s) => s.kind === k.id);
+          return (
+            <>
+              <dt>
+                <a href={href(`/sources/#${k.id}`)}>{k.name}</a>
+              </dt>
+              <dd>
+                {k.about} {mine.length} {mine.length === 1 ? "source" : "sources"}.
+              </dd>
+            </>
+          );
+        })
+      }
+    </dl>
+    <p>
+      <a href={href("/sources/")}>Every source, with what one record says and cannot say.</a>{" "}
+      <a href={href("/methodology/")}>How the site works, and what it cannot tell you.</a>
+    </p>
   </main>
 </Base>

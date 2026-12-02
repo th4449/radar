@@ -1,0 +1,9 @@
+# County pages on Citizen Portal (citizenportal.ai), an outside service with transcripts and
+# summaries of public meetings. The site links to these pages. It never reads them: on
+# December 2, 2026 Citizen Portal's site answered the radar's reader with a bot challenge, and
+# the radar does not work around one. See docs/sources/us_citizenportal.md.
+#
+# A person adds a row after opening the page in a browser and checking it is that county's.
+# county_fips is the five-digit code. url must start with https://citizenportal.ai/ and must
+# not be under /auth/, /signup, /free/signup or /go, or carry fromTopic=.
+county_fips,url,checked_on,checked_by

@@ -3,7 +3,7 @@
 
 import { signalName } from "../lib/format";
 import type { Guide } from "../lib/guidance";
-import { SCORING } from "../lib/places";
+import { SCORING } from "../lib/scoring";
 import { scoreKey, workedRow, type WorkedRow } from "../lib/scorekey";
 
 /** What to check for one record, and where to look. */

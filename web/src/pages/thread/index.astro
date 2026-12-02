@@ -1,0 +1,45 @@
+---
+import Base from "../../layouts/Base.astro";
+import { READ_FIPS, STATES } from "../../lib/places";
+import { href } from "../../lib/paths";
+---
+
+<Base title="Pull the thread">
+  <main class="prose">
+    <h1>Pull the thread</h1>
+    <p class="lede">
+      Choose a county. The page lays its public records end to end: what was filed, in which
+      process, by whom, and the political giving on record for a company with the same name.
+    </p>
+    <p>
+      The records come from the site's own sources. The money comes from the{" "}
+      <a href="https://www.purchasingpolicy.org/data-centers" rel="noopener">
+        QPQ Tracker's study of who paid for the data centers
+      </a>
+      . A thread shows sequence and who appears where. It does not say why anything happened.
+    </p>
+    {
+      STATES.map((state) => {
+        const read = state.counties.filter((c) => READ_FIPS.has(c.fips));
+        return (
+          read.length > 0 && (
+            <>
+              <h2>{state.name}</h2>
+              <ul class="columns plain-list">
+                {read.map((c) => (
+                  <li>
+                    <a href={href(`/${state.slug}/${c.slug}/thread/`)}>{c.name}</a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )
+        );
+      })
+    }
+    <p>
+      A reviewed alert is one site's thread: <a href={href("/")}>each alert</a> lists its
+      records and any payer in the study with the same name.
+    </p>
+  </main>
+</Base>

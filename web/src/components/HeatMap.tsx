@@ -208,11 +208,6 @@ function OneMap({
         );
         made.on("error", () => setFailed(true));
         made.on("load", () => {
-          // The sweep and range rings, over the map and under its buttons and popups.
-          const sweep = document.createElement("div");
-          sweep.className = "sweep";
-          sweep.setAttribute("aria-hidden", "true");
-          made.getCanvasContainer().insertAdjacentElement("afterend", sweep);
           // Credits folded to their button, as on a narrow screen. They open on a click.
           holder.current
             ?.querySelector(".maplibregl-ctrl-attrib")

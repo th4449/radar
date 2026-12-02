@@ -1,9 +1,13 @@
-"""Write the places, sources and scoring numbers the site shows, from the files in config/.
+"""Write the places and sources the site shows, and the reviewers' scoring key, from config/.
 
     uv run python scripts/export_web_data.py
 
 The site is built without Python, so it reads web/src/lib/places.json. That file is a copy.
 config/ is the record. tests/test_web_data.py fails when the copy is out of date.
+
+The scoring numbers go to a file of their own, web/src/lib/scoring.json, which only the
+reviewers' pages load. On the owner's word of December 2, 2026, scoring is a tool for
+reviewers and no public page shows it.
 """
 
 from __future__ import annotations
@@ -13,6 +17,8 @@ import re
 import sys
 from pathlib import Path
 
+import yaml
+
 REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
 
@@ -20,6 +26,8 @@ from pipeline.agenda_inventory import agenda_counties  # noqa: E402
 from pipeline.config import load_counties, load_scoring, load_sources  # noqa: E402
 
 OUT = REPO / "web" / "src" / "lib" / "places.json"
+SCORING_OUT = REPO / "web" / "src" / "lib" / "scoring.json"
+GUIDE = REPO / "config" / "source_guide.yaml"
 STATES = (("TX", "Texas"), ("MI", "Michigan"))
 
 
@@ -65,25 +73,86 @@ def build() -> dict:
             }
         )
     # Record sources only: no trackers kept as baselines by hand, no lookup services.
-    sources = [
-        {
-            "name": s.name,
-            "state": s.state,
-            "url": AGENDA_LISTS.get(s.id.removeprefix(f"{s.state.lower()}_"), "").format(
-                state=s.state.lower()
-            )
-            or str(s.url),
-            "read": s.may_fetch_automatically or s.hand_saved or s.hand_entered,
-            # A person saves the page or the record in a browser. No program asks the site.
-            "by_hand": s.hand_saved or s.hand_entered,
-            "use": s.layer,
-        }
-        for s in load_sources().sources
-        if s.layer == "signal"
-        or ((s.may_fetch_automatically or s.hand_saved or s.hand_entered) and s.layer != "lookup")
-    ]
+    guide = yaml.safe_load(GUIDE.read_text(encoding="utf-8"))
+    sources = []
+    for s in load_sources().sources:
+        read = s.may_fetch_automatically or s.hand_saved or s.hand_entered
+        if not (s.layer == "signal" or (read and s.layer != "lookup")):
+            continue
+        if s.id not in guide["sources"]:
+            raise ValueError(f"{s.id} has no entry in config/source_guide.yaml")
+        entry = guide["sources"][s.id]
+        sources.append(
+            {
+                "id": s.id,
+                "name": s.name,
+                "state": s.state,
+                "url": AGENDA_LISTS.get(s.id.removeprefix(f"{s.state.lower()}_"), "").format(
+                    state=s.state.lower()
+                )
+                or str(s.url),
+                "read": read,
+                # A person saves the page or the record in a browser. No program asks the site.
+                "by_hand": s.hand_saved or s.hand_entered,
+                "use": s.layer,
+                "cadence": s.cadence,
+                # Why a source is not read: its terms bar a program, the site refuses the
+                # reader, or its terms are not checked yet.
+                "status": "read" if read else s.robots_status,
+                "kind": entry["kind"],
+                "publisher": entry["publisher"],
+                "record": entry["record"],
+                "cannot": entry["cannot"],
+            }
+        )
+    kinds = [{"id": k, "name": v["name"], "about": v["about"]} for k, v in guide["kinds"].items()]
+    if {s["kind"] for s in sources} - set(guide["kinds"]):
+        raise ValueError("a source's kind is not listed under kinds in the guide")
     agendas = {code: agenda_governments(code) for code, _ in STATES}
-    return {"states": states, "sources": sources, "agendas": agendas, "scoring": scoring()}
+    return {
+        "states": states,
+        "sources": sources,
+        "source_kinds": kinds,
+        "agendas": agendas,
+        "transcripts": transcripts({c["fips"] for s in states for c in s["counties"]}),
+    }
+
+
+TRANSCRIPT_LIST = REPO / "config" / "citizenportal_places.csv"
+_CLOSED_PATHS = ("/auth/", "/signup", "/free/signup", "/go")
+
+
+def transcripts(known: set[str], path: Path | None = None) -> dict[str, str]:
+    """County code to its Citizen Portal page, from the list a person keeps by hand.
+
+    The site only links to these pages. A row is refused when the county is not one the site
+    has a page for, the address is not on citizenportal.ai, the address is one the service's
+    robots file closes, or nobody recorded when they checked it.
+    """
+    import csv
+    from urllib.parse import urlsplit
+
+    out: dict[str, str] = {}
+    lines = [
+        line
+        for line in (path or TRANSCRIPT_LIST).read_text(encoding="utf-8").splitlines()
+        if line.strip() and not line.startswith("#")
+    ]
+    for row in csv.DictReader(lines):
+        fips, url = row["county_fips"].strip(), row["url"].strip()
+        parts = urlsplit(url)
+        if fips not in known:
+            raise ValueError(f"{fips} is not a county the site has a page for")
+        if parts.scheme != "https" or parts.netloc != "citizenportal.ai":
+            raise ValueError(f"{url} is not a page on citizenportal.ai")
+        if parts.path.startswith(_CLOSED_PATHS) or "fromTopic=" in parts.query:
+            raise ValueError(f"{url} is closed by the service's robots file")
+        if not row["checked_on"].strip() or not row["checked_by"].strip():
+            raise ValueError(f"{url} has no record of who checked it and when")
+        if fips in out:
+            raise ValueError(f"{fips} is listed twice")
+        out[fips] = url
+    return out
 
 
 # The agenda sources link to the site's own list of the governments read, not to a data
@@ -146,7 +215,8 @@ def scoring() -> dict:
 def main() -> int:
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(build(), indent=2) + "\n", encoding="utf-8")
-    print(f"wrote {OUT.relative_to(REPO)}")
+    SCORING_OUT.write_text(json.dumps(scoring(), indent=2) + "\n", encoding="utf-8")
+    print(f"wrote {OUT.relative_to(REPO)} and {SCORING_OUT.relative_to(REPO)}")
     return 0
 
 

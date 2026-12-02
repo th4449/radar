@@ -229,16 +229,6 @@ figure.heat figcaption { display: flex; justify-content: space-between; gap: 1re
 @media (max-width: 52rem) { .heat-key { grid-template-columns: 1fr; } }
 .heat-note { font-size: 0.93rem; max-width: var(--measure); margin-top: 1rem; }
 
-/* The sweep: range rings and a turning beam over the map, under its buttons and popups. */
-.sweep { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
-.sweep::before { content: ""; position: absolute; inset: 0; background:
-  repeating-radial-gradient(circle at 50% 50%, transparent 0 calc(5.5rem - 1px), rgba(140, 220, 180, 0.09) calc(5.5rem - 1px) 5.5rem),
-  radial-gradient(circle at 50% 50%, transparent 55%, rgba(11, 16, 21, 0.55) 100%); }
-.sweep::after { content: ""; position: absolute; left: 50%; top: 50%; width: 260%; aspect-ratio: 1; translate: -50% -50%;
-  background: conic-gradient(from 0deg, transparent 0deg 292deg, rgba(110, 235, 165, 0.05) 330deg, rgba(120, 245, 175, 0.15) 358deg, rgba(190, 255, 215, 0.4) 360deg);
-  mix-blend-mode: screen; animation: sweep 10s linear infinite; }
-@keyframes sweep { to { rotate: 360deg; } }
-@media (prefers-reduced-motion: reduce) { .sweep::after { animation: none; display: none; } }
 
 /* MapLibre's own parts, set for the dark ground. */
 .maplibregl-ctrl-group { background: rgba(17, 26, 35, 0.92) !important; border-radius: 0 !important; box-shadow: 0 0 0 1px var(--night-line) !important; }
@@ -378,3 +368,19 @@ ol.break-list .note { margin: 0.25rem 0 0; max-width: var(--measure); }
   .heat-key.drought .heat-scale i { width: 1.4rem; margin: 0; }
 }
 @media (max-width: 52rem) { .heat-key.drought { grid-template-columns: 1fr; } }
+
+/* The Sources page: each source with its publisher, what a record says and cannot say. */
+.sources section { margin-top: 2.2rem; }
+.sources article.source { padding: 1.1rem 0 0.9rem; border-top: 1px solid var(--hair); }
+.sources section > article.source:first-of-type { border-top: 1px solid var(--ink); }
+.sources article.source h3 { margin: 0 0 0.5rem; font-size: 1.06rem; }
+.sources article.source dl.key { margin: 0; }
+.sources ul.not-read li { padding: 0.55rem 0; border-top: 1px solid var(--hair); margin: 0; }
+dl.facts.kinds { gap: 0; grid-template-columns: 16rem 1fr; }
+dl.facts.kinds dt, dl.facts.kinds dd { padding: 0.8rem 0; border-top: 1px solid var(--hair); }
+dl.facts.kinds dt { color: var(--ink); font-weight: 600; }
+@media (max-width: 40rem) { dl.facts.kinds { grid-template-columns: 1fr; } dl.facts.kinds dd { border-top: 0; padding-top: 0; } }
+.sources article.source dl.key { display: grid; grid-template-columns: 9.5rem minmax(0, 1fr); gap: 0.35rem 1.4rem; max-width: 52rem; }
+.sources article.source dl.key dt { color: var(--soft); margin: 0; }
+.sources article.source dl.key dd { margin: 0; }
+@media (max-width: 34rem) { .sources article.source dl.key { grid-template-columns: 1fr; gap: 0.1rem 0; } .sources article.source dl.key dd { margin-bottom: 0.5rem; } }

@@ -1,15 +1,12 @@
 ---
 import Base from "../../layouts/Base.astro";
-import { coverageOf, sourceLink, SOURCES, STATES } from "../../lib/places";
+import { coverageOf, SOURCES, STATES } from "../../lib/places";
 import { href } from "../../lib/paths";
 
 const texas = STATES.find((s) => s.code === "TX")!;
 const michigan = STATES.find((s) => s.code === "MI")!;
 const read = SOURCES.filter((s) => s.read);
 const waiting = SOURCES.filter((s) => !s.read);
-// A source that covers the whole country carries the code US, which is no state on the list.
-const stateOf = (code: string) =>
-  STATES.find((s) => s.code === code)?.name ?? (code === "US" ? "United States" : code);
 
 // The owner approved the wording of the section "Company names and the QPQ Tracker's study" on
 // November 25, 2026. Do not change it without the owner's word.
@@ -17,16 +14,33 @@ const stateOf = (code: string) =>
 
 <Base title="Methodology">
   <main class="prose">
-    <h1>How the radar works</h1>
+    <h1>How the site works</h1>
     <p class="lede">
-      The radar reads public records for early signs that a data center may be coming to a
-      county. It publishes an alert only after a person has checked the records against their
-      sources.
+      The site gathers public records of the kind that come before a data center and counts
+      them by county. It counts. It does not predict. An alert is published only after a person
+      has checked the records against their sources.
+    </p>
+
+    <h2 id="counting">Counting, not predicting</h2>
+    <p>
+      A signal is one dated public record, kept with its source: a permit application, a
+      utility filing, an agenda item, a notice. A county's count is the number of signals
+      gathered there. The site draws no conclusion from the count.
+    </p>
+    <p>
+      One record proves little. A term can mean something else. A county that posts every
+      meeting online shows more records than a quiet one. And many early steps leave no public
+      record at all. So the site shows the count and each record behind it, and leaves the
+      conclusion to you. It says a data center is planned only where a record says so.
+    </p>
+    <p>
+      <a href={href("/sources/")}>Every source the site reads</a>, with what one record says
+      and what it cannot say.
     </p>
 
     <h2>What an alert is</h2>
     <p>
-      An alert says one of two things. Public records point at one site. Or a government is
+      An alert says one of two things. Several public records name one site. Or a government is
       weighing a rule on data centers, such as a moratorium or a zoning change. An alert links
       every record. Read them yourself.
     </p>
@@ -39,14 +53,14 @@ const stateOf = (code: string) =>
     <h2 id="map">What the map shows</h2>
     <p>
       The map colors each county by how many public records the radar gathered there in the past
-      twelve months. The colors are a weather radar's: green for one record, then yellow, orange
-      and red, and violet for sixteen or more. It counts every record with a county, except records on a site that
+      twelve months. The colors run from green for one record, through yellow, orange and red,
+      to violet for sixteen or more. It counts every record with a county, except records on a site that
       reviewers rejected. It shows a number for each county and nothing else: no record, no
       place inside the county and no name.
     </p>
     <p>
-      A county high on the scale is a place worth keeping an eye on. It is not a finding, and it does not
-      mean a data center is coming. Records gather for many reasons. A county with many
+      A county high on the scale has more records. That is all the shade says. It is not a
+      finding, and it does not mean a data center is coming. Records gather for many reasons. A county with many
       meetings online can show more records than a quiet one. Read the reviewed alerts for what
       the records say.
     </p>
@@ -123,12 +137,14 @@ const stateOf = (code: string) =>
 
     <h2 id="companies-lobbying-water">New companies, lobbying and water petitions</h2>
     <p>
-      Three lists come from experiments with new kinds of record. None of them changes a score.
+      Three lists come from experiments with new kinds of record. They are shown as lists, and
+      they add nothing to a county's count.
     </p>
     <p>
       New companies come from the Comptroller's list of active franchise taxpayers, read
-      weekly. The radar keeps companies formed in the past year whose names hold a strong term,
-      such as "data center" or "powered land", and ties one to a watched county only when its
+      weekly. The radar keeps companies whose names hold a strong term, such as "data center"
+      or "powered land", for up to a year. The list names the date its data starts. The radar
+      ties a company to a watched county only when its
       name holds a watched town or county, or it mails from a rural watched county. A company
       is not a site.
     </p>
@@ -162,37 +178,18 @@ const stateOf = (code: string) =>
     </p>
 
     <h2 id="sources">Which records it reads</h2>
-    <p>The radar reads these sources today.</p>
-    <ul>
-      {
-        read.map((s) => (
-          <li>
-            <a href={sourceLink(s.url, href)} rel="noopener noreferrer">
-              {s.name}
-            </a>
-            , {stateOf(s.state)}.
-            {s.use === "baseline" && " A list of companies, used to recognize a name in other records."}
-            {s.use === "context" && " Statewide totals, kept for context. It names no site."}
-            {s.by_hand && " A person reads this by hand. No program asks the site for it."}
-          </li>
-        ))
-      }
-    </ul>
     <p>
-      The radar does not read these sources yet. Some bar automated readers in their terms. The
-      radar does not work around a block, a captcha or a login.
+      The site reads {read.length} sources today, in five kinds: land and local approval,
+      power, water, state permits, and tax breaks, lobbying and political money.{" "}
+      <a href={href("/sources/")}>The Sources page</a> lists each one with its publisher, what
+      one record says, what it cannot say and how often it is read.
     </p>
-    <ul>
-      {
-        waiting.map((s) => (
-          <li>
-            {s.name}, {stateOf(s.state)}.
-          </li>
-        ))
-      }
-    </ul>
     <p>
-      The radar keeps a copy of every record it reads, with the address, the time and a
+      It lists {waiting.length} more that the site does not read. Some bar automated readers in
+      their terms. The site does not work around a block, a captcha or a login.
+    </p>
+    <p>
+      The site keeps a copy of every record it reads, with the address, the time and a
       fingerprint of the file. An alert page shows all three.
     </p>
 
@@ -236,18 +233,16 @@ const stateOf = (code: string) =>
       itself. An administrator decides.
     </p>
 
-    <h2>How a site is scored</h2>
+    <h2 id="queue">How reviewers choose what to read first</h2>
     <p>
-      Each kind of signal has points. A tax abatement notice, an air permit application and a
-      transmission filing weigh the most. A well report weighs less. A keyword in an agenda
-      weighs least. Points fade with age: they halve each year. A site gets a bonus when two or
-      more kinds of signal, from different sources, land within 12 months.
+      Reviewers cannot open every record at once. They use an internal ranking to decide which
+      sites to read first. The ranking is a work tool for reviewers. The site does not publish
+      it. No count on the map uses it, and no alert says more because of it.
     </p>
     <p>
-      A site that scores high enough goes to the reviewers. The numbers are placeholders. A
-      backtest against known Texas projects ran in November 2026 and could not bear them out:
-      of 73 projects it judged, one had a signal before it was public. The bar is set low for
-      now, so that a record that uses the words data center reaches a reviewer by itself.
+      A backtest against known Texas projects ran in November 2026. Of 73 projects it judged,
+      two had a signal before they were public. So a record that uses the words data center
+      reaches a reviewer by itself, and no ranking is trusted to stand in for reading.
     </p>
 
     <h2>How a site is reviewed</h2>
@@ -274,9 +269,10 @@ const stateOf = (code: string) =>
       not match its parent.
     </p>
 
-    <h2>What the radar cannot tell you</h2>
+    <h2>What the site cannot tell you</h2>
     <p>
-      No alert for your county does not mean nothing is planned. The radar reads a few sources,
+      A count is not a likelihood. Ten records do not make a data center ten times as likely as
+      one. No alert for your county does not mean nothing is planned. The radar reads a few sources,
       and many early steps leave no public record. Records also arrive late. A signal can be a
       week or a year behind the event it records.
     </p>
@@ -289,7 +285,7 @@ const stateOf = (code: string) =>
 
     <h2>The code</h2>
     <p>
-      The collectors, the rules and the scoring are public at{" "}
+      The collectors and the rules that turn a record into a signal are public at{" "}
       <a href="https://github.com/th4449/radar" rel="noopener noreferrer">github.com/th4449/radar</a>.
       The map uses{" "}
       <a href="https://openfreemap.org/" rel="noopener noreferrer">OpenFreeMap</a>{" "}

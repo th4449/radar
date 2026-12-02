@@ -6,7 +6,7 @@ import Meetings from "../../components/Meetings";
 import TaxBreaks from "../../components/TaxBreaks";
 import NewCompanies from "../../components/NewCompanies";
 import WaterPetitions from "../../components/WaterPetitions";
-import { STATES, type County, type StateInfo } from "../../lib/places";
+import { STATES, TRANSCRIPTS, type County, type StateInfo } from "../../lib/places";
 import { href } from "../../lib/paths";
 
 export function getStaticPaths() {
@@ -22,6 +22,8 @@ interface Props {
   county: County;
 }
 const { state, county } = Astro.props;
+// A page on Citizen Portal that a person opened and checked. See config/citizenportal_places.csv.
+const transcripts = TRANSCRIPTS[county.fips] ?? null;
 ---
 
 <Base title={`${county.name} County, ${state.name}`}>
@@ -74,6 +76,21 @@ const { state, county } = Astro.props;
       )
     }
 
+    <p class="see-also">
+      <a href={href(`/${state.slug}/${county.slug}/thread/`)}>
+        Pull the thread: every record here, who it names and the money on record
+      </a>
+    </p>
+    {
+      transcripts && (
+        <p class="see-also">
+          <a href={transcripts} rel="noopener noreferrer">
+            Transcripts of {county.name} County meetings on Citizen Portal
+          </a>
+          , an outside service. The site links to it and does not read it.
+        </p>
+      )
+    }
     <p class="see-also">
       <a href={href(`/${state.slug}/${county.slug}/brief/`)}>
         A one-page brief on {county.name} County, to print or share

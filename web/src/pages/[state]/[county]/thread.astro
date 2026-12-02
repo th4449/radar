@@ -1,0 +1,38 @@
+---
+import Base from "../../../layouts/Base.astro";
+import Thread from "../../../components/Thread";
+import { STATES, type County, type StateInfo } from "../../../lib/places";
+import { href } from "../../../lib/paths";
+
+export function getStaticPaths() {
+  return STATES.flatMap((state) =>
+    state.counties.map((county) => ({
+      params: { state: state.slug, county: county.slug },
+      props: { state, county },
+    })),
+  );
+}
+interface Props {
+  state: StateInfo;
+  county: County;
+}
+const { state, county } = Astro.props;
+const name = `${county.name} County`;
+---
+
+<Base title={`Pull the thread: ${name}, ${state.name}`}>
+  <main class="prose thread">
+    <h1>Pull the thread in {name}</h1>
+    <p>
+      Every public record the site shows for {name}, laid end to end: what was filed, in which
+      process, by whom, and what the QPQ Tracker's study counts from a company with the same
+      name. The page shows sequence and who appears where. It does not say why anything
+      happened, and it does not predict.
+    </p>
+    <Thread client:only="preact" state={state.code} county={county.fips} name={name} />
+    <p>
+      <a href={href(`/${state.slug}/${county.slug}/`)}>The county's map, alerts and meetings.</a>{" "}
+      <a href={href("/sources/")}>What each kind of record says and cannot say.</a>
+    </p>
+  </main>
+</Base>

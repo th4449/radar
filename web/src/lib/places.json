@@ -622,236 +622,466 @@
   ],
   "sources": [
     {
+      "id": "tx_public_notices",
       "name": "Texas newspaper public notices, including 30 day tax abatement notices",
       "state": "TX",
       "url": "https://www.texaspublicnotices.com/",
       "read": false,
       "by_hand": false,
-      "use": "signal"
+      "use": "signal",
+      "cadence": "daily",
+      "status": "restricted",
+      "kind": "local",
+      "publisher": "Texas newspapers",
+      "record": "A public notice, such as the 30 day notice before a tax abatement vote.",
+      "cannot": "Not read. The site's terms bar a program."
     },
     {
+      "id": "tx_tceq_air_pending",
       "name": "TCEQ pending air permit applications in the Permit Search Portal",
       "state": "TX",
       "url": "https://permit-search.tceq.texas.gov/",
       "read": false,
       "by_hand": false,
-      "use": "signal"
+      "use": "signal",
+      "cadence": "daily",
+      "status": "allowed",
+      "kind": "permits",
+      "publisher": "Texas Commission on Environmental Quality, Permit Search Portal",
+      "record": "A pending air permit application.",
+      "cannot": "Not read by a program yet."
     },
     {
+      "id": "tx_tceq_air_pending_legacy",
       "name": "TCEQ pending air permit lists on the older site",
       "state": "TX",
       "url": "https://www.tceq.texas.gov/permitting/air/airpermit-applications-notices",
       "read": true,
       "by_hand": false,
-      "use": "signal"
+      "use": "signal",
+      "cadence": "weekly",
+      "status": "read",
+      "kind": "permits",
+      "publisher": "Texas Commission on Environmental Quality",
+      "record": "A pending air permit application, with the applicant, the site name and the date received.",
+      "cannot": "The list gives no county. Backup generators need such a permit, and so do many other plants."
     },
     {
+      "id": "tx_tceq_stormwater_noi",
       "name": "TCEQ construction stormwater notices of intent",
       "state": "TX",
       "url": "https://cdn.fs.pathlms.com/1dL9jIAmRK2KniXfbkzs?dl=true",
       "read": false,
       "by_hand": false,
-      "use": "signal"
+      "use": "signal",
+      "cadence": "weekly",
+      "status": "blocked",
+      "kind": "permits",
+      "publisher": "Texas Commission on Environmental Quality",
+      "record": "A notice that construction will disturb land, filed before ground is broken.",
+      "cannot": "Not read. The site refuses the reader."
     },
     {
+      "id": "tx_ercot_rpg",
       "name": "ERCOT Regional Planning Group project files",
       "state": "TX",
       "url": "https://www.ercot.com/committees/other/rpg",
       "read": true,
       "by_hand": false,
-      "use": "signal"
+      "use": "signal",
+      "cadence": "weekly",
+      "status": "read",
+      "kind": "power",
+      "publisher": "ERCOT, the Texas grid operator",
+      "record": "A transmission project file that names a county beside a large load or data center.",
+      "cannot": "It names a county, not a parcel. The customer is rarely named."
     },
     {
+      "id": "tx_ercot_large_load",
       "name": "ERCOT large load reports",
       "state": "TX",
       "url": "https://www.ercot.com/committees/tac/llwg",
       "read": true,
       "by_hand": false,
-      "use": "context"
+      "use": "context",
+      "cadence": "monthly",
+      "status": "read",
+      "kind": "power",
+      "publisher": "ERCOT, the Texas grid operator",
+      "record": "Monthly totals of large loads asking to connect, by zone.",
+      "cannot": "Totals only. It names no site and no company."
     },
     {
+      "id": "tx_puc_interchange",
       "name": "PUC Interchange filings for transmission certificates",
       "state": "TX",
       "url": "https://interchange.puc.texas.gov/",
       "read": true,
       "by_hand": false,
-      "use": "signal"
+      "use": "signal",
+      "cadence": "daily",
+      "status": "read",
+      "kind": "power",
+      "publisher": "Public Utility Commission of Texas",
+      "record": "A docket whose filing mentions a data center or large load, with the county its case style names. Also water service cases where a company asks to leave a utility's area.",
+      "cannot": "A case style names counties a line crosses, not where a customer sits. Most water petitions are from homebuilders."
     },
     {
+      "id": "tx_twdb_well_reports",
       "name": "TWDB submitted drillers reports",
       "state": "TX",
       "url": "https://www.twdb.texas.gov/groundwater/data/data-well-reports.asp",
       "read": true,
       "by_hand": false,
-      "use": "signal"
+      "use": "signal",
+      "cadence": "weekly",
+      "status": "read",
+      "kind": "water",
+      "publisher": "Texas Water Development Board",
+      "record": "A driller's report of a new well for a company, with its use and place.",
+      "cannot": "It does not say how much water will be pumped. Household and stock wells are left out."
     },
     {
+      "id": "tx_comptroller_data_centers",
       "name": "Comptroller registered data centers",
       "state": "TX",
       "url": "https://comptroller.texas.gov/taxes/data-centers/data-center-lists.php",
       "read": true,
       "by_hand": true,
-      "use": "baseline"
+      "use": "baseline",
+      "cadence": "monthly",
+      "status": "read",
+      "kind": "money",
+      "publisher": "Texas Comptroller",
+      "record": "A data center registered for the state sales tax exemption, with its owner, occupant and operator.",
+      "cannot": "The list gives no county or address. A project appears only after it registers."
     },
     {
+      "id": "tx_tdlr_building_registrations",
       "name": "TDLR building project registrations",
       "state": "TX",
       "url": "https://www.tdlr.texas.gov/TABS/Search",
       "read": false,
       "by_hand": false,
-      "use": "signal"
+      "use": "signal",
+      "cadence": "weekly",
+      "status": "allowed",
+      "kind": "local",
+      "publisher": "Texas Department of Licensing and Regulation",
+      "record": "A registered building project, with its owner and cost.",
+      "cannot": "Not read yet."
     },
     {
+      "id": "tx_comptroller_local_agreements",
       "name": "Comptroller local development agreements",
       "state": "TX",
       "url": "https://comptroller.texas.gov/economy/development/search-tools/sb1340/",
       "read": false,
       "by_hand": false,
-      "use": "signal"
+      "use": "signal",
+      "cadence": "monthly",
+      "status": "restricted",
+      "kind": "money",
+      "publisher": "Texas Comptroller",
+      "record": "A local tax abatement agreement.",
+      "cannot": "Not read. The files sit on a host that refuses the reader."
     },
     {
+      "id": "tx_local_agendas",
       "name": "City and county agendas in the 30 counties",
       "state": "TX",
       "url": "https://rjionline.org/news/welcome-to-agenda-watch/",
       "read": false,
       "by_hand": false,
-      "use": "signal"
+      "use": "signal",
+      "cadence": "daily",
+      "status": "not_checked",
+      "kind": "local",
+      "publisher": "Texas cities and counties whose agenda pages are not yet checked",
+      "record": "A meeting agenda.",
+      "cannot": "Not read yet. Each government's terms are read before its pages are."
     },
     {
+      "id": "tx_agendas_legistar",
       "name": "Meeting agendas of Texas governments that use Legistar",
       "state": "TX",
       "url": "/tx/agendas/#legistar",
       "read": true,
       "by_hand": false,
-      "use": "signal"
+      "use": "signal",
+      "cadence": "daily",
+      "status": "read",
+      "kind": "local",
+      "publisher": "Texas cities and counties, on their Legistar calendars",
+      "record": "A meeting agenda item that uses the words data center, or a term that often stands in for one.",
+      "cannot": "An agenda item can use the words and be about something else, such as a government's own computers. It does not say a project is approved."
     },
     {
+      "id": "tx_agendas_own_sites",
       "name": "Meeting agendas that Texas governments post as files on their own websites",
       "state": "TX",
       "url": "/tx/agendas/#own-sites",
       "read": true,
       "by_hand": false,
-      "use": "signal"
+      "use": "signal",
+      "cadence": "daily",
+      "status": "read",
+      "kind": "local",
+      "publisher": "Texas cities, counties and boards, on their own websites",
+      "record": "An agenda or minutes file that uses the words data center, or a term that often stands in for one.",
+      "cannot": "A file can use the words in passing. It does not say what a board decided unless the minutes say so."
     },
     {
+      "id": "mi_mpsc_dockets",
       "name": "Michigan Public Service Commission dockets and orders",
       "state": "MI",
       "url": "https://mi-psc.my.site.com/s/",
       "read": false,
       "by_hand": false,
-      "use": "signal"
+      "use": "signal",
+      "cadence": "daily",
+      "status": "restricted",
+      "kind": "power",
+      "publisher": "Michigan Public Service Commission",
+      "record": "A utility docket or order.",
+      "cannot": "Not read. The state's terms bar a program."
     },
     {
+      "id": "mi_egle_air_pending",
       "name": "EGLE air permits pending decision",
       "state": "MI",
       "url": "https://www.egle.state.mi.us/aps/downloads/permits/PubNotice/NSR_PTIs_Pending_Decision.pdf",
       "read": false,
       "by_hand": false,
-      "use": "signal"
+      "use": "signal",
+      "cadence": "daily",
+      "status": "restricted",
+      "kind": "permits",
+      "publisher": "Michigan Department of Environment, Great Lakes, and Energy",
+      "record": "An air permit pending decision.",
+      "cannot": "Not read. The state's terms bar a program."
     },
     {
+      "id": "mi_egle_notices",
       "name": "EGLE notices and permit records in the MiEnviro Portal",
       "state": "MI",
       "url": "https://www.michigan.gov/egle/maps-data/mienviroportal",
       "read": false,
       "by_hand": false,
-      "use": "signal"
+      "use": "signal",
+      "cadence": "daily",
+      "status": "restricted",
+      "kind": "permits",
+      "publisher": "Michigan Department of Environment, Great Lakes, and Energy",
+      "record": "A notice or permit record.",
+      "cannot": "Not read. The state's terms bar a program."
     },
     {
+      "id": "mi_msf_board",
       "name": "Michigan Strategic Fund board packets and data center certificates",
       "state": "MI",
       "url": "https://www.michiganbusiness.org/services/data-center/",
       "read": false,
       "by_hand": false,
-      "use": "signal"
+      "use": "signal",
+      "cadence": "weekly",
+      "status": "not_checked",
+      "kind": "money",
+      "publisher": "Michigan Strategic Fund",
+      "record": "A board packet or a data center certificate.",
+      "cannot": "Not read yet. The terms are not checked."
     },
     {
+      "id": "mi_zoning_notices",
       "name": "Michigan newspaper zoning hearing notices",
       "state": "MI",
       "url": "https://zeus-milenia.legislature.mi.gov/documents/mcl/pdf/mcl-125-3103.pdf",
       "read": false,
       "by_hand": false,
-      "use": "signal"
+      "use": "signal",
+      "cadence": "daily",
+      "status": "not_checked",
+      "kind": "local",
+      "publisher": "Michigan newspapers",
+      "record": "A notice of a zoning hearing.",
+      "cannot": "Not read yet. The terms are not checked."
     },
     {
+      "id": "mi_agendas_legistar",
       "name": "Meeting agendas of Michigan governments that use Legistar",
       "state": "MI",
       "url": "/mi/agendas/#legistar",
       "read": true,
       "by_hand": false,
-      "use": "signal"
+      "use": "signal",
+      "cadence": "daily",
+      "status": "read",
+      "kind": "local",
+      "publisher": "Michigan cities, townships and counties, on their Legistar calendars",
+      "record": "A meeting agenda item that uses the words data center, or a term that often stands in for one.",
+      "cannot": "An agenda item can use the words and be about something else. It does not say a project is approved."
     },
     {
+      "id": "mi_agendas_own_sites",
       "name": "Meeting agendas that Michigan governments post as files on their own websites",
       "state": "MI",
       "url": "/mi/agendas/#own-sites",
       "read": true,
       "by_hand": false,
-      "use": "signal"
+      "use": "signal",
+      "cadence": "daily",
+      "status": "read",
+      "kind": "local",
+      "publisher": "Michigan cities, townships and counties, on their own websites",
+      "record": "An agenda or minutes file that uses the words data center, or a term that often stands in for one.",
+      "cannot": "A file can use the words in passing. It does not say what a board decided unless the minutes say so."
     },
     {
+      "id": "us_qpq_data_center_payers",
       "name": "QPQ Tracker study of who paid for the data centers, its list of payers",
       "state": "US",
       "url": "https://www.purchasingpolicy.org/data-centers",
       "read": true,
       "by_hand": false,
-      "use": "baseline"
+      "use": "baseline",
+      "cadence": "monthly",
+      "status": "read",
+      "kind": "money",
+      "publisher": "QPQ Tracker, a project of the same organization",
+      "record": "A company whose political giving the study of who paid for the data centers counted.",
+      "cannot": "A match is by name. It does not show two names are one company."
     },
     {
+      "id": "us_qpq_data_center_feed",
       "name": "QPQ Tracker study of who paid for the data centers, its feed of money figures for Texas and Michigan",
       "state": "US",
       "url": "https://www.purchasingpolicy.org/api/v1/data-centers/feed",
       "read": true,
       "by_hand": false,
-      "use": "baseline"
+      "use": "baseline",
+      "cadence": "weekly",
+      "status": "read",
+      "kind": "money",
+      "publisher": "QPQ Tracker, a project of the same organization",
+      "record": "What the study's payers gave in a state's filings, the largest recipients and the state's data center measures.",
+      "cannot": "The study does not assert that any donation caused any outcome."
     },
     {
+      "id": "tx_comptroller_jeti",
       "name": "Comptroller JETI (Chapter 403) applications and current agreements",
       "state": "TX",
       "url": "https://comptroller.texas.gov/economy/development/prop-tax/jeti/applications.php",
       "read": true,
       "by_hand": false,
-      "use": "context"
+      "use": "context",
+      "cadence": "monthly",
+      "status": "read",
+      "kind": "money",
+      "publisher": "Texas Comptroller",
+      "record": "An application for a school district tax limit, its documents and, once signed, its terms.",
+      "cannot": "It names a school district, not a parcel. Most applicants are factories and power plants."
     },
     {
+      "id": "us_eia_power_plants",
       "name": "EIA Preliminary Monthly Electric Generator Inventory (Form EIA-860M)",
       "state": "US",
       "url": "https://www.eia.gov/electricity/data/eia860m/",
       "read": true,
       "by_hand": false,
-      "use": "context"
+      "use": "context",
+      "cadence": "monthly",
+      "status": "read",
+      "kind": "power",
+      "publisher": "U.S. Energy Information Administration, Form EIA-860M",
+      "record": "A power plant that runs today or is planned, with its size, kind, owner and planned year.",
+      "cannot": "It names the plant's owner, not its customer. A plant is not a sign of a data center."
     },
     {
+      "id": "us_drought_monitor",
       "name": "U.S. Drought Monitor county statistics",
       "state": "US",
       "url": "https://droughtmonitor.unl.edu/DmData/DataDownload/WebServiceInfo.aspx",
       "read": true,
       "by_hand": false,
-      "use": "context"
+      "use": "context",
+      "cadence": "weekly",
+      "status": "read",
+      "kind": "water",
+      "publisher": "National Drought Mitigation Center, with USDA, NOAA and NASA",
+      "record": "The share of a county in each class of drought this week.",
+      "cannot": "It is weather. It says nothing about any project."
     },
     {
+      "id": "tx_active_franchise_taxpayers",
       "name": "Comptroller active franchise taxpayers, new companies with data center names",
       "state": "TX",
       "url": "https://data.texas.gov/dataset/Active-Franchise-Tax-Permit-Holders/9cir-efmm",
       "read": true,
       "by_hand": false,
-      "use": "context"
+      "use": "context",
+      "cadence": "weekly",
+      "status": "read",
+      "kind": "local",
+      "publisher": "Texas Comptroller, on data.texas.gov",
+      "record": "A company with data center in its name was formed in Texas on a date, with a mailing address.",
+      "cannot": "A company is not a site. The mailing address is often a lawyer's. The name can mislead."
     },
     {
+      "id": "tx_ethics_lobby",
       "name": "Texas Ethics Commission registered lobbyists by client",
       "state": "TX",
       "url": "https://www.ethics.texas.gov/data-reports/lobby/lobby-registration-lists/",
       "read": true,
       "by_hand": false,
-      "use": "context"
+      "use": "context",
+      "cadence": "daily",
+      "status": "read",
+      "kind": "money",
+      "publisher": "Texas Ethics Commission",
+      "record": "A company registered a lobbyist at the Capitol, starting on a date.",
+      "cannot": "It never says where, or about what. Lobbyists' names are not shown."
     },
     {
+      "id": "tx_hcad_ownership",
       "name": "Harris Central Appraisal District ownership history",
       "state": "TX",
       "url": "https://hcad.org/hcad-resources/hcad-appraisal-codes/hcad-property-downloads/",
       "read": true,
       "by_hand": false,
-      "use": "signal"
+      "use": "signal",
+      "cadence": "weekly",
+      "status": "read",
+      "kind": "local",
+      "publisher": "Harris Central Appraisal District",
+      "record": "A company became the owner of a Harris County property on a date.",
+      "cannot": "It does not say what the land is for or how large it is. Only purchases by companies are kept."
+    }
+  ],
+  "source_kinds": [
+    {
+      "id": "local",
+      "name": "Land and local approval",
+      "about": "Meeting agendas and minutes, land purchases and new company filings."
+    },
+    {
+      "id": "power",
+      "name": "Power",
+      "about": "Grid planning files, utility commission dockets and the federal power plant inventory."
+    },
+    {
+      "id": "water",
+      "name": "Water",
+      "about": "Well reports and drought by county."
+    },
+    {
+      "id": "permits",
+      "name": "State permits",
+      "about": "Pending air permit applications."
+    },
+    {
+      "id": "money",
+      "name": "Tax breaks, lobbying and political money",
+      "about": "Tax limit applications, registered data centers, lobby registrations and the QPQ Tracker's study."
     }
   ],
   "agendas": {
@@ -2767,40 +2997,5 @@
       }
     ]
   },
-  "scoring": {
-    "placeholder": true,
-    "points": {
-      "abatement_notice": 30.0,
-      "air_permit": 30.0,
-      "transmission_filing": 30.0,
-      "commission_docket": 30.0,
-      "well_report": 15.0,
-      "stormwater_notice": 15.0,
-      "entity_land_purchase": 5.0,
-      "agenda_keyword": 5.0
-    },
-    "half_life_days": {
-      "abatement_notice": 365,
-      "air_permit": 365,
-      "transmission_filing": 365,
-      "commission_docket": 365,
-      "well_report": 365,
-      "stormwater_notice": 365,
-      "entity_land_purchase": 365,
-      "agenda_keyword": 365
-    },
-    "confidence": {
-      "direct_term": 0.9,
-      "listed_company": 0.5,
-      "listed_company_loose": 0.3,
-      "project_code_name": 0.3,
-      "code_word": 0.3
-    },
-    "bonus": {
-      "min_signal_types": 2,
-      "window_days": 365,
-      "points": 20.0
-    },
-    "review_threshold": 3.0
-  }
+  "transcripts": {}
 }

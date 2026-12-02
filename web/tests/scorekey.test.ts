@@ -1,5 +1,5 @@
 // The key beside a site's score: what points, confidence, decay and "counts for" mean.
-// Written first. Every number in it comes from config/scoring.yaml by way of places.json.
+// Written first. Every number in it comes from config/scoring.yaml by way of scoring.json.
 
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -86,8 +86,8 @@ test("a row of the table is worked through with its own numbers", () => {
 });
 
 test("the key builds from the numbers the site really ships", () => {
-  const data = JSON.parse(readFileSync(new URL("../src/lib/places.json", import.meta.url), "utf8"));
-  const key = scoreKey(data.scoring, name);
+  const scoring = JSON.parse(readFileSync(new URL("../src/lib/scoring.json", import.meta.url), "utf8"));
+  const key = scoreKey(scoring, name);
   assert.equal(key.length, 6);
   for (const { meaning } of key) {
     assert.ok(meaning.length > 30);
