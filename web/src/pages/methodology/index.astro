@@ -5,6 +5,8 @@ import { href } from "../../lib/paths";
 
 const texas = STATES.find((s) => s.code === "TX")!;
 const michigan = STATES.find((s) => s.code === "MI")!;
+// A pilot state is listed only once one of its sources is read. See scripts/export_web_data.py.
+const pilots = STATES.filter((s) => s.code !== "TX" && s.code !== "MI");
 const read = SOURCES.filter((s) => s.read);
 const waiting = SOURCES.filter((s) => !s.read);
 
@@ -176,6 +178,16 @@ const waiting = SOURCES.filter((s) => !s.read);
       The radar is built to cover all {michigan.counties.length} Michigan counties.{" "}
       {coverageOf(michigan)}
     </p>
+    {
+      pilots.map((s) => (
+        <p>
+          In {s.name} the radar runs a pilot in {s.counties.length} counties:{" "}
+          {s.counties.map((c) => c.name).join(" and ")}. Where it reads, it reads the county's
+          own list of land-use applications and counts those whose own name or description
+          says data center. It does not watch the rest of {s.name}. {coverageOf(s)}
+        </p>
+      ))
+    }
 
     <h2 id="sources">Which records it reads</h2>
     <p>

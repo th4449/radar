@@ -3,16 +3,13 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import { pointOf, type PublicAlert } from "../lib/alerts";
 import { href } from "../lib/paths";
+import { STATES } from "../lib/places";
+import { boxAround, STATE_BOX } from "../lib/states";
 
 // Tiles and style from OpenFreeMap. See docs/services/openfreemap.md for its terms.
 const STYLE = "https://tiles.openfreemap.org/styles/dark";
 
-export type Box = [number, number, number, number];
-export const STATE_BOX: Record<string, Box> = {
-  TX: [-106.65, 25.84, -93.51, 36.5],
-  MI: [-90.42, 41.7, -82.41, 48.31],
-};
-const BOTH: Box = [-106.65, 25.84, -82.41, 48.31];
+const LISTED = STATES.map((s) => s.code);
 
 interface Props {
   alerts: PublicAlert[];
@@ -44,7 +41,7 @@ export function AlertMap({ alerts, state, close }: Props) {
         if (close && points.length) {
           for (const p of points) bounds.extend(p.at);
         } else {
-          const box = (state && STATE_BOX[state]) || BOTH;
+          const box = (state && STATE_BOX[state]) || boxAround(LISTED);
           bounds = new LngLatBounds([box[0], box[1]], [box[2], box[3]]);
         }
         const made = new Map({

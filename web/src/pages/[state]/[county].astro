@@ -6,7 +6,7 @@ import Meetings from "../../components/Meetings";
 import TaxBreaks from "../../components/TaxBreaks";
 import NewCompanies from "../../components/NewCompanies";
 import WaterPetitions from "../../components/WaterPetitions";
-import { STATES, TRANSCRIPTS, type County, type StateInfo } from "../../lib/places";
+import { AGENDAS, STATES, TRANSCRIPTS, type County, type StateInfo } from "../../lib/places";
 import { href } from "../../lib/paths";
 
 export function getStaticPaths() {
@@ -44,7 +44,13 @@ const transcripts = TRANSCRIPTS[county.fips] ?? null;
     <Alerts client:only="preact" state={state.code} county={county.fips} />
 
     <h2>Upcoming meetings</h2>
-    <Meetings client:only="preact" state={state.code} county={county.fips} />
+    {
+      (AGENDAS[state.code] ?? []).length > 0 ? (
+        <Meetings client:only="preact" state={state.code} county={county.fips} />
+      ) : (
+        <p class="note">The radar reads no meeting agendas in {state.name} yet.</p>
+      )
+    }
 
     {
       state.code === "TX" && (

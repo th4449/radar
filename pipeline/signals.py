@@ -1201,6 +1201,8 @@ def loudoun_applications_list(doc: Doc, rules: Rules) -> Outcome:
                 extracted={
                     "reasons": [{k: v for k, v in r.items() if k != "text"} for r in reasons],
                     "reference": f"Loudoun County application {row['number']}",
+                    # The County's own number holds a filing and its approval to one site.
+                    "project_numbers": [row["number"]],
                     "row": {
                         "number": row["number"],
                         "type": row["type"],
@@ -1273,6 +1275,7 @@ def pwc_applications_list(doc: Doc, rules: Rules) -> Outcome:
                 extracted={
                     "reasons": [{k: v for k, v in r.items() if k != "text"} for r in reasons],
                     "reference": f"Prince William County case {case['number']}",
+                    "project_numbers": [case["number"]],
                     "row": {
                         "number": case["number"],
                         "type": case["type"],

@@ -1,6 +1,7 @@
 // What a subscriber chooses, and the rules the forms keep. The database keeps the same rules:
 // see db/migrations/20261120000006_public_site.sql.
 import { STATES } from "./places.ts";
+import { STATE_PREFIX } from "./states.ts";
 
 export type Frequency = "weekly" | "each";
 
@@ -26,7 +27,7 @@ export const DEFAULT_CHOICES: Choices = {
 /** The miles the form offers and the database accepts. See lib/geo.ts. */
 const MILES = [0, 10, 25, 50, 100];
 
-const PREFIX: Record<string, string> = { TX: "48", MI: "26" };
+const PREFIX = STATE_PREFIX;
 
 /** Drop counties whose state is no longer selected. The database refuses them. */
 export function fitCounties(choices: Choices): Choices {

@@ -2,6 +2,22 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## December 2, 2026 — Virginia pilot, stage two: Virginia set up as a state, dormant
+
+**On the owner's word:** stage two. Not pushed. Both Virginia sources are still switched off, and the hosted database is untouched.
+
+- **Config and pipeline.** `config/counties_va.yaml` lists Loudoun (51107) and Prince William (51153). One table, `STATE_PREFIX`, maps a state to its county code prefix for the pipeline, the site grouping and the alert email. A source can now declare the counties it reaches (`counties:`), and both Virginia sources do.
+- **Database, tests first.** `tests/db/test_virginia.py` (9 tests), then migration `20261203000001_virginia.sql`: one function, `private.state_of`, gives a county code's state, and the three table checks and four functions that had Texas and Michigan written into them use it. A Virginia county outside the pilot is refused the same way a Texas county outside the list is. Applied locally only.
+- **The site lists a pilot state only when the radar reads a county there.** The export skips Virginia while no Virginia source is read, so today's build is unchanged: 357 pages, no `/va/`, and the only mention of Virginia is the two unread sources on the Sources page. A test holds both sides of that rule.
+- **Site code no longer names two states.** Maps, ZIP sign-up, account page, navigation, the home page lede and the map frames are built from the listed states (`web/src/lib/states.ts`). The outline file now holds the two Virginia counties and the ZIP file the ZIPs within 100 miles of them (14,259 ZIPs in all), rebuilt from the same Census files; the hashes matched the source note. Both loaders drop any county of a state the site does not list, so a Virginia ZIP reaches nothing today. Tests hold that.
+- **Checked locally with Loudoun switched on for an hour, then switched back.** The saved Loudoun fixture went through the real store and processing step into the local database. The home page drew three maps, Loudoun shaded for 9 records in the past year and Prince William as not read. The Virginia page, both county pages, the Loudoun thread and the method page's pilot paragraph rendered with no console errors.
+- **Two false sentences caught in that check and fixed.** The Virginia page said the radar reads local meeting agendas in Loudoun. The sentence now names what is read (`read_what`, "county land-use applications" for Virginia). The meetings list said no meeting on the agendas the radar reads uses the words; a state with no agendas read now says "The radar reads no meeting agendas in Virginia yet."
+- **A county with no drought figure is no longer shaded as "None".** It takes the not-read color and the key says so. The drought and power plant sets hold Texas and Michigan only. In live data every Texas and Michigan county has a figure, so nothing there changes.
+- **Applications now reach a reviewer.** In the first local run all 71 fixture signals sat on no site: an application names no company, point or project, and a record on no site is never reviewed. The county's own application number is now kept as the project number, an existing joining rule. In the second run the 71 signals made 70 sites and 6 moved to review. No threshold or weight changed. A filing and its approval share a number and a site.
+- Python: 1,641 pass, and the policy tests with records present plus Virginia's: 168 pass. Site tests: 138 pass; type check clean; 357 pages build under `/radar`.
+
+**Left for the owner's word:** applying the migration to the hosted database; switching `va_loudoun_applications` on, which also means a run registry entry and a weekly schedule; Prince William's terms, which ask for an indemnity; pushing; moving the pin. **Unverified:** nothing has run against the hosted database or either county's live service since stage one's two Loudoun reads. The Loudoun fixture reaches back to 2002, so the 71 signals overstate what the live two-year query returns (32 in stage one's count). The QPQ Tracker's money feed has no Virginia figures, and the Virginia page says so.
+
 ## December 2, 2026 — Virginia pilot, stage one: sources, collectors and the land-use signal
 
 **On the owner's word:** bring Virginia in through the radar's review gate. Not pushed. Both sources are switched off.

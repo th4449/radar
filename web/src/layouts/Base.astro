@@ -3,6 +3,7 @@ import "@fontsource-variable/source-serif-4/opsz.css";
 import "@fontsource-variable/inter/index.css";
 import "../styles/site.css";
 import { href } from "../lib/paths";
+import { STATES } from "../lib/places";
 interface Props {
   title: string;
   /** A reviewer desk page. It draws its own masthead once it knows who is signed in. */
@@ -46,8 +47,13 @@ const lead = Astro.slots.has("lead");
               </span>
             </a>
             <nav aria-label="Site">
-              <a href={href("/tx/")} aria-current={here("/tx/")}>Texas</a>
-              <a href={href("/mi/")} aria-current={here("/mi/")}>Michigan</a>
+              {
+                STATES.map((s) => (
+                  <a href={href(`/${s.slug}/`)} aria-current={here(`/${s.slug}/`)}>
+                    {s.name}
+                  </a>
+                ))
+              }
               <a href={href("/subscribe/")} aria-current={here("/subscribe/")}>Get alerts</a>
               <a href={href("/sources/")} aria-current={here("/sources/")}>Sources</a>
               <a href={href("/methodology/")} aria-current={here("/methodology/")}>How it works</a>

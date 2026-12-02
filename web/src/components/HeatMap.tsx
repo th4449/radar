@@ -17,7 +17,7 @@ import {
   type DroughtSet,
   type PlantSet,
 } from "../lib/context";
-import type { CountyFeature } from "../lib/geo";
+import { countiesOf, type CountyFeature } from "../lib/geo";
 import {
   countyLine,
   HEAT_STEPS,
@@ -34,7 +34,7 @@ import {
 import { href } from "../lib/paths";
 import { countyPath, READ_FIPS, STATES } from "../lib/places";
 import { configured, supabase } from "../lib/supabase";
-import { STATE_BOX } from "./AlertMap";
+import { inStates, STATE_BOX } from "../lib/states";
 
 // Tiles and style from OpenFreeMap. See docs/services/openfreemap.md for its terms.
 // The dark style, so the scale reads like a radar return on a night screen.
@@ -62,6 +62,7 @@ interface Layers {
   plants: PlantSet | null;
 }
 
+const LISTED = STATES.map((s) => s.code);
 const PLANT_RUNNING = "#8fe3f2";
 const PLANT_LAYERS = ["plants-running", "plants-planned"];
 
@@ -85,7 +86,11 @@ function featuresFor(
           total: data.counts.get(fips) ?? 0,
           alerts: data.alerts.get(fips) ?? 0,
           watched: READ_FIPS.has(fips),
-          drought: droughtLevel(drought?.get(fips)?.worst ?? null),
+          // -1 where the drought set holds no figure for the county: it is not shaded "none".
+          drought:
+            drought && !drought.has(fips)
+              ? -1
+              : droughtLevel(drought?.get(fips)?.worst ?? null),
         },
       };
     });
@@ -112,7 +117,12 @@ const recordFill = () => {
 const droughtFill = () => {
   const steps: (string | number)[] = [];
   DROUGHT_CLASSES.forEach(([, color], i) => steps.push(i + 1, color));
-  return ["step", ["get", "drought"], NO_DROUGHT, ...steps];
+  return [
+    "case",
+    ["<", ["get", "drought"], 0],
+    NOT_WATCHED,
+    ["step", ["get", "drought"], NO_DROUGHT, ...steps],
+  ];
 };
 
 /** Recolor the counties and show or hide the plants, without drawing the map again. */
@@ -139,9 +149,10 @@ function applyLayers(map: MapLike, state: string, layers: Layers) {
 
 let shapes: Promise<CountyFeature[]> | null = null;
 function loadShapes(): Promise<CountyFeature[]> {
+  // The outline file can hold a state the site does not list yet. Those are never drawn.
   shapes ??= fetch(href("/geo/counties.json"))
     .then((r) => r.json())
-    .then((d) => d.features as CountyFeature[]);
+    .then((d) => countiesOf(d.features as CountyFeature[], LISTED));
   return shapes;
 }
 
@@ -543,9 +554,16 @@ function DroughtKey({ set, states }: { set: DroughtSet; states: string[] }) {
           <i style={{ background: NO_DROUGHT }} />
           None
         </li>
+        {states.some((s) => !set.states[s]) && (
+          <li>
+            <i style={{ background: NOT_WATCHED }} />
+            No drought figure read
+          </li>
+        )}
       </ul>
       <p class="heat-credit">
         {states
+          .filter((s) => set.states[s])
           .map((s) => droughtCredit(set, s))
           .filter((v, i, a) => a.indexOf(v) === i)
           .join(" ")}{" "}
@@ -574,6 +592,7 @@ function PlantKey({ set, states }: { set: PlantSet; states: string[] }) {
       </ul>
       <p class="heat-credit">
         {states
+          .filter((s) => set.plants.some((p) => p.state === s))
           .map((s) => {
             const t = plantTotals(set, s);
             const name = STATES.find((x) => x.code === s)?.name ?? s;
@@ -712,8 +731,7 @@ function Loop({
 }
 
 function Figures({ data, states }: { data: Shared; states: string[] }) {
-  const inScope = (fips: string) =>
-    states.some((s) => fips.startsWith(s === "TX" ? "48" : "26"));
+  const inScope = (fips: string) => inStates(fips, states);
   let records = 0;
   let places = 0;
   for (const [fips, n] of data.counts) {
@@ -751,7 +769,7 @@ function Figures({ data, states }: { data: Shared; states: string[] }) {
   );
 }
 
-/** Texas and Michigan, or one state, or one county within its state. */
+/** Every listed state, or one state, or one county within its state. */
 export default function HeatMaps({
   state,
   county,
@@ -838,14 +856,22 @@ export default function HeatMaps({
   if (!configured) return null;
   if (error) return <p class="note">The map did not load.</p>;
   if (!data) return <div class="heat-wait" aria-hidden="true" />;
-  const states = state ? [state] : ["TX", "MI"];
+  const states = state ? [state] : LISTED;
   const months = loopMonths(new Date());
   const looping = data.months.length > 0 && frame < months.length - 1;
   const shown = looping
     ? countsThrough(data.months, months[frame])
     : data.counts;
   return (
-    <section class={states.length > 1 ? "heat-maps two" : "heat-maps"}>
+    <section
+      class={
+        states.length > 2
+          ? "heat-maps two three"
+          : states.length > 1
+            ? "heat-maps two"
+            : "heat-maps"
+      }
+    >
       {figures && <Figures data={data} states={states} />}
       <div class="heat-grid">
         {states.map((s) => (

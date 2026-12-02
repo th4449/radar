@@ -10,6 +10,7 @@ import {
   type Frequency,
 } from "../lib/choices";
 import { localDay, problem } from "../lib/format";
+import { STATES_OR } from "../lib/places";
 import { signOut, useUser } from "../lib/session";
 import { configured, supabase } from "../lib/supabase";
 import { absolute, href } from "../lib/paths";
@@ -236,7 +237,7 @@ function Manage({ userId, email }: { userId: string; email: string }) {
           {choices.states.length === 0 && (
             <p class="note">
               {choices.zip != null
-                ? "Type a ZIP that reaches into Texas or Michigan."
+                ? `Type a ZIP that reaches into ${STATES_OR}.`
                 : "Tick at least one state."}
             </p>
           )}
@@ -292,7 +293,7 @@ function Manage({ userId, email }: { userId: string; email: string }) {
         {choices.states.length === 0 && (
           <p class="note">
             {choices.zip != null
-              ? "Type a ZIP that reaches into Texas or Michigan, or stop all alerts below."
+              ? `Type a ZIP that reaches into ${STATES_OR}, or stop all alerts below.`
               : "Tick at least one state, or stop all alerts below."}
           </p>
         )}

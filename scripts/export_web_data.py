@@ -28,7 +28,15 @@ from pipeline.config import load_counties, load_scoring, load_sources  # noqa: E
 OUT = REPO / "web" / "src" / "lib" / "places.json"
 SCORING_OUT = REPO / "web" / "src" / "lib" / "scoring.json"
 GUIDE = REPO / "config" / "source_guide.yaml"
-STATES = (("TX", "Texas"), ("MI", "Michigan"))
+STATES = (("TX", "Texas"), ("MI", "Michigan"), ("VA", "Virginia"))
+# A pilot state is set up in config and in the database before any of its sources is switched
+# on. The site lists it only once the radar reads a county there, so no page promises a state
+# the radar does not read. Virginia's pilot: Loudoun and Prince William counties.
+PILOT = frozenset({"VA"})
+# What the radar reads in a state it reads only in some counties, for the sentence that says
+# so. Michigan's are local meeting agendas, the default.
+PARTLY_READS = {"VA": "county land-use applications"}
+AGENDA_STATES = ("TX", "MI")
 
 
 def slug(name: str) -> str:
@@ -51,12 +59,21 @@ def read_counties(code: str) -> list[str]:
         return []
     if all(s.id.startswith(f"{code.lower()}_agendas_") for s in read):
         return sorted(agenda_counties(code))
+    if all(s.counties for s in read):
+        # Every read source is one county's own. The state is read only in those counties.
+        known = {c.name for c in load_counties(code).counties}
+        reached = {name for s in read for name in s.counties}
+        if reached - known:
+            raise ValueError(f"a {code} source names a county not in its list: {reached - known}")
+        return sorted(reached)
     return sorted(c.name for c in load_counties(code).counties)
 
 
 def build() -> dict:
     states = []
     for code, name in STATES:
+        if code in PILOT and not read_counties(code):
+            continue
         counties = sorted(load_counties(code).counties, key=lambda c: c.name)
         slugs = [slug(c.name) for c in counties]
         if len(set(slugs)) != len(slugs):
@@ -70,6 +87,7 @@ def build() -> dict:
                     {"fips": c.fips, "name": c.name, "slug": slug(c.name)} for c in counties
                 ],
                 "read_counties": read_counties(code),
+                "read_what": PARTLY_READS.get(code, "local meeting agendas"),
             }
         )
     # Record sources only: no trackers kept as baselines by hand, no lookup services.
@@ -108,7 +126,10 @@ def build() -> dict:
     kinds = [{"id": k, "name": v["name"], "about": v["about"]} for k, v in guide["kinds"].items()]
     if {s["kind"] for s in sources} - set(guide["kinds"]):
         raise ValueError("a source's kind is not listed under kinds in the guide")
-    agendas = {code: agenda_governments(code) for code, _ in STATES}
+    # Only Texas and Michigan have an agenda inventory.
+    agendas = {
+        s["code"]: agenda_governments(s["code"]) for s in states if s["code"] in AGENDA_STATES
+    }
     return {
         "states": states,
         "sources": sources,

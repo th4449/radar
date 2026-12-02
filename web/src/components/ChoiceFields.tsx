@@ -17,6 +17,8 @@ import {
   partlyRead,
   READ_FIPS,
   STATES,
+  STATES_AND,
+  STATES_OR,
   stateIsRead,
 } from "../lib/places";
 
@@ -58,14 +60,14 @@ function ZipFields({ value, onChange }: Props) {
       return;
     }
     let live = true;
-    loadPlaces(href)
+    loadPlaces(href, STATE_ORDER)
       .then(({ counties, zips }) => {
         if (!live) return;
         const point = zips[zip];
         if (!point) {
           setFound([]);
           setProblem(
-            "That ZIP is not within 100 miles of Texas or Michigan, or it is not a ZIP we know.",
+            `That ZIP is not within 100 miles of ${STATES_OR}, or it is not a ZIP we know.`,
           );
           onChange({ ...value, zip, miles, counties: [], states: [] });
           return;
@@ -74,7 +76,7 @@ function ZipFields({ value, onChange }: Props) {
         setFound(near);
         setProblem(
           near.length === 0
-            ? "That ZIP is outside Texas and Michigan. Choose a distance that reaches into them."
+            ? `That ZIP is outside ${STATES_AND}. Choose a distance that reaches into them.`
             : "",
         );
         const states = STATE_ORDER.filter((code) =>

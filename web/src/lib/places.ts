@@ -1,6 +1,7 @@
 // The states, counties and record sources the site shows. A copy of config/, written by
 // scripts/export_web_data.py and checked by tests/test_web_data.py.
 import data from "./places.json" with { type: "json" };
+import { andList, orList } from "./states.ts";
 
 export interface County {
   fips: string;
@@ -15,6 +16,8 @@ export interface StateInfo {
   counties: County[];
   /** The names of the counties a source the radar reads today reaches. Empty when none is read. */
   read_counties: string[];
+  /** What the radar reads where it reads only some counties: "local meeting agendas". */
+  read_what: string;
 }
 
 export interface SourceInfo {
@@ -53,6 +56,9 @@ export interface AgendaGovernment {
 
 export const STATES: StateInfo[] = data.states;
 export const SOURCES: SourceInfo[] = data.sources;
+/** The listed states by name: "Texas or Michigan" and "Texas and Michigan". */
+export const STATES_OR = orList(STATES.map((s) => s.name));
+export const STATES_AND = andList(STATES.map((s) => s.name));
 export const SOURCE_KINDS: { id: string; name: string; about: string }[] =
   data.source_kinds;
 /** County code to its page on Citizen Portal, an outside service the site links to and never
@@ -130,8 +136,10 @@ export function coverage(state: {
   name: string;
   counties: number;
   read: string[];
+  /** The kind of record read where only some counties are. */
+  what?: string;
 }): string {
-  const { name, counties, read } = state;
+  const { name, counties, read, what = "local meeting agendas" } = state;
   if (read.length === 0) return `No ${name} record source is read yet.`;
   if (read.length >= counties)
     return `The radar reads records for ${counties} ${name} counties today.`;
@@ -139,7 +147,8 @@ export function coverage(state: {
     read.length === 1
       ? read[0]
       : `${read.slice(0, -1).join(", ")} and ${read[read.length - 1]}`;
-  return `The radar reads local meeting agendas in ${read.length} of ${counties} ${name} counties today: ${named}. It reads nothing in the other ${counties - read.length} yet.`;
+  const rest = counties - read.length;
+  return `The radar reads ${what} in ${read.length} of ${counties} ${name} counties today: ${named}. It reads nothing in the other ${rest === 1 ? "one" : rest} yet.`;
 }
 
 /** The same, for one of the site's states. */
@@ -148,6 +157,7 @@ export function coverageOf(state: StateInfo): string {
     name: state.name,
     counties: state.counties.length,
     read: state.read_counties,
+    what: state.read_what,
   });
 }
 

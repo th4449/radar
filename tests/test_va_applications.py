@@ -124,6 +124,30 @@ def test_a_filing_and_its_approval_are_two_records():
 # --- Prince William -----------------------------------------------------------------------------
 
 
+def test_the_countys_own_number_holds_an_application_to_a_site():
+    """A signal with no company, no point and no project name makes no site, and a record on no
+    site never reaches a reviewer. The County's application number is a project number. It holds
+    a filing and its approval to one site, and names no person."""
+    from pipeline.cluster import Item, assign
+    from pipeline.config import load_scoring
+    from pipeline.sites import _names
+
+    out = loudoun_applications_list(
+        doc("va_loudoun_applications", loudoun.plans_url(TODAY),
+            read("va_loudoun_applications/plans.json")), rules())  # fmt: skip
+    assert out.drafts
+    for d in out.drafts:
+        assert _names(d.extracted) == frozenset({d.extracted["row"]["number"]})
+    items = [
+        Item(n, "51107", None, None, _names(d.extracted), d.event_date)
+        for n, d in enumerate(out.drafts)
+    ]
+    plan = assign(items, [], load_scoring().clustering)
+    assert plan.unanchored == []
+    numbers = {d.extracted["row"]["number"] for d in out.drafts}
+    assert len(plan.new_sites) == len(numbers)
+
+
 def campuses() -> dict:
     return pwc.parse_campuses(read("va_pwc_applications/campuses.json"))
 
@@ -155,6 +179,7 @@ def test_prince_william_signals_are_the_cases_the_county_ties_to_a_campus():
     )
     assert vulcan.extracted["reasons"][-1]["field"] == "the County's data center campus list"
     assert vulcan.extracted["page"].endswith("REZ2022-00031.pdf")
+    assert vulcan.extracted["project_numbers"] == ["REZ2022-00031"]
 
 
 def test_the_campus_list_itself_makes_no_signal():

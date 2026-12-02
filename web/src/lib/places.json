@@ -187,7 +187,8 @@
         "Tom Green",
         "Travis",
         "Wise"
-      ]
+      ],
+      "read_what": "local meeting agendas"
     },
     {
       "code": "MI",
@@ -617,7 +618,8 @@
         "Oakland",
         "Washtenaw",
         "Wayne"
-      ]
+      ],
+      "read_what": "local meeting agendas"
     }
   ],
   "sources": [

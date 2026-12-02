@@ -18,11 +18,11 @@ import json
 import psycopg
 
 from pipeline.cluster import Group, Item, assign
-from pipeline.config import ScoringFile, load_scoring
+from pipeline.config import STATE_PREFIX, ScoringFile, load_scoring
 from pipeline.counties import CountyIndex
 from pipeline.score import Scored, score_site
 
-STATES = {"48": "TX", "26": "MI"}
+STATES = {prefix: state for state, prefix in STATE_PREFIX.items()}
 
 
 def _names(extracted: dict) -> frozenset[str]:

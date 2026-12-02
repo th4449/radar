@@ -208,6 +208,18 @@ test("a state read in some of its counties names them and says the rest are not 
   );
 });
 
+test("a state read through another kind of record names that kind, not agendas", () => {
+  assert.equal(
+    coverage({
+      name: "Virginia",
+      counties: 2,
+      read: ["Loudoun"],
+      what: "county land-use applications",
+    }),
+    "The radar reads county land-use applications in 1 of 2 Virginia counties today: Loudoun. It reads nothing in the other one yet.",
+  );
+});
+
 test("a state with nothing read says so", () => {
   assert.equal(
     coverage({ name: "Ohio", counties: 88, read: [] }),

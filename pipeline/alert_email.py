@@ -140,7 +140,9 @@ class Places:
 
     def __init__(self) -> None:
         self._names = {
-            c.fips: c.name for state in ("TX", "MI") for c in load_all_counties(state).counties
+            c.fips: c.name
+            for state in ("TX", "MI", "VA")
+            for c in load_all_counties(state).counties
         }
 
     def county(self, fips: str) -> str:

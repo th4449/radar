@@ -114,11 +114,23 @@ let loaded: Promise<{
   zips: Record<string, LatLon>;
 }> | null = null;
 
-/** The two files, fetched once, when the sign-up form first needs them. */
-export function loadPlaces(base: (path: string) => string) {
+/** The counties of the states given. The outline file can hold a state the site does not list. */
+export function countiesOf(
+  counties: CountyFeature[],
+  states: string[],
+): CountyFeature[] {
+  return counties.filter((c) => states.includes(c.properties.state));
+}
+
+/** The two files, fetched once, when the sign-up form first needs them. Only the counties of
+ * the states given are kept, so a ZIP reaches no county in a state the site does not list. */
+export function loadPlaces(base: (path: string) => string, states: string[]) {
   loaded ??= Promise.all([
     fetch(base("/geo/counties.json")).then((r) => r.json()),
     fetch(base("/geo/zips.json")).then((r) => r.json()),
-  ]).then(([c, z]) => ({ counties: c.features as CountyFeature[], zips: z }));
+  ]).then(([c, z]) => ({
+    counties: countiesOf(c.features as CountyFeature[], states),
+    zips: z,
+  }));
   return loaded;
 }

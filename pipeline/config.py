@@ -50,6 +50,9 @@ class Source(_Strict):
     # time and enters it with pipeline/hand_entry.py. Only the owner marks a source this way,
     # and never one whose terms bar storing its content.
     hand_entered: bool = False
+    # The counties a county's own source reaches, by name. Empty for a statewide source. The
+    # site lists a county as read only where a read source reaches it.
+    counties: list[str] = []
     notes: str = ""
 
     @model_validator(mode="after")
@@ -104,13 +107,17 @@ class County(_Strict):
     agenda_priority: int | None = None
 
 
+# A state's two-digit federal code, which every county code in it starts with.
+STATE_PREFIX = {"TX": "48", "MI": "26", "VA": "51"}
+
+
 class CountiesFile(_Strict):
-    state: Literal["TX", "MI"]
+    state: Literal["TX", "MI", "VA"]
     counties: list[County]
 
     @model_validator(mode="after")
     def _check(self) -> CountiesFile:
-        prefix = {"TX": "48", "MI": "26"}[self.state]
+        prefix = STATE_PREFIX[self.state]
         fips = [c.fips for c in self.counties]
         if len(set(fips)) != len(fips):
             raise ValueError("duplicate county FIPS codes")
@@ -354,7 +361,7 @@ def load_sources(config_dir: Path | None = None) -> SourcesFile:
     return SourcesFile.model_validate(_read("sources.yaml", config_dir))
 
 
-def load_counties(state: Literal["TX", "MI"], config_dir: Path | None = None) -> CountiesFile:
+def load_counties(state: Literal["TX", "MI", "VA"], config_dir: Path | None = None) -> CountiesFile:
     return CountiesFile.model_validate(_read(f"counties_{state.lower()}.yaml", config_dir))
 
 
@@ -363,9 +370,12 @@ def load_control_counties(state: Literal["TX"], config_dir: Path | None = None) 
     return CountiesFile.model_validate(_read(f"counties_{state.lower()}_control.yaml", config_dir))
 
 
-def load_all_counties(state: Literal["TX", "MI"], config_dir: Path | None = None) -> CountiesFile:
-    """Every county in the state. Michigan's scope file already holds all of them."""
-    name = "counties_tx_all.yaml" if state == "TX" else "counties_mi.yaml"
+def load_all_counties(
+    state: Literal["TX", "MI", "VA"], config_dir: Path | None = None
+) -> CountiesFile:
+    """Every county in the state. Michigan's scope file already holds all of them. Virginia's
+    holds only the pilot's two, so a text naming another Virginia county names no county."""
+    name = "counties_tx_all.yaml" if state == "TX" else f"counties_{state.lower()}.yaml"
     return CountiesFile.model_validate(_read(name, config_dir))
 
 

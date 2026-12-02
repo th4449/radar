@@ -1,0 +1,11 @@
+# The two Virginia counties of the pilot: the counties of the data center money map.
+# On the owner's word of December 2, 2026. FIPS codes from the Census file
+# national_county2020.txt, read 2026-11-19.
+state: VA
+counties:
+  - name: Loudoun
+    fips: "51107"
+    agenda_priority: null
+  - name: Prince William
+    fips: "51153"
+    agenda_priority: null

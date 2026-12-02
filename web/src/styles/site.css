@@ -210,6 +210,9 @@ a.button:hover { background: var(--mark); }
 .heat-maps { margin: 1.8rem 0 0; }
 .heat-grid { display: grid; grid-template-columns: 1fr; gap: 1.4rem; }
 .heat-maps.two .heat-grid { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); }
+.heat-maps.three .heat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.heat-maps.three .heat-canvas { height: 26rem; }
+@media (max-width: 64rem) { .heat-maps.three .heat-grid { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); } }
 @media (max-width: 52rem) { .heat-maps.two .heat-grid { grid-template-columns: 1fr; } }
 figure.heat { margin: 0; }
 .heat-canvas, .heat-wait { height: 31rem; max-height: 74vh; background: #0d151c; outline: 1px solid var(--night-line); }

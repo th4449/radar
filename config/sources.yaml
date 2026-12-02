@@ -496,6 +496,7 @@ sources:
 
   - id: va_loudoun_applications
     state: VA
+    counties: [Loudoun]
     name: Loudoun County land-use applications that say data center
     url: https://logis.loudoun.gov/gis/rest/services/COL/PlanningZoning/MapServer/3
     layer: signal
@@ -509,6 +510,7 @@ sources:
 
   - id: va_pwc_applications
     state: VA
+    counties: [Prince William]
     name: Prince William County pending planning cases on the County's data center campus list
     url: https://gisweb.pwcva.gov/arcgis/rest/services/CountyMapper/LandDevelopment/MapServer/11
     layer: signal

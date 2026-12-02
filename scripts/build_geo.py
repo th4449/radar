@@ -11,8 +11,9 @@ RAW_DIR holds the unpacked downloads:
 
 It writes, under web/public/geo/:
 
-- counties.json  every Texas and Michigan county outline, simplified, as GeoJSON. The heat map
-  shades these, and a subscriber's ZIP and miles are measured against them.
+- counties.json  every Texas and Michigan county outline and the two Virginia pilot counties,
+  simplified, as GeoJSON. The heat map shades these, and a subscriber's ZIP and miles are
+  measured against them.
 - zips.json  the center point of each ZIP code area within 150 miles of those counties, as
   {"zip": [lat, lon]}. A ZIP code area is the Census Bureau's ZCTA, which follows ZIP codes
   closely but not exactly. Puerto Rico and the rest of the country are left out.
@@ -31,7 +32,10 @@ from shapely.geometry import mapping, shape
 
 REPO = Path(__file__).resolve().parent.parent
 OUT = REPO / "web" / "public" / "geo"
-STATES = {"48": "TX", "26": "MI"}
+STATES = {"48": "TX", "26": "MI", "51": "VA"}
+# A pilot state keeps only its pilot counties. The same codes as config/counties_va.yaml;
+# tests/test_web_data.py holds the two lists together.
+ONLY = {"VA": frozenset({"51107", "51153"})}
 MAX_MILES = 150
 # About 300 meters. The outlines are drawn at state scale and measured to the mile.
 TOLERANCE = 0.003
@@ -44,6 +48,9 @@ def counties(raw: Path) -> list[dict]:
     for rec in reader.shapeRecords():
         row = dict(zip(fields, rec.record, strict=True))
         if row["STATEFP"] not in STATES:
+            continue
+        only = ONLY.get(STATES[row["STATEFP"]])
+        if only is not None and row["GEOID"] not in only:
             continue
         geom = shape(rec.shape.__geo_interface__).simplify(TOLERANCE, preserve_topology=True)
         out.append(

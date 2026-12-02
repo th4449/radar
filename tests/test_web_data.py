@@ -48,6 +48,8 @@ def test_every_listed_source_says_who_publishes_it_and_what_a_record_cannot_say(
 
 def test_every_county_has_its_own_page_address():
     data = export.build()
+    # Virginia is set up and switched off, so the site does not list it yet.
+    assert [s["code"] for s in data["states"]] == ["TX", "MI"]
     assert [len(s["counties"]) for s in data["states"]] == [30, 83]
     for state in data["states"]:
         slugs = [c["slug"] for c in state["counties"]]
@@ -106,6 +108,7 @@ def test_the_site_is_told_which_counties_a_read_source_reaches():
         "Allegan", "Kalamazoo", "Monroe", "Oakland", "Washtenaw", "Wayne",
     ]  # fmt: skip
     assert len(states["MI"]["counties"]) == 83
+    assert states["MI"]["read_what"] == "local meeting agendas"
 
 
 def test_each_state_lists_the_governments_whose_agendas_are_read():
@@ -178,3 +181,30 @@ def test_citizen_portal_links_come_only_from_rows_a_person_checked(tmp_path):
     ):
         with pytest.raises(ValueError, match=why):
             rows(bad)
+
+
+def test_a_pilot_state_is_listed_only_once_a_source_there_is_read(monkeypatch):
+    """Virginia is in config and in the database. The site lists it when the radar reads a
+    county there, and then only the counties a read source reaches."""
+    from pipeline import config
+
+    assert export.read_counties("VA") == []
+    real = config.load_sources()
+    on = real.model_copy(
+        update={
+            "sources": [
+                s.model_copy(update={"method": "http"}) if s.id == "va_loudoun_applications" else s
+                for s in real.sources
+            ]
+        }
+    )
+    monkeypatch.setattr(export, "load_sources", lambda: on)
+    assert export.read_counties("VA") == ["Loudoun"]
+    states = {s["code"]: s for s in export.build()["states"]}
+    assert [c["name"] for c in states["VA"]["counties"]] == ["Loudoun", "Prince William"]
+    assert states["VA"]["read_counties"] == ["Loudoun"]
+    assert states["VA"]["slug"] == "va"
+    # The pages say what is read there. It is not meeting agendas.
+    assert states["VA"]["read_what"] == "county land-use applications"
+    # Texas and Michigan are as they were.
+    assert len(states["TX"]["read_counties"]) == 30

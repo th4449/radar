@@ -64,7 +64,13 @@ const whole = state.code === "MI";
     <Alerts client:only="preact" state={state.code} />
 
     <h2>Upcoming meetings in {state.name}</h2>
-    <Meetings client:only="preact" state={state.code} />
+    {
+      (AGENDAS[state.code] ?? []).length > 0 ? (
+        <Meetings client:only="preact" state={state.code} />
+      ) : (
+        <p class="note">The radar reads no meeting agendas in {state.name} yet.</p>
+      )
+    }
 
     <h2>Data center money in {state.name} politics</h2>
     <StateMoney client:only="preact" state={state.code} />

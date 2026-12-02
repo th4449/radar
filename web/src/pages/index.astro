@@ -3,7 +3,7 @@ import Base from "../layouts/Base.astro";
 import Alerts from "../components/Alerts";
 import HeatMaps from "../components/HeatMap";
 import Meetings from "../components/Meetings";
-import { coverageOf, SOURCE_KINDS, SOURCES, STATES } from "../lib/places";
+import { coverageOf, SOURCE_KINDS, SOURCES, STATES, STATES_AND } from "../lib/places";
 import { href } from "../lib/paths";
 
 const readSources = SOURCES.filter((s) => s.read);
@@ -16,7 +16,7 @@ const readSources = SOURCES.filter((s) => s.read);
         <h1>Local signals of data centers, counted county by county</h1>
         <p class="lede">
           Data centers leave a paper trail before they are announced: permits, utility filings,
-          meeting agendas, notices. This site gathers those public records in Texas and Michigan,
+          meeting agendas, notices. This site gathers those public records in {STATES_AND},
           counts them by county and shows each one with its source.
         </p>
       </div>

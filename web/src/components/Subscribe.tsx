@@ -7,6 +7,7 @@ import {
   type Pending,
 } from "../lib/choices";
 import { problem } from "../lib/format";
+import { STATES_OR } from "../lib/places";
 import { useUser } from "../lib/session";
 import { configured, supabase } from "../lib/supabase";
 import { absolute, href } from "../lib/paths";
@@ -100,7 +101,7 @@ export default function Subscribe() {
       {choices.states.length === 0 && (
         <p class="note">
           {choices.zip != null
-            ? "Type a ZIP that reaches into Texas or Michigan."
+            ? `Type a ZIP that reaches into ${STATES_OR}.`
             : "Tick at least one state."}
         </p>
       )}
