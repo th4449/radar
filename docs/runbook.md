@@ -8,6 +8,10 @@ BUILD_PLAN.md milestone M10. Written November 23, 2026, before launch. It says w
 2. **Never say a data center is planned unless a record says so.** An alert restates public records.
 3. **Never write a private person's name** in a note, an alert or a correction's answer. Companies and officials acting in office are in scope.
 
+## Agenda checks run out
+
+The agenda collectors read a page only while a second, independent check confirmed it within the last 180 days. Almost every check was made on November 21 (Texas) or November 23, 2026 (Michigan), so 65 of the 80 Texas pages stop being read on May 21, 2027 and all 117 Michigan pages on May 23, 2027. The monitor says so 30 days ahead (`expiring`). Check the pages again before then and record each check in the state's agenda checks file.
+
 ## Each weekday
 
 1. **Read the monitor.** See "The monitor" below. It runs each day at 14:30 UTC. A failed run arrives as an email from GitHub to the account that set the schedule.
@@ -63,6 +67,8 @@ It needs `DATABASE_URL`. It reads the run log, changes nothing and sends nothing
 | `stale` | No clean run within its cadence | Find out why no run started: a schedule that is off, or a workflow that was disabled |
 | `never_run` | No run is logged | Expected before launch. After launch, the workflow has never run |
 | `due_by_hand` | A page a person saves is older than its cadence | See "The Comptroller's list" |
+| `empty` | The newest run finished but read nothing | For an agenda source, its pages may have run out: see whether the agenda checks are current. Otherwise read the run's log |
+| `expiring` | Agenda pages will stop being read within 30 days, when their checks pass 180 days | Check those pages again and record the checks in the state's agenda checks file before the date given |
 
 A source held for a permission is not watched. Nothing is supposed to run.
 
@@ -147,6 +153,19 @@ On a site's page an administrator writes a headline and a body, saves a draft an
 - **The body restates the records.** Say which government, which meeting or filing, and what the record says. Use the word signal. Do not say a data center is planned, coming or approved unless the record says it in those words.
 - A site held by a meeting's agenda says where the record is, not where a project is. Say so if the record gives no place.
 - To take an alert down, unpublish it on the same form. The public page then says there is no alert at that address.
+- **Check the draft against its records before publishing.** Save the headline and body in a file and run `uv run python -m pipeline.crosscheck --site <site> --draft <file>` with `DATABASE_URL` set. It lists every amount, date, company, code name, county, long number and strong word ("planned", "approved") that no record behind the site contains. Correct the draft, or write down why a claim stands, before publishing.
+
+## Checking published alerts
+
+`uv run python -m pipeline.crosscheck --published` reads every published alert and the records behind it. It writes nothing and asks no site. Add `--archive`, with the archive's settings, to check that each stored copy still has its fingerprint. Exit code 1 means a person looks.
+
+| It says | What to do |
+|---|---|
+| not found in any record | Open the records. If the record says it in other words, note that on the site. If not, correct the alert or take it down |
+| read after the alert was published | No reviewer checked that record. Take it off the alert or have the site reviewed again |
+| the stored copy no longer has its fingerprint | The copy is not the record the reviewer read. Do not show it; find out what changed |
+
+Run it after every publication and once a week. It has no schedule: adding one is the owner's decision.
 
 ## Corrections
 

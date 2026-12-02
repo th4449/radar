@@ -2,6 +2,23 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## December 2, 2026: Review, fixes, an alert cross-check and plainer public wording
+
+**On the owner's word:** proof the radar for errors in code, logic and collection; design a way to cross-check what the site says; make the public wording read plainly. The owner also said the reviewer terms are adopted and the methodology page should no longer link to this repository. Branch only: nothing pushed to main and the site's pin did not move.
+
+- **Published alerts stay as reviewed.** New records no longer join an accepted site (`pipeline/sites.py`); a record that would has a site of its own and goes to reviewers. Before this, a record read after publication could appear under a reviewed alert. A rejected site still takes new records, so an administrator sees what arrived.
+- **Cross-check.** `pipeline/crosscheck.py` checks an alert or a draft against its records: amounts, dates, companies, code names, counties, long numbers and strong words must each be in a record; no record on a published alert may be read after publication; with `--archive`, each stored copy must keep its fingerprint. Runbook: "Checking published alerts".
+- **Migration `20261202050001_past_year_and_meetings.sql`** (local only): the yearly and monthly counts leave out records dated after today; upcoming meetings count from Central or Eastern time, not UTC; a meeting with no page of its own gives no link, never the data service's address. Tests first.
+- **Collectors:** an unchanged page is followed from its stored copy, so a feed or a workbook behind it is still read; a refusal after a redirect closes both hosts; a 429 asking for a longer wait than a run can give stops as refused; a Legistar meeting with no modified time is fetched; an EIA row with blank trailing cells is padded; a damaged PDF is stored with no text instead of stopping the run.
+- **Processing** (`RULES_VERSION` 2026-12-02.1): a name that joins a person to a company, or rests on one trade word that is also a surname (Power, Church, Steel, Capital, Bank), is held back; a company found in text drops the name before a comma; the meeting date is the first in the text and never one after "posted", "revised", "minutes" or "held"; only a title marks a file as minutes; amounts such as "$3.5 MM", "$2-3 million" and "1,200 acre-ft" are read correctly, and "Phase 1 - 300 MW" is no range; "the same company" is measured to that company's own records.
+- **Monitoring:** a run that read nothing needs a person (`empty`); agenda checks that pass 180 days within a month are named (`expiring`). A list the public pages read that could not be rebuilt makes processing partial. A failed search for a website no longer counts as finding none.
+- **Site:** the methodology gave the backtest as one early signal in 73; the report says two. Money is rounded before its unit is chosen; the tax break total says how many agreements give an amount; a recommendation is dated by its own document; drought wording says "or worse"; an agreement with no job count is not called a power plant unless it is one. The alert draft no longer quotes agenda text. The reviewer desk shows days in local time and decisions in words. Wording across the public pages was made plainer. The internal note in every page's source is gone, and the methodology no longer links to this repository.
+- Site tests: 117 pass. Python: 1,663 pass; with residents: 159.
+
+**Verified** on a local database: every migration from scratch plus the new one, and all database tests. **Unverified:** the hosted database needs migration 20261202050001; the public site needs the pin; the OCR tests were skipped here (no Tesseract) and run in CI.
+
+**For the owner:** see the report delivered with this work for findings not changed here because they are the owner's to decide: keyword lists, the PUC source's `personal_rows`, cities in two counties, and the others it lists.
+
 ## December 1, 2026 — Four collectors from the experiments
 
 **On the owner's word:** build the four recommended collectors. Not published yet.

@@ -15,7 +15,7 @@ Nothing below starts without a yes to its line.
 - [x] **Owner.** Create the first administrator by hand, outside the repository. There is no self-service path to that role. Done November 27, 2026: the owner signed in on the public site and applied, and the one pending row was made an approved administrator by the owner's hand, on the owner's word. The audit log holds it.
 - [ ] **Owner.** Approve each reviewer. Never automated.
 - [x] **Owner.** Put the collectors, processing and the monitor on a schedule. The owner gave the go-ahead on November 27, 2026.
-- [ ] **Owner.** Adopt the reviewer terms at `/review/terms/`. They are a draft.
+- [x] **Owner.** Adopt the reviewer terms at `/review/terms/`. The owner said on December 2, 2026 that they are adopted. The page no longer calls them a draft.
 - [ ] **Owner.** Keep or change the review threshold of 3 and one confirmation for an alert. Both are working numbers. See [findings_tx.md](../backtest/findings_tx.md).
 
 ## 2. Built, and waiting for the hosted project
