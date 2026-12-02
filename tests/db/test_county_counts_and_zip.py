@@ -58,6 +58,17 @@ def test_a_record_older_than_a_year_is_not_counted(db):
     assert counts(db).get(HOOD, 0) == before
 
 
+def test_a_record_dated_after_today_is_not_counted_in_the_past_year(db):
+    # An agenda for a meeting still to come is dated ahead. It is not a record of the past
+    # year. December 2, 2026.
+    before = counts(db).get(HOOD, 0)
+    site = make_site(db, "Future tract")
+    db.execute(
+        "update public.signals set event_date = current_date + 20 where site_id = %s", [site]
+    )
+    assert counts(db).get(HOOD, 0) == before
+
+
 def test_a_record_on_a_site_reviewers_rejected_is_not_counted(db):
     before = counts(db).get(HOOD, 0)
     site = make_site(db, "Rejected tract")

@@ -34,8 +34,9 @@ def months(conn: psycopg.Connection) -> dict[tuple[str, dt.date], int]:
 
 
 def today(conn: psycopg.Connection) -> dt.date:
-    """The database's date, which is UTC's and can differ from the machine's."""
-    return conn.execute("select current_date").fetchone()[0]
+    """Today in Texas, where these tests' county is. Upcoming meetings count from the state's own
+    date, not UTC's, since December 2, 2026: an evening meeting stayed listed until 6 or 7 p.m."""
+    return conn.execute("select (now() at time zone 'America/Chicago')::date").fetchone()[0]
 
 
 def this_month(conn: psycopg.Connection) -> dt.date:
@@ -107,7 +108,8 @@ def agenda_record(
     return db.execute(
         """insert into public.signals (document_id, signal_type, event_date, summary, site_id,
                                        confidence, county_fips, extracted)
-           values (%s, 'agenda_keyword', current_date + %s, 'private summary', %s, 0.6,
+           values (%s, 'agenda_keyword', (now() at time zone 'America/Chicago')::date + %s,
+                   'private summary', %s, 0.6,
                    %s, %s)
            returning id""",
         [doc, days_ahead, site, HOOD, Jsonb(base)],
@@ -191,3 +193,28 @@ def test_one_meeting_with_two_records_is_listed_once(db):
 def test_another_kind_of_record_is_not_a_meeting(db):
     make_site(db, "Notice tract")  # an abatement notice dated today
     assert all(r["page"] != "https://example.gov/notices/1" for r in meetings(db))
+
+
+def test_a_meeting_with_no_page_of_its_own_gives_no_link_to_a_data_service(db):
+    # Legistar can leave a meeting's own page empty. The address the radar fetched answers in
+    # a form made for programs, and must not be offered as the agenda. December 2, 2026.
+    agenda_record(db, extracted={"page": "", "meeting": "City of Granbury, a meeting with no page"})
+    rows = [r for r in meetings(db) if r["reference"] == "City of Granbury, a meeting with no page"]
+    assert len(rows) == 1
+    assert rows[0]["page"] is None
+    assert rows[0]["terms"] == ["data center"]
+
+
+def test_a_page_that_is_not_a_web_address_is_not_passed_on(db):
+    agenda_record(db, extracted={"page": "javascript:alert(1)", "meeting": "City of Granbury, odd"})
+    rows = [r for r in meetings(db) if r["reference"] == "City of Granbury, odd"]
+    assert rows[0]["page"] is None
+
+
+def test_a_meeting_still_to_come_is_not_in_the_past_years_months(db):
+    agenda_record(db, days_ahead=60)  # always a later month than this one
+    with as_anon(db):
+        months = db.execute(
+            "select max(month) from public.county_record_counts_by_month()"
+        ).fetchone()[0]
+    assert months is None or months <= today(db).replace(day=1)
