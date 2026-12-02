@@ -2,6 +2,14 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## December 2, 2026 — Published the counting rework
+
+**On the owner's word:** publish.
+
+- Commits through 1b5fc12 pushed, CI green. No migration was needed. SAC pin moved (SAC commit d3579f3).
+- **Verified live** on standuptocorruption.org/radar: no sweep on either map; "A count, not a forecast" on the home page; the map note ends "The shade is a count"; the Sources page; the thread index; Harris County's thread with 8 records across 2 processes, 6 named parties and the link to the study's Texas money; the method page with no scoring section and "two had a signal before they were public". No console errors.
+- **Not changed:** the Northern Virginia map, the scoring numbers in the public repository and the build plan, the site's name and the paper draft all wait on the owner.
+
 ## December 2, 2026 — A counting tool: sweep off, scoring off public pages, Sources page, county threads
 
 **On the owner's word:** take off the spinning sweep; the site collates and counts local signals and does not predict; scoring is for reviewers only; highlight the sources and method; tie the QPQ Tracker in further so a reader can pull a county's thread; build the Citizen Portal connection; fold in the Northern Virginia map; draft a paper. Not published.
