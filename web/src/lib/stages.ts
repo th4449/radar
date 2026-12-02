@@ -20,8 +20,8 @@ export const STAGES: Stage[] = [
   {
     key: "local",
     name: "Local approval",
-    means: "a city or county agenda, or a tax abatement notice",
-    types: ["agenda_keyword", "abatement_notice"],
+    means: "a city or county agenda, a land-use application, or a tax abatement notice",
+    types: ["agenda_keyword", "zoning_application", "abatement_notice"],
   },
   {
     key: "utilities",

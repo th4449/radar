@@ -36,6 +36,7 @@ from collectors.tx import (
     twdb_well_reports,
 )
 from collectors.tx.agenda_pages import find_date
+from collectors.va import loudoun_applications, pwc_applications
 from pipeline.classify import Hit, KeywordRules, snippet
 from pipeline.config import load_entities, load_scoring
 from pipeline.counties import CountyIndex
@@ -1146,12 +1147,154 @@ def hcad_ownership_extract(doc: Doc, rules: Rules) -> Outcome:
     return out
 
 
+# --- Virginia land-use applications ---------------------------------------------------------------
+
+# The Loudoun plans layer holds every kind of plan. These are the land-use decisions: the
+# rest are engineering plans, plats, bonds and letters that follow a decision already made.
+_LAND_USE = re.compile(
+    r"special exception|legislative application|commission permit|plan amendment|"
+    r"zoning map amendment|zoning ordinance amendment|zoning modification|zoning concept|"
+    r"rezoning|premeeting",
+    re.I,
+)
+
+
+def loudoun_applications_list(doc: Doc, rules: Rules) -> Outcome:
+    """One signal for each Loudoun land-use application whose own name or description says
+    "data center".
+
+    The County's description is free text and can name a person. It is searched for terms and
+    never copied into a signal. The layers carry no applicant, so no party is recorded.
+    """
+    out = Outcome(county_fips=loudoun_applications.COUNTY_FIPS)
+    for row in loudoun_applications.parse(doc.body, doc.url):
+        out.records += 1
+        if row["layer"] == "plans" and not _LAND_USE.search(row["type"] or ""):
+            out.no_reason += 1  # a plan, plat, bond or letter: not a land-use decision
+            continue
+        reasons = rules.reasons(
+            {"application name": row["name"] or "", "description": row["description"] or ""},
+            None,
+        )
+        if not reasons:
+            out.no_reason += 1
+            continue
+        when = _iso_date(row["date"] or "")
+        if when is None:
+            out.undated += 1
+            continue
+        kind = row["type"] or "application"
+        named = f', "{row["name"]}"' if row["name"] else ""
+        out.drafts.append(
+            Draft(
+                signal_type="zoning_application",
+                key=f"loudoun:{row['number']}:{row['date_is']}",
+                event_date=when,
+                summary=(
+                    f"Loudoun County lists {kind} {row['number']}{named}, {row['date_is']} on "
+                    f"{_long_date(when)}."
+                ),
+                confidence=rules.how_sure(reasons),
+                county_fips=loudoun_applications.COUNTY_FIPS,
+                party=None,
+                party_kind=None,
+                extracted={
+                    "reasons": [{k: v for k, v in r.items() if k != "text"} for r in reasons],
+                    "reference": f"Loudoun County application {row['number']}",
+                    "row": {
+                        "number": row["number"],
+                        "type": row["type"],
+                        "status": row["status"],
+                        "date": row["date"],
+                        "date_is": row["date_is"],
+                        "layer": row["layer"],
+                    },
+                    **({"page": row["page"]} if row["page"] else {}),
+                },
+            )
+        )
+    return out
+
+
+def pwc_applications_list(doc: Doc, rules: Rules) -> Outcome:
+    """One signal for each Prince William pending case that the County's own data center campus
+    list names, or whose name says "data center".
+
+    The campus list itself makes no signal: it has no dates. It is why a case counts.
+    """
+    out = Outcome(county_fips=pwc_applications.COUNTY_FIPS)
+    if doc.url.startswith(pwc_applications.CAMPUSES):
+        return out
+    try:
+        cases = json.loads(doc.body)["cases"]
+    except (ValueError, KeyError, TypeError) as exc:
+        raise LayoutChanged(f"the stored Prince William extract cannot be read: {exc}") from exc
+    for case in cases:
+        out.records += 1
+        reasons = rules.reasons({"case name": case["name"] or ""}, None)
+        campus = case.get("campus")
+        if campus:
+            reasons.append(
+                {
+                    "rule": "direct_term",
+                    "term": "data center",
+                    "field": "the County's data center campus list",
+                    "campus": campus["campus"],
+                    "campus_status": campus["status"],
+                }
+            )
+        if not reasons:
+            out.no_reason += 1
+            continue
+        when = _iso_date(case["date"] or "")
+        if when is None:
+            out.undated += 1
+            continue
+        kind = (case["type"] or "planning").lower()
+        named = f', "{case["name"]}"' if case["name"] else ""
+        listed = (
+            f' The County\'s data center campus list names it: "{campus["campus"]}".'
+            if campus
+            else ""
+        )
+        out.drafts.append(
+            Draft(
+                signal_type="zoning_application",
+                key=f"pwc:{case['number']}",
+                event_date=when,
+                summary=(
+                    f"Prince William County lists pending {kind} case {case['number']}{named}, "
+                    f"sent on for review on {_long_date(when)}.{listed}"
+                ),
+                confidence=rules.how_sure(reasons),
+                county_fips=pwc_applications.COUNTY_FIPS,
+                party=None,
+                party_kind=None,
+                extracted={
+                    "reasons": [{k: v for k, v in r.items() if k != "text"} for r in reasons],
+                    "reference": f"Prince William County case {case['number']}",
+                    "row": {
+                        "number": case["number"],
+                        "type": case["type"],
+                        "date": case["date"],
+                        "district": case["district"],
+                    },
+                    **({"page": case["staff_report"]} if case["staff_report"] else {}),
+                },
+            )
+        )
+    return out
+
+
 PROCESSORS: dict[str, Processor] = {
     "tx_tceq_air_pending_legacy": tceq_air_pending,
     "tx_twdb_well_reports": twdb_well_reports_extract,
     "tx_ercot_rpg": ercot_rpg_file,
     "tx_puc_interchange": puc_docket_search,
     "tx_hcad_ownership": hcad_ownership_extract,
+    # Virginia pilot, built December 2, 2026. Its sources are switched off until the owner's word.
+    "va_loudoun_applications": loudoun_applications_list,
+    "va_pwc_applications": pwc_applications_list,
     "tx_agendas_legistar": legistar_agenda,
     "tx_agendas_own_sites": agenda_file,
     # Michigan's agendas are read by the same two processors. BUILD_PLAN.md milestone M11.

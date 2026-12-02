@@ -43,6 +43,13 @@ signal_types:
     weight: low
     points: 5
     half_life_days: 365
+  # A county's own land-use application record: a rezoning, special exception or pending case.
+  # Added December 2, 2026 for the Virginia pilot at the lowest weight, the same as an agenda
+  # item. The owner sets its weight; until then it changes no existing score.
+  zoning_application:
+    weight: low
+    points: 5
+    half_life_days: 365
 
 # How sure a signal is, by the rule that produced it. A signal made by several rules takes
 # the highest. Placeholders, like every number in this file.

@@ -8,7 +8,8 @@
     "well_report": 15.0,
     "stormwater_notice": 15.0,
     "entity_land_purchase": 5.0,
-    "agenda_keyword": 5.0
+    "agenda_keyword": 5.0,
+    "zoning_application": 5.0
   },
   "half_life_days": {
     "abatement_notice": 365,
@@ -18,7 +19,8 @@
     "well_report": 365,
     "stormwater_notice": 365,
     "entity_land_purchase": 365,
-    "agenda_keyword": 365
+    "agenda_keyword": 365,
+    "zoning_application": 365
   },
   "confidence": {
     "direct_term": 0.9,

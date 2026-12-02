@@ -1,0 +1,1840 @@
+{
+ "displayFieldName": "PlanName",
+ "fieldAliases": {
+  "OBJECTID": "OBJECTID",
+  "PlanGuid": "PlanGuid",
+  "PlanNumber": "PlanNumber",
+  "PlanApplicationDate": "PlanApplicationDate",
+  "PlanType": "PlanType",
+  "PlanStatus": "PlanStatus",
+  "PlanDescription": "PlanDescription",
+  "PlanName": "PlanName"
+ },
+ "fields": [
+  {
+   "name": "OBJECTID",
+   "type": "esriFieldTypeOID",
+   "alias": "OBJECTID"
+  },
+  {
+   "name": "PlanGuid",
+   "type": "esriFieldTypeString",
+   "alias": "PlanGuid",
+   "length": 100
+  },
+  {
+   "name": "PlanNumber",
+   "type": "esriFieldTypeString",
+   "alias": "PlanNumber",
+   "length": 300
+  },
+  {
+   "name": "PlanApplicationDate",
+   "type": "esriFieldTypeDate",
+   "alias": "PlanApplicationDate",
+   "length": 8
+  },
+  {
+   "name": "PlanType",
+   "type": "esriFieldTypeString",
+   "alias": "PlanType",
+   "length": 150
+  },
+  {
+   "name": "PlanStatus",
+   "type": "esriFieldTypeString",
+   "alias": "PlanStatus",
+   "length": 100
+  },
+  {
+   "name": "PlanDescription",
+   "type": "esriFieldTypeString",
+   "alias": "PlanDescription",
+   "length": 1073741822
+  },
+  {
+   "name": "PlanName",
+   "type": "esriFieldTypeString",
+   "alias": "PlanName",
+   "length": 200
+  }
+ ],
+ "features": [
+  {
+   "attributes": {
+    "OBJECTID": 23683203,
+    "PlanGuid": "ec1606e2-f0d1-46ca-b4df-184cd6bf7280",
+    "PlanNumber": "CMPT-2025-0008",
+    "PlanApplicationDate": 1752090785000,
+    "PlanType": "Commission Permit",
+    "PlanStatus": "In Review",
+    "PlanDescription": "LOUDOUN BUSINESS PARK: A Special Exception for data center use, a Special Exception to increase the FAR up to 0.8, a Special Exception for each utility substation (3), and a Commission Permit to permit substation use.",
+    "PlanName": "Loudoun Business Park"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23683210,
+    "PlanGuid": "d1af1ce4-1db9-4b24-8d43-e7baf6f57fd9",
+    "PlanNumber": "CMPT-2026-0010",
+    "PlanApplicationDate": 1772733052000,
+    "PlanType": "Commission Permit",
+    "PlanStatus": "In Review",
+    "PlanDescription": "LOUDOUN BUSINESS PARK\n\nCMPT-2026-0010: A Commission Permit to permit a public utility.\n\nCMPT-2025-0008: A Commission Permit to permit a public utility.\n\nSPEX-2025-0061: A Special Exception to permit a data center in the Industrial Park (IP) Zoning District.\n\nSPEX-2025-0072: A Special Exception to permit up to 0.8 floor area ratio (FAR) of data centers uses.\n\nSPEX-2025-0073: A Special Exception to permit a utility substation in the IP Zoning District (Landbay A).\n\n(WITHDRAWN) SPEX-2025-0077: A Special Exception to permit a utility substation in the IP Zoning District (Landbay B).\n\nSPEX-2025-0097: A Special Exception to permit a utility substation in the IP Zoning District (Landbay C).",
+    "PlanName": "Loudoun Business Park"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23683259,
+    "PlanGuid": "7d1078e2-0844-4382-892b-c903a8d19f3d",
+    "PlanNumber": "CPAM-2025-0001",
+    "PlanApplicationDate": 1758309652000,
+    "PlanType": "Comprehensive Plan Amendment",
+    "PlanStatus": "In Review",
+    "PlanDescription": "Comprehensive Plan Amendment Data Centers Standards and Locations Phase 2",
+    "PlanName": "Data Center Standards and Locations Phase 2"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23685861,
+    "PlanGuid": "34efba9d-b7b5-4ba3-97eb-03f7ca8e357d",
+    "PlanNumber": "EPLAN-2024-0200",
+    "PlanApplicationDate": 1733960320000,
+    "PlanType": "Engineering Plan",
+    "PlanStatus": "In Review",
+    "PlanDescription": "PARAGON PARK III TECH PARK: STPL for two Data Centers building,  ROW dedication for right turn lane off Pacific Blvd,  parking, SWM/BMP, public water and sanitary sewer lines, and landscaping.\nThis Application is Superseding STMP-2022-0024. ",
+    "PlanName": "ParagonPark III Technology Park"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23685866,
+    "PlanGuid": "294282d3-c834-4fdf-ae16-daa582c57a5e",
+    "PlanNumber": "EPLAN-2024-0205",
+    "PlanApplicationDate": 1734725264000,
+    "PlanType": "Engineering Plan",
+    "PlanStatus": "In Review",
+    "PlanDescription": "Site plan for the construction of 3 Data Center buildings, a warehouse building, and associated infrastructure",
+    "PlanName": "Tech Park at Dulles"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23685868,
+    "PlanGuid": "8ac60df2-a596-4232-887e-4aca9b4be162",
+    "PlanNumber": "EPLAN-2024-0207",
+    "PlanApplicationDate": 1734987181000,
+    "PlanType": "Engineering Plan",
+    "PlanStatus": "Approved",
+    "PlanDescription": "DATA CENTERS @ COMPASS CREEK SPAM: Site Plan Amendment to existing EPLAN-2024-0114",
+    "PlanName": "Compass Creek Section 4"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23685870,
+    "PlanGuid": "aeb79d52-cfdd-4b72-9b25-543c10af98fa",
+    "PlanNumber": "EPLAN-2024-0211",
+    "PlanApplicationDate": 1735594182000,
+    "PlanType": "Engineering Plan",
+    "PlanStatus": "In Review",
+    "PlanDescription": "SAMUELS MILL ASSEMBLAGE: 2-story data center and associated infrastructure.",
+    "PlanName": "Samuels Mill Assemblage"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23685871,
+    "PlanGuid": "374ea089-16a7-4a46-93fd-bb0a4c8a5894",
+    "PlanNumber": "EPLAN-2024-0212",
+    "PlanApplicationDate": 1735656296000,
+    "PlanType": "Engineering Plan",
+    "PlanStatus": "Approved",
+    "PlanDescription": "(Conditional Approval) PROJECT MOTION - PH 4: Site Plan for Data Center and support facilities.",
+    "PlanName": "Project Motion - Phase 4"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23685875,
+    "PlanGuid": "bb5f1aed-1eda-4c62-8c86-d8e940d94a8c",
+    "PlanNumber": "EPLAN-2025-0004",
+    "PlanApplicationDate": 1735924258000,
+    "PlanType": "Engineering Plan",
+    "PlanStatus": "Approved",
+    "PlanDescription": "Gen yard design for a data center",
+    "PlanName": "Parcel J at Ashburn Center"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23685883,
+    "PlanGuid": "4922d1ce-97e0-4321-ade6-f449aace6208",
+    "PlanNumber": "EPLAN-2025-0012",
+    "PlanApplicationDate": 1737749386000,
+    "PlanType": "Engineering Plan",
+    "PlanStatus": "Approved",
+    "PlanDescription": "Proposed Data Center",
+    "PlanName": "H&M Property"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23685895,
+    "PlanGuid": "45b89dfa-0ecd-44ab-a4b5-99b46807c597",
+    "PlanNumber": "EPLAN-2025-0027",
+    "PlanApplicationDate": 1739384608000,
+    "PlanType": "Engineering Plan",
+    "PlanStatus": "In Review",
+    "PlanDescription": "(Conditional Approval) Sterling Technology Park - Proposed Construction of Data Center Building ,Mechanical Yards, Guard Booth, and related infrastructure",
+    "PlanName": "Sterling Technology Park"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23685896,
+    "PlanGuid": "af83d876-5193-4817-a7b1-693e92a3ed9c",
+    "PlanNumber": "EPLAN-2025-0028",
+    "PlanApplicationDate": 1739392786000,
+    "PlanType": "Engineering Plan",
+    "PlanStatus": "In Review",
+    "PlanDescription": "(Conditional Approval) Ashburn Shallow Bay - Proposed Construction of one Data Center building, Guard Booth, Circulation Drives, and associated infrastructure.",
+    "PlanName": "Ashburn Shallow Bay"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23685927,
+    "PlanGuid": "3942eb4a-e11d-4990-bb96-51c5357b612f",
+    "PlanNumber": "EPLAN-2025-0061",
+    "PlanApplicationDate": 1742589419000,
+    "PlanType": "Engineering Plan",
+    "PlanStatus": "In Review",
+    "PlanDescription": "ASHBROOK TECH CENTER: Site plan application for the development of three data center buildings with one substation and improvements per applicable proffers.",
+    "PlanName": "Ashbrook Tech Center"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23685937,
+    "PlanGuid": "ed8524dd-be39-4fb9-89dc-d90442be9524",
+    "PlanNumber": "EPLAN-2025-0072",
+    "PlanApplicationDate": 1744907682000,
+    "PlanType": "Engineering Plan",
+    "PlanStatus": "Approved",
+    "PlanDescription": "AREP BEAUMEADE DATA CENTER - Revision to previously approved STMP-2021-0006 and SPAM-2022-0033 to add 19 parking spaces",
+    "PlanName": "AREP BEAUMEADE DATA CENTER"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23685963,
+    "PlanGuid": "a35c87a7-96f0-4874-aac6-4e5b4bf827cf",
+    "PlanNumber": "EPLAN-2025-0102",
+    "PlanApplicationDate": 1750286500000,
+    "PlanType": "Engineering Plan",
+    "PlanStatus": "In Review",
+    "PlanDescription": "THE SUBJECT OF THIS APPLICATION CONSISTS OF THE DESIGN OF A 1-STORY DATA CENTER BUILDING AND ASSOCIATED UTILITIES AND INFRASTRUCTURE.",
+    "PlanName": "Prologis Park Building 4"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23685983,
+    "PlanGuid": "80779d85-dc2b-4387-a968-a5648bb3174b",
+    "PlanNumber": "EPLAN-2025-0124",
+    "PlanApplicationDate": 1753983714000,
+    "PlanType": "Engineering Plan",
+    "PlanStatus": "Approved",
+    "PlanDescription": "CYRUSONE STERLING 11 DATA CENTER - PHASE 2: Revision to the approved plan (STMP-2022-0017)  showing electrical & telecom duct banks as well as an updated loading dock footprint.",
+    "PlanName": "CyrusOne Sterling 11 Data Center Phase 2"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23685984,
+    "PlanGuid": "9063890b-3368-4e39-afb4-e2e84fcc13ed",
+    "PlanNumber": "EPLAN-2025-0126",
+    "PlanApplicationDate": 1754685988000,
+    "PlanType": "Engineering Plan",
+    "PlanStatus": "In Review",
+    "PlanDescription": "GREENLIN PARK: The properties are currently zoned PD-IP, located in the ariport impact OD, and is under the 1993 Revised Loudoun County Zoning Ordinance. The properties will be developed into four 1-story data centers with a substation and associated improvements. The total disturbed area is 51.62 AC.",
+    "PlanName": "Greenlin Park"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23686007,
+    "PlanGuid": "123160bd-635f-4509-add1-1f241aedca57",
+    "PlanNumber": "EPLAN-2025-0149",
+    "PlanApplicationDate": 1757107569000,
+    "PlanType": "Engineering Plan",
+    "PlanStatus": "Approved",
+    "PlanDescription": "Site Plan Amendment to previously approved EPLAN-2023-0087 which is a 42 megawatt data center with the associated infrastructure, roads, parking, & utilities.",
+    "PlanName": "1501 Moran Road - AS02 Final Site Plan REVISION"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23686010,
+    "PlanGuid": "83f915a1-bebf-45b9-9937-d424fe4c5e1a",
+    "PlanNumber": "EPLAN-2025-0152",
+    "PlanApplicationDate": 1757533086000,
+    "PlanType": "Engineering Plan",
+    "PlanStatus": "Approved",
+    "PlanDescription": "CORSCALE VA2 BLDG 1 (SPAM): Revision to STPL-2022-0012, a data center within the Kincora IP District.",
+    "PlanName": "Corscale VA2 Building 1 SPAM 1"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23686026,
+    "PlanGuid": "869b5945-ca5c-48df-9b81-85606b625b67",
+    "PlanNumber": "EPLAN-2025-0171",
+    "PlanApplicationDate": 1760122507000,
+    "PlanType": "Engineering Plan",
+    "PlanStatus": "Approved",
+    "PlanDescription": "(Conditional Approval) Datacenter site revision updated building footprint for Building 2, revised storm sewer layout, revised parking, gate and fence location, access road and curb and gutter updated, water and reclaimed water realigned, water service line and sanitary sewer lateral locations updated.",
+    "PlanName": "21673 Beaumeade Cirlce"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23686033,
+    "PlanGuid": "7d8f2000-1f4e-471b-b6b3-1dcd1e1d6543",
+    "PlanNumber": "EPLAN-2025-0180",
+    "PlanApplicationDate": 1760716504000,
+    "PlanType": "Engineering Plan",
+    "PlanStatus": "In Review",
+    "PlanDescription": "Revisions to an approved Data Center Site plan to make minor site design adjustments to accommodate the updated security gate, gate equipment and security fence. This plan is associated with EPLAN-2023-0078",
+    "PlanName": "Site Plan Amendment for H5 Data Center"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23686034,
+    "PlanGuid": "9d299ba0-d91a-4354-9d75-459a5f2e4cf7",
+    "PlanNumber": "EPLAN-2025-0181",
+    "PlanApplicationDate": 1760716543000,
+    "PlanType": "Engineering Plan",
+    "PlanStatus": "In Review",
+    "PlanDescription": "LC11 & LC12 DATA CENTER - REVISION TO APPROVED STPL-2023-0001.  REVISIONS INCLUDEADDITION OF SECURITY FENCE AND GUARD SHACK, PAVEMENT/PARKING REVISIONS AND MINOR UTILITY REVISIONS.",
+    "PlanName": "LC11 & LC12 DATA CENTER"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23686037,
+    "PlanGuid": "6103058f-380b-46a6-9c0d-ef259ba8590f",
+    "PlanNumber": "EPLAN-2025-0184",
+    "PlanApplicationDate": 1760999593000,
+    "PlanType": "Engineering Plan",
+    "PlanStatus": "In Review",
+    "PlanDescription": "BELMONT INNOVATION CAMPUS BUILDINGS 3 & 4 - Site Plan Amendment for EPLAN-2025-0107 to add two sanitary Force Mains, to add a security fence and gates. To relocate storm sewer structures at the northeast corner and associated infrastructure. Data Center",
+    "PlanName": "BELMONT INNOVATION CAMPUS BUILDINGS 3 & 4"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23686045,
+    "PlanGuid": "3576d551-1558-42af-8a13-d172b8fd57cf",
+    "PlanNumber": "EPLAN-2025-0195",
+    "PlanApplicationDate": 1762378326000,
+    "PlanType": "Engineering Plan",
+    "PlanStatus": "In Review",
+    "PlanDescription": "(Conditional Approval) BELMONT INNOVATION CAMPUS BUILDINGS 1, 2 and 5 - CONSTRUCTION OF 3 DATA CENTER BUILDINGS WITH ALL ASSOCIATED ACCESS & UTILITIES.",
+    "PlanName": "BELMONT INNOVATION CAMPUS BUILDINGS 1,2 & 5"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23686067,
+    "PlanGuid": "56670324-3f16-437c-ad11-b180677f5ad7",
+    "PlanNumber": "EPLAN-2025-0217",
+    "PlanApplicationDate": 1766506601000,
+    "PlanType": "Engineering Plan",
+    "PlanStatus": "In Review",
+    "PlanDescription": "This revision proposes updates to storm, sanitary and water utilities and profiles as well as other minor updates to post-development BMP calculations and pavement designations. Data Center",
+    "PlanName": "Vantage-VA16"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23686080,
+    "PlanGuid": "3ecf4dc6-2c37-44a6-ab6a-ede05434e999",
+    "PlanNumber": "EPLAN-2026-0013",
+    "PlanApplicationDate": 1769552608000,
+    "PlanType": "Engineering Plan",
+    "PlanStatus": "In Review",
+    "PlanDescription": "(conditional approval) SPAM to approved STMP-2020-0017 & SPAM-2021-0072; to incorporate the substation infrastructure authorized under ZCPA-2020-0014. Data Center",
+    "PlanName": "Waterside Landbay B Substation"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23686081,
+    "PlanGuid": "2e79044e-36a1-4158-ae16-d7f9f5075bbc",
+    "PlanNumber": "EPLAN-2026-0014",
+    "PlanApplicationDate": 1769712039000,
+    "PlanType": "Engineering Plan",
+    "PlanStatus": "In Review",
+    "PlanDescription": "DULLES BERRY LC8 DATA CENTER - This application is for the revision to approved EPLAN-2024-0093 Dulles Berry LC8 Data Center. Revisions include a proposed retaining wall, revisions to the limits of disturbance, associated grading, and minor revisions to utilities and tree conservation areas.",
+    "PlanName": "DULLES BERRY LC8 DATA CENTER"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23686105,
+    "PlanGuid": "592bce7c-01bb-4c20-8ecf-d96f36d608f6",
+    "PlanNumber": "EPLAN-2026-0039",
+    "PlanApplicationDate": 1774974094000,
+    "PlanType": "Engineering Plan",
+    "PlanStatus": "In Review",
+    "PlanDescription": "LC9 & LC10 DATA CENTER - CONSTRUCTION OF A TWO (2) 2-STORY DATA CENTER BUILDINGS AND ASSOCIATED INFRASTRUCTURE",
+    "PlanName": "LC9 & LC10 Data Center"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23686107,
+    "PlanGuid": "443f8137-87a8-4984-98ff-e1f893bc2a88",
+    "PlanNumber": "EPLAN-2026-0041",
+    "PlanApplicationDate": 1775162703000,
+    "PlanType": "Engineering Plan",
+    "PlanStatus": "In Review",
+    "PlanDescription": "Proposed Site Plan Amendment to previously approved (EPLAN-2024-0024) to revise two storm outfalls that convey runoff from Phase V to the existing pond at the intersection of Gloucester Parkway and Loudoun County Parkway, as well as adjust the plantings and tree preservation easement along Gloucester Parkway. Data Center?",
+    "PlanName": "Ashburn Crossing Phase V Site Plan Amendment"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23686117,
+    "PlanGuid": "bec32476-8bce-4deb-a801-ed30b480081f",
+    "PlanNumber": "EPLAN-2026-0053",
+    "PlanApplicationDate": 1778011462000,
+    "PlanType": "Engineering Plan",
+    "PlanStatus": "In Review",
+    "PlanDescription": "TECH PARK @ BRAMBLETON SPAM: Plan revision to add electrical equipment pad and retaining wall. Amending STMP-2022-0018. Data Center",
+    "PlanName": "Tech Park at Brambleton"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23686129,
+    "PlanGuid": "186d42a4-4193-4d9c-8edc-1fa67b792521",
+    "PlanNumber": "EPLAN-2026-0066",
+    "PlanApplicationDate": 1778790904000,
+    "PlanType": "Engineering Plan",
+    "PlanStatus": "In Review",
+    "PlanDescription": "Site Plan Amendment to previously approved STMP-2022-0016 and EPLAN-2024-0004 proposing revision to reduce building gross floor area, proposed building stories, BMP facilities and related infrastructure. Data Center",
+    "PlanName": "Vantage - VA3"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23686138,
+    "PlanGuid": "6e3a75ef-98c8-4d4b-afe1-b0b473871be4",
+    "PlanNumber": "EPLAN-2026-0075",
+    "PlanApplicationDate": 1779979291000,
+    "PlanType": "Engineering Plan",
+    "PlanStatus": "In Review",
+    "PlanDescription": "Revision associated with this site plan revision include additional floor area for the guard shack booth at the secure entrance to the subject site per approved site plan STMP-2022-0004. Data Center",
+    "PlanName": "Site Plan Amendment for NTT Global Data Centers VA"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23686141,
+    "PlanGuid": "f128a01d-5afc-4b87-a7ef-21a781aa677f",
+    "PlanNumber": "EPLAN-2026-0078",
+    "PlanApplicationDate": 1780491775000,
+    "PlanType": "Engineering Plan",
+    "PlanStatus": "In Review",
+    "PlanDescription": "TWIN CREEKS DATA CENTERS: Site containing two data center buildings with associated infrastructure and landscaping. (REVISION OF APPROVED PLAN STPL-2022-0040)",
+    "PlanName": "Twin Creeks Buildings 4 & 5"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23686146,
+    "PlanGuid": "5a7a0e23-ef2d-4c61-92bc-c652a649da7e",
+    "PlanNumber": "EPLAN-2026-0083",
+    "PlanApplicationDate": 1781713122000,
+    "PlanType": "Engineering Plan",
+    "PlanStatus": "In Review",
+    "PlanDescription": "Site Plan for 2 proposed Data Center buildings, guard booth and all associated infrastructure.",
+    "PlanName": "Arcola Grove Data Centers Site Plan"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23686147,
+    "PlanGuid": "5427faf1-ce49-4b55-96be-f089000d8235",
+    "PlanNumber": "EPLAN-2026-0084",
+    "PlanApplicationDate": 1782416272000,
+    "PlanType": "Engineering Plan",
+    "PlanStatus": "In Review",
+    "PlanDescription": "THAYER RD DATA CENTER SPAM: THIS SPAM IS TO ADJUST THE BUILDING HEIGHT OF THE PROPOSED BUILDING FROM 45' TO 65'. NOTE THAT THE SIGNING ENGINEER FOR GORDON IS ONLY VALIDATING THE CHANGE IN BUILDING HEIGHT ON THE CLOUDED SHEETS IN THE SHEET INDEX ONLY. Amending EPLAN-2024-0058",
+    "PlanName": "Thayer Road"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23686148,
+    "PlanGuid": "bc4b57c3-2ada-4514-a004-f7876ca86b96",
+    "PlanNumber": "EPLAN-2026-0086",
+    "PlanApplicationDate": 1782928105000,
+    "PlanType": "Engineering Plan",
+    "PlanStatus": "In Review",
+    "PlanDescription": "Sterling Park - Site plan amendment to switch the location of the building with that of the mechanical yard. Data Center",
+    "PlanName": "Sterling Park"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23686159,
+    "PlanGuid": "0a055a29-899f-4e53-a2dc-921b84df92aa",
+    "PlanNumber": "EPLAN-2026-0098",
+    "PlanApplicationDate": 1784109718000,
+    "PlanType": "Engineering Plan",
+    "PlanStatus": "In Review",
+    "PlanDescription": "PROJECT CELTIC PH 1 & 2 BRIDGING POWER - This proposed site plan adds temporary NOVEC electrical power line from north of the project near Cochran Mill Road routed through Phases 1 & 2 to a point parallel to Patriot Park Drive and terminating on the western side of the existing gas transmission lines, connecting to utility infrastructure established with conditionally approved EPLAN-2025-0058. Data Center",
+    "PlanName": "Project Celtic Phases 1 & 2 - Novec Bridging Power"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23686166,
+    "PlanGuid": "ceef6aac-7c6b-4775-a5b0-3a93a311f079",
+    "PlanNumber": "EPLAN-2026-0105",
+    "PlanApplicationDate": 1784923013000,
+    "PlanType": "Engineering Plan",
+    "PlanStatus": "In Review",
+    "PlanDescription": "Revision to STMP-2022-0003 and subsequent approved plans SPAM-2022-0072 and SPAM-2023-0018 proposing minor changes to curb and gutter, sidewalks, mechanical yard access. Data Center",
+    "PlanName": "IAD03 Relocation Drive"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23686167,
+    "PlanGuid": "678d08c2-01f8-41ce-87f3-e50f575ef7aa",
+    "PlanNumber": "EPLAN-2026-0106",
+    "PlanApplicationDate": 1784929140000,
+    "PlanType": "Engineering Plan",
+    "PlanStatus": "In Review",
+    "PlanDescription": "Revision to VA14 Site plan to shift the security gate and include a Guard booth with waterline and sanitary Connections (revision to SPAM-2021-0065) Data Center",
+    "PlanName": "Buildings VA13 & 14"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23686171,
+    "PlanGuid": "f9308223-9aa3-4fad-a739-ed6ebae98089",
+    "PlanNumber": "EPLAN-2026-0111",
+    "PlanApplicationDate": 1785329634000,
+    "PlanType": "Engineering Plan",
+    "PlanStatus": "In Review",
+    "PlanDescription": "Project proposing Data Center buildings 1-3 of the Twin Creeks site with associated landscaping and infrastructure.",
+    "PlanName": "Twin Creeks Buildings 1-3"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23686176,
+    "PlanGuid": "83485c36-104f-44ea-a5f4-399612fd1484",
+    "PlanNumber": "EPLAN-2026-0116",
+    "PlanApplicationDate": 1786474801000,
+    "PlanType": "Engineering Plan",
+    "PlanStatus": "In Review",
+    "PlanDescription": "The applicant requests approval for a minor addition to a principal building on an approved Special Exception pursuant to Section 10.11.01.H.2. for a 14,177-square-foot footprint addition to the existing data center facility (Building 081) at 42949 Fadeley Lane. The proposed minor addition to the existing building will provide additional floorspace for data center uses and will be connected to the existing facility within the boundaries of the established data center campus. No new roads, parking, utilities, or site expansion are proposed, and the project is not expected to increase employment, traffic, or parking demand. Amends STMP-2021-0017.",
+    "PlanName": "AWS 42949 Fadeley Lane"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23686191,
+    "PlanGuid": "3c74e794-50c6-4e01-9ae0-95fc14c33239",
+    "PlanNumber": "EPLAN-2026-0132",
+    "PlanApplicationDate": 1787947883000,
+    "PlanType": "Engineering Plan",
+    "PlanStatus": "In Review",
+    "PlanDescription": "Site Plan Amendment (SPAM) to SPAM-2019-0102 (Approved 04/22/2020)\n\nTHE INTENT OF THIS SITE PLAN AMENDMENT IS TO MODIFY THE EXISTING PARKING LOT NORTH OF THE D2 BUILDING AND ADD MECHANICAL EQUIPMENT TO THE\nAREA. ADDITIONAL IMPROVEMENTS INCLUDE MODIFIED SIDEWALK CIRCULATION, DRIVEWAY CIRCULATION, AND ASSOCIATED UTILITY INFRASTRUCTURE. \n\nTHE PLAN ALSO INCLUDES SECURITY IMPROVEMENTS TO THE FRONT OF THE D2 BUILDING. NO NEW BUILDING\nSQUARE FOOTAGE IS PROPOSED WITH THIS PLAN.\n\nTHE OVERALL DISTURBED AREA WITH THIS APPLICATION BECOMES 1.64 AC. Data Center?",
+    "PlanName": "American Square at Quantum C1 Upgrades"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23686199,
+    "PlanGuid": "07382ae4-0327-4810-8a27-a1e0b7c83b69",
+    "PlanNumber": "EPLAN-2026-0140",
+    "PlanApplicationDate": 1789663694000,
+    "PlanType": "Engineering Plan",
+    "PlanStatus": "In Review",
+    "PlanDescription": "CROSS MILL CENTER - This plan proposes the development of two data center buildings with associated infrastructure and construction of proffered road improvmeents along Sycolin Road",
+    "PlanName": "Cross Mill Center"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23686235,
+    "PlanGuid": "0a4fe3df-19e3-4d13-a4b6-46bdcde01fea",
+    "PlanNumber": "EPLAN-2026-0176",
+    "PlanApplicationDate": 1794342120000,
+    "PlanType": "Engineering Plan",
+    "PlanStatus": "In Review",
+    "PlanDescription": "A site plan amendment to STMP-2022-0011. This project proposes revisions to the utility yard and the addition of the adiabatic system. Data Center",
+    "PlanName": "Intergate Ashburn Building 'A'"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23686237,
+    "PlanGuid": "17300968-256f-4362-9eb9-9d4979bf3ff8",
+    "PlanNumber": "EPLAN-2026-0178",
+    "PlanApplicationDate": 1794415830000,
+    "PlanType": "Engineering Plan",
+    "PlanStatus": "In Review",
+    "PlanDescription": "SPAM submission to add a proposed reclaim water filtration system to the DC-12 Building in Ashburn North Phase 2. System is proposed within existing parking area and revisions also include landscaping changes. Data Center",
+    "PlanName": "Ashburn North Phase 2 - DC12 Building"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23686240,
+    "PlanGuid": "5b456fa2-f9f3-4b4f-8452-ac8f7c196395",
+    "PlanNumber": "EPLAN-2026-0182",
+    "PlanApplicationDate": 1794857489000,
+    "PlanType": "Engineering Plan",
+    "PlanStatus": "Submitted - Online",
+    "PlanDescription": "THIS SPAM IS FOR THE REVISION TO THE APPROVED SPAM-2023-0032.  REVISIONS INCLUDE THE REMOVAL OF THE PREVIOUSLY PROPOSED GUARD SHACK AND ASSOCIATED DETAILS.  THE TOTAL CUMULATIVE GFA FOR LC4A/LC4B HAS NOT CHANGED.  THERE ARE NO CHANGES TO THE SWM PLAN, TREE CONSERVATION AREAS OR LANDSCAPE PLAN WITH THIS APPLICATION. Data Center",
+    "PlanName": "LC4 Data Center SPAM2"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23686243,
+    "PlanGuid": "5de93b87-50f6-4b72-9bf0-3210ad45efb1",
+    "PlanNumber": "EPLAN-2026-0185",
+    "PlanApplicationDate": 1795561121000,
+    "PlanType": "Engineering Plan",
+    "PlanStatus": "Submitted - Online",
+    "PlanDescription": "The construction of Data Center buildings, associated infrastructure, roads, parking, and utilities.",
+    "PlanName": "Tuscarora Landbay 3 Site Plan"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23687405,
+    "PlanGuid": "445886e9-f1ee-40a0-ac41-a68526c37cbe",
+    "PlanNumber": "FLPL-2025-0019",
+    "PlanApplicationDate": 1757620348000,
+    "PlanType": "Floodplain",
+    "PlanStatus": "Approved",
+    "PlanDescription": "This project is located at the parcel between Leesburg Pike, Ashburn Village Blvd, and Russell Branch Pkwy in Ashburn, VA 20147. Scope of development includes data center buildings with one substation and improvements per applicable proffers. Site access is provided from Ashburn Village Blvd and Russell Branch Pkwy. The site is surrounded by perimeter fence with two secured entrances. The disturbed area on site is 35.41 AC.",
+    "PlanName": "Ashbrook Tech Center Floodplain Study"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23687411,
+    "PlanGuid": "916bc7c5-dc51-4432-a38a-d242ba99872d",
+    "PlanNumber": "FLPL-2026-0004",
+    "PlanApplicationDate": 1773073574000,
+    "PlanType": "Floodplain",
+    "PlanStatus": "In Review",
+    "PlanDescription": "Project is called \"Clintmar\". It is a proposed datacenter encompassing 182,254 sf.",
+    "PlanName": "Clintmar"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23687412,
+    "PlanGuid": "7122485c-ace9-4f25-aa98-5e659a5f863d",
+    "PlanNumber": "FLPL-2026-0005",
+    "PlanApplicationDate": 1773074807000,
+    "PlanType": "Floodplain",
+    "PlanStatus": "In Review",
+    "PlanDescription": "Floodplain Alteration for Clintmar plan. Data Center encompassing 182,254 sf.",
+    "PlanName": "Clintmar"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23687415,
+    "PlanGuid": "264ae2ed-dbe5-433e-8255-0bd8a6990483",
+    "PlanNumber": "FLPL-2026-0008",
+    "PlanApplicationDate": 1775072052000,
+    "PlanType": "Floodplain",
+    "PlanStatus": "In Review",
+    "PlanDescription": "KIMLEY-HORN HAS PREPARED THIS FLOODPLAIN ALTERATION TO\nDETERMINE THE PROPOSED 100-YEAR FLOOD ELEVATIONS AND EXTENTS WITHIN THE SITE BASED ON THE PROPOSED SITE ALTERATIONS IN\nACCORDANCE WITH THE FACILITIES STANDARDS MANUAL.",
+    "PlanName": "Ashburn Data Center Floodplain Alteration"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23688041,
+    "PlanGuid": "761c3388-4fad-4b35-aafd-dd3968d6602b",
+    "PlanNumber": "GBOND-2025-0058",
+    "PlanApplicationDate": 1744216826000,
+    "PlanType": "Grading Bond",
+    "PlanStatus": "Approved",
+    "PlanDescription": "Existing Data Center equipment yard improvements associated with STMP-2021-0006 & SPAM-2022-0033",
+    "PlanName": "AREP Beaumeade Data Center"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23688513,
+    "PlanGuid": "0c99ac21-2c53-4c2e-977c-d9eb6343b831",
+    "PlanNumber": "GISU-2026-0041",
+    "PlanApplicationDate": 1779457441000,
+    "PlanType": "GIS Update",
+    "PlanStatus": "Submitted",
+    "PlanDescription": "This project is located at the parcel between Leesburg Pike, Ashburn Village Blvd, and Russell Branch Pkwy in Ashburn, VA 20147. Scope of development includes data center buildings with one substation and improvements per applicable proffers. Site access is provided from Ashburn Village Blvd and Russell Branch Pkwy. The site is surrounded by perimeter fence with two secured entrances. The disturbed area on site is 35.41 AC.",
+    "PlanName": ""
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23688694,
+    "PlanGuid": "04c55665-8849-40a3-842f-ee6711fb2790",
+    "PlanNumber": "LEGI-2024-0047",
+    "PlanApplicationDate": 1756241080000,
+    "PlanType": "Legislative Application",
+    "PlanStatus": "In Review",
+    "PlanDescription": "EQUINIX ASHBURN EAST: \n\nSPEX-2024-0063: A Special Exception to allow data center development up to a 1.0 floor area ratio (FAR).\n\nSPEX-2025-0057: A Special Exception to permit a data center use in the Industrial Park (IP) Zoning District.",
+    "PlanName": "Equinix Ashburn East"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23688712,
+    "PlanGuid": "0167b7d9-e074-4e2e-bf05-e0599cdea1f5",
+    "PlanNumber": "LEGI-2024-0074",
+    "PlanApplicationDate": 1741042662000,
+    "PlanType": "Legislative Application",
+    "PlanStatus": "In Review",
+    "PlanDescription": "SPRING VALLEY TECHNOLOGY PARK: \nA Zoning Map Amendment for 362 acres from TR-10 to IP to permit up to 3.5 million square feet of data center use.\n\nA Special Exception to establish 3 utility substations \"Utility, Major\".\n\nA Minor Special Exception to permit Utility Scale Energy Storag, battery energy storage system, on the property.\n\nA Minor Special Exception to reduce the setback adjacent to zoning districts permitting residential use.\n\nA Minor Special Exception to eliminate the Type C buffer requirement between substation and data center uses.",
+    "PlanName": "Spring Valley Technology Park"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23688724,
+    "PlanGuid": "0cdca2e2-c29e-4a7a-ab35-862bad8566e3",
+    "PlanNumber": "LEGI-2025-0015",
+    "PlanApplicationDate": 1746483217000,
+    "PlanType": "Legislative Application",
+    "PlanStatus": "Approved",
+    "PlanDescription": "SDC ASHBURN 1\n\nSPEX-2025-0031: A Special Exception to permit the expansion of a data center building footprint from 14,386 square feet to 20,000 square feet.",
+    "PlanName": "SDC Ashburn I"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23688734,
+    "PlanGuid": "3eed6673-54f6-475c-8d4e-58205523c7c9",
+    "PlanNumber": "LEGI-2025-0027",
+    "PlanApplicationDate": 1753469329000,
+    "PlanType": "Legislative Application",
+    "PlanStatus": "In Review",
+    "PlanDescription": "EQUINIX ASHBURN NORTH: A Special Exception (SPEX) for Data Center Use and a Special Exception to exceed a 0.60 Floor Area Ratio on a 44-acre property in the Industrial Park (IP) Zoning District.",
+    "PlanName": "EQUINIX ASHBURN NORTH"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23688741,
+    "PlanGuid": "ae1e6733-a50b-4370-9ab1-2eadd49bfe63",
+    "PlanNumber": "LEGI-2025-0034",
+    "PlanApplicationDate": 1757538358000,
+    "PlanType": "Legislative Application",
+    "PlanStatus": "In Review",
+    "PlanDescription": "LOUDOUN BUSINESS PARK\n\nCMPT-2026-0010: A Commission Permit to permit a public utility.\n\nCMPT-2025-0008: A Commission Permit to permit a public utility.\n\nSPEX-2025-0061: A Special Exception to permit a data center in the Industrial Park (IP) Zoning District.\n\nSPEX-2025-0072: A Special Exception to permit up to 0.8 floor area ratio (FAR) of data centers uses.\n\nSPEX-2025-0073: A Special Exception to permit a utility substation in the IP Zoning District (Landbay A).\n\nSPEX-2025-0097: A Special Exception to permit a utility substation in the IP Zoning District (Landbay C).",
+    "PlanName": "LOUDOUN BUSINESS PARK"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23688753,
+    "PlanGuid": "efe1e279-0d35-4320-9295-a158d2c2a332",
+    "PlanNumber": "LEGI-2025-0049",
+    "PlanApplicationDate": 1762815478000,
+    "PlanType": "Legislative Application",
+    "PlanStatus": "In Review",
+    "PlanDescription": "YONDR-TARRING\n\nSPEX-2025-0128: A Special Exception to permit a data center use in the General Industry (GI) Zoning District\n\nSPEX-2025-0144:  A Minor Special Exception to eliminate the berm and fencing requirements along a portion of the frontage of Youngwood Lane.\n\nSPEX-2026-0018: A Minor Special Exception to reduce the required structure setback from 200 feet to 100 feet along the southern and eastern boundaries of the subject property.\n\nSPEX-2026-0019: A Minor Special Exception to eliminate the building height requirement for a building located within 400 feet measured from the property line adjacent to property with existing residential development, an approved Concept Development Plan (CDP) or plat or plan showing residential development, or zoning district permitting residential uses.\n\nSPEX-2026-0020: A Minor Special Exception to eliminate the required building step-back for a building located within 400 feet measured from the property line adjacent to property with existing residential development, an approved Concept Development Plan (CDP) or plat or plan showing residential development, or zoning district permitting residential uses.\n\nSPEX-2026-0021: A Minor Special Exception to eliminate the required Type C Buffer with specified buffer and berm requirements along the northern boundary of the subject property.",
+    "PlanName": "YONDR-TARRING"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23688782,
+    "PlanGuid": "6528f271-db35-4566-8f0a-ffd9ddc1aed5",
+    "PlanNumber": "LEGI-2026-0019",
+    "PlanApplicationDate": 1782487728000,
+    "PlanType": "Legislative Application",
+    "PlanStatus": "In Review",
+    "PlanDescription": "Relocation Drive Data Center: A Zoning Concept Plan Amendment and Special Exception to permit the redevelopment of existing Data Center uses at a 0.86 FAR.",
+    "PlanName": "Relocation Drive Data Center"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23689271,
+    "PlanGuid": "678df7cf-61f5-4afa-8dd3-ac08d88becc2",
+    "PlanNumber": "PBOND-2025-0086",
+    "PlanApplicationDate": 1749561741000,
+    "PlanType": "Performance Bond",
+    "PlanStatus": "In Review",
+    "PlanDescription": "Performace Bond for STPL-2023-0029",
+    "PlanName": "Brambleton Shreveport South Data Center"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23689272,
+    "PlanGuid": "2acc6209-e860-4443-b1c0-ca64a323fdbd",
+    "PlanNumber": "PBOND-2025-0087",
+    "PlanApplicationDate": 1749561970000,
+    "PlanType": "Performance Bond",
+    "PlanStatus": "Approved",
+    "PlanDescription": "Site Plan Performance Bond for STPL-2023-0029",
+    "PlanName": "Brambleton Shreveport South Data Center"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23689315,
+    "PlanGuid": "f6c628f3-d855-4364-ac28-e9b2ac230460",
+    "PlanNumber": "PBOND-2026-0121",
+    "PlanApplicationDate": 1786110357000,
+    "PlanType": "Performance Bond",
+    "PlanStatus": "In Review",
+    "PlanDescription": "(Conditional Approval) RIDGETOP CENTER : REQUEST APPROVAL OF A SITE PLAN (STPL) FOR THE CONSTRUCTION OF TWO    DATA CENTER BUILDINGS, IN THE PLANNED DEVELOPMENT - INDUSTRIAL PARK   (PDIP) ZONING DISTRICT.                                               EK",
+    "PlanName": "RIDGETOP CENTER"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23689316,
+    "PlanGuid": "c9211964-c04c-4a14-92b7-653185438252",
+    "PlanNumber": "PBOND-2026-0122",
+    "PlanApplicationDate": 1786110980000,
+    "PlanType": "Performance Bond",
+    "PlanStatus": "In Review",
+    "PlanDescription": "(Conditional Approval) RIDGETOP CENTER : REQUEST APPROVAL OF A SITE PLAN (STPL) FOR THE CONSTRUCTION OF TWO    DATA CENTER BUILDINGS, IN THE PLANNED DEVELOPMENT - INDUSTRIAL PARK   (PDIP) ZONING DISTRICT.                                               EK",
+    "PlanName": "RIDGETOP CENTER"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23689317,
+    "PlanGuid": "77a4301f-c191-435c-8df7-2694fc63bf93",
+    "PlanNumber": "PBOND-2026-0123",
+    "PlanApplicationDate": 1786112676000,
+    "PlanType": "Performance Bond",
+    "PlanStatus": "In Review",
+    "PlanDescription": "MANEKIN PLAZA : REQUEST APPROVAL FOR A SITE PLAN (STPL) TO CONSTRUCT ONE DATA CENTER, IN THE PLANNED DEVELOPMENT - INDUSTRIAL PARK (PDIP) ZONING DISTRICT.  EK",
+    "PlanName": "MANEKIN PLAZA"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23689318,
+    "PlanGuid": "040c890c-bc65-40d9-bce4-4dd0e65c8228",
+    "PlanNumber": "PBOND-2026-0124",
+    "PlanApplicationDate": 1786113533000,
+    "PlanType": "Performance Bond",
+    "PlanStatus": "In Review",
+    "PlanDescription": "MANEKIN PLAZA : REQUEST APPROVAL FOR A SITE PLAN (STPL) TO CONSTRUCT ONE DATA CENTER, IN THE PLANNED DEVELOPMENT - INDUSTRIAL PARK (PDIP) ZONING DISTRICT.  EK",
+    "PlanName": "MANEKIN PLAZA"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23689338,
+    "PlanGuid": "089d95e4-a99e-4dbc-8416-0f8cc66911ce",
+    "PlanNumber": "PBOND-2026-0150",
+    "PlanApplicationDate": 1791217541000,
+    "PlanType": "Performance Bond",
+    "PlanStatus": "In Review",
+    "PlanDescription": "LSDOPA for EPLAN-2024-0154",
+    "PlanName": "Dulles Electric Data Centers"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23689339,
+    "PlanGuid": "13a42fc7-1491-4f6c-87b7-578ee56eb0c4",
+    "PlanNumber": "PBOND-2026-0151",
+    "PlanApplicationDate": 1791217750000,
+    "PlanType": "Performance Bond",
+    "PlanStatus": "In Review",
+    "PlanDescription": "ZOPA for EPLAN-2024-0154",
+    "PlanName": "Dulles Electric Data Centers"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23689348,
+    "PlanGuid": "6809d2f6-412a-4aca-ad94-ff230c378bf9",
+    "PlanNumber": "PBOND-2026-0163",
+    "PlanApplicationDate": 1792583919000,
+    "PlanType": "Performance Bond",
+    "PlanStatus": "In Review",
+    "PlanDescription": "(Conditional Approval) Sterling Technology Park - Proposed Construction of Data Center Building ,Mechanical Yards, Guard Booth, and related infrastructure",
+    "PlanName": "Sterling Technology Park"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23689356,
+    "PlanGuid": "e5712bfc-effb-458f-bbc8-557d98449d93",
+    "PlanNumber": "PBOND-2026-0172",
+    "PlanApplicationDate": 1786554674000,
+    "PlanType": "Performance Bond",
+    "PlanStatus": "In Review",
+    "PlanDescription": "PROLOGIS PARK BUILDING 4 - THE SUBJECT OF THIS APPLICATION CONSISTS OF THE DESIGN OF A 1-STORY DATA CENTER BUILDING AND ASSOCIATED UTILITIES AND INFRASTRUCTURE ON AN EXISTING DATA CENTER SITE.",
+    "PlanName": "Prologis Park Building 4"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23689357,
+    "PlanGuid": "d3bc9265-3c0f-47e1-b02c-7e03dfd022d7",
+    "PlanNumber": "PBOND-2026-0173",
+    "PlanApplicationDate": 1786554912000,
+    "PlanType": "Performance Bond",
+    "PlanStatus": "In Review",
+    "PlanDescription": "PROLOGIS PARK BUILDING 4 - THE SUBJECT OF THIS APPLICATION CONSISTS OF THE DESIGN OF A 1-STORY DATA CENTER BUILDING AND ASSOCIATED UTILITIES AND INFRASTRUCTURE ON AN EXISTING DATA CENTER SITE.",
+    "PlanName": "Prologis Park Building 4"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23689410,
+    "PlanGuid": "3ccaf6df-5f3b-4b8e-94ae-556f8996fdf2",
+    "PlanNumber": "PBORE-2026-0024",
+    "PlanApplicationDate": 1793986762000,
+    "PlanType": "Performance Bond Release",
+    "PlanStatus": "In Review",
+    "PlanDescription": "LOUDOUN CENTER - LOT 1, ASH 2 DATA CENTER - STMP-2018-0003 Revised by SPAM-2020-0061 -AGED -Stays w/ BMT (9-22-26)",
+    "PlanName": "LOUDOUN CENTER - LOT 1, ASH 2"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23689504,
+    "PlanGuid": "a0b9d65a-2049-41d4-b054-a0a078478375",
+    "PlanNumber": "PCOR-2025-0023",
+    "PlanApplicationDate": 1745594668000,
+    "PlanType": "Planning Correspondence",
+    "PlanStatus": "Approved",
+    "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
+    "PlanName": "Approved Site Plan (EPLAN-2023-0045)"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23689529,
+    "PlanGuid": "67111074-a0a2-4d79-be9e-35c77ba17e54",
+    "PlanNumber": "PCOR-2025-0050",
+    "PlanApplicationDate": 1750352141000,
+    "PlanType": "Planning Correspondence",
+    "PlanStatus": "Approved",
+    "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
+    "PlanName": "APPLICATION FOR A MINOR NSR PERMIT TO CONSTRUCT"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23689567,
+    "PlanGuid": "617fb0b8-cd40-4068-8f32-59f9ed0dcccb",
+    "PlanNumber": "PCOR-2025-0092",
+    "PlanApplicationDate": 1764001182000,
+    "PlanType": "Planning Correspondence",
+    "PlanStatus": "Submitted - Online",
+    "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
+    "PlanName": "Digital Western Lands, LLC (IAD44) Data Center"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23689598,
+    "PlanGuid": "ec907a3c-3dcb-421d-b904-e2bda7efbd90",
+    "PlanNumber": "PCOR-2026-0048",
+    "PlanApplicationDate": 1776199029000,
+    "PlanType": "Planning Correspondence",
+    "PlanStatus": "Approved",
+    "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
+    "PlanName": "Relocation Drive Data Center"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23689618,
+    "PlanGuid": "6251967e-3cdd-4d0b-9e18-487bb1b6925e",
+    "PlanNumber": "PCOR-2026-0078",
+    "PlanApplicationDate": 1786397448000,
+    "PlanType": "Planning Correspondence",
+    "PlanStatus": "Approved",
+    "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
+    "PlanName": "Wade Drive"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23690034,
+    "PlanGuid": "03472aab-d189-44c6-ab08-5ffd4dbeaa48",
+    "PlanNumber": "PLAT-2024-0361",
+    "PlanApplicationDate": 1733765539000,
+    "PlanType": "Plat",
+    "PlanStatus": "Approved",
+    "PlanDescription": "Easement documents associated with STMP-2022-0017",
+    "PlanName": "CYRUSONE STERLING 11 DATA CENTER PH 2"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23690040,
+    "PlanGuid": "c5c24ac8-a3d2-457d-910a-e4a3881bdd29",
+    "PlanNumber": "PLAT-2024-0367",
+    "PlanApplicationDate": 1734104317000,
+    "PlanType": "Plat",
+    "PlanStatus": "Submitted",
+    "PlanDescription": "BB session number for 6th submission is#992-877-495. COCHRAN MILL ROAD : REQUEST APPROVAL OF A SITE PLAN (STPL) FOR THE REDEVELOPMENT OF       MULTIPLE MATERIAL MANUFACTURING PLANTS AND NEW DEVELOPMENT CONSISTING OF THREE (3) DATA CENTERS, TWO (2) WAREHOUSES AND ASSOCIATED          INFRASTRUCTURE IN THE MRHI ZONING DISTRICT.                           ZDF\nBluebeam session Number for 4th submission is 901-520-916\nThe 6th submission will be considered 1st submission since applicant decided to use the new Zoning ordinance. but only 6th submission fee shall be paid. \nReferral must be sent to PRCS Mark Novak",
+    "PlanName": "COCHRAN MILL ROAD"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23690078,
+    "PlanGuid": "f74213d7-0302-43fe-be04-0b7241e37af4",
+    "PlanNumber": "PLAT-2025-0027",
+    "PlanApplicationDate": 1738587504000,
+    "PlanType": "Plat",
+    "PlanStatus": "Approved",
+    "PlanDescription": "DIGITAL FILIGREE DATA CENTER Easement Plan:  Plat for site plan easements for plan with Modified Processing (Fast-Track) for proposed Data Center building, with improvements including but not limited to a proposed guard booth, proposed drives aisles, parking, utilities, SWM facilities, sanitary sewer lines, water lines, and landscaping.",
+    "PlanName": "Digital Filigree"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23690102,
+    "PlanGuid": "4b070a32-e0a8-4de4-8f0a-ef2fdcdedbaa",
+    "PlanNumber": "PLAT-2025-0059",
+    "PlanApplicationDate": 1741121908000,
+    "PlanType": "Plat",
+    "PlanStatus": "In Review",
+    "PlanDescription": "DATA CENTERS @ COMPASS CREEK SPAM: Site Plan Amendment to existing EPLAN-2024-0114",
+    "PlanName": "Compass Creek Section 4"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23690122,
+    "PlanGuid": "a5f7eec7-73aa-48b3-aeb3-c16ba6027122",
+    "PlanNumber": "PLAT-2025-0081",
+    "PlanApplicationDate": 1744123752000,
+    "PlanType": "Plat",
+    "PlanStatus": "Approved",
+    "PlanDescription": "DULLES NORTH INDUSTRIAL PARK-LOT4 : REQUEST APPROVAL OF A MODIFIED PROCESS SITE PLAN (STMP) FOR THE       CONSTRUCTION OF ONE, TWO-STORY 212,960 SQUARE FOOT DATA CENTER AND    ASSOCIATED SITE, GRADING, AND UTILITY IMPROVEMENTS, IN THE PLANNED    DEVELOPMENT-INDUSTRIAL PARK (PDIP) ZONING DISTRICT.                   ACOLE",
+    "PlanName": "DULLES NORTH INDUSTRIAL PARK-LOT4"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23690134,
+    "PlanGuid": "5b839431-aa37-4e0e-81ae-1832ebcfbd28",
+    "PlanNumber": "PLAT-2025-0094",
+    "PlanApplicationDate": 1744210918000,
+    "PlanType": "Plat",
+    "PlanStatus": "In Review",
+    "PlanDescription": "This project consists of a proposed 2-story data center with a road around it, utilities, and other associated infrastructure.",
+    "PlanName": "Thayer Rd"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23690135,
+    "PlanGuid": "09fb31be-fa88-49e5-a550-ee8918f56ef9",
+    "PlanNumber": "PLAT-2025-0095",
+    "PlanApplicationDate": 1744211214000,
+    "PlanType": "Plat",
+    "PlanStatus": "In Review",
+    "PlanDescription": "This project consists of a proposed 2-story data center with a road around it, utilities, and other associated infrastructure.",
+    "PlanName": "Thayer Rd"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23690136,
+    "PlanGuid": "2ec5d7f3-0c04-47ca-a7f7-ef196a7047db",
+    "PlanNumber": "PLAT-2025-0097",
+    "PlanApplicationDate": 1744211515000,
+    "PlanType": "Plat",
+    "PlanStatus": "In Review",
+    "PlanDescription": "This project consists of a proposed 2-story data center with a road around it, utilities, and other associated infrastructure.",
+    "PlanName": "Thayer Rd"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23690138,
+    "PlanGuid": "2a194ca5-1ded-47d6-8654-347daa2c5d9e",
+    "PlanNumber": "PLAT-2025-0099",
+    "PlanApplicationDate": 1744222009000,
+    "PlanType": "Plat",
+    "PlanStatus": "Submitted - Online",
+    "PlanDescription": "ARCOLA LAKHVINDER PROPERTY : REQUEST APPROVAL OF A SITE PLAN (STPL) FOR TWO DATA CENTER BUILDINGS  WITH ASSOCIATED INFRASTRUCTURE, IN THE PLANNED DEVELOPMENT- GENERAL   INDUSTRIAL (PDGI) ZONING DISTRICT.                                    HV",
+    "PlanName": "ARCOLA LAKHVINDER PROPERTY"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23690139,
+    "PlanGuid": "17bd4a89-1d22-4682-8712-567fa529513b",
+    "PlanNumber": "PLAT-2025-0100",
+    "PlanApplicationDate": 1744291839000,
+    "PlanType": "Plat",
+    "PlanStatus": "In Review",
+    "PlanDescription": "BELMONT LANDBAY KK DATA CENTER : REQUEST APPROVAL OF A SITE PLAN (STPL) FOR THE CONSTRUCTION OF A DATA CENTER, OFFICE, AND ASSOCIATED SITE INFRASTRUCTURE TO SUPPORT THE     DEVELOPMENT, IN THE PLANNED DEVELOPMENT   OFFICE PARK (PDOP) ZONING   DISTRICT.                                                             DS",
+    "PlanName": "BELMONT LANDBAY KK DATA CENTER"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23690148,
+    "PlanGuid": "d1bafe91-7adb-4542-85a5-fcc8d77a73ee",
+    "PlanNumber": "PLAT-2025-0115",
+    "PlanApplicationDate": 1744988865000,
+    "PlanType": "Plat",
+    "PlanStatus": "In Review",
+    "PlanDescription": "BELMONT LANDBAY KK DATA CENTER : REQUEST APPROVAL OF A SITE PLAN (STPL) FOR THE CONSTRUCTION OF A DATA CENTER, OFFICE, AND ASSOCIATED SITE INFRASTRUCTURE TO SUPPORT THE     DEVELOPMENT, IN THE PLANNED DEVELOPMENT   OFFICE PARK (PDOP) ZONING   DISTRICT.                                                             DS",
+    "PlanName": "BELMONT LANDBAY KK DATA CENTER"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23690168,
+    "PlanGuid": "92db574c-0b16-4b16-bb8d-f1d319cbe57a",
+    "PlanNumber": "PLAT-2025-0140",
+    "PlanApplicationDate": 1747673464000,
+    "PlanType": "Plat",
+    "PlanStatus": "Approved",
+    "PlanDescription": "Bluebeam session # 981-200-327   DULLES BERRY LC8 DATA CENTER: THIS SPAM IS FOR THE REVISION TO CONDITIONALLY APPROVED STMP-2022-0009 LC8 DATA CENTER.  REVISIONS INCLUDE MINOR CHANGES TO THE BUILDING FOOTPRINT, GRADING, UTILITIES AND PARKING.",
+    "PlanName": "Dulles Berry LC8 Data Center"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23690213,
+    "PlanGuid": "0fda6811-1bb5-40c8-8788-4e7577bb84c7",
+    "PlanNumber": "PLAT-2025-0194",
+    "PlanApplicationDate": 1754323409000,
+    "PlanType": "Plat",
+    "PlanStatus": "In Review",
+    "PlanDescription": "DEDI and easements associated with EPLAN-2024-0154",
+    "PlanName": "Dulles Electric Data Centers (8399)"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23690214,
+    "PlanGuid": "767b726a-c97d-42d9-a64c-df4191464b0f",
+    "PlanNumber": "PLAT-2025-0195",
+    "PlanApplicationDate": 1754327090000,
+    "PlanType": "Plat",
+    "PlanStatus": "In Review",
+    "PlanDescription": "R-O-W dedication, creation & vacation of easements on PIN 033-35-7335, 033-35-6754 & 033-36-2355",
+    "PlanName": "Dulles Electric Data Centers (7335)"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23690218,
+    "PlanGuid": "219d48ef-20b9-4820-905d-9f58b2e59604",
+    "PlanNumber": "PLAT-2025-0200",
+    "PlanApplicationDate": 1754947347000,
+    "PlanType": "Plat",
+    "PlanStatus": "In Review",
+    "PlanDescription": "This project proposes construction of an approximately 100,000 SF data center, parking lot and associated utilities to serve the building. The total disturbed area is 10.58 AC.",
+    "PlanName": "Farah-Naples Data Center Site Plan"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23690246,
+    "PlanGuid": "c2988215-72b4-42cb-a41c-b3734b812b01",
+    "PlanNumber": "PLAT-2025-0234",
+    "PlanApplicationDate": 1760734063000,
+    "PlanType": "Plat",
+    "PlanStatus": "Approved",
+    "PlanDescription": "TELOS DATA CENTER (ESMT): Easement Plat Showing Creation and Vacation of Various Easements in relation to STPL-2023-0007.",
+    "PlanName": "Telos Data Center"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23690252,
+    "PlanGuid": "d1953413-67c9-4fb5-9649-81c5e1456aa1",
+    "PlanNumber": "PLAT-2025-0240",
+    "PlanApplicationDate": 1761761508000,
+    "PlanType": "Plat",
+    "PlanStatus": "In Review",
+    "PlanDescription": "Easement plat to dedicate and vacate easement associated with the H5 Data Center SPAM 2 EPLAN-2025-0180",
+    "PlanName": "H5 Data Center SPAM 2 Easement Plat"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23690253,
+    "PlanGuid": "4781f697-7588-44e8-af5e-cd2bab047785",
+    "PlanNumber": "PLAT-2025-0241",
+    "PlanApplicationDate": 1761829197000,
+    "PlanType": "Plat",
+    "PlanStatus": "Approved",
+    "PlanDescription": "Site Plan Amendment to previously approved EPLAN-2023-0087 which is a 42 megawatt data center with the associated infrastructure, roads, parking, & utilities.",
+    "PlanName": "1501 Moran Road - AS02 Final Site Plan REVISION"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23690264,
+    "PlanGuid": "7ef22327-766e-48a8-b93c-7e6e8edca55a",
+    "PlanNumber": "PLAT-2025-0252",
+    "PlanApplicationDate": 1763990672000,
+    "PlanType": "Plat",
+    "PlanStatus": "Approved",
+    "PlanDescription": "EASMEMENT PLAT FOR ALLEGRO NORTH CAMPUS BLDG 2F: Site Plan for a data center development on approximately 11.19 acres. Consists of approximately 126,990 SF of data center (2-story), 19,485 SF of office space (2-story), and 4,800 SF of loading dock area (1-story).",
+    "PlanName": "Allegro North Campus- Building 2F Site Plan"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23690397,
+    "PlanGuid": "309b3cf2-0583-42b8-8fd4-9ddc24abb84e",
+    "PlanNumber": "PLAT-2026-0121",
+    "PlanApplicationDate": 1786555932000,
+    "PlanType": "Plat",
+    "PlanStatus": "In Review",
+    "PlanDescription": "Consolidation of 4 properties to support EPLAN-2024-0154.",
+    "PlanName": "Dulles Electric Data Centers Consolidation"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23690404,
+    "PlanGuid": "32928c4e-a73d-4a79-854d-67cdfd1a4a22",
+    "PlanNumber": "PLAT-2026-0128",
+    "PlanApplicationDate": 1787252842000,
+    "PlanType": "Plat",
+    "PlanStatus": "In Review",
+    "PlanDescription": "110 TERMINAL DRIVE DATA CENTER Easement Plat: Easement plat for onsite easements associated with EPLAN-2024-0105",
+    "PlanName": "110 Terminal Drive Data Center"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23690406,
+    "PlanGuid": "463a1aab-f0e0-40e9-a27d-0a09968ec07d",
+    "PlanNumber": "PLAT-2026-0130",
+    "PlanApplicationDate": 1787659025000,
+    "PlanType": "Plat",
+    "PlanStatus": "In Review",
+    "PlanDescription": "110 TERMINAL DRIVE DATA CENTER Easement Plat: Easement plat for offsite easements associated with EPLAN-2024-0105",
+    "PlanName": "110 Terminal Drive Data Center"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23690419,
+    "PlanGuid": "099e54f2-ce32-43ce-b548-570400838e4f",
+    "PlanNumber": "PLAT-2026-0143",
+    "PlanApplicationDate": 1789559010000,
+    "PlanType": "Plat",
+    "PlanStatus": "In Review",
+    "PlanDescription": "Site plan for the construction of 3 Data Center buildings, a warehouse building, and associated infrastructure",
+    "PlanName": "Tech Park at Dulles"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23690445,
+    "PlanGuid": "b2f0a352-afde-4ef5-917c-934be1dfc8bc",
+    "PlanNumber": "PLAT-2026-0169",
+    "PlanApplicationDate": 1794833355000,
+    "PlanType": "Plat",
+    "PlanStatus": "Submitted",
+    "PlanDescription": "EASEMENT PLAT FOR ALLEGRO NORTH CAMPUS - BLDG 2B-2E: The Site Plan is for Buildings 2B-2E of the North Campus of a data center complex with associated support facilities.",
+    "PlanName": "Allegro North Campus - Building 2B-2E Site Plan"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23690459,
+    "PlanGuid": "ea16d20d-a9fc-4710-a202-295e1a0047a0",
+    "PlanNumber": "PMTG-2025-0197",
+    "PlanApplicationDate": 1757967139000,
+    "PlanType": "Premeeting",
+    "PlanStatus": "Approved",
+    "PlanDescription": "Premeeting to discuss the upcoming submission of a Site Plan for Buildings 1, 2, & 5 of the Belmont Innovation Campus. Submission will include 3 data center buildings, 3 guard booths and the associated infrastructure and drive aisles.",
+    "PlanName": "Belmont Innovation Campus - Buildings 1, 2, & 5"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23694800,
+    "PlanGuid": "6d3e3f3f-0fd7-4cf6-80cc-8c1d2e3bf656",
+    "PlanNumber": "SPEX-2024-0063",
+    "PlanApplicationDate": 1756213458000,
+    "PlanType": "Special Exception",
+    "PlanStatus": "In Review",
+    "PlanDescription": "SEE LEGI-2024-0047 FOR ALL TIMELINE, WORKFLOW, AND DOCUMENTS: EQUINIX ASHBURN EAST: A Special Exception to allow data center development up to a 1.0 floor area ratio (FAR).",
+    "PlanName": "Equinix Ashburn East"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23694841,
+    "PlanGuid": "3c37ee99-bc8c-4689-8650-43f460477f78",
+    "PlanNumber": "SPEX-2025-0027",
+    "PlanApplicationDate": 1742565848000,
+    "PlanType": "Special Exception",
+    "PlanStatus": "In Review",
+    "PlanDescription": "GLOBAL PLAZA: A Special Exceptions to allow for a 1.0 floor area ratio (FAR) of data center uses. A Minor Special Exception to modify the building setback along the northern property boundary.",
+    "PlanName": "Global Plaza"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23694843,
+    "PlanGuid": "b024f608-2741-4bd7-b86b-0d13e77bcbf1",
+    "PlanNumber": "SPEX-2025-0029",
+    "PlanApplicationDate": 1743104606000,
+    "PlanType": "Special Exception",
+    "PlanStatus": "In Review",
+    "PlanDescription": "COCHRAN TECH: See LEGI-2024-0037 for all timelines, document, and updates. A Special Exception to allow data center use in the IP Zoning District.",
+    "PlanName": "Cochran Tech Park"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23694844,
+    "PlanGuid": "292415f1-8e08-47b0-b2c9-58bcbfacd0cf",
+    "PlanNumber": "SPEX-2025-0031",
+    "PlanApplicationDate": 1746190149000,
+    "PlanType": "Special Exception",
+    "PlanStatus": "Approved",
+    "PlanDescription": "SEE LEGI-2025-0015 for all timelines, workflow and documents. A Special Exception application to permit the addition of roughly 20,000 square foot data center building on the Property.",
+    "PlanName": "SDC Ashburn I"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23694856,
+    "PlanGuid": "9ebadbe9-b12e-4cae-b1b9-0793dfc75d95",
+    "PlanNumber": "SPEX-2025-0051",
+    "PlanApplicationDate": 1753455200000,
+    "PlanType": "Special Exception",
+    "PlanStatus": "In Review",
+    "PlanDescription": "SEE LEGI-2025-0027 FOR TIMELINE, WORKFLOW, AND DOCUMENTS. A Special Exception (SPEX) for Data Center Use.",
+    "PlanName": "EQUINIX ASHBURN NORTH"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23694859,
+    "PlanGuid": "7cc3cbed-094e-421e-8fe6-46f2dca0905c",
+    "PlanNumber": "SPEX-2025-0054",
+    "PlanApplicationDate": 1750263566000,
+    "PlanType": "Special Exception",
+    "PlanStatus": "In Review",
+    "PlanDescription": "COCHRAN TECH: See LEGI-2024-0037 for all timelines, document, and updates. A Special Exception to allow a data center development on moderately steep slopes in the IP Zoning District.",
+    "PlanName": "Cochran Tech Park"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23694860,
+    "PlanGuid": "7456913b-eb9f-47aa-85b7-1ed75aa21108",
+    "PlanNumber": "SPEX-2025-0055",
+    "PlanApplicationDate": 1750269691000,
+    "PlanType": "Special Exception",
+    "PlanStatus": "In Review",
+    "PlanDescription": "HORSESHOE DRIVE: A Special Exception to allow for a 1.0 floor area ratio (FAR) of data center uses.",
+    "PlanName": "Horseshoe Drive"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23694861,
+    "PlanGuid": "ea5d7f3c-7c28-4960-a1a6-b3dd478b864b",
+    "PlanNumber": "SPEX-2025-0057",
+    "PlanApplicationDate": 1756227107000,
+    "PlanType": "Special Exception",
+    "PlanStatus": "In Review",
+    "PlanDescription": "SEE LEGI-2024-0047 FOR ALL TIMELINE, WORKFLOW, AND DOCUMENTS: EQUINIX ASHBURN EAST: A Special Exception to permit a data center use in the Industrial Park (IP) Zoning District.",
+    "PlanName": "Equinix Ashburn East"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23694865,
+    "PlanGuid": "b70c3d91-b60e-4700-a40a-9297ec026ee7",
+    "PlanNumber": "SPEX-2025-0061",
+    "PlanApplicationDate": 1752085902000,
+    "PlanType": "Special Exception",
+    "PlanStatus": "In Review",
+    "PlanDescription": "SEE LEGI-2025-0034 FOR TIMELINE, WORKFLOW AND DOCUMENTS: A Special Exception for data center use.",
+    "PlanName": "Loudoun Business Park"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23694868,
+    "PlanGuid": "9513f5a9-8179-4bc8-8408-43a49be08e04",
+    "PlanNumber": "SPEX-2025-0097",
+    "PlanApplicationDate": 1752090487000,
+    "PlanType": "Special Exception",
+    "PlanStatus": "In Review",
+    "PlanDescription": "LOUDOUN BUSINESS PARK: A Special Exception for data center use, a Special Exception to increase the FAR up to 0.8, a Special Exception for each utility substation (3), and a Commission Permit to permit substation use.",
+    "PlanName": "Loudoun Business Park"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23694895,
+    "PlanGuid": "8f3220a7-c97a-4a66-9623-81bbc0accfa0",
+    "PlanNumber": "SPEX-2025-0128",
+    "PlanApplicationDate": 1762800571000,
+    "PlanType": "Special Exception",
+    "PlanStatus": "In Review",
+    "PlanDescription": "SEE LEGI-2025-0049 FOR TIMELINE, WORKFLOW AND DOCUMENTS. YONDR-TARRING: A Special Exception to permit a data center use in the General Industry (GI) Zoning District.",
+    "PlanName": "Yondr - Tarring"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23694901,
+    "PlanGuid": "59d1bd4d-3498-4779-8d7f-e6fa2f4a45b7",
+    "PlanNumber": "SPEX-2025-0136",
+    "PlanApplicationDate": 1759337579000,
+    "PlanType": "Special Exception",
+    "PlanStatus": "In Review",
+    "PlanDescription": "See LEGI-2024-0074 for all documents, timelines and workflow. Minor Special Exception to Modify Type C Buffer requirements for Utility Substations along portions of the proposed substation that are adjacent to compatible data center development",
+    "PlanName": "Spring Valley Technology Park"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23694918,
+    "PlanGuid": "edbf278e-8f42-4976-8412-b7a078e4c9fe",
+    "PlanNumber": "SPEX-2026-0004",
+    "PlanApplicationDate": 1770044199000,
+    "PlanType": "Special Exception",
+    "PlanStatus": "In Review",
+    "PlanDescription": "See LEGI-2024-0074 for all documents, timelines and workflow. Special Exception to permit data center use in the IP Zoning District",
+    "PlanName": "Spring Valley Technology Park"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23694938,
+    "PlanGuid": "a45a8c98-2a0e-43f1-95f0-4b8f9557cb50",
+    "PlanNumber": "SPEX-2026-0031",
+    "PlanApplicationDate": 1778515458000,
+    "PlanType": "Special Exception",
+    "PlanStatus": "In Review",
+    "PlanDescription": "SEE LEGI-2024-0074 FOR DOCUMENTS, TIMELINE AND WORKFLOW. SPRING VALLEY TECHNOLOGY PARK: 4.06.02.D.2 Separation from Residential. Ground mounted Data Center Mechanical Equipment must be separated from adjacent property that has existing residential development, an approved CDP or plat or plan showing residential development, or Zoning District permitting residential uses, by a principal building, or is otherwise not permitted adjacent to property with existing residential development, an approved CDP or plat or plan showing residential development, or Zoning District permitting residential uses",
+    "PlanName": "Spring Valley Technology Park"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23694944,
+    "PlanGuid": "4e7953d4-1df0-4fe7-b483-43ff8cd6dd88",
+    "PlanNumber": "SPEX-2026-0037",
+    "PlanApplicationDate": 1780944861000,
+    "PlanType": "Special Exception",
+    "PlanStatus": "Submitted",
+    "PlanDescription": "SEE LEGI-2026-0020 FOR DOCUMENTS, TIMELINE AND WORKFLOW. Relocation Drive Data Center-A Special Exception to permit the redevelopment of existing Data Center uses at a 0.86 FAR.",
+    "PlanName": "Relocation Drive Data Center"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23694945,
+    "PlanGuid": "7025cf2e-ecd7-4f15-bd52-f1bcfb4872a4",
+    "PlanNumber": "SPEX-2026-0038",
+    "PlanApplicationDate": 1782488463000,
+    "PlanType": "Special Exception",
+    "PlanStatus": "In Review",
+    "PlanDescription": "SEE LEGI-2026-0019 FOR DOCUMENTS, TIMELINE AND WORKFLOW. Relocation Drive Data Center-- A Special Exception to permit the redevelopment of existing Data Center uses.",
+    "PlanName": "Relocation Drive Data Center"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23698059,
+    "PlanGuid": "e00b0adb-7ec4-4e06-a20a-a9dd57c6af44",
+    "PlanNumber": "ZCOR-2024-0387",
+    "PlanApplicationDate": 1733517613000,
+    "PlanType": "Zoning Correspondence",
+    "PlanStatus": "Approved",
+    "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
+    "PlanName": "45365 Vintage Park Plaza VERIF"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23698060,
+    "PlanGuid": "ca0626d5-b7b5-46c4-a488-880de7111a20",
+    "PlanNumber": "ZCOR-2024-0388",
+    "PlanApplicationDate": 1733517742000,
+    "PlanType": "Zoning Correspondence",
+    "PlanStatus": "Approved",
+    "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
+    "PlanName": "45335 Vintage Park Plaza VERIF"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23698061,
+    "PlanGuid": "d67e3e6b-5e5e-4301-bdd8-e83f56aa71f2",
+    "PlanNumber": "ZCOR-2024-0389",
+    "PlanApplicationDate": 1733517866000,
+    "PlanType": "Zoning Correspondence",
+    "PlanStatus": "Approved",
+    "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
+    "PlanName": "22894 Pacific Blvd VERIF"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23698062,
+    "PlanGuid": "1317a6d0-d883-426b-903e-e31ae329254e",
+    "PlanNumber": "ZCOR-2024-0390",
+    "PlanApplicationDate": 1733518071000,
+    "PlanType": "Zoning Correspondence",
+    "PlanStatus": "Approved",
+    "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
+    "PlanName": "45200 Business Court VERIF"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23698063,
+    "PlanGuid": "7d99901d-dd42-4a26-9375-16b3f344147b",
+    "PlanNumber": "ZCOR-2024-0391",
+    "PlanApplicationDate": 1733518267000,
+    "PlanType": "Zoning Correspondence",
+    "PlanStatus": "Approved",
+    "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
+    "PlanName": "45195 Business Court VERIF"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23698064,
+    "PlanGuid": "5635326f-ed93-4b37-a9f8-d0041ce9a3e0",
+    "PlanNumber": "ZCOR-2024-0392",
+    "PlanApplicationDate": 1733518352000,
+    "PlanType": "Zoning Correspondence",
+    "PlanStatus": "Approved",
+    "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
+    "PlanName": "45240 Business Court VERIF"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23698065,
+    "PlanGuid": "f296089a-bc7f-4dc3-85bf-6f15fbf11c99",
+    "PlanNumber": "ZCOR-2024-0393",
+    "PlanApplicationDate": 1733518456000,
+    "PlanType": "Zoning Correspondence",
+    "PlanStatus": "Approved",
+    "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
+    "PlanName": "22870 Pacific Blvd VERIF"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23698085,
+    "PlanGuid": "44c832d8-d8d4-40c4-b908-a2a6a545adf7",
+    "PlanNumber": "ZCOR-2025-0024",
+    "PlanApplicationDate": 1738165121000,
+    "PlanType": "Zoning Correspondence",
+    "PlanStatus": "Approved",
+    "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
+    "PlanName": "Project Aspen DETER"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23698140,
+    "PlanGuid": "8f1a321d-65df-434a-951f-97bf2bd72659",
+    "PlanNumber": "ZCOR-2025-0136",
+    "PlanApplicationDate": 1743097642000,
+    "PlanType": "Zoning Correspondence",
+    "PlanStatus": "Approved",
+    "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
+    "PlanName": "Sterling Blvd Williamsbrg Rd Chase Heritage Cir"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23698165,
+    "PlanGuid": "2b11acec-120b-4dfa-b057-0f1e5617ee1f",
+    "PlanNumber": "ZCOR-2025-0182",
+    "PlanApplicationDate": 1744402498000,
+    "PlanType": "Zoning Correspondence",
+    "PlanStatus": "Approved",
+    "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
+    "PlanName": "Kincora Determination Request - Utility Substation"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23698190,
+    "PlanGuid": "78e5e015-11c3-4e8e-8991-ef950849392a",
+    "PlanNumber": "ZCOR-2025-0238",
+    "PlanApplicationDate": 1747143817000,
+    "PlanType": "Zoning Correspondence",
+    "PlanStatus": "Approved",
+    "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
+    "PlanName": "Prologis Park Building 4"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23698198,
+    "PlanGuid": "96821f95-2d86-489f-ba99-bf20a64e1ddc",
+    "PlanNumber": "ZCOR-2025-0261",
+    "PlanApplicationDate": 1748348652000,
+    "PlanType": "Zoning Correspondence",
+    "PlanStatus": "Approved",
+    "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
+    "PlanName": "True Noth Data Center Informal PROF"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23698209,
+    "PlanGuid": "91e6a2d8-3b3a-42c9-96d2-3afeb7442d59",
+    "PlanNumber": "ZCOR-2025-0279",
+    "PlanApplicationDate": 1749149197000,
+    "PlanType": "Zoning Correspondence",
+    "PlanStatus": "Approved",
+    "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
+    "PlanName": "Sterling Technology Park DETER"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23698293,
+    "PlanGuid": "58078fa7-0c9a-4b74-b685-52748c54f268",
+    "PlanNumber": "ZCOR-2025-0418",
+    "PlanApplicationDate": 1761835537000,
+    "PlanType": "Zoning Correspondence",
+    "PlanStatus": "Approved",
+    "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
+    "PlanName": ""
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23698325,
+    "PlanGuid": "1b92371c-e3cd-4bfa-8355-a4496933b884",
+    "PlanNumber": "ZCOR-2026-0004",
+    "PlanApplicationDate": 1767801961000,
+    "PlanType": "Zoning Correspondence",
+    "PlanStatus": "Approved",
+    "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
+    "PlanName": "22990 Indian Creek Dr DETER"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23698342,
+    "PlanGuid": "2b069b62-cd1d-4b69-96ea-45f90f8df363",
+    "PlanNumber": "ZCOR-2026-0037",
+    "PlanApplicationDate": 1770830897000,
+    "PlanType": "Zoning Correspondence",
+    "PlanStatus": "Approved",
+    "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
+    "PlanName": "Dulles North Industrial Park - Lot 4 DETER"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23698346,
+    "PlanGuid": "e933cb94-4825-4c72-8b16-7a5a66e10257",
+    "PlanNumber": "ZCOR-2026-0048",
+    "PlanApplicationDate": 1772734293000,
+    "PlanType": "Zoning Correspondence",
+    "PlanStatus": "In Review",
+    "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
+    "PlanName": "Terminal Drive Buffer Waiver"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23698380,
+    "PlanGuid": "9828c98d-4f7f-4f09-87f9-6e7a10e3c004",
+    "PlanNumber": "ZCOR-2026-0145",
+    "PlanApplicationDate": 1777907271000,
+    "PlanType": "Zoning Correspondence",
+    "PlanStatus": "Approved",
+    "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
+    "PlanName": "Tech Park at Brambleton"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23698398,
+    "PlanGuid": "3b3a9aa0-b45b-4e35-b21d-57df17dd1d3c",
+    "PlanNumber": "ZCOR-2026-0181",
+    "PlanApplicationDate": 1780939779000,
+    "PlanType": "Zoning Correspondence",
+    "PlanStatus": "In Review",
+    "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
+    "PlanName": "Vantage Data Centers VA31"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23698403,
+    "PlanGuid": "9c8baa00-9134-4759-be83-1af6462d13f2",
+    "PlanNumber": "ZCOR-2026-0188",
+    "PlanApplicationDate": 1783446511000,
+    "PlanType": "Zoning Correspondence",
+    "PlanStatus": "Approved",
+    "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
+    "PlanName": "JK Tech Park No. 1 Vesting DETER"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23698407,
+    "PlanGuid": "a3144657-d69d-4177-90d7-d3c79e99595c",
+    "PlanNumber": "ZCOR-2026-0196",
+    "PlanApplicationDate": 1782747344000,
+    "PlanType": "Zoning Correspondence",
+    "PlanStatus": "In Review",
+    "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
+    "PlanName": "Vantage Data Centers VA16"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23698409,
+    "PlanGuid": "94150382-d78a-400f-b0e3-530886cd14f2",
+    "PlanNumber": "ZCOR-2026-0202",
+    "PlanApplicationDate": 1782937174000,
+    "PlanType": "Zoning Correspondence",
+    "PlanStatus": "Approved",
+    "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
+    "PlanName": "Davis Drive DETER"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23698414,
+    "PlanGuid": "ac825658-4aaf-4735-8dca-bb24975f6bdd",
+    "PlanNumber": "ZCOR-2026-0210",
+    "PlanApplicationDate": 1783945377000,
+    "PlanType": "Zoning Correspondence",
+    "PlanStatus": "Approved",
+    "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
+    "PlanName": "Data Centers AO"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23698427,
+    "PlanGuid": "50243df3-8eb9-4d91-9fbe-669a41d3f243",
+    "PlanNumber": "ZCOR-2026-0246",
+    "PlanApplicationDate": 1786742668000,
+    "PlanType": "Zoning Correspondence",
+    "PlanStatus": "In Review",
+    "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
+    "PlanName": "45415 Leesburg Pike DETER"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23698432,
+    "PlanGuid": "a77c2508-1918-432b-977d-facc033a9fb5",
+    "PlanNumber": "ZCOR-2026-0256",
+    "PlanApplicationDate": 1786998006000,
+    "PlanType": "Zoning Correspondence",
+    "PlanStatus": "In Review",
+    "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
+    "PlanName": "24141 Upper Woodside Ln DETER"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23698488,
+    "PlanGuid": "2df548eb-1389-431b-8b42-bbb655c8af1b",
+    "PlanNumber": "ZCOR-2026-0343",
+    "PlanApplicationDate": 1794316999000,
+    "PlanType": "Zoning Correspondence",
+    "PlanStatus": "In Review",
+    "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
+    "PlanName": "Allegro North Parcel 2A"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23698508,
+    "PlanGuid": "3f012ef9-3a8a-4c76-a84e-4f14eb0b35dc",
+    "PlanNumber": "ZCOR-2026-0363",
+    "PlanApplicationDate": 1796064911000,
+    "PlanType": "Zoning Correspondence",
+    "PlanStatus": "Submitted - Online",
+    "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
+    "PlanName": "Twin Creeks"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23698705,
+    "PlanGuid": "4a5f85ba-e1a1-41e5-aaa9-6759bf0c89e9",
+    "PlanNumber": "ZCPA-2026-0008",
+    "PlanApplicationDate": 1782499717000,
+    "PlanType": "Zoning Concept Plan Amendment",
+    "PlanStatus": "In Review",
+    "PlanDescription": "SEE LEGI-2026-0019 FOR DOCUMENTS, TIMELINE AND WORKFLOW. Relocation Drive Data Center - A Zoning Concept Plan Amendment and Special Exception to permit the redevelopment of existing Data Center uses at a 0.86 FAR.",
+    "PlanName": "Relocation Drive Data Center"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23699001,
+    "PlanGuid": "82e9eb8e-d0ab-4045-83c1-553c0ca67d7a",
+    "PlanNumber": "ZMAP-2026-0001",
+    "PlanApplicationDate": 1771511338000,
+    "PlanType": "Zoning Map Amendment",
+    "PlanStatus": "In Review",
+    "PlanDescription": "GLENN DRIVE NORTH & SOUTH\n\nZMAP-2024-0002: A Zoning Conversion in the Route 28 Tax District of 42.3 acres from the Planned Development\u2013Industrial Park (PD-IP) Zoning District under the 1972 Zoning Ordinance to the Industrial Park (IP) Zoning District under the Zoning Ordinance.\n\nSPEX-2024-0010: A Special Exception to allow for a 1.0 floor area ratio (FAR) of data centers uses.\n\nSPEX-2024-0062: A Special Exception to permit a Utility Substation on PIN # 033-29-0948-000.\n\nSPEX-2024-0065: A Special Exception to permit a Utility Substation on PIN # 033-17-9880-000.\n\nSPEX-2024-0116: A Minor Special Exception to permit Energy Storage, Utility Scale use.",
+    "PlanName": "Glenn Drive North & South"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23699482,
+    "PlanGuid": "56295a69-f226-4fce-971a-e0d5734e7528",
+    "PlanNumber": "ZOAM-2025-0002",
+    "PlanApplicationDate": 1758048193000,
+    "PlanType": "Zoning Ordinance Amendment",
+    "PlanStatus": "In Review",
+    "PlanDescription": "Zoning Ordinance Amendment - Data Center Standards and Locations Phase 2 - For more information and documentation please see CPAM-2025-0001.",
+    "PlanName": "Data Center Standards and Locations Phase 2"
+   }
+  }
+ ]
+}

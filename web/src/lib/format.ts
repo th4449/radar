@@ -32,6 +32,7 @@ export const SIGNAL_NAMES: Record<string, string> = {
   stormwater_notice: "Stormwater notice",
   entity_land_purchase: "Land purchase",
   agenda_keyword: "Agenda item",
+  zoning_application: "Land-use application",
 };
 
 export const STATUS_NAMES: Record<string, string> = {

@@ -1,0 +1,236 @@
+{
+ "retrieved_by": "the data center map project, by hand, 2026-11-03",
+ "features": [
+  {
+   "attributes": {
+    "OBJECTID": 3,
+    "PlanningCaseNumber": "PLN2009-00514",
+    "PlanningCaseType": "REZ",
+    "PlanningCaseName": "Neabsco Overlook",
+    "TransmittalDate": 1650412800000,
+    "StaffReportLink": "https://eservice.pwcgov.org/planning/documents/PLN2009-00514.pdf",
+    "MagisterialDistrict": "Neabsco"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 11,
+    "PlanningCaseNumber": "PFR2018-00016",
+    "PlanningCaseType": "PFR",
+    "PlanningCaseName": "Valley View Park Maintenance Facility",
+    "TransmittalDate": 1650412800000,
+    "StaffReportLink": "https://eservice.pwcgov.org/planning/documents/PFR2018-00016.pdf",
+    "MagisterialDistrict": "Brentsville"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 17,
+    "PlanningCaseNumber": "SUP2020-00030",
+    "PlanningCaseType": "SUP",
+    "PlanningCaseName": "Parkway Church",
+    "TransmittalDate": 1650412800000,
+    "StaffReportLink": "https://eservice.pwcgov.org/planning/documents/SUP2020-00030.pdf",
+    "MagisterialDistrict": "Occoquan"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 18,
+    "PlanningCaseNumber": "SUP2021-00017",
+    "PlanningCaseType": "SUP",
+    "PlanningCaseName": "Woodbridge Elks Lodge LED Sign",
+    "TransmittalDate": 1650412800000,
+    "StaffReportLink": "https://eservice.pwcgov.org/planning/documents/SUP2021-00017.pdf",
+    "MagisterialDistrict": "Coles"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 22,
+    "PlanningCaseNumber": "REZ2022-00011",
+    "PlanningCaseType": "REZ",
+    "PlanningCaseName": "East Gate Apartments",
+    "TransmittalDate": 1650412800000,
+    "StaffReportLink": "https://eservice.pwcgov.org/planning/documents/REZ2022-00011.pdf",
+    "MagisterialDistrict": "Potomac"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 25,
+    "PlanningCaseNumber": "REZ2022-00019",
+    "PlanningCaseType": "PRA",
+    "PlanningCaseName": "Hunter Property",
+    "TransmittalDate": 1650412800000,
+    "StaffReportLink": "https://eservice.pwcgov.org/planning/documents/REZ2022-00019.pdf",
+    "MagisterialDistrict": "Brentsville"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 29,
+    "PlanningCaseNumber": "SUP2022-00032",
+    "PlanningCaseType": "SUP",
+    "PlanningCaseName": "JRP Livingston",
+    "TransmittalDate": 1660694400000,
+    "StaffReportLink": "https://eservice.pwcgov.org/planning/documents/SUP2022-00032.pdf",
+    "MagisterialDistrict": "Brentsville"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 31,
+    "PlanningCaseNumber": "REZ2022-00031",
+    "PlanningCaseType": "REZ",
+    "PlanningCaseName": "Vulcan",
+    "TransmittalDate": 1661817600000,
+    "StaffReportLink": "https://eservice.pwcgov.org/planning/documents/BOCS/REZ2022-00031.pdf",
+    "MagisterialDistrict": "Brentsville"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 42,
+    "PlanningCaseNumber": "SUP2023-00021",
+    "PlanningCaseType": "SUP",
+    "PlanningCaseName": "First Woodbine Religion Institution and Cemetery",
+    "TransmittalDate": 1679270400000,
+    "StaffReportLink": "https://eservice.pwcgov.org/planning/documents/SUP2023-00021.pdf",
+    "MagisterialDistrict": "Coles"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 44,
+    "PlanningCaseNumber": "REZ2023-00018",
+    "PlanningCaseType": "REZ",
+    "PlanningCaseName": "Gardner Property",
+    "TransmittalDate": 1679443200000,
+    "StaffReportLink": "https://eservice.pwcgov.org/planning/documents/BOCS/REZ2023-00018.pdf",
+    "MagisterialDistrict": "Brentsville"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 45,
+    "PlanningCaseNumber": "REZ2023-00019",
+    "PlanningCaseType": "REZ",
+    "PlanningCaseName": "University Business Park",
+    "TransmittalDate": 1680134400000,
+    "StaffReportLink": "https://eservice.pwcgov.org/planning/documents/REZ2023-00019.pdf",
+    "MagisterialDistrict": "Brentsville"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 46,
+    "PlanningCaseNumber": "REZ2023-00021",
+    "PlanningCaseType": "REZ",
+    "PlanningCaseName": "8547 Sudley Road Rezoning",
+    "TransmittalDate": 1680566400000,
+    "StaffReportLink": "https://eservice.pwcgov.org/planning/documents/REZ2023-00021.pdf",
+    "MagisterialDistrict": "Coles"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 92,
+    "PlanningCaseNumber": "REZ2025-00003",
+    "PlanningCaseType": "REZ",
+    "PlanningCaseName": "Project Industry",
+    "TransmittalDate": 1725580800000,
+    "StaffReportLink": "https://eservice.pwcgov.org/planning/documents/BOCS/REZ2025-00003.pdf",
+    "MagisterialDistrict": "Brentsville"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 1193,
+    "PlanningCaseNumber": "REZ2026-00019",
+    "PlanningCaseType": "REZ",
+    "PlanningCaseName": "Six Towers Industrial Park",
+    "TransmittalDate": 1762473600000,
+    "StaffReportLink": "https://eservice.pwcgov.org/planning/documents/REZ2026-00019.pdf",
+    "MagisterialDistrict": "Coles"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 1201,
+    "PlanningCaseNumber": "REZ2026-00032",
+    "PlanningCaseType": "REZ",
+    "PlanningCaseName": "Manassas Corporate Center 8",
+    "TransmittalDate": 1772025681000,
+    "StaffReportLink": "https://eservice.pwcgov.org/planning/documents/REZ2026-00032.pdf",
+    "MagisterialDistrict": "Coles"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 1629,
+    "PlanningCaseNumber": "REZ2026-00039",
+    "PlanningCaseType": "PRA",
+    "PlanningCaseName": "Sudley Manor Drive Amazon Data Services",
+    "TransmittalDate": 1777593600000,
+    "StaffReportLink": "https://eservice.pwcgov.org/planning/documents/REZ2026-00039.pdf",
+    "MagisterialDistrict": "Brentsville"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 1635,
+    "PlanningCaseNumber": "REZ2026-00041",
+    "PlanningCaseType": "PRA",
+    "PlanningCaseName": "Atlantic Funding Development PRA",
+    "TransmittalDate": 1779408000000,
+    "StaffReportLink": "https://eservice.pwcgov.org/planning/documents/REZ2026-00041.pdf",
+    "MagisterialDistrict": "Potomac"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 1641,
+    "PlanningCaseNumber": "REZ2026-00044",
+    "PlanningCaseType": "PRA",
+    "PlanningCaseName": "Southgate South",
+    "TransmittalDate": 1780444800000,
+    "StaffReportLink": "https://eservice.pwcgov.org/planning/documents/REZ2026-00044.pdf",
+    "MagisterialDistrict": "Potomac"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 1658,
+    "PlanningCaseNumber": "REZ2022-00032",
+    "PlanningCaseType": "REZ",
+    "PlanningCaseName": "Digital Gateway North",
+    "TransmittalDate": 1702425600000,
+    "StaffReportLink": "https://eservice.pwcgov.org/planning/documents/REZ2022-00032.pdf",
+    "MagisterialDistrict": "Gainesville"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 1659,
+    "PlanningCaseNumber": "REZ2022-00033",
+    "PlanningCaseType": "REZ",
+    "PlanningCaseName": "Digital Gateway South",
+    "TransmittalDate": 1702425600000,
+    "StaffReportLink": "https://eservice.pwcgov.org/planning/documents/REZ2022-00033.pdf",
+    "MagisterialDistrict": "Gainesville"
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 1660,
+    "PlanningCaseNumber": "REZ2022-00036",
+    "PlanningCaseType": "REZ",
+    "PlanningCaseName": "Compass Datacenters Prince William County Campus 1",
+    "TransmittalDate": 1702425600000,
+    "StaffReportLink": "https://eservice.pwcgov.org/planning/documents/REZ2022-00036.pdf",
+    "MagisterialDistrict": "Gainesville"
+   }
+  }
+ ]
+}

@@ -408,6 +408,19 @@ const OTHER_KINDS: Record<string, { where: string; check: string[]; otherwise: s
     ],
     otherwise: ["The notice is for construction that is not a data center."],
   },
+  zoning_application: {
+    where:
+      "Open the county's own record for the case: its planning record page or its staff report.",
+    check: [
+      "The case number, its type and the date read as they do here.",
+      "The county's record says the land is for a data center, in its own words.",
+      "The case is still what this says: filed, pending or approved.",
+    ],
+    otherwise: [
+      "The case names a data center only in passing, or is for another use.",
+      "The county's list ties the case to a campus that is already built.",
+    ],
+  },
   entity_land_purchase: {
     where: "Read the deed or the appraisal district's record for the parcel.",
     check: [

@@ -16,7 +16,7 @@ from pydantic import BaseModel, ConfigDict, Field, HttpUrl, field_validator, mod
 
 CONFIG_DIR = Path(__file__).resolve().parent.parent / "config"
 
-State = Literal["TX", "MI", "US"]
+State = Literal["TX", "MI", "VA", "US"]
 Method = Literal["http", "browser", "manual"]
 
 
@@ -28,7 +28,7 @@ class _Strict(BaseModel):
 
 
 class Source(_Strict):
-    id: str = Field(pattern=r"^(tx|mi|us)_[a-z0-9_]+$")
+    id: str = Field(pattern=r"^(tx|mi|va|us)_[a-z0-9_]+$")
     state: State
     name: str = Field(min_length=3)
     url: HttpUrl

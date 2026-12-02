@@ -493,3 +493,28 @@ sources:
     robots_status: blocked
     verified_at: 2026-12-02
     notes: An outside service with transcripts and summaries of public meetings. On 2026-12-02 its robots file allowed the home page and its site answered the radar's identified reader with a bot challenge, so no page was read and its terms were not read on its own site. The radar never reads it. County pages link to it from config/citizenportal_places.csv, a list a person fills after opening each page in a browser. An API, a feed or an embed needs the owner to ask the company. See docs/sources/us_citizenportal.md.
+
+  - id: va_loudoun_applications
+    state: VA
+    name: Loudoun County land-use applications that say data center
+    url: https://logis.loudoun.gov/gis/rest/services/COL/PlanningZoning/MapServer/3
+    layer: signal
+    method: manual
+    intended_method: http
+    cadence: weekly
+    robots_status: allowed
+    verified_at: 2026-12-02
+    personal_rows: true
+    notes: Virginia pilot, on the owner's word of 2026-12-02 to bring Virginia in through the review gate. Two queries a week to the County's GIS host for legislative applications and plans whose own name or description says data center, dated in the last two years. No robots file; the County's terms are a liability disclaimer only. Free-text descriptions can name people, so stored copies are restricted and never quoted. The collector and its tests are built. The source stays manual until Virginia is set up as a state and the owner switches it on. See docs/sources/va_loudoun_applications.md.
+
+  - id: va_pwc_applications
+    state: VA
+    name: Prince William County pending planning cases on the County's data center campus list
+    url: https://gisweb.pwcva.gov/arcgis/rest/services/CountyMapper/LandDevelopment/MapServer/11
+    layer: signal
+    method: manual
+    intended_method: http
+    cadence: weekly
+    robots_status: allowed
+    verified_at: 2026-12-02
+    notes: Virginia pilot, on the owner's word of 2026-12-02. Two queries a week to the County's GIS host, its data center campus list and its pending planning cases. No robots file and no bar on programs, but the County's GIS Data Portal terms ask the user to indemnify the County. Accepting that is the owner's call, so no data query has been made and the source stays manual. The collector is built and tested on copies saved by hand on 2026-11-02. See docs/sources/va_pwc_applications.md.

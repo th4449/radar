@@ -2,6 +2,21 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## December 2, 2026 — Virginia pilot, stage one: sources, collectors and the land-use signal
+
+**On the owner's word:** bring Virginia in through the radar's review gate. Not pushed. Both sources are switched off.
+
+- **What comes from the map and what does not.** The Northern Virginia map's payload is not used: every row there is an unreviewed lead tied to sites by location. The radar reads the two counties' own records afresh and counts only what a record says in its own words.
+- **Sources read first.** Notes for `va_loudoun_applications` and `va_pwc_applications`. Neither county's GIS host publishes a robots file. Loudoun's terms are a liability disclaimer only. **Prince William's GIS Data Portal terms ask the user to indemnify the County.** That is the owner's to accept, so no data query went to that host; its fixtures are cut from copies the map project saved by hand on November 2. The counties' agenda archives and Virginia's campaign finance hosts bar programs and are not part of this.
+- **Collectors.** `collectors/arcgis.py` reads a county map service: named fields only, no shapes, and a refused or cut answer stops the run. Loudoun: two queries for applications whose own name or description says data center, in the last two years. Staff names and emails in the layer are never asked for. Prince William: the County's own data center campus list, then its pending cases, stored marked with the campus the County ties each to. Of 13 pending cases on that list, 3 say data center in their own name.
+- **A new signal, `zoning_application`,** "Land-use application", at the local approval stage, with reviewer guidance. In the scoring file it sits at the lowest weight, the same as an agenda item, until the owner sets one. No existing score changes.
+- **What the fixtures yield.** Loudoun: 30 land-use applications filed in two years (16 special exceptions, 7 legislative applications, 2 commission permits and five others) and 2 approvals in that window, 9 of them in the past twelve months. Engineering plans, plats, bonds and letters are left out. Prince William: 13 pending cases.
+- **People in free text.** Two Loudoun letters named a person or a phone number in their description. Descriptions are searched and never copied into a signal, Loudoun's stored copies are marked restricted, and the fixture's letters have their text replaced.
+- **Not registered to run.** The collectors are not in the run registry and have no workflow, so nothing can fetch until stage two.
+- Python: 1,630 pass. Site tests: 130 pass; 357 pages build.
+
+**Stage two, not started:** Virginia as a state. Database checks on three tables and five functions that map a county code to a state, subscriptions and alert email, ZIP lookup, county outlines, the site's Virginia pages, then the run registry and schedules. **Unverified:** nothing has run against the hosted database, and no Virginia record is anywhere but in test fixtures.
+
 ## December 2, 2026 — Published the counting rework
 
 **On the owner's word:** publish.

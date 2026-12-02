@@ -177,6 +177,8 @@ def test_scoring_matches_the_plan_placeholders():
         "stormwater_notice": "medium",
         "entity_land_purchase": "low",
         "agenda_keyword": "low",
+        # The Virginia pilot's land-use applications, at the lowest weight until the owner says.
+        "zoning_application": "low",
     }
     assert sc.multi_signal_bonus.min_signal_types == 2
     assert sc.multi_signal_bonus.window_days == 365
@@ -222,6 +224,8 @@ def test_the_lists_that_name_people_are_marked():
         "tx_ethics_lobby",
         # Harris purchases by companies. A company can be named for a person.
         "tx_hcad_ownership",
+        # Loudoun's free-text descriptions can name the person who wrote to the County.
+        "va_loudoun_applications",
     }
 
 

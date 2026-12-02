@@ -35,7 +35,7 @@ export function notReadLine(status: string): string {
   if (status === "restricted") return "Its terms bar a program.";
   if (status === "blocked") return "Its site refuses the reader.";
   if (status === "allowed")
-    return "A program may read it. No reader is built yet.";
+    return "A program may read it. It is not read yet.";
   return "Its terms are not checked yet.";
 }
 
@@ -46,6 +46,6 @@ export function placeOf(
 ): string {
   return (
     states.find((s) => s.code === code)?.name ??
-    (code === "US" ? "United States" : code)
+    (code === "US" ? "United States" : code === "VA" ? "Virginia" : code)
   );
 }

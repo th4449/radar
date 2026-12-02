@@ -180,3 +180,14 @@ sources:
     publisher: QPQ Tracker, a project of the same organization
     record: What the study's payers gave in a state's filings, the largest recipients and the state's data center measures.
     cannot: The study does not assert that any donation caused any outcome.
+
+  va_loudoun_applications:
+    kind: local
+    publisher: Loudoun County, Virginia
+    record: A rezoning, special exception or other land-use application whose own name or description says data center, with the date it was filed or approved.
+    cannot: Not read yet. It gives no applicant or acreage, and an application can name a data center in passing.
+  va_pwc_applications:
+    kind: local
+    publisher: Prince William County, Virginia
+    record: A pending rezoning or permit case that the County's own data center campus list names, with the date it was sent on for review.
+    cannot: Not read yet. The County's terms ask the user to indemnify it, and the owner has not accepted them.

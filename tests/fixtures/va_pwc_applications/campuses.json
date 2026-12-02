@@ -1,0 +1,941 @@
+{
+ "retrieved_by": "the data center map project, by hand, 2026-11-02",
+ "features": [
+  {
+   "attributes": {
+    "OBJECTID": 4,
+    "CaseNumber": "REZ2018-00008",
+    "CaseName": "Gainesville Crossing",
+    "CampusName": "CorScale Gainesville Crossing",
+    "ProjectStatus": "Planned",
+    "ZoningDistrict": "PBD",
+    "PlannedGFA": 1981643,
+    "RemainingGFA": 1499420
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 5,
+    "CaseNumber": "REZ2020-00011",
+    "CaseName": "Gainesville Tech Park",
+    "CampusName": "Microsoft Azure Gainesville Tech Park",
+    "ProjectStatus": "Planned",
+    "ZoningDistrict": "M-2",
+    "PlannedGFA": 1245499,
+    "RemainingGFA": 1245499
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 6,
+    "CaseNumber": "REZ2022-00019",
+    "CaseName": "Hunter Property",
+    "CampusName": "Hunter Property",
+    "ProjectStatus": "Pending",
+    "ZoningDistrict": "M-2",
+    "PlannedGFA": 4010000,
+    "RemainingGFA": 4010000
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 7,
+    "CaseNumber": "REZ2022-00022",
+    "CaseName": "Devlin Technology Park",
+    "CampusName": "Devlin Technology Park",
+    "ProjectStatus": "Planned",
+    "ZoningDistrict": "M-2",
+    "PlannedGFA": 3530000,
+    "RemainingGFA": 3530000
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 9,
+    "CaseNumber": "REZ2023-00019",
+    "CaseName": "University Business Park",
+    "CampusName": "University Business Park",
+    "ProjectStatus": "Pending",
+    "ZoningDistrict": "M-1",
+    "PlannedGFA": 3800000,
+    "RemainingGFA": 3800000
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 10,
+    "CaseNumber": "REZ2019-00025",
+    "CaseName": "Westview 66",
+    "CampusName": "Microsoft Azure Balls Ford Road",
+    "ProjectStatus": "Planned",
+    "ZoningDistrict": "PBD",
+    "PlannedGFA": 1145989,
+    "RemainingGFA": 1145989
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 11,
+    "CaseNumber": "REZ2017-00023",
+    "CaseName": "Aura Development",
+    "CampusName": "Yondr Bristow",
+    "ProjectStatus": "Planned",
+    "ZoningDistrict": "M-2",
+    "PlannedGFA": 1068986,
+    "RemainingGFA": 455876
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 12,
+    "CaseNumber": "REZ1989-0069",
+    "CaseName": "Wellington South",
+    "CampusName": "Amazon Wellington South",
+    "ProjectStatus": "Completed",
+    "ZoningDistrict": "M-2",
+    "PlannedGFA": 297160,
+    "RemainingGFA": 0
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 13,
+    "CaseNumber": "REZ2020-00021",
+    "CaseName": "South Point Phase II",
+    "CampusName": "South Point Phase II",
+    "ProjectStatus": "Planned",
+    "ZoningDistrict": "M-2",
+    "PlannedGFA": 530000,
+    "RemainingGFA": 399966
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 14,
+    "CaseNumber": "REZ2016-00024",
+    "CaseName": "Bethlehem Technology Park Rezoning",
+    "CampusName": "Amazon Bethlehem Technology Park",
+    "ProjectStatus": "Completed",
+    "ZoningDistrict": "M-2",
+    "PlannedGFA": 740000,
+    "RemainingGFA": 0
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 15,
+    "CaseNumber": "REZ2021-00022",
+    "CaseName": "KH Data Capital Development",
+    "CampusName": "Iron Mountain",
+    "ProjectStatus": "Planned",
+    "ZoningDistrict": "M-2 PBD",
+    "PlannedGFA": 1953604,
+    "RemainingGFA": 342028
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 16,
+    "CaseNumber": "REZ2026-00022",
+    "CaseName": "Manassas Tech Center PRA",
+    "CampusName": "Manassas Tech Center",
+    "ProjectStatus": "Pending",
+    "ZoningDistrict": "PBD PMD",
+    "PlannedGFA": 696554,
+    "RemainingGFA": 696554
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 17,
+    "CaseNumber": "REZ2022-00031",
+    "CaseName": "Ashton Data Center",
+    "CampusName": "Ashton Data Center",
+    "ProjectStatus": "Pending",
+    "ZoningDistrict": "M/T",
+    "PlannedGFA": 600000,
+    "RemainingGFA": 600000
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 18,
+    "CaseNumber": "REZ2023-00026",
+    "CaseName": "Stoneview",
+    "CampusName": "Stack Northern Virginia NVA05",
+    "ProjectStatus": "Planned",
+    "ZoningDistrict": "M-2",
+    "PlannedGFA": 326500,
+    "RemainingGFA": 326500
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 19,
+    "CaseNumber": "REZ2024-00008",
+    "CaseName": "8765 and 8819 Wellington Road PRA",
+    "CampusName": "TPC Data Centers",
+    "ProjectStatus": "Completed",
+    "ZoningDistrict": "M-2",
+    "PlannedGFA": 361500,
+    "RemainingGFA": 0
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 20,
+    "CaseNumber": "REZ2024-00018",
+    "CaseName": "Wellington Glen Technology Park",
+    "CampusName": "Wellington Glen Technology Park",
+    "ProjectStatus": "Planned",
+    "ZoningDistrict": "PMD",
+    "PlannedGFA": 673198,
+    "RemainingGFA": 673198
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 21,
+    "CaseNumber": "REZ1989-0022",
+    "CaseName": "Amazon AWS IAD - Freedom Campus",
+    "CampusName": "Amazon Freedom Boulevard",
+    "ProjectStatus": "Completed",
+    "ZoningDistrict": "M-2",
+    "PlannedGFA": 409252,
+    "RemainingGFA": 0
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 22,
+    "CaseNumber": "REZ2024-00009",
+    "CaseName": "NVA05A & NVA05B Proffer Amendment",
+    "CampusName": "George Mason Research Park",
+    "ProjectStatus": "Planned",
+    "ZoningDistrict": "PBD",
+    "PlannedGFA": 711418,
+    "RemainingGFA": 440878
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 23,
+    "CaseNumber": "REZ1980-0030",
+    "CaseName": "IBM",
+    "CampusName": "QTS Manassas 1",
+    "ProjectStatus": "Planned",
+    "ZoningDistrict": "M-2 PBD",
+    "PlannedGFA": 1356387,
+    "RemainingGFA": 515582
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 24,
+    "CaseNumber": "PLN2007-00749",
+    "CaseName": "Eli Lilly at Innovation",
+    "CampusName": "Amazon Innovation Drive",
+    "ProjectStatus": "Planned",
+    "ZoningDistrict": "PBD",
+    "PlannedGFA": 1087901,
+    "RemainingGFA": 201000
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 25,
+    "CaseNumber": "REZ2023-00001",
+    "CaseName": "Innovation on the Parkway PRA",
+    "CampusName": "Innovation on the Parkway",
+    "ProjectStatus": "Planned",
+    "ZoningDistrict": "PBD",
+    "PlannedGFA": 576952,
+    "RemainingGFA": 576952
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 26,
+    "CaseNumber": "PLN2007-00535",
+    "CaseName": "Innovation at PW",
+    "CampusName": "CloudHQ Manassas Hornbaker",
+    "ProjectStatus": "Completed",
+    "ZoningDistrict": "PBD",
+    "PlannedGFA": 223127,
+    "RemainingGFA": 0
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 27,
+    "CaseNumber": "REZ2018-00002",
+    "CaseName": "Brickyard",
+    "CampusName": "Amazon Tanner Way",
+    "ProjectStatus": "Completed",
+    "ZoningDistrict": "M-1",
+    "PlannedGFA": 1798534,
+    "RemainingGFA": 0
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 28,
+    "CaseNumber": "REZ2018-00002",
+    "CaseName": "Brickyard",
+    "CampusName": "Digital Realty",
+    "ProjectStatus": "Planned",
+    "ZoningDistrict": "M-1",
+    "PlannedGFA": 1602558,
+    "RemainingGFA": 802135
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 29,
+    "CaseNumber": "REZ2018-00001",
+    "CaseName": "Ashwood Addition",
+    "CampusName": "CloudHQ Manassas Data Center (MDC)",
+    "ProjectStatus": "Planned",
+    "ZoningDistrict": "M-2",
+    "PlannedGFA": 1644498,
+    "RemainingGFA": 1644498
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 30,
+    "CaseNumber": "PLN2011-00437",
+    "CaseName": "Airport Gateway Commerce Center I",
+    "CampusName": "CloudHQ Manassas Corporate Center (MCC)",
+    "ProjectStatus": "Planned",
+    "ZoningDistrict": "M/T PBD",
+    "PlannedGFA": 2326576,
+    "RemainingGFA": 1518452
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 31,
+    "CaseNumber": "PLN2007-00535",
+    "CaseName": "Innovation at PW",
+    "CampusName": "Amazon Thomasson Barn",
+    "ProjectStatus": "Completed",
+    "ZoningDistrict": "PBD",
+    "PlannedGFA": 352530,
+    "RemainingGFA": 0
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 32,
+    "CaseNumber": "REZ2024-00006",
+    "CaseName": "Mid-County Industrial Park",
+    "CampusName": "Amazon Colchester Industrial Park",
+    "ProjectStatus": "Planned",
+    "ZoningDistrict": "M-2 M/T",
+    "PlannedGFA": 664715,
+    "RemainingGFA": 664715
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 33,
+    "CaseNumber": "REZ2023-00028",
+    "CaseName": "Parson Business Park",
+    "CampusName": "Amazon Parsons Business Park",
+    "ProjectStatus": "Planned",
+    "ZoningDistrict": "PBD",
+    "PlannedGFA": 1876409,
+    "RemainingGFA": 1096340
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 34,
+    "CaseNumber": "REZ2021-00001",
+    "CaseName": "I-66 & Route 29 Technology Park",
+    "CampusName": "NTT Grove at Gainesville",
+    "ProjectStatus": "Planned",
+    "ZoningDistrict": "B-1",
+    "PlannedGFA": 2279176,
+    "RemainingGFA": 2279176
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 35,
+    "CaseNumber": "REZ2020-00024",
+    "CaseName": "Village Place Technology Park",
+    "CampusName": "Amazon Village Place Technology Park",
+    "ProjectStatus": "Planned",
+    "ZoningDistrict": "PMD",
+    "PlannedGFA": 978169,
+    "RemainingGFA": 978169
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 36,
+    "CaseNumber": "REZ2023-00018",
+    "CaseName": "Gardner Property",
+    "CampusName": "Gardner Property",
+    "ProjectStatus": "Pending",
+    "ZoningDistrict": "PBD",
+    "PlannedGFA": 2017100,
+    "RemainingGFA": 2017100
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 37,
+    "CaseNumber": "PLN2003-00108",
+    "CaseName": "Midwood Center",
+    "CampusName": "Amazon Midwood Center",
+    "ProjectStatus": "Completed",
+    "ZoningDistrict": "M-2 PBD",
+    "PlannedGFA": 689469,
+    "RemainingGFA": 0
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 38,
+    "CaseNumber": "REZ2019-00022",
+    "CaseName": "Blackburn Land Bay 5",
+    "CampusName": "Aligned Manassas",
+    "ProjectStatus": "Planned",
+    "ZoningDistrict": "PMD",
+    "PlannedGFA": 1275141,
+    "RemainingGFA": 432742
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 39,
+    "CaseNumber": "REZ1969-0021",
+    "CaseName": "Wheeler Smith Wood Solite",
+    "CampusName": "Amazon Mason King Court",
+    "ProjectStatus": "Completed",
+    "ZoningDistrict": "M-1",
+    "PlannedGFA": 259543,
+    "RemainingGFA": 0
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 40,
+    "CaseNumber": "REZ1969-0021",
+    "CaseName": "Wheeler Smith Wood Solite",
+    "CampusName": "Patriot Business Center",
+    "ProjectStatus": "Planned",
+    "ZoningDistrict": "M-1",
+    "PlannedGFA": 903523,
+    "RemainingGFA": 534359
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 41,
+    "CaseNumber": "REZ2024-00001",
+    "CaseName": "Manassas Point PRA",
+    "CampusName": "Iron Mountain Manassas Point",
+    "ProjectStatus": "Planned",
+    "ZoningDistrict": "M-1",
+    "PlannedGFA": 5818876,
+    "RemainingGFA": 1062501
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 43,
+    "CaseNumber": "REZ2020-00011",
+    "CaseName": "Gainesville Tech Park",
+    "CampusName": "Gainesville Tech Park Piney Branch",
+    "ProjectStatus": "Planned",
+    "ZoningDistrict": "M-2",
+    "PlannedGFA": 343402,
+    "RemainingGFA": 343402
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 44,
+    "CaseNumber": "REZ1999-0038",
+    "CaseName": "Battlefield Business Park",
+    "CampusName": "Equinix Manassas",
+    "ProjectStatus": "Planned",
+    "ZoningDistrict": "PBD",
+    "PlannedGFA": 284472,
+    "RemainingGFA": 174672
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 45,
+    "CaseNumber": "REZ1988-0030",
+    "CaseName": "Battlefield Business Park",
+    "CampusName": "Verizon Manassas 7777 Infantry Ridge",
+    "ProjectStatus": "Completed",
+    "ZoningDistrict": "PBD",
+    "PlannedGFA": 227465,
+    "RemainingGFA": 0
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 46,
+    "CaseNumber": "REZ2019-00034",
+    "CaseName": "Youth For Tomorrow",
+    "CampusName": "Stack Infrastructure NVA02 YFT",
+    "ProjectStatus": "Planned",
+    "ZoningDistrict": "PBD",
+    "PlannedGFA": 713607,
+    "RemainingGFA": 713607
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 47,
+    "CaseNumber": "REZ2019-00028",
+    "CaseName": "Avanti at Innovation PRA",
+    "CampusName": "Stack Infrastructure NVA02 Manassas",
+    "ProjectStatus": "Planned",
+    "ZoningDistrict": "PBD",
+    "PlannedGFA": 1559831,
+    "RemainingGFA": 553730
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 48,
+    "CaseNumber": "REZ2025-00014",
+    "CaseName": "Hornbaker Road",
+    "CampusName": "Hornbaker Road",
+    "ProjectStatus": "Planned",
+    "ZoningDistrict": "M-2",
+    "PlannedGFA": 433000,
+    "RemainingGFA": 433000
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 49,
+    "CaseNumber": "REZ1979-0021",
+    "CaseName": "WORSHAM",
+    "CampusName": "Project Well",
+    "ProjectStatus": "Planned",
+    "ZoningDistrict": "M-2",
+    "PlannedGFA": 490970,
+    "RemainingGFA": 490970
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 50,
+    "CaseNumber": "REZ2026-00032",
+    "CaseName": "Manassas Corporate Center 8",
+    "CampusName": "CloudHQ Manassas Corporate Center (MCC)",
+    "ProjectStatus": "Pending",
+    "ZoningDistrict": "PBD",
+    "PlannedGFA": 860788,
+    "RemainingGFA": 860788
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 54,
+    "CaseNumber": "REZ1958-0021",
+    "CaseName": "BOCS",
+    "CampusName": "Digital Realty",
+    "ProjectStatus": "Planned",
+    "ZoningDistrict": "M-1",
+    "PlannedGFA": 382892,
+    "RemainingGFA": 155427
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 57,
+    "CaseNumber": "REZ2025-00003",
+    "CaseName": "Project Industry",
+    "CampusName": "Project Industry",
+    "ProjectStatus": "Pending",
+    "ZoningDistrict": "M/T",
+    "PlannedGFA": 643390,
+    "RemainingGFA": 643390
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 58,
+    "CaseNumber": "REZ2026-00019",
+    "CaseName": "Six Towers Industrial Park",
+    "CampusName": "Six Towers Industrial Park",
+    "ProjectStatus": "Pending",
+    "ZoningDistrict": "PBD",
+    "PlannedGFA": 945252,
+    "RemainingGFA": 945252
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 59,
+    "CaseNumber": "REZ1987-0021",
+    "CaseName": "Great Oak",
+    "CampusName": "Project Gulfstream",
+    "ProjectStatus": "Planned",
+    "ZoningDistrict": "M-2",
+    "PlannedGFA": 1238020,
+    "RemainingGFA": 1238020
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 64,
+    "CaseNumber": "REZ1958-0021",
+    "CaseName": "ATLANTIC RESEARCH",
+    "CampusName": "Gainesville RLC Data Center",
+    "ProjectStatus": "Planned",
+    "ZoningDistrict": "M-1",
+    "PlannedGFA": 989867,
+    "RemainingGFA": 989867
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 65,
+    "CaseNumber": "REZ1958-0034",
+    "CaseName": "LACY",
+    "CampusName": "Hansen Farm North",
+    "ProjectStatus": "Planned",
+    "ZoningDistrict": "M-1",
+    "PlannedGFA": 311000,
+    "RemainingGFA": 311000
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 66,
+    "CaseNumber": "PLN2004-00071",
+    "CaseName": "WELLINGTON BUSINESS PARK",
+    "CampusName": "Rose East/West",
+    "ProjectStatus": "Planned",
+    "ZoningDistrict": "M/T",
+    "PlannedGFA": 622186,
+    "RemainingGFA": 622186
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 68,
+    "CaseNumber": "REZ1990-0076",
+    "CaseName": "CANNON",
+    "CampusName": "Hansen Farm South",
+    "ProjectStatus": "Planned",
+    "ZoningDistrict": "M-1",
+    "PlannedGFA": 228140,
+    "RemainingGFA": 228140
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 70,
+    "CaseNumber": "REZ1985-0048",
+    "CaseName": "DWOSKIN",
+    "CampusName": "Manassas Tech Park North",
+    "ProjectStatus": "Planned",
+    "ZoningDistrict": "M/T",
+    "PlannedGFA": 340000,
+    "RemainingGFA": 340000
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 72,
+    "CaseNumber": "REZ1989-0038",
+    "CaseName": "STONECREST",
+    "CampusName": "Manassas Data Center",
+    "ProjectStatus": "Planned",
+    "ZoningDistrict": "M-2",
+    "PlannedGFA": 460740,
+    "RemainingGFA": 460740
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 76,
+    "CaseNumber": "PLN2007-00406",
+    "CaseName": "ALBRITE PROPERTY",
+    "CampusName": "Redstone Tech Park South",
+    "ProjectStatus": "Planned",
+    "ZoningDistrict": "M/T",
+    "PlannedGFA": 396887,
+    "RemainingGFA": 396887
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 81,
+    "CaseNumber": "REZ1958-0021",
+    "CaseName": "BOCS-ARC",
+    "CampusName": "Gainesville West",
+    "ProjectStatus": "Planned",
+    "ZoningDistrict": "M-1",
+    "PlannedGFA": 694020,
+    "RemainingGFA": 694020
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 83,
+    "CaseNumber": "REZ1958-0021",
+    "CaseName": "BOCS-ARC",
+    "CampusName": "Project Gainesville",
+    "ProjectStatus": "Planned",
+    "ZoningDistrict": "M-1",
+    "PlannedGFA": 943981,
+    "RemainingGFA": 943981
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 84,
+    "CaseNumber": "REZ1994-0013",
+    "CaseName": "BROAD RUN INDUSTRIAL PARK",
+    "CampusName": "Redstone Tech Park Central",
+    "ProjectStatus": "Planned",
+    "ZoningDistrict": "M-1",
+    "PlannedGFA": 28774,
+    "RemainingGFA": 28774
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 85,
+    "CaseNumber": "REZ1958-0021",
+    "CaseName": "ATLANTIC RESEARCH",
+    "CampusName": "5451 Wellington Road West",
+    "ProjectStatus": "Planned",
+    "ZoningDistrict": "M-1",
+    "PlannedGFA": 255500,
+    "RemainingGFA": 255500
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 89,
+    "CaseNumber": "PLN2008-00253",
+    "CaseName": "REDSTONE INDUSTRIAL PARK",
+    "CampusName": "Redstone Tech Park North",
+    "ProjectStatus": "Planned",
+    "ZoningDistrict": "M-1",
+    "PlannedGFA": 1262501,
+    "RemainingGFA": 1262501
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 112,
+    "CaseNumber": "REZ2026-00039",
+    "CaseName": "Sudley Manor Drive Amazon Data Services",
+    "CampusName": "Sudley Manor Drive",
+    "ProjectStatus": "Pending",
+    "ZoningDistrict": "PBD",
+    "PlannedGFA": 293236,
+    "RemainingGFA": 293236
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 116,
+    "CaseNumber": "REZ2025-00032",
+    "CaseName": "Manassas Tech Center",
+    "CampusName": "Manassas Tech Center",
+    "ProjectStatus": "Pending",
+    "ZoningDistrict": "PBD PMD",
+    "PlannedGFA": 0,
+    "RemainingGFA": 0
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 122,
+    "CaseNumber": "REZ1987-0015",
+    "CaseName": "Linden",
+    "CampusName": "Exter Property Group",
+    "ProjectStatus": "Planned",
+    "ZoningDistrict": "M-2",
+    "PlannedGFA": 155610,
+    "RemainingGFA": 155610
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 127,
+    "CaseNumber": "REZ1958-0021",
+    "CaseName": "BOCS - ARC",
+    "CampusName": "Astrid",
+    "ProjectStatus": "Planned",
+    "ZoningDistrict": "M-1",
+    "PlannedGFA": 2800000,
+    "RemainingGFA": 2800000
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 128,
+    "CaseNumber": "REZ2026-00041",
+    "CaseName": "Atlantic Funding Development PRA",
+    "CampusName": "Atlantic Funding",
+    "ProjectStatus": "Pending",
+    "ZoningDistrict": "M-2",
+    "PlannedGFA": 601882,
+    "RemainingGFA": 601882
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 130,
+    "CaseNumber": "REZ1969-0021",
+    "CaseName": "WHEELER SMITH WOOD SOLITE",
+    "CampusName": "Century Park Phase 2 & 3",
+    "ProjectStatus": "Planned",
+    "ZoningDistrict": "M-1",
+    "PlannedGFA": 416000,
+    "RemainingGFA": 416000
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 132,
+    "CaseNumber": "REZ2026-00044",
+    "CaseName": "Southgate South REZ & PRA",
+    "CampusName": "Southgate South",
+    "ProjectStatus": "Pending",
+    "ZoningDistrict": "M-2",
+    "PlannedGFA": 909000,
+    "RemainingGFA": 909000
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 135,
+    "CaseNumber": "REZ1985-0048",
+    "CaseName": "DWOSKIN",
+    "CampusName": "Manassas Tech Park II South",
+    "ProjectStatus": "Planned",
+    "ZoningDistrict": "M/T M-2",
+    "PlannedGFA": 198500,
+    "RemainingGFA": 198500
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 137,
+    "CaseNumber": "REZ1981-0015",
+    "CaseName": "LIBBY, LEONA & HOWARD",
+    "CampusName": "Merritt I-66 Business Park",
+    "ProjectStatus": "Planned",
+    "ZoningDistrict": "M-1",
+    "PlannedGFA": 2144339,
+    "RemainingGFA": 2144339
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 138,
+    "CaseNumber": "REZ2022-00032",
+    "CaseName": "Digital Gateway North",
+    "CampusName": "Digital Gateway North",
+    "ProjectStatus": "Pending",
+    "ZoningDistrict": "PBD",
+    "PlannedGFA": 7000000,
+    "RemainingGFA": 7000000
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 156,
+    "CaseNumber": "REZ2022-00033",
+    "CaseName": "Digital Gateway South",
+    "CampusName": "Digital Gateway South",
+    "ProjectStatus": "Pending",
+    "ZoningDistrict": "PBD",
+    "PlannedGFA": 3700000,
+    "RemainingGFA": 3700000
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 172,
+    "CaseNumber": "REZ2022-00036",
+    "CaseName": "Compass Data Centers",
+    "CampusName": "Compass Data Centers",
+    "ProjectStatus": "Pending",
+    "ZoningDistrict": "PBD",
+    "PlannedGFA": 11555200,
+    "RemainingGFA": 11555200
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 552,
+    "CaseNumber": "REZ1969-0021",
+    "CaseName": "WHEELER, SMITH, WOOD, SOLITE",
+    "CampusName": "Premier Business Park",
+    "ProjectStatus": "Planned",
+    "ZoningDistrict": "M/T",
+    "PlannedGFA": 500000,
+    "RemainingGFA": 500000
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 553,
+    "CaseNumber": "REZ1969-0021",
+    "CaseName": "WHEELER SMITH WOOD SOLITE",
+    "CampusName": "DOANE DRIVE - DULLES GLASS",
+    "ProjectStatus": "Planned",
+    "ZoningDistrict": "M-1",
+    "PlannedGFA": 242530,
+    "RemainingGFA": 242530
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 561,
+    "CaseNumber": "REZ1958-0021",
+    "CaseName": "ATLANTIC RESEARCH",
+    "CampusName": "5451 Wellington Road East",
+    "ProjectStatus": "Planned",
+    "ZoningDistrict": "M-1",
+    "PlannedGFA": 116550,
+    "RemainingGFA": 116550
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 562,
+    "CaseNumber": "REZ2020-00010",
+    "CaseName": "11951 Sudley Manor Drive",
+    "CampusName": "Sudley Manor North",
+    "ProjectStatus": "Planned",
+    "ZoningDistrict": "PBD",
+    "PlannedGFA": 417960,
+    "RemainingGFA": 417960
+   }
+  },
+  {
+   "attributes": {
+    "OBJECTID": 563,
+    "CaseNumber": "REZ1969-0021",
+    "CaseName": "WHEELER SMITH WOOD SOLITE",
+    "CampusName": "Century Park",
+    "ProjectStatus": "Planned",
+    "ZoningDistrict": "M-1",
+    "PlannedGFA": 620000,
+    "RemainingGFA": 620000
+   }
+  }
+ ]
+}

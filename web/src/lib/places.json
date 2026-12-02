@@ -1055,6 +1055,36 @@
       "publisher": "Harris Central Appraisal District",
       "record": "A company became the owner of a Harris County property on a date.",
       "cannot": "It does not say what the land is for or how large it is. Only purchases by companies are kept."
+    },
+    {
+      "id": "va_loudoun_applications",
+      "name": "Loudoun County land-use applications that say data center",
+      "state": "VA",
+      "url": "https://logis.loudoun.gov/gis/rest/services/COL/PlanningZoning/MapServer/3",
+      "read": false,
+      "by_hand": false,
+      "use": "signal",
+      "cadence": "weekly",
+      "status": "allowed",
+      "kind": "local",
+      "publisher": "Loudoun County, Virginia",
+      "record": "A rezoning, special exception or other land-use application whose own name or description says data center, with the date it was filed or approved.",
+      "cannot": "Not read yet. It gives no applicant or acreage, and an application can name a data center in passing."
+    },
+    {
+      "id": "va_pwc_applications",
+      "name": "Prince William County pending planning cases on the County's data center campus list",
+      "state": "VA",
+      "url": "https://gisweb.pwcva.gov/arcgis/rest/services/CountyMapper/LandDevelopment/MapServer/11",
+      "read": false,
+      "by_hand": false,
+      "use": "signal",
+      "cadence": "weekly",
+      "status": "allowed",
+      "kind": "local",
+      "publisher": "Prince William County, Virginia",
+      "record": "A pending rezoning or permit case that the County's own data center campus list names, with the date it was sent on for review.",
+      "cannot": "Not read yet. The County's terms ask the user to indemnify it, and the owner has not accepted them."
     }
   ],
   "source_kinds": [
