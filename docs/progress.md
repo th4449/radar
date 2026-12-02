@@ -2,6 +2,24 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## December 2, 2026 — A counting tool: sweep off, scoring off public pages, Sources page, county threads
+
+**On the owner's word:** take off the spinning sweep; the site collates and counts local signals and does not predict; scoring is for reviewers only; highlight the sources and method; tie the QPQ Tracker in further so a reader can pull a county's thread; build the Citizen Portal connection; fold in the Northern Virginia map; draft a paper. Not published.
+
+- **The sweep is gone** from both maps, with its range rings. A test holds that.
+- **Counting, said plainly.** Home page, map note, footer and method page now say the site counts records and does not predict, and that a shade is a count. The method page opens with "Counting, not predicting". The older rule that copy say an area is "worth keeping an eye on" is replaced by this one, and its test with it.
+- **Scoring is off every public page.** The method page's scoring section is replaced by a short one: reviewers use an internal ranking, the site does not publish it and no count uses it. The scoring numbers moved from `places.json`, which every page loads, to `scoring.json`, which only the reviewers' check panel imports. Tests hold both. **Still public:** the build plan and `config/scoring.yaml` in the public repository, and the reviewers' page bundle for anyone who asks for it by address. Closing those is the owner's call.
+- **Sources page** at `/sources/`: all 18 sources read today in five kinds, each with its publisher, what one record says, what it cannot say and how it is read, then the 11 listed and not read with why. The words live in `config/source_guide.yaml`; the export fails for a source with no entry. The home page gains a summary by kind.
+- **County threads** at `/<state>/<county>/thread/` and an index at `/thread/`: every public record for a county newest first with its process, who it names and where to read it, then each named party with what the QPQ Tracker's study counts from a company of exactly that name and any lobby registration. Whole names only: a project company does not match its parent. It states sequence and asserts no cause.
+- **Citizen Portal** (`us_citizenportal`): its robots file allows an unnamed reader, and its site answered the radar's identified reader with a bot challenge on the first page. The check stopped there. The radar never reads it. County pages can link to it from `config/citizenportal_places.csv`, which a person fills after opening each page in a browser. The list is empty, so no link shows. An API, feed or embed needs the owner to ask the company.
+- **Method page corrected:** the backtest found two early records of 73 judged projects, not one. The new companies sentence no longer says "the past year".
+- **The Northern Virginia map is not integrated.** It lives on the QPQ Tracker branch `feat/dc-money-map`. Read in full on December 2: all 205 projects and every other row are unreviewed leads, its approved plan bars anything public before review, its payload names five private donors on unreviewed matches, and no script yet turns reviewed rows into a public payload. The radar's repository is public, so committing that payload would publish it. Nothing was copied. The decision is the owner's.
+- **Paper:** a draft on method and sources, about 5,500 words, in `docs/paper/` and not committed, with ten open points for the author.
+- **A hang found and fixed.** The site's type check stopped finishing when one component started seven database calls in a single `Promise.all`. Each call now has a plain return type.
+- Site tests: 130 pass; 357 pages build. Python: 1,618 pass.
+
+**Verified** locally with throwaway rows, since removed: no sweep, the new wording, the Sources page, and threads for Wise and Harris counties. **Unverified:** nothing is pushed or on the public site.
+
 ## December 1, 2026 — Published the four collectors
 
 **On the owner's word:** publish.
