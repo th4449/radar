@@ -43,7 +43,7 @@ from pipeline.entities import Party, canonical_name, classify_party, find_compan
 from pipeline.quantities import find_quantities
 
 # Bump this when a rule in this module changes, so stored documents are read again.
-RULES_VERSION = "2026-11-25.1"
+RULES_VERSION = "2026-12-02.1"
 
 LISTING_SOURCE = "tx_comptroller_data_centers"
 MAX_EVIDENCE = 20  # snippets or quantities kept with one signal
@@ -871,8 +871,23 @@ def legistar_agenda(doc: Doc, rules: Rules) -> Outcome:
 # --- agenda files from governments' own sites ---------------------------------------------------
 
 _MINUTES_NOT_AGENDA = re.compile(r"\bminutes\b", re.IGNORECASE)
+# "Approve the minutes", "3 minutes per speaker": the word in an agenda, not a title.
+_MINUTES_IN_AN_ITEM = re.compile(
+    r"\b(?:approv\w*|adopt\w*|accept\w*|\d+)\s+(?:of\s+)?(?:the\s+)?minutes\b", re.IGNORECASE
+)
+_TITLE_LINES = 5  # the lines a file names itself in
 _AGENDA_WORD = re.compile(r"agenda", re.IGNORECASE)
 _TOP = 3000  # an agenda names itself and its meeting's date near the top
+
+
+def _is_minutes(top: str) -> bool:
+    """True when a file is a meeting's minutes: its title says minutes and nothing near the top
+    says agenda. December 2, 2026: any "minutes" in the first 3,000 characters counted, so a
+    notice of meeting that approves minutes or gives "3 minutes per speaker" was dropped."""
+    title = "\n".join([line for line in top.splitlines() if line.strip()][:_TITLE_LINES])
+    if not _MINUTES_NOT_AGENDA.search(_MINUTES_IN_AN_ITEM.sub(" ", title)):
+        return False
+    return not _AGENDA_WORD.search(top)
 
 
 _BEFORE = 400
@@ -963,7 +978,7 @@ def agenda_file(doc: Doc, rules: Rules) -> Outcome:
         out.no_text = 1
         return out
     top = text[:_TOP]
-    if _MINUTES_NOT_AGENDA.search(top) and not _AGENDA_WORD.search(top):
+    if _is_minutes(top):
         out.no_reason = 1  # the minutes of a meeting, posted where agendas are
         return out
     found: list[tuple[int, str, list[Hit]]] = []

@@ -220,11 +220,52 @@ def dates_in(text: str, today: dt.date) -> list[dt.date]:
     return found
 
 
+# Words that make the date after them some other day than the meeting's: when a file was posted
+# or changed, or the day of an earlier meeting whose minutes are approved. "Will be held on"
+# names the meeting itself and is kept.
+_NOT_THE_MEETING = re.compile(
+    r"\b(?:posted|revised|updated|amended|printed|minutes)\b|(?<!\bbe )\bheld\b", re.I
+)
+
+
+def _meeting_dates(text: str, today: dt.date) -> tuple[list[dt.date], bool]:
+    """The dates written in the text in the order they appear, leaving out a date that the
+    words before it on its line show is not the meeting's. The flag says whether any was left
+    out."""
+    text = _spaced(text)
+    spans: list[tuple[int, int, dt.date]] = []
+    for pattern, parts in _DATES:
+        for match in pattern.finditer(text):
+            if any(match.start() < end and start < match.end() for start, end, _ in spans):
+                continue
+            day = _valid(*parts(match), today)
+            if day:
+                spans.append((match.start(), match.end(), day))
+    kept: list[dt.date] = []
+    left_out = False
+    for start, _end, day in sorted(spans):
+        line_start = max(text.rfind("\n", 0, start) + 1, start - 60)
+        if _NOT_THE_MEETING.search(text[line_start:start]):
+            left_out = True
+            continue
+        kept.append(day)
+    return kept, left_out
+
+
 def find_date(text: str, today: dt.date, runs: bool = False) -> dt.date | None:
-    """The first date written in the text. None if there is none, or none that is sure."""
-    written = dates_in(text, today)
+    """The first date written in the text, by its place in the text. None if there is none,
+    or none that is sure.
+
+    A date after "posted", "revised", "minutes" or "held" is some other day and is passed over.
+    When every date is of that kind, the meeting's date is not written, and there is none.
+    December 2, 2026: the date first by pattern was taken, so a posting date or the date of an
+    earlier meeting's minutes became the meeting's date.
+    """
+    written, left_out = _meeting_dates(text, today)
     if written:
         return written[0]
+    if left_out:
+        return None
     text = _spaced(text)
     if runs:
         for match in _RUN.finditer(text):

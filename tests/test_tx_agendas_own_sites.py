@@ -922,3 +922,32 @@ def test_an_everyday_run_takes_only_the_recent_files(tmp_path):
     pages = (Page(OLD_PAGE, "Example city", ("Hood",), ("Example City Council",)),)
     run(site, MemorySink(), tmp_path, pages=pages)
     assert site.page_urls() == [OLD_PAGE, OLD_FILES["2026-11-17"]]
+
+
+# December 2, 2026. The date first by pattern was taken, not the first in the text, and a
+# posting date or an earlier meeting's minutes could become the meeting's date.
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("Regular Meeting 12/08/2026 Agenda (posted Dec. 4, 2026)", dt.date(2026, 12, 8)),
+        ("Agenda for 12-8-26, revised November 30, 2026", dt.date(2026, 12, 8)),
+        (
+            "AGENDA\nRegular meeting 11/17/2026\n2. Approve minutes of the meeting held "
+            "October 20, 2026",
+            dt.date(2026, 11, 17),
+        ),
+        (
+            "Notice is hereby given that a meeting will be held on November 17, 2026",
+            dt.date(2026, 11, 17),
+        ),
+        (
+            "Posted: November 13, 2026 4:00 pm\nRegular Meeting\n17 November 2026",
+            dt.date(2026, 11, 17),
+        ),
+        ("Revised November 30, 2026", None),
+    ],
+)
+def test_the_meeting_date_is_the_first_written_and_never_a_posting_date(text, expected):
+    from collectors.tx.agenda_pages import find_date
+
+    assert find_date(text, dt.date(2026, 12, 2)) == expected

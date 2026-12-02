@@ -132,3 +132,14 @@ def test_the_note_of_pages_with_no_words_is_stored_with_the_document(tmp_path):
         result_for(b"<html><body><p>Notice</p></body></html>", "text/html"), make_source(), store
     )
     assert "pages_without_text" not in page.raw_meta
+
+
+def test_a_damaged_pdf_is_kept_with_no_text_and_does_not_stop_the_run():
+    # pdfminer raised on this, and the file was never stored. December 2, 2026.
+    found = extract(b"%PDF-1.4 garbage", "application/pdf")
+    assert (found.kind, found.text) == ("pdf", "")
+
+
+def test_text_whose_first_bytes_end_inside_a_character_is_still_text():
+    body = ("a" * 2047 + "é" + " more words").encode()
+    assert sniff(body, None) == "text"

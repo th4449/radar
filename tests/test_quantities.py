@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import pytest
+
 from pipeline.quantities import find_quantities
 
 
@@ -76,3 +78,26 @@ def test_each_quantity_keeps_its_words_and_place():
     out = find_quantities(text)
     assert [q.text for q in out] == ["600-acre", "1.2 GW", "$3 billion"]
     assert all(text[q.start : q.end] == q.text for q in out)
+
+
+# December 2, 2026. Each of these was misread before.
+@pytest.mark.parametrize(
+    ("text", "kind", "value", "low"),
+    [
+        ("$3.5 MM", "dollars", 3.5e6, None),
+        ("$500 K", "dollars", 500e3, None),
+        ("$1.2-billion", "dollars", 1.2e9, None),
+        ("$1.5Mil", "dollars", 1.5e6, None),
+        ("$2-3 million", "dollars", 3e6, 2e6),
+        ("COD 2026 – 1,200 MW", "megawatts", 1200.0, None),
+        ("Phase 1 – 300 MW", "megawatts", 300.0, None),
+        ("Tract 3-150 acres", "acres", 150.0, None),
+    ],
+)
+def test_amounts_that_were_misread(text, kind, value, low):
+    (found,) = find_quantities(text)
+    assert (found.kind, found.value, found.low) == (kind, value, low)
+
+
+def test_an_acre_foot_written_short_is_water_not_land():
+    assert find_quantities("1,200 acre-ft of water a year") == []

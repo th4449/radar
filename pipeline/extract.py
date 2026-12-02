@@ -117,7 +117,10 @@ def sniff(body: bytes, content_type: str | None = None) -> Kind:
     if b"\x00" not in head:
         try:
             head.decode("utf-8")
-        except UnicodeDecodeError:
+        except UnicodeDecodeError as exc:
+            # The first bytes can end in the middle of one character. That is still text.
+            if exc.reason == "unexpected end of data" and exc.start >= len(head) - 3:
+                return "text"
             return "unknown"
         return "text"
     return "unknown"
@@ -422,7 +425,11 @@ def _zip(body: bytes) -> Extracted:
 def _extract(body: bytes, content_type: str | None, inside_zip: bool) -> Extracted:
     kind = sniff(body, content_type)
     if kind == "pdf":
-        return _pdf(body)
+        try:
+            return _pdf(body)
+        except Exception:  # noqa: BLE001 - pdfminer raises its own errors for a broken file
+            # A damaged file is kept and stored. It yields no text, and the run goes on.
+            return Extracted("pdf", "")
     if kind == "html":
         return _html(body)
     if kind == "text":

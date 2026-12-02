@@ -529,3 +529,17 @@ def test_the_wording_for_a_long_file_still_turns_on_the_first_page_that_has_word
     (draft,) = agenda_file(doc(first, LONG, pages=6, pages_without_text=[1]), RULES).drafts
     assert draft.summary.startswith("An agenda that Sealy posted for a meeting of ")
     assert draft.extracted["pages_with_terms"] == [2]
+
+
+def test_a_notice_of_meeting_that_approves_minutes_is_still_an_agenda():
+    # December 2, 2026: any "minutes" near the top dropped the file, so "Approve the minutes"
+    # or "3 minutes per speaker" hid a notice of meeting. Only a title says what a file is.
+    from pipeline.signals import _is_minutes
+
+    notice = (
+        "NOTICE OF REGULAR MEETING\nCity of Example\n1. Call to order\n"
+        "2. Approve the minutes of November 3\n3. Speakers have 3 minutes each\n"
+        "5. Discuss a proposed data center"
+    )
+    assert _is_minutes(notice) is False
+    assert _is_minutes("MINUTES OF THE REGULAR MEETING\nCity of Example\nPresent: council") is True

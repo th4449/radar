@@ -5,7 +5,7 @@ from __future__ import annotations
 import pytest
 
 from pipeline.config import load_entities
-from pipeline.entities import canonical_name, classify_party, match_key
+from pipeline.entities import canonical_name, classify_party, find_companies, match_key
 
 KNOWN = frozenset(canonical_name(n) for n in load_entities().known_organizations)
 
@@ -133,3 +133,42 @@ def test_the_basis_says_why():
 def test_the_config_list_holds_no_duplicates_after_normalizing():
     names = load_entities().known_organizations
     assert len({canonical_name(n) for n in names}) == len(names)
+
+
+# December 2, 2026. Each of these read as a company and could have put a person's name in a
+# summary or on a site's label. The radar errs on the side of holding back.
+@pytest.mark.parametrize(
+    "name",
+    [
+        "John W. Power",
+        "Mary Church",
+        "Jane Capital",
+        "Steel, Robert",
+        "DOE JANE & EXAMPLE DATA CENTER LLC",
+        "Doe Jane and Example Data Center LLC",
+    ],
+)
+def test_a_name_that_may_be_a_person_is_held_back(name):
+    assert classify_party(name).kind == "unclear"
+
+
+@pytest.mark.parametrize(
+    "name",
+    [
+        "Example Data Center, LLC",
+        "NTT Global Data Centers AUI, LLC",
+        "First Baptist Church of Granbury",
+        "Brazos Electric Power Cooperative",
+    ],
+)
+def test_a_company_with_a_comma_or_a_trade_word_still_shows_a_company(name):
+    assert classify_party(name).usable
+
+
+def test_a_listed_company_whose_name_joins_two_words_with_and_is_still_a_company():
+    assert classify_party("AT&T", frozenset({canonical_name("AT&T")})).kind == "company"
+
+
+def test_a_company_found_in_text_never_carries_the_person_before_a_comma():
+    text = "Submitted by John Smith, Oncor Electric Delivery Company LLC for the study."
+    assert find_companies(text) == ["Oncor Electric Delivery Company LLC"]

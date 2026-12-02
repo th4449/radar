@@ -67,6 +67,13 @@ _BUSINESS_WORDS = frozenset({
 })  # fmt: skip
 _BUSINESS_PHRASES = ("DATA CENTER", "DATA CENTERS", "DATA CENTRE", "REAL ESTATE", "WATER SUPPLY")
 
+# Words of trade that are also common surnames or given names: "John W. Power", "Mary Church",
+# "Jane Capital". Alone in a short name, or beside an initial, they do not show a company.
+_SURNAME_TRADE_WORDS = frozenset({"POWER", "CHURCH", "STEEL", "CAPITAL", "BANK"})
+
+# How a name joins two parties: "Doe Jane & Example Data LLC", "Steel, Robert".
+_JOINS = re.compile(r"\s*(?:&|,|\bAND\b)\s*", re.IGNORECASE)
+
 
 @dataclass(frozen=True)
 class Party:
@@ -130,6 +137,17 @@ def classify_party(name: str, known: frozenset[str] = frozenset()) -> Party:
 
     if canonical_name(name) in known:
         return Party("company", "listed in config")
+
+    # A name that joins two parties shows a company only if each part does on its own. A legal
+    # form after a comma is no part of its own. December 2, 2026: "DOE JANE & EXAMPLE DATA
+    # CENTER LLC" read as a company and its first name was written into a summary.
+    parts = [p for p in _JOINS.split(name) if _tokens(p)]
+    parts = [p for p in parts if not all(t in _LEGAL_FORMS for t in _tokens(p))]
+    if len(parts) > 1:
+        for part in parts:
+            if classify_party(part, known).kind == "unclear":
+                return Party("unclear", f"joins a party that does not show a company: {part!r}")
+
     if len(tokens) > 1 and tokens[-1] in _CLEAR_FORMS:
         return Party("company", f"legal form {_LEGAL_FORMS[tokens[-1]]}")
     phrase = _has_phrase(joined, _PUBLIC_PHRASES)
@@ -143,6 +161,10 @@ def classify_party(name: str, known: frozenset[str] = frozenset()) -> Party:
         return Party("company", f"business phrase {phrase}")
     business = sorted(words & _BUSINESS_WORDS)
     if business:
+        weak = set(business) <= _SURNAME_TRADE_WORDS
+        initial = any(len(t) == 1 for t in tokens)
+        if weak and (len(tokens) <= 3 or initial):
+            return Party("unclear", f"{business[0]} is also a surname")
         return Party("company", f"business word {business[0]}")
     return Party("unclear", "no word that shows a company or public body")
 
@@ -164,6 +186,19 @@ def find_companies(text: str) -> list[str]:
     found: list[str] = []
     for m in _COMPANY_IN_TEXT.finditer(text):
         name = " ".join(m.group(1).split()).rstrip(".")
-        if classify_party(name).usable and name not in found:
-            found.append(name)
+        for candidate in (name, _after_last_comma(name)):
+            if candidate and classify_party(candidate).usable:
+                if candidate not in found:
+                    found.append(candidate)
+                break
     return found
+
+
+def _after_last_comma(name: str) -> str | None:
+    """The company in "John Smith, Oncor Electric Delivery Company LLC": the words after the
+    last comma, keeping a legal form that a comma sets off ("Example Data, LLC")."""
+    pieces = [p.strip() for p in name.split(",")]
+    while len(pieces) > 1 and all(t in _LEGAL_FORMS for t in _tokens(pieces[-1])):
+        tail = pieces.pop()
+        pieces[-1] = f"{pieces[-1]}, {tail}"
+    return pieces[-1] if len(pieces) > 1 else None
