@@ -2,6 +2,16 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## December 2, 2026 — Published stage two, Virginia dormant
+
+**On the owner's word:** publish dormant.
+
+- Commits through ede5034 pushed, CI green. Hosted migration 20261203000001 applied; the dry run listed it alone. SAC pin moved (SAC commit 61af968).
+- **Verified live** on standuptocorruption.org/radar: the home page still shows two maps and Texas and Michigan in the navigation, with 90 records, 12 counties and 7 alerts, so the count and alert functions the migration recreated answer. `/radar/va/` is a 404. The Sources page lists the two Virginia sources as not read. On the sign-up form ZIP 76048 reaches 9 Texas counties and ZIP 20175, in Loudoun County, reaches none. No console errors.
+- **Found, not fixed:** the sign-up form's ZIP field can snap back to an earlier value when keys arrive faster than the page redraws, as with a held Backspace. It is older than this change. Typing at a person's pace works.
+- **Found on this machine:** a stale duplicate of the main ref and the index inside `.git`, the kind iCloud leaves, stopped `git fetch`. Both were moved out of the repository. The duplicate ref pointed at an older commit already in history.
+- **Not done, and waiting on the owner's word:** switching `va_loudoun_applications` on, with its run registry entry and weekly schedule; Prince William's terms.
+
 ## December 2, 2026 — Virginia pilot, stage two: Virginia set up as a state, dormant
 
 **On the owner's word:** stage two. Not pushed. Both Virginia sources are still switched off, and the hosted database is untouched.
