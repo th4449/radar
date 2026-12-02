@@ -294,3 +294,49 @@ def test_a_file_stored_as_it_is_carries_what_the_collector_knows_about_it(tmp_pa
     assert doc.raw_meta["record"] == "agenda_file"
     assert doc.raw_meta["page"] == "https://example.gov/agendas"
     assert LocalArchive(tmp_path).get(doc.storage_path) == PERMIT_BODY  # the file itself
+
+
+class FollowingCollector(SampleCollector):
+    """Reads an index page and the files it links, as the agenda and EIA collectors do."""
+
+    def follow(self, result):
+        if result.url == INDEX:
+            yield FILE
+
+
+INDEX = "https://records.example.gov/agendas/index.html"
+FILE = "https://records.example.gov/agendas/new.pdf"
+
+
+def test_an_unchanged_index_page_still_leads_to_its_files(tmp_path):
+    # An index page that answers "not modified" must still be followed, or a file that failed
+    # last time, or a new link a script feed adds, would never be read. December 2, 2026.
+    html = {"Content-Type": "text/html", "ETag": '"v1"'}
+
+    def index(request):
+        if request.headers.get("if-none-match") == '"v1"':
+            return httpx.Response(304, headers={"ETag": '"v1"'})
+        return httpx.Response(200, content=NOTICE_BODY, headers=html)
+
+    first = Site({INDEX: index, FILE: httpx.Response(503)})
+    second = Site(
+        {
+            INDEX: index,
+            FILE: httpx.Response(
+                200, content=PERMIT_BODY, headers={"Content-Type": "application/pdf"}
+            ),
+        }
+    )
+    sink = MemorySink()
+    source = make_source()
+    for web in (first, second):
+        clock = FakeClock()
+        with Fetcher(
+            source, contact=CONTACT, transport=web.transport, clock=clock, sleep=clock.sleep
+        ) as f:
+            summary = FollowingCollector([INDEX]).run(
+                source=source, fetcher=f, store=LocalArchive(tmp_path), sink=sink, runner="test"
+            )
+    assert second.page_urls() == [INDEX, FILE]  # the 304 page was followed from its stored copy
+    assert summary.status == "ok" and summary.documents_new == 1
+    assert {d.url for d in sink.documents.values()} == {INDEX, FILE}

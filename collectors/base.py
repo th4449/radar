@@ -13,6 +13,7 @@ The rules this module enforces, from BUILD_PLAN.md sections 6 and 12:
 
 from __future__ import annotations
 
+import contextlib
 import dataclasses
 import datetime as dt
 import hashlib
@@ -62,9 +63,17 @@ class LayoutChanged(ValueError):
 class RobotsDisallowed(FetchError):
     """robots.txt forbids the URL, or could not be read."""
 
+    def __init__(self, message: str, host: str | None = None) -> None:
+        super().__init__(message)
+        self.host = host  # the host that said no, which a redirect can make another one
+
 
 class Blocked(FetchError):
     """The site refused us. Never retried and never worked around."""
+
+    def __init__(self, message: str, host: str | None = None) -> None:
+        super().__init__(message)
+        self.host = host  # the host that said no, which a redirect can make another one
 
 
 class TooLarge(FetchError):
@@ -248,7 +257,9 @@ class Fetcher:
             if parts.scheme not in ("http", "https") or not parts.netloc:
                 raise FetchError(f"not an http(s) URL: {current}")
             if not self._robots.allowed(current):
-                raise RobotsDisallowed(f"robots.txt does not allow {current}")
+                raise RobotsDisallowed(
+                    f"robots.txt does not allow {current}", urlsplit(current).netloc.lower()
+                )
             status, headers, body = self._request(current, conditional=current == url)
             if status in REDIRECT_STATUSES and "location" in headers:
                 current = urljoin(current, headers["location"])
@@ -288,13 +299,24 @@ class Fetcher:
                     status = resp.status_code
                     if status in BLOCK_STATUSES:
                         raise Blocked(
-                            f"HTTP {status} from {host}. Stopping. Do not work around it."
+                            f"HTTP {status} from {host}. Stopping. Do not work around it.",
+                            host.lower(),
                         )
                     if status in RETRY_STATUSES:
                         if attempt == MAX_ATTEMPTS:
                             if status == 429:
-                                raise Blocked(f"{host} keeps answering 429. Stopping.")
+                                raise Blocked(
+                                    f"{host} keeps answering 429. Stopping.", host.lower()
+                                )
                             raise FetchError(f"HTTP {status} for {url} after {attempt} attempts")
+                        wait = resp.headers.get("retry-after", "")
+                        if status == 429 and wait.isdigit() and float(wait) > MAX_BACKOFF:
+                            # The site asks for a longer wait than a run can give. Asking sooner
+                            # would ignore it, so stop as refused. December 2, 2026.
+                            raise Blocked(
+                                f"{host} answered 429 and asks for {wait} seconds. Stopping.",
+                                host.lower(),
+                            )
                         self._sleep(_retry_after(resp.headers, backoff))
                         continue
                     body = bytearray()
@@ -427,6 +449,39 @@ class Sink(Protocol):
         """The newest stored document for one URL of this source."""
 
 
+def _bare(host: str) -> str:
+    """A host without its www., so both forms of one site are closed together."""
+    host = host.lower()
+    return host[4:] if host.startswith("www.") else host
+
+
+def _stored_copy(
+    result: FetchResult, source: Source, sink: Sink, store: ArchiveStore
+) -> FetchResult | None:
+    """The page as an earlier run stored it, for a page that answered "not modified".
+
+    None when nothing is stored, when the stored copy is a reduced one and not the page itself,
+    or when the archive cannot give it back.
+    """
+    doc = sink.find(source, result.url)
+    if doc is None or not doc.storage_path or doc.raw_meta.get("original_kept") is False:
+        return None
+    try:
+        body = store.get(doc.storage_path)
+    except Exception:  # noqa: BLE001 - any archive failure means: ask the site again
+        return None
+    if sha256_hex(body) != doc.sha256:
+        return None
+    return dataclasses.replace(
+        result,
+        final_url=doc.raw_meta.get("final_url") or result.final_url,
+        status=200,
+        content_type=doc.raw_meta.get("content_type"),
+        body=body,
+        not_modified=False,
+    )
+
+
 def _original(result: FetchResult) -> dict:
     """What is recorded about a fetched file that is not itself stored."""
     return {"original_sha256": sha256_hex(result.body), "original_bytes": len(result.body)}
@@ -528,9 +583,10 @@ class Collector:
 
             queue: deque[str] = deque(self.urls())
             asked: set[str] = set()
+            asked_again: set[str] = set()  # unchanged pages asked once more in full
             while queue:
                 url = queue.popleft()
-                if url in asked or urlsplit(url).netloc.lower() in refused:
+                if url in asked or _bare(urlsplit(url).netloc) in {_bare(h) for h in refused}:
                     continue
                 if len(asked) >= self.max_urls:
                     summary.errors += 1
@@ -541,8 +597,14 @@ class Collector:
                     result = fetcher.get(url)
                 except (Blocked, RobotsDisallowed, NotPermitted) as exc:
                     if self.refusal_closes_host_only and not isinstance(exc, NotPermitted):
-                        # One site of many said no. Leave it alone and read the others.
-                        refused[urlsplit(url).netloc.lower()] = str(exc)
+                        # One site of many said no. Leave it alone and read the others. After
+                        # a redirect the host that refused is not the one first asked, so both
+                        # are closed, each with its www. form. December 2, 2026.
+                        first = urlsplit(url).netloc.lower()
+                        refused[first] = str(exc)
+                        said_no = getattr(exc, "host", None)
+                        if said_no and said_no != first:
+                            refused[said_no] = str(exc)
                         summary.errors += 1
                         summary.error = str(exc)
                         continue
@@ -557,6 +619,21 @@ class Collector:
                     continue
                 summary.documents_seen += 1
                 if result.not_modified:
+                    # An unchanged page can still lead to new files: a calendar feed, a workbook
+                    # that failed last time. Follow its links from the stored copy. When that copy
+                    # cannot be read, or was reduced before storing, ask once more in full.
+                    if type(self).follow is not Collector.follow:
+                        stored = _stored_copy(result, source, sink, store)
+                        if stored is not None:
+                            # The copy was read without trouble when it was stored.
+                            with contextlib.suppress(LayoutChanged):
+                                queue.extend(self.follow(stored))
+                        elif url not in asked_again:
+                            asked_again.add(url)
+                            asked.discard(url)
+                            fetcher.validators.pop(url, None)
+                            summary.documents_seen -= 1
+                            queue.appendleft(url)
                     continue
                 reduces = type(self).reduce is not Collector.reduce
                 try:

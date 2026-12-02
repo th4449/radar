@@ -255,7 +255,10 @@ class LegistarAgendas(Collector):
                 continue  # no agenda is published for it yet
             url = event_url(client.name, int(event["EventId"]))
             # Stored already, and not changed since: nothing to ask for.
-            if self._known.get(url, {}).get("event_modified") == event.get("EventLastModifiedUtc"):
+            # A meeting with no modified time and no stored copy is new, not unchanged.
+            if url in self._known and self._known[url].get("event_modified") == event.get(
+                "EventLastModifiedUtc"
+            ):
                 continue
             wanted.append(url)
         # The cap is for the whole government, across the pages of its list.

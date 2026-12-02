@@ -95,7 +95,9 @@ def _sheet(body: bytes, name: str) -> tuple[str, list[dict]]:
                 if missing:
                     raise LayoutChanged(f"sheet {name} has no column {missing}")
             continue
-        cells = dict(zip(header, row, strict=False))
+        # A workbook leaves empty cells at the end of a row out. Pad the row, or a plant with
+        # no coordinates would stop the whole run in place of being skipped.
+        cells = dict(zip(header, list(row) + [""] * (len(header) - len(row)), strict=False))
         if cells.get("Plant State") in STATES:
             out.append(cells)
     if header is None:

@@ -527,7 +527,11 @@ def test_a_revize_sites_list_is_read_and_its_files_are_refused_as_the_site_write
     summary = run(site, sink, tmp_path, pages=(chelsea, CLEARED[ERIE]))
     assert summary.status == "partial"
     assert kept_at not in site.page_urls()
-    assert list(sink.runs[1]["detail"]["refused_hosts"]) == ["www.city-chelsea.org"]
+    # The government's site and the file host that refused are both closed for the run.
+    assert list(sink.runs[1]["detail"]["refused_hosts"]) == [
+        "www.city-chelsea.org",
+        "cms3.revize.com",
+    ]
     assert (
         "robots.txt does not allow"
         in sink.runs[1]["detail"]["refused_hosts"]["www.city-chelsea.org"]

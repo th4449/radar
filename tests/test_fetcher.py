@@ -312,3 +312,23 @@ def test_wildcard_and_longest_match_rules(path, allowed):
         with pytest.raises(RobotsDisallowed):
             fetcher_for(site).get(url)
         assert site.page_urls() == []
+
+
+def test_a_429_that_asks_for_a_longer_wait_than_a_run_can_give_is_a_block():
+    # Asking again sooner than the site asked would ignore it. December 2, 2026.
+    site = Site({PAGE: [httpx.Response(429, headers={"Retry-After": "3600"}), HTML]})
+    with pytest.raises(Blocked) as excinfo:
+        fetcher_for(site).get(PAGE)
+    assert "3600" in str(excinfo.value)
+    assert site.page_urls() == [PAGE]
+
+
+def test_a_refusal_names_the_host_that_refused_after_a_redirect():
+    start = "https://city.example.gov/agendas/a.pdf"
+    moved = "https://www.city.example.gov/agendas/a.pdf"
+    site = Site(
+        {start: httpx.Response(301, headers={"Location": moved}), moved: httpx.Response(403)}
+    )
+    with pytest.raises(Blocked) as excinfo:
+        fetcher_for(site).get(start)
+    assert excinfo.value.host == "www.city.example.gov"
