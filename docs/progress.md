@@ -4,7 +4,7 @@ Newest first. Each entry says what was built, what was verified live and what is
 
 ## December 3, 2026 — Michigan's own-sites runs: a dead link is a note
 
-**On the owner's word of December 3,** after the scheduled run failed. Not pushed.
+**On the owner's word of December 3,** after the scheduled run failed. Pushed as `f961016` on the owner's word the same day. CI passed.
 
 - **Cause.** The collector had ended partial on all three runs since November 30. River Rouge's page links two agenda files that answer 404, and any error made the run partial. Today's run also met a robots refusal on a Sylvan Lake file and could not read three sites' robots files.
 - **Tests first.** Six new tests in `tests/test_collector_run.py`. A linked file that answers 404 or 410 is listed under `dead_links` in the run's detail and is not an error. A missing page the collector starts from, and a linked file the server fails on, are still errors.
@@ -17,15 +17,19 @@ Newest first. Each entry says what was built, what was verified live and what is
 - 1,662 Python tests pass. `ruff check` and `ruff format --check` are clean.
 - Read on December 3 with the collector's name: the robots files of gangestownship.gov, laketowntwp.org and www.melvindale.org allow the pages the run was refused. The file host's rule is unchanged from November 23.
 
+- **A run by hand from GitHub, on the owner's word, on `f961016`.** It ended `ok` with no errors: 200 files seen, 10 new, 52 governments. River Rouge's two files are under `dead_links`. No host was refused, so the three robots files were read this time. This morning's run saw 188 files with four hosts closed.
+- Before the push, the secret scan in Docker reported 0 commits scanned: git crashes there on this folder. The patch text of the two commits was scanned instead and held no leak. The scanner caught a made-up key in the same way. CI's own scan passed.
+
 **Still unverified**
 
-- What answer GitHub's runner got for those three robots files. The log does not say.
-- The next scheduled run. It is the first that can end clean.
+- Why the scheduled run could not read those three robots files. Its log does not say what answer it got.
+- A scheduled run with the change. The next is December 4 at 11:40 UTC.
 - A page whose every link is dead now ends clean with a note. That can hide a mistake in how the collector joins addresses. The runbook says to read the list.
 
 **With the owner**
 
-- Ganges, Laketown and Melvindale: mark them `refused`, or see whether the next run reads them.
+- Ganges, Laketown and Melvindale stay cleared: the run by hand read them. If a later run is refused again, the question of marking them `refused` comes back.
+- The public Michigan page lists Sylvan Lake until the hosting repository's pin moves.
 
 ## December 3, 2026 — Published the held state, Loudoun's first read
 
