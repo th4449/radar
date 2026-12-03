@@ -38,6 +38,7 @@ The owner said on November 23, 2026 to build everything before putting anything 
 ## 2b. Sources a person may enter by hand
 
 - [ ] **Owner.** Mark each source a person may read and enter, with `hand_entered: true` in `config/sources.yaml`. None is marked.
+- A records release is a different thing and has its own mark, `released`. See "Loading a records release" in `docs/runbook.md`.
 - Entering by hand is not a way around a site's terms. **A source whose terms bar storing its content stays unmarked.** The Texas public notice site's terms bar putting its content in any database or archive.
 - The State of Michigan's reply of November 20, 2026 said no agreement is needed to use its pages when a person reads them. Its three feeds are the likeliest to mark: the commission's dockets and the two EGLE feeds. The owner decides.
 

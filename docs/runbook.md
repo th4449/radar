@@ -125,6 +125,30 @@ uv run python -m pipeline.hand_entry <source-id> "<the saved file>" \
 - If the file uses none of the radar's terms, add `--reason` with one sentence on why the record is a signal.
 - The command checks all of this before it stores anything. It keeps the file with its hash and makes one signal. A reviewer still confirms it before anything is public.
 
+## Loading a records release
+
+For records an agency released to the organization, such as under a records request. **Only a source marked `released` in `config/sources.yaml` takes one.** One is marked: `va_vedp_exemption_agreements`. Its note is `docs/sources/va_vedp_exemption_agreements.md`.
+
+A release is a folder of the released files and a table a person made of them, one row for each file. Both stay outside this repository. The table's columns are listed at the top of `pipeline/agreements.py`.
+
+Load it into the hosted project:
+
+```
+uv run python scripts/load_agreements_hosted.py va_vedp_exemption_agreements \
+    "<the table>.csv" "<the folder of released files>" --received-at 2026-12-03T14:59:06-05:00
+```
+
+- **The time is when the release was saved,** with its time zone. It becomes each file's retrieval time.
+- The command checks every row and every file first: the file is there, its hash is the table's, the county is one of the state's or `none named`, the date is a date. One bad row stops it with nothing stored and nothing asked for.
+- It then asks for **the database password** and reads **the archive's key**, as the Comptroller's command does. It prints neither.
+- The files are stored first. That takes minutes for a large release, and the command says which file it is on. The rows are then written together: all of them or none.
+- **If it stops part way, run it again.** A file already stored is left as it is.
+- **To correct a row,** change the table and run the command again. The row replaces what was stored for that file.
+
+`python -m pipeline.agreements`, the command underneath, is for a database whose settings are already in the shell, such as the local one.
+
+**What a release is not.** It makes no signal, joins no site and changes no score. Approved reviewers read the rows on the reviewers' pilot page and may open each file there. No public page shows them. The monitor does not watch this source: nothing is due.
+
 ## Reviewers
 
 - **Applications** are on the administrator's desk. Approve only a person the organization knows. An administrator cannot approve themselves, and the database refuses it.

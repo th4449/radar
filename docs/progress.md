@@ -2,6 +2,44 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## December 3, 2026 — Virginia's tax agreements, for reviewers, by county
+
+**On the owner's word of December 3.** Local only. Nothing is pushed, the hosted database is unchanged and no file is in the hosted archive.
+
+The organization received 51 files the Virginia Economic Development Partnership released under a records request: 49 agreements for the data center sales tax exemption, one closeout letter and one income tax agreement. 33 name Loudoun County, 17 name Prince William County and one names none. The note is `docs/sources/va_vedp_exemption_agreements.md`.
+
+- **Tests first.** 22 policy tests in `tests/db/test_tax_agreements.py`, written before the migration. A visitor, an account that is not a reviewer and a reviewer who is pending or suspended read no agreement and open no file. An approved reviewer reads every agreement, writes none and opens the file of an agreement and no other file in the archive. An agreement adds nothing to the public counts or the reviewers' counts.
+- **Migration `20261203000003_tax_agreements.sql`.** One table, `tax_agreements`: one row for each released file, under the county the file names. And the archive bucket's first policy: a reviewer may open a stored file only when it belongs to an agreement. Every other stored file stays with the service key.
+- **A new source setting, `released`.** The first draft reused `hand_entered`. That would also have opened the one-record entry command for this source, which only the owner may do, so the release has its own setting. It opens nothing else.
+- **The loader, `pipeline/agreements.py`.** It reads the table a person made, checks every row and file, stores the files under their hashes and writes the rows in one transaction. It makes no request and no signal. `scripts/load_agreements_hosted.py` runs it against the hosted project and asks for the database password at a prompt.
+- **The page.** The reviewers' Virginia page lists the agreements under each county: the company as named, the date, the form, the agreed floors, the performance date, the note and a link that opens the file. On a phone each row is a short block.
+- **The public Sources page gains one line.** It names the source and says its files were released under a records request and add nothing to a county's count.
+- **The table and the files are not in this repository.** They are on the owner's machine, outside the synced folders.
+
+**Verified**
+
+- 1,724 Python tests and 151 site tests pass. `ruff check`, `ruff format --check` and the site's type check are clean. The site builds under `/radar` and every address stays inside. The agreements code is in the reviewers' pilot page's script and no other.
+- **The policy tests fail when a guard is switched off.** Checked one at a time on the local database: the file policy opened to every signed-in account (6 tests fail), the row policy opened the same way (3 fail) and the restricted check dropped (1 fails). All 22 pass again with the guards back.
+- The agency's robots file allows its packet on the exemption, and the packet opened once with the radar's user agent. The packet states the rule the agreements follow.
+- All 51 files loaded into the local database and the local storage service, the 39.7 MB file among them. A second run stored nothing new.
+- In a browser against the local services: an applicant who is not approved read 0 agreements and was refused a file. The same account, once approved in the local database, saw 33, 17 and 1 under their headings and opened a file. The same address without its signed token was refused.
+- The local load was removed afterwards, rows and files. Other tests count rows and expect a database without it.
+- The local storage service was an older version than its tables and refused every upload. Restarting the local services fixed it. The hosted service is not affected.
+- The hosted organization's plan includes 100 GB of file storage. Its projects hold about 1 GB. The release adds 446 MB.
+- The hosted database gives the migration's role the same right to make a storage policy as the local one does.
+
+**Still unverified**
+
+- The hosted project's own file size limit. The bucket sets none and the largest file it holds today is 33 MB. The largest released file is 39.7 MB. If the project's limit is the usual 50 MB the load passes.
+- An upload of 446 MB to the hosted archive. Locally it took seconds. Over a home connection it will take minutes.
+- The release letter and the request are not among the files, so their dates and wording are not recorded.
+- Two rows say "Check" in their note: one performance date is missing from its file's text and one was read by OCR.
+
+**With the owner**
+
+- Pushing, applying the migration to the hosted database, loading the release there and moving the site's pin each need the owner's word.
+- Whether an agreement should ever count toward a site is a scoring decision. It is not made.
+
 ## December 3, 2026 — Michigan's own-sites runs: a dead link is a note
 
 **On the owner's word of December 3,** after the scheduled run failed. Pushed as `f961016` on the owner's word the same day. CI passed.
