@@ -2,6 +2,32 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## December 3, 2026 — Published the held state, Loudoun's first read
+
+**On the owner's word of December 3.** Pushed `189ff52`. CI passed. No secret was found in the two commits.
+
+- **Hosted database.** The dry run listed `20261203000002_held_states.sql` alone. Applied. The database is up to date.
+- **Loudoun's first read.** Started by hand after the migration was in place. It stored 2 files with no errors. The processing job then read 150 application records and kept 32 that name a data center, each on a site of its own. The weekly schedule is on: Wednesdays at 10:17 UTC.
+- **Site.** The hosting repository pins `189ff52` (its commit `f993230`).
+
+**Verified live**
+
+- Asked without a sign-in, the public counts hold Texas and Michigan only: 93 records in 13 counties, up from 90 in 12 because the same processing run added four Texas records. No Virginia county is in the counts, the monthly counts or the meetings list. Seven alerts are published, none in Virginia.
+- `review_county_record_counts` and the sites table refuse a caller who is not signed in.
+- `/radar/va/` is not found. `/radar/review/pilot/` shows a visitor who is not signed in the line for approved reviewers, draws no map and asks the database for nothing.
+- Of the public pages, only Sources names Virginia, in the one line that says reviewers read Loudoun's records.
+- The live count against the fixtures. The saved fixtures hold 189 records and made 70 sites on the local copy. 39 of their 41 approved cases are older than the collector's two-year window, back to 2002. The live read asks for two years only: 2 approved cases and 148 plans, the 150 records it reported.
+
+**Still unverified**
+
+- The pilot page as an approved reviewer sees it on the live site. It was checked signed in on the local copy only. Nobody was signed in or approved for this check.
+- Loudoun's first scheduled run, due December 9.
+
+**With the owner**
+
+- Approving a reviewer. A new reviewer signs in at `/radar/review/` and sends the application. The owner approves at `/radar/review/admin/`.
+- Prince William's terms, and when Virginia goes on the public maps.
+
 ## December 2, 2026 — Virginia for reviewers only: a held state
 
 **On the owner's word:** let a reviewer see Virginia through the reviewer desk. Not pushed. The hosted database is untouched and Loudoun's schedule has not started.
