@@ -520,3 +520,17 @@ sources:
     robots_status: allowed
     verified_at: 2026-12-02
     notes: Virginia pilot, on the owner's word of 2026-12-02. Two queries a week to the County's GIS host, its data center campus list and its pending planning cases. No robots file and no bar on programs, but the County's GIS Data Portal terms ask the user to indemnify the County. Accepting that is the owner's call, so no data query has been made and the source stays manual. The collector is built and tested on copies saved by hand on 2026-11-02. See docs/sources/va_pwc_applications.md.
+
+  - id: va_vedp_exemption_agreements
+    state: VA
+    counties: [Loudoun, Prince William]
+    name: VEDP data center tax agreements, released under a records request
+    url: https://www.vedp.org/sites/default/files/2018-05/Data%20Center%20Sales%20and%20Use%20Tax.pdf
+    layer: context
+    method: manual
+    intended_method: manual
+    cadence: once
+    robots_status: allowed
+    verified_at: 2026-12-03
+    released: true
+    notes: Virginia pilot, on the owner's word of 2026-12-03. 51 files the Virginia Economic Development Partnership released under a records request, received 2026-12-03. 50 agreements with data center companies, 49 of them naming Loudoun or Prince William County, and one closeout letter. No program asks any site. A person read each file into a table and pipeline/agreements.py loads it. The rows are for reviewers only and make no signal. The address is the agency's own packet on the exemption, not the files. See docs/sources/va_vedp_exemption_agreements.md.

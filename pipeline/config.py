@@ -50,6 +50,10 @@ class Source(_Strict):
     # time and enters it with pipeline/hand_entry.py. Only the owner marks a source this way,
     # and never one whose terms bar storing its content.
     hand_entered: bool = False
+    # An agency released the records to the organization, such as under a records request,
+    # and a person loads the release once with pipeline/agreements.py. No site is asked. The
+    # mark opens no other command: the source takes no saved page and no record entered by hand.
+    released: bool = False
     # The counties a county's own source reaches, by name. Empty for a statewide source. The
     # site lists a county as read only where a read source reaches it.
     counties: list[str] = []
@@ -69,6 +73,10 @@ class Source(_Strict):
             raise ValueError(f"{self.id}: hand_entered is for a source marked manual")
         if self.hand_entered and self.hand_saved:
             raise ValueError(f"{self.id}: a source is hand_saved or hand_entered, not both")
+        if self.released and self.method != "manual":
+            raise ValueError(f"{self.id}: released is for a source marked manual")
+        if self.released and (self.hand_saved or self.hand_entered):
+            raise ValueError(f"{self.id}: a released source takes no page or record by hand")
         if not self.id.startswith(self.state.lower() + "_"):
             raise ValueError(f"{self.id}: id prefix does not match state {self.state}")
         return self

@@ -252,3 +252,31 @@ def test_the_words_of_rule_making_are_the_ones_read_on_real_agendas():
     data["rule_making"] = ["Moratorium"]
     with pytest.raises(ValueError, match="lowercase"):
         config.KeywordsFile(**data)
+
+
+def test_a_released_source_is_manual_and_opens_no_other_command():
+    """An agency released its records and a person loads them once. docs/sources has the note."""
+    base = dict(
+        id="va_example",
+        state="VA",
+        name="Example",
+        url="https://example.gov/x",
+        layer="context",
+        intended_method="manual",
+        cadence="once",
+        notes="",
+        verified_at=dt.date(2026, 12, 3),
+    )
+    with pytest.raises(ValidationError, match="released"):
+        config.Source(**base, method="http", robots_status="allowed", released=True)
+    for other in ("hand_saved", "hand_entered"):
+        with pytest.raises(ValidationError, match="no page or record by hand"):
+            config.Source(
+                **base, method="manual", robots_status="allowed", released=True, **{other: True}
+            )
+    kept = config.Source(**base, method="manual", robots_status="allowed", released=True)
+    assert kept.released and not kept.may_fetch_automatically
+
+    marked = [s for s in config.load_sources().sources if s.released]
+    assert [s.id for s in marked] == ["va_vedp_exemption_agreements"]
+    assert not marked[0].hand_entered and not marked[0].hand_saved

@@ -191,3 +191,8 @@ sources:
     publisher: Prince William County, Virginia
     record: A pending rezoning or permit case that the County's own data center campus list names, with the date it was sent on for review.
     cannot: Not read yet. The County's terms ask the user to indemnify it, and the owner has not accepted them.
+  va_vedp_exemption_agreements:
+    kind: money
+    publisher: Virginia Economic Development Partnership
+    record: An agreement between the state and a data center company for the sales tax exemption, with the county, the date and the investment and jobs the company promised.
+    cannot: It names a county and a company, never a parcel, and the company is often a holding company. It does not say what was built or what tax went uncollected. Reviewers read these records. Virginia is not on the public maps yet.

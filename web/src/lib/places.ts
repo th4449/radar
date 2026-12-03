@@ -40,6 +40,8 @@ export interface SourceInfo {
   read: boolean;
   /** True when a person saves the page or the record by hand and no program asks the site. */
   by_hand: boolean;
+  /** True when an agency released the records to the organization and no site is asked. */
+  released: boolean;
   use: string;
 }
 

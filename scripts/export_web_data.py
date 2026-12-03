@@ -109,7 +109,7 @@ def build() -> dict:
     guide = yaml.safe_load(GUIDE.read_text(encoding="utf-8"))
     sources = []
     for s in load_sources().sources:
-        read = s.may_fetch_automatically or s.hand_saved or s.hand_entered
+        read = s.may_fetch_automatically or s.hand_saved or s.hand_entered or s.released
         if not (s.layer == "signal" or (read and s.layer != "lookup")):
             continue
         if s.id not in guide["sources"]:
@@ -127,6 +127,8 @@ def build() -> dict:
                 "read": read,
                 # A person saves the page or the record in a browser. No program asks the site.
                 "by_hand": s.hand_saved or s.hand_entered,
+                # An agency released the records to the organization. No site is asked.
+                "released": s.released,
                 "use": s.layer,
                 "cadence": s.cadence,
                 # Why a source is not read: its terms bar a program, the site refuses the

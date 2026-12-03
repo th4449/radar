@@ -29,13 +29,14 @@ kind of key in early 2027. This command then needs another way to be given the k
 from __future__ import annotations
 
 import argparse
+import contextlib
 import datetime as dt
 import getpass
 import json
 import os
 import subprocess
 import sys
-from collections.abc import Callable
+from collections.abc import Callable, Iterator
 from pathlib import Path
 from typing import NamedTuple
 from urllib.parse import quote, urlsplit
@@ -127,6 +128,58 @@ def _refusal(url: str) -> str | None:
     return None
 
 
+def hosted_settings(
+    ask: Callable[[str], str],
+    keys: Callable[[str], str],
+    connect: Callable[[str], str | None],
+    temp: Path,
+    intro: tuple[str, ...],
+) -> dict[str, str]:
+    """The settings a storing command needs for the hosted project. Raises CannotStart.
+
+    The password is asked for, the key is read from Supabase's tool, and both stay in memory.
+    """
+    project = linked_project(temp)
+    for line in intro:
+        print(line)
+    print("Give the database password set in the Supabase dashboard. This does not")
+    print("choose or change it.")
+    password = ask("Database password (it will not show): ").strip()
+    if not password:
+        raise CannotStart("no password was given.")
+    if not password.isascii() or not password.isprintable():
+        raise CannotStart(
+            "what arrived holds characters that are not plain keyboard characters. "
+            "A paste can add them. Type it or paste it again."
+        )
+    url = database_url(project.pooler, password)
+    refusal = connect(url)
+    if refusal is not None:
+        refusal = refusal.replace(password, "[hidden]").replace(project.ref, "[project]")
+        raise CannotStart(f"the database did not take it: {refusal}")
+    return {
+        "DATABASE_URL": url,
+        "RADAR_ARCHIVE_URL": f"https://{project.ref}.supabase.co",
+        "RADAR_ARCHIVE_KEY": service_key(keys(project.ref)),
+    }
+
+
+@contextlib.contextmanager
+def in_the_shell(settings: dict[str, str]) -> Iterator[None]:
+    """Those settings for one command, and the shell as it was afterwards."""
+    before = {name: os.environ.get(name) for name in SETTINGS}
+    os.environ.update(settings)
+    os.environ.pop("RADAR_ARCHIVE_DIR", None)  # a local folder as well would be two archives
+    try:
+        yield
+    finally:
+        for name, value in before.items():
+            if value is None:
+                os.environ.pop(name, None)
+            else:
+                os.environ[name] = value
+
+
 def main(
     argv: list[str] | None = None,
     *,
@@ -168,45 +221,20 @@ def main(
         return 1
 
     try:
-        project = linked_project(temp)
-        print("The file is the page. This stores it in the hosted project.")
-        print("Give the database password set in the Supabase dashboard. This does not")
-        print("choose or change it.")
-        password = ask("Database password (it will not show): ").strip()
-        if not password:
-            raise CannotStart("no password was given.")
-        if not password.isascii() or not password.isprintable():
-            raise CannotStart(
-                "what arrived holds characters that are not plain keyboard characters. "
-                "A paste can add them. Type it or paste it again."
-            )
-        url = database_url(project.pooler, password)
-        refusal = connect(url)
-        if refusal is not None:
-            refusal = refusal.replace(password, "[hidden]").replace(project.ref, "[project]")
-            raise CannotStart(f"the database did not take it: {refusal}")
-        key = service_key(keys(project.ref))
+        settings = hosted_settings(
+            ask, keys, connect, temp,
+            ("The file is the page. This stores it in the hosted project.",),
+        )  # fmt: skip
     except CannotStart as exc:
         print(f"Not started: {exc}")
         print("Nothing was stored.")
         return 2
 
-    before = {name: os.environ.get(name) for name in SETTINGS}
-    os.environ["DATABASE_URL"] = url
-    os.environ["RADAR_ARCHIVE_URL"] = f"https://{project.ref}.supabase.co"
-    os.environ["RADAR_ARCHIVE_KEY"] = key
-    os.environ.pop("RADAR_ARCHIVE_DIR", None)  # a local folder as well would be two archives
-    try:
+    with in_the_shell(settings):
         passed = [args.source_id, str(args.file)]
         if args.saved_at:
             passed += ["--saved-at", args.saved_at]
         return store(passed)
-    finally:
-        for name, value in before.items():
-            if value is None:
-                os.environ.pop(name, None)
-            else:
-                os.environ[name] = value
 
 
 if __name__ == "__main__":
