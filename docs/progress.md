@@ -19,6 +19,8 @@ Newest first. Each entry says what was built, what was verified live and what is
 
 - **A run by hand from GitHub, on the owner's word, on `f961016`.** It ended `ok` with no errors: 200 files seen, 10 new, 52 governments. River Rouge's two files are under `dead_links`. No host was refused, so the three robots files were read this time. This morning's run saw 188 files with four hosts closed.
 - Before the push, the secret scan in Docker reported 0 commits scanned: git crashes there on this folder. The patch text of the two commits was scanned instead and held no leak. The scanner caught a made-up key in the same way. CI's own scan passed.
+- **Monitor.** Its scheduled run of 16:47 UTC failed on this source, before the push. Started by hand at 19:44 UTC, it reported 0 of 19 sources need a person.
+- **Site.** On the owner's word, the notes were pushed as `9671368` and CI passed. The hosting repository pins `9671368` (its commit `64d25e7`). The live Michigan agenda list no longer names Sylvan Lake. River Rouge, Ganges and Melvindale are still on it. `/radar/va/` is still not found.
 
 **Still unverified**
 
@@ -29,7 +31,6 @@ Newest first. Each entry says what was built, what was verified live and what is
 **With the owner**
 
 - Ganges, Laketown and Melvindale stay cleared: the run by hand read them. If a later run is refused again, the question of marking them `refused` comes back.
-- The public Michigan page lists Sylvan Lake until the hosting repository's pin moves.
 
 ## December 3, 2026 — Published the held state, Loudoun's first read
 
