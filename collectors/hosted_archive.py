@@ -8,7 +8,9 @@ a document's storage path means the same whichever store holds the file.
   service as a duplicate, and that is fine: the name is the hash.
 - **A file read back is checked against its name.** Bytes that do not match their hash are
   refused, not returned.
-- The bucket is private and has no policy. Only the service key reads or writes it.
+- The bucket is private. Only the service key writes it. It has one policy: a reviewer may
+  open the released file of a tax agreement. The service key alone reads every other file.
+  See db/migrations/20261203000003_tax_agreements.sql.
 
 Which store a job uses comes from its settings:
 

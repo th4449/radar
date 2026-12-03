@@ -63,17 +63,26 @@ def test_the_backtest_reads_the_newest_list_the_history_holds(db, tmp_path):
         assert stored_listing(db, store) == PAGE.read_bytes()
 
 
-def test_the_archive_bucket_is_private_and_only_the_service_reaches_it(db):
-    """The hosted archive's bucket, made by a migration. See collectors/hosted_archive.py."""
+def test_the_archive_bucket_is_private_and_opens_only_agreement_files_to_reviewers(db):
+    """The hosted archive's bucket, made by a migration. See collectors/hosted_archive.py.
+
+    Until December 3, 2026 it had no policy. It has one now, for reading only: a reviewer may
+    open the released file of a tax agreement. tests/db/test_tax_agreements.py holds what that
+    policy lets through. Nobody but the service key writes a file or reads any other.
+    """
     if db.execute("select to_regclass('storage.buckets')").fetchone()[0] is None:
         pytest.skip("this database was started without the storage service")
     assert db.execute("select public from storage.buckets where id = 'archive'").fetchone() == (
         False,
     )
-    # Row level security is on for stored files and no policy opens them to anyone.
+    # Row level security is on for stored files and one policy reads them, for reviewers.
     assert db.execute(
         "select relrowsecurity from pg_class where oid = 'storage.objects'::regclass"
     ).fetchone() == (True,)
     assert db.execute(
-        "select count(*) from pg_policies where schemaname = 'storage' and tablename = 'objects'"
+        "select policyname, cmd, roles::text[] from pg_policies "
+        "where schemaname = 'storage' and tablename = 'objects'"
+    ).fetchall() == [("reviewers open agreement files", "SELECT", ["authenticated"])]
+    assert db.execute(
+        "select count(*) from pg_policies where schemaname = 'storage' and tablename = 'buckets'"
     ).fetchone() == (0,)
