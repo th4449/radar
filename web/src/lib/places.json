@@ -2633,28 +2633,6 @@
         ]
       },
       {
-        "government": "Sylvan Lake city",
-        "counties": [
-          "Oakland"
-        ],
-        "how": "own_site",
-        "url": "https://www.sylvanlake.org/i_want_to/find/agendas___minutes/index.php",
-        "bodies": [
-          "City of Sylvan Lake City Council"
-        ]
-      },
-      {
-        "government": "Sylvan Lake city",
-        "counties": [
-          "Oakland"
-        ],
-        "how": "own_site",
-        "url": "https://www.sylvanlake.org/i_want_to/find/agendas___minutes/planning_commission/index.php",
-        "bodies": [
-          "City of Sylvan Lake Planning Commission"
-        ]
-      },
-      {
         "government": "Walled Lake city",
         "counties": [
           "Oakland"

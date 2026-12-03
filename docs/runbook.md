@@ -69,7 +69,8 @@ A source held for a permission is not watched. Nothing is supposed to run.
 ## A collector fails
 
 - **The layout changed.** The run stops and keeps the page that surprised it. Nothing is guessed. A person compares the stored page with the test copy in `tests/fixtures/`, and a build session changes the parser with a new test.
-- **Some addresses failed.** A run that reads many sites ends as partial when a link is dead. Read the failed addresses in the run's detail. A government that moved its agendas needs its row in `config/tx_agenda_inventory.csv` checked again by an independent read.
+- **Some addresses failed.** A run that reads many sites ends as partial when a page it starts from cannot be read, or when a linked file fails for a reason other than being gone. Read the failed addresses in the run's detail. A government that moved its agendas needs its row in `config/tx_agenda_inventory.csv` checked again by an independent read.
+- **Dead links.** The two agenda collectors follow links a government printed on its own page. A linked file that answers 404 or 410 is listed under `dead_links` in the run's detail and the run stays clean: the page was read and the gap is the publisher's. Read the list now and then. One or two dead links on a long page are the government's. A page whose every link is dead more likely means the collector joined the addresses wrongly, and a build session should look. Every other collector builds the addresses it follows, and a 404 there is still an error.
 - **A file could not be read.** A scan with no text is stored unread and counted. Nobody has read it. Open it yourself if the meeting matters.
 
 ## A site refuses

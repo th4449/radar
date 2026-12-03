@@ -709,6 +709,8 @@ class AgendaPages(Collector):
     # this one with its own source and state: see collectors/mi/agenda_pages.py.
     state: ClassVar[str] = "TX"
     refusal_closes_host_only = True
+    # Every address followed is a link a government printed on its own page.
+    dead_links_are_notes = True
     back_days: ClassVar[int] = 21
     ahead_days: ClassVar[int] = 60
     # A page can list years of agendas. A run takes the recent ones, a few at a time.

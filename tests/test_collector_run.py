@@ -92,6 +92,108 @@ def test_a_broken_link_makes_the_run_partial_and_is_logged(tmp_path):
     assert "404" in sink.runs[1]["error"]
 
 
+# --- a dead link on a page the source itself publishes ---------------------------------------
+#
+# A government's archive page can link to a file that is no longer there. River Rouge's page did
+# on every run from November 30, 2026: two agenda links answered 404, so every run ended partial
+# and the collector never passed. The page was read. The missing file is the publisher's, and
+# the run says so in a note. A page the collector starts from is different: if that is missing,
+# the collector's own list is out of date, and that stays an error.
+
+GONE = "https://records.example.gov/files/agenda-gone.pdf"
+REMOVED = "https://records.example.gov/files/agenda-removed.pdf"
+
+
+class LinkFollower(SampleCollector):
+    """Starts from the notice and follows the links it is given, as links the page printed."""
+
+    dead_links_are_notes = True
+
+    def __init__(self, urls: list[str], links: list[str]) -> None:
+        super().__init__(urls)
+        self._links = links
+
+    def follow(self, result):
+        return self._links if result.url == NOTICE else []
+
+
+def run_following(web: Site, urls: list[str], links: list[str], tmp_path):
+    clock = FakeClock()
+    source = make_source()
+    sink = MemorySink()
+    with Fetcher(
+        source, contact=CONTACT, transport=web.transport, clock=clock, sleep=clock.sleep
+    ) as f:
+        summary = LinkFollower(urls, links).run(
+            source=source, fetcher=f, store=LocalArchive(tmp_path), sink=sink, runner="test"
+        )
+    return summary, sink
+
+
+def test_a_dead_link_on_a_page_is_a_note_and_the_run_is_clean(tmp_path):
+    summary, sink = run_following(site(), [NOTICE], [PERMIT, GONE], tmp_path)
+
+    assert (summary.status, summary.documents_new, summary.errors) == ("ok", 2, 0)
+    assert summary.error is None
+    assert sink.runs[1]["status"] == "ok"
+    assert sink.runs[1]["detail"] == {"dead_links": [GONE]}
+
+
+def test_a_link_that_answers_gone_is_a_note_too(tmp_path):
+    web = site()
+    web.routes[REMOVED] = httpx.Response(410)
+    summary, sink = run_following(web, [NOTICE], [GONE, REMOVED], tmp_path)
+
+    assert (summary.status, summary.errors) == ("ok", 0)
+    assert sink.runs[1]["detail"] == {"dead_links": [GONE, REMOVED]}
+
+
+def test_a_linked_file_the_server_fails_on_is_still_an_error(tmp_path):
+    web = site()
+    web.routes[GONE] = httpx.Response(500)
+    summary, sink = run_following(web, [NOTICE], [GONE], tmp_path)
+
+    assert (summary.status, summary.errors) == ("partial", 1)
+    assert sink.runs[1]["detail"] == {"failed_urls": [GONE]}
+    assert "500" in sink.runs[1]["error"]
+
+
+def test_a_missing_starting_page_is_still_an_error_beside_a_dead_link(tmp_path):
+    summary, sink = run_following(site(), [NOTICE, MISSING], [GONE], tmp_path)
+
+    assert (summary.status, summary.errors) == ("partial", 1)
+    assert sink.runs[1]["detail"] == {"failed_urls": [MISSING], "dead_links": [GONE]}
+    assert MISSING in sink.runs[1]["error"]
+
+
+def test_a_collector_that_builds_its_addresses_keeps_a_missing_one_as_an_error(tmp_path):
+    """The switch is off unless a collector sets it. A walk by number or the newest file of a
+    series follows addresses the collector worked out. A 404 there must not pass quietly."""
+
+    class Builder(LinkFollower):
+        dead_links_are_notes = False
+
+    clock, source, sink = FakeClock(), make_source(), MemorySink()
+    web = site()
+    with Fetcher(
+        source, contact=CONTACT, transport=web.transport, clock=clock, sleep=clock.sleep
+    ) as f:
+        summary = Builder([NOTICE], [GONE]).run(
+            source=source, fetcher=f, store=LocalArchive(tmp_path), sink=sink, runner="test"
+        )
+    assert Collector.dead_links_are_notes is False
+    assert (summary.status, summary.errors) == ("partial", 1)
+    assert sink.runs[1]["detail"] == {"failed_urls": [GONE]}
+
+
+def test_a_starting_page_that_is_also_linked_keeps_its_error(tmp_path):
+    """Asked once, as a starting page. A link to it later does not turn the error into a note."""
+    summary, sink = run_following(site(), [MISSING, NOTICE], [MISSING], tmp_path)
+
+    assert (summary.status, summary.errors) == ("partial", 1)
+    assert sink.runs[1]["detail"] == {"failed_urls": [MISSING]}
+
+
 def test_all_links_failing_is_a_failed_run(tmp_path):
     summary, sink = run(site(), [MISSING], tmp_path)
     assert summary.status == "failed"

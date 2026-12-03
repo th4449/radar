@@ -51,6 +51,10 @@ class FetchError(Exception):
     """A request failed for an ordinary reason, such as a 404 or a timeout."""
 
 
+class NotFound(FetchError):
+    """The address answered 404 or 410: nothing is there."""
+
+
 class NotPermitted(FetchError):
     """Our own rules forbid fetching this source right now."""
 
@@ -261,6 +265,8 @@ class Fetcher:
         if status == 304:
             etag, last_modified = self.validators.get(url, (None, None))
             return FetchResult(url, current, 304, None, etag, last_modified, b"", now, True)
+        if status in (404, 410):
+            raise NotFound(f"HTTP {status} for {current}")
         if status != 200:
             raise FetchError(f"HTTP {status} for {current}")
         etag, last_modified = headers.get("etag"), headers.get("last-modified")
@@ -460,6 +466,12 @@ class Collector:
     # A source that is many sites sets this. A refusal then closes that one site for the rest
     # of the run and the other sites go on. The refusal is still final: nothing is retried.
     refusal_closes_host_only: ClassVar[bool] = False
+    # A source whose followed addresses are links printed on the publisher's own pages sets
+    # this. A linked file that answers 404 or 410 is then a note in the run's detail and not
+    # an error: the page was read and the gap is the publisher's. Leave it False where the
+    # collector builds the addresses it follows, such as a walk by number or the newest file
+    # of a series. A 404 there means the collector's own reasoning is wrong.
+    dead_links_are_notes: ClassVar[bool] = False
     # A collector that finds its next page from the one it just read, such as a walk by
     # number, sets this to False. A page that answers "not modified" has no body to read, so
     # the walk would stop there.
@@ -514,6 +526,7 @@ class Collector:
         summary = RunSummary(source.id)
         run_id = sink.start_run(source, runner)
         failed_urls: list[str] = []
+        dead_links: list[str] = []  # links a page gave that answered 404 or 410
         refused: dict[str, str] = {}  # host -> why, for a collector of many sites
         try:
             # What earlier runs stored: validators for conditional requests, and content keys.
@@ -527,6 +540,7 @@ class Collector:
                     )
 
             queue: deque[str] = deque(self.urls())
+            starts = set(queue)
             asked: set[str] = set()
             while queue:
                 url = queue.popleft()
@@ -550,6 +564,17 @@ class Collector:
                     summary.status = "blocked"
                     summary.error = str(exc)
                     break
+                except NotFound as exc:
+                    if self.dead_links_are_notes and url not in starts:
+                        # A page the source publishes links to a file that is not there. The
+                        # page was read and the gap is the publisher's: a note, not an error.
+                        dead_links.append(url)
+                        continue
+                    # A page this collector starts from is missing: its own list is stale.
+                    summary.errors += 1
+                    summary.error = str(exc)
+                    failed_urls.append(url)
+                    continue
                 except FetchError as exc:
                     summary.errors += 1
                     summary.error = str(exc)
@@ -600,6 +625,8 @@ class Collector:
         finally:
             if failed_urls:
                 summary.detail["failed_urls"] = failed_urls
+            if dead_links:
+                summary.detail["dead_links"] = dead_links
             if refused:
                 summary.detail["refused_hosts"] = refused
             sink.finish_run(run_id, summary)

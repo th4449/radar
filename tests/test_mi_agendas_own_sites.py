@@ -365,11 +365,14 @@ def test_the_pages_read_are_the_ones_michigans_inventory_clears():
     # 101 pages of 52 until November 25, 2026, when the owner cleared three sites whose terms
     # allow non-commercial use: Keego Harbor, Southgate and Dearborn, nine pages. 110 of 55
     # until November 30, 2026, when Bridgewater and Milan townships refused the collector's run
-    # from GitHub's servers: four pages.
-    assert (len(CLEARED), len(governments)) == (106, 53)
+    # from GitHub's servers: four pages. 106 of 53 until December 3, 2026, when a Sylvan Lake
+    # file was sent on to its Revize file host at an address that host's robots rule bars: two
+    # pages.
+    assert (len(CLEARED), len(governments)) == (104, 52)
     assert {"Allegan city", "Novi city", "Oshtemo charter township"} <= governments
     assert {"Keego Harbor city", "Southgate city", "Dearborn city"} <= governments
     assert not governments & {"Chelsea city", "Pontiac city", "Allen Park city", "Milan city"}
+    assert "Sylvan Lake city" not in governments
     # Held for the owner by their own terms, built by CivicPlus, refused, or closed by robots.
     assert not governments & {
         "Ross township",
@@ -771,8 +774,11 @@ def test_a_meetings_page_whose_links_name_no_file_gives_nothing_and_is_named(tmp
     collector_pages = (CLEARED[LYNDON],)
     sink = MemorySink()
     summary = run(site, sink, tmp_path, pages=collector_pages)
-    # Three posts are in the last three weeks. Two have no saved page here, and fail.
-    assert LYNDON_MEETING in site.page_urls() and summary.status == "partial"
+    # Three posts are in the last three weeks. Two have no saved page here and answer 404.
+    # They are links the township's page printed, so each is a note and the run is clean.
+    assert LYNDON_MEETING in site.page_urls() and summary.status == "ok"
+    assert len(sink.runs[1]["detail"]["dead_links"]) == 2
+    assert "failed_urls" not in sink.runs[1]["detail"]
     assert not [u for u in site.page_urls() if "/download/" in u]
     assert sink.runs[1]["detail"]["meeting_pages_with_no_agenda"] == [LYNDON_MEETING]
 

@@ -2,6 +2,31 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## December 3, 2026 — Michigan's own-sites runs: a dead link is a note
+
+**On the owner's word of December 3,** after the scheduled run failed. Not pushed.
+
+- **Cause.** The collector had ended partial on all three runs since November 30. River Rouge's page links two agenda files that answer 404, and any error made the run partial. Today's run also met a robots refusal on a Sylvan Lake file and could not read three sites' robots files.
+- **Tests first.** Six new tests in `tests/test_collector_run.py`. A linked file that answers 404 or 410 is listed under `dead_links` in the run's detail and is not an error. A missing page the collector starts from, and a linked file the server fails on, are still errors.
+- **Only the agenda collectors.** The switch `dead_links_are_notes` is off unless a collector sets it. The Texas and Michigan own-sites collectors set it: they follow links a government printed. The others build the addresses they follow, such as the next application number or the newest federal workbook, and a 404 there is still an error. A first try without the switch broke ERCOT's test for a missing meeting page, which is how this was caught.
+- **Sylvan Lake closed.** Its file was sent on to its Revize file host with `?t=` after `.pdf`, which that host's robots rule bars. The owner's decision of November 23 covers it. Marked `robots_bar`. 104 pages of 52 governments are read. `web/src/lib/places.json` is regenerated and no longer lists it.
+- **Runbook.** `docs/runbook.md` says how to read `dead_links`.
+
+**Verified**
+
+- 1,662 Python tests pass. `ruff check` and `ruff format --check` are clean.
+- Read on December 3 with the collector's name: the robots files of gangestownship.gov, laketowntwp.org and www.melvindale.org allow the pages the run was refused. The file host's rule is unchanged from November 23.
+
+**Still unverified**
+
+- What answer GitHub's runner got for those three robots files. The log does not say.
+- The next scheduled run. It is the first that can end clean.
+- A page whose every link is dead now ends clean with a note. That can hide a mistake in how the collector joins addresses. The runbook says to read the list.
+
+**With the owner**
+
+- Ganges, Laketown and Melvindale: mark them `refused`, or see whether the next run reads them.
+
 ## December 3, 2026 — Published the held state, Loudoun's first read
 
 **On the owner's word of December 3.** Pushed `189ff52`. CI passed. No secret was found in the two commits.
