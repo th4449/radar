@@ -3,6 +3,7 @@
 interface Read {
   cadence: string;
   by_hand: boolean;
+  released?: boolean;
   use: string;
 }
 
@@ -18,11 +19,14 @@ const EVERY: Record<string, string> = {
 /** "Every week, by a program. It makes signals that count toward a county." */
 export function cadenceLine(s: Read): string {
   const when = EVERY[s.cadence] ?? s.cadence;
-  const who = s.by_hand
-    ? "by a person, who saves the page in a browser. No program asks the site for it"
-    : "by a program";
-  const use =
-    s.use === "signal"
+  const who = s.released
+    ? "by a person, from files the agency released under a records request. No program asks any site for them"
+    : s.by_hand
+      ? "by a person, who saves the page in a browser. No program asks the site for it"
+      : "by a program";
+  const use = s.released
+    ? "Its records are kept for reviewers. They add nothing to a county's count."
+    : s.use === "signal"
       ? "Its records are signals and count toward a county."
       : s.use === "baseline"
         ? "It is a list of names, used to recognize a company in other records. It adds nothing to a county's count."

@@ -24,6 +24,18 @@ test("how a source is read says who reads it and whether it counts", () => {
   );
 });
 
+test("a released source says where its files came from", () => {
+  assert.equal(
+    cadenceLine({
+      cadence: "once",
+      by_hand: false,
+      released: true,
+      use: "context",
+    }),
+    "Once, by a person, from files the agency released under a records request. No program asks any site for them. Its records are kept for reviewers. They add nothing to a county's count.",
+  );
+});
+
 test("a source that is not read says why", () => {
   assert.equal(notReadLine("restricted"), "Its terms bar a program.");
   assert.equal(notReadLine("blocked"), "Its site refuses the reader.");

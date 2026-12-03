@@ -265,6 +265,12 @@ table.queue td { font-size: 0.95rem; }
 .queue-place label { margin: 0; }
 .queue-place select { width: auto; min-width: 14rem; padding: 0.4rem 0.6rem; }
 table.reads td { font-size: 0.95rem; vertical-align: top; }
+/* A release of agreements: one row for each file, its note under the company. */
+table.agreements td { font-size: 0.95rem; }
+table.agreements td:first-child { min-width: 14rem; }
+table.agreements td:nth-child(2), table.agreements td:last-child { white-space: nowrap; }
+table.agreements .row-note { margin: 0.2rem 0 0; color: var(--soft); max-width: 26rem; }
+table.agreements .warn { margin: 0.2rem 0 0; white-space: normal; }
 table.desk { width: auto; margin: 0.8rem 0; }
 table.desk th { font-weight: 400; padding-right: 1.4rem; }
 table.desk td.num { font-family: var(--serif); font-size: 1.3rem; font-variant-numeric: tabular-nums; padding-right: 1.4rem; }
@@ -278,6 +284,13 @@ table.desk td.num { font-family: var(--serif); font-size: 1.3rem; font-variant-n
   table.queue tr.due td:first-child { border-left: 0; padding-left: 0; }
   table.queue tr.due { border-left: 2px solid var(--mark); padding-left: 0.6rem; }
   table.queue td:first-child { font-weight: 600; }
+  table.agreements thead { display: none; }
+  table.agreements, table.agreements tbody, table.agreements tr, table.agreements td { display: block; }
+  table.agreements tr { border-bottom: 1px solid var(--rule); padding: 0.6rem 0; }
+  table.agreements td { border: 0; padding: 0.1rem 0; white-space: normal; }
+  table.agreements td[data-label]::before { content: attr(data-label) ": "; color: var(--soft); }
+  table.agreements td:first-child { font-weight: 600; min-width: 0; }
+  table.agreements .row-note { font-weight: 400; }
 }
 
 /* The radar loop: a play button, a month slider and the month in words. */
