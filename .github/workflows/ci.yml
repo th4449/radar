@@ -75,6 +75,7 @@ jobs:
           tests/db/test_processing_policies.py
           tests/db/test_site_policies.py
           tests/db/test_study_policies.py
+          tests/db/test_held_states.py
 
   web:
     runs-on: ubuntu-latest

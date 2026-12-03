@@ -235,8 +235,17 @@ def test_pending_cases_without_the_campus_list_stop_the_run():
         collector.reduce(result)
 
 
-def test_both_virginia_sources_are_switched_off_and_have_notes():
-    for sid in ("va_loudoun_applications", "va_pwc_applications"):
-        src = next(s for s in load_sources().sources if s.id == sid)
-        assert src.state == "VA" and src.method == "manual" and not src.may_fetch_automatically
+def test_loudoun_is_read_and_prince_william_waits_on_its_terms():
+    """Loudoun is read for reviewers on the owner's word of December 2, 2026. Prince William's
+    terms ask for an indemnity the owner has not accepted, so no program reads it."""
+    from collectors.run import REGISTRY
+
+    by_id = {s.id: s for s in load_sources().sources}
+    loudoun_source = by_id["va_loudoun_applications"]
+    assert loudoun_source.state == "VA" and loudoun_source.may_fetch_automatically
+    assert "va_loudoun_applications" in REGISTRY
+    held = by_id["va_pwc_applications"]
+    assert held.method == "manual" and not held.may_fetch_automatically
+    assert "va_pwc_applications" not in REGISTRY
+    for sid in by_id.keys() & {"va_loudoun_applications", "va_pwc_applications"}:
         assert (FIXTURES.parents[1] / "docs" / "sources" / f"{sid}.md").exists()

@@ -27,12 +27,18 @@ from pipeline.config import load_counties, load_scoring, load_sources  # noqa: E
 
 OUT = REPO / "web" / "src" / "lib" / "places.json"
 SCORING_OUT = REPO / "web" / "src" / "lib" / "scoring.json"
+PILOT_OUT = REPO / "web" / "src" / "lib" / "pilot.json"
 GUIDE = REPO / "config" / "source_guide.yaml"
 STATES = (("TX", "Texas"), ("MI", "Michigan"), ("VA", "Virginia"))
 # A pilot state is set up in config and in the database before any of its sources is switched
 # on. The site lists it only once the radar reads a county there, so no page promises a state
 # the radar does not read. Virginia's pilot: Loudoun and Prince William counties.
 PILOT = frozenset({"VA"})
+# A held state is read for reviewers only. The public pages never list it, whatever is read
+# there. The reviewer desk does: see pilot(). The database holds the same line, in
+# private.state_is_public, and a test keeps the two together. Taking a state off this list
+# makes it public and needs the owner's word.
+HELD = frozenset({"VA"})
 # What the radar reads in a state it reads only in some counties, for the sentence that says
 # so. Michigan's are local meeting agendas, the default.
 PARTLY_READS = {"VA": "county land-use applications"}
@@ -69,27 +75,36 @@ def read_counties(code: str) -> list[str]:
     return sorted(c.name for c in load_counties(code).counties)
 
 
+def state_entry(code: str, name: str) -> dict:
+    counties = sorted(load_counties(code).counties, key=lambda c: c.name)
+    slugs = [slug(c.name) for c in counties]
+    if len(set(slugs)) != len(slugs):
+        raise ValueError(f"two {name} counties share a page address")
+    return {
+        "code": code,
+        "name": name,
+        "slug": code.lower(),
+        "counties": [{"fips": c.fips, "name": c.name, "slug": slug(c.name)} for c in counties],
+        "read_counties": read_counties(code),
+        "read_what": PARTLY_READS.get(code, "local meeting agendas"),
+    }
+
+
+def pilot() -> dict:
+    """The held states the radar reads, for the reviewer desk only. No public page loads it."""
+    return {
+        "states": [
+            state_entry(code, name) for code, name in STATES if code in HELD and read_counties(code)
+        ]
+    }
+
+
 def build() -> dict:
     states = []
     for code, name in STATES:
-        if code in PILOT and not read_counties(code):
+        if code in HELD or (code in PILOT and not read_counties(code)):
             continue
-        counties = sorted(load_counties(code).counties, key=lambda c: c.name)
-        slugs = [slug(c.name) for c in counties]
-        if len(set(slugs)) != len(slugs):
-            raise ValueError(f"two {name} counties share a page address")
-        states.append(
-            {
-                "code": code,
-                "name": name,
-                "slug": code.lower(),
-                "counties": [
-                    {"fips": c.fips, "name": c.name, "slug": slug(c.name)} for c in counties
-                ],
-                "read_counties": read_counties(code),
-                "read_what": PARTLY_READS.get(code, "local meeting agendas"),
-            }
-        )
+        states.append(state_entry(code, name))
     # Record sources only: no trackers kept as baselines by hand, no lookup services.
     guide = yaml.safe_load(GUIDE.read_text(encoding="utf-8"))
     sources = []
@@ -237,7 +252,11 @@ def main() -> int:
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(build(), indent=2) + "\n", encoding="utf-8")
     SCORING_OUT.write_text(json.dumps(scoring(), indent=2) + "\n", encoding="utf-8")
-    print(f"wrote {OUT.relative_to(REPO)} and {SCORING_OUT.relative_to(REPO)}")
+    PILOT_OUT.write_text(json.dumps(pilot(), indent=2) + "\n", encoding="utf-8")
+    print(
+        f"wrote {OUT.relative_to(REPO)}, {SCORING_OUT.relative_to(REPO)} and "
+        f"{PILOT_OUT.relative_to(REPO)}"
+    )
     return 0
 
 

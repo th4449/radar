@@ -500,13 +500,13 @@ sources:
     name: Loudoun County land-use applications that say data center
     url: https://logis.loudoun.gov/gis/rest/services/COL/PlanningZoning/MapServer/3
     layer: signal
-    method: manual
+    method: http
     intended_method: http
     cadence: weekly
     robots_status: allowed
     verified_at: 2026-12-02
     personal_rows: true
-    notes: Virginia pilot, on the owner's word of 2026-12-02 to bring Virginia in through the review gate. Two queries a week to the County's GIS host for legislative applications and plans whose own name or description says data center, dated in the last two years. No robots file; the County's terms are a liability disclaimer only. Free-text descriptions can name people, so stored copies are restricted and never quoted. The collector and its tests are built. The source stays manual until Virginia is set up as a state and the owner switches it on. See docs/sources/va_loudoun_applications.md.
+    notes: Virginia pilot, on the owner's word of 2026-12-02 to bring Virginia in through the review gate. Two queries a week to the County's GIS host for legislative applications and plans whose own name or description says data center, dated in the last two years. No robots file; the County's terms are a liability disclaimer only. Free-text descriptions can name people, so stored copies are restricted and never quoted. Switched on for reviewers on the owner's word of 2026-12-02. It is read weekly, its sites reach the review queue, and Virginia stays off the public site and out of the public counts until the owner makes it public. See db/migrations/20261203000002_held_states.sql and docs/sources/va_loudoun_applications.md.
 
   - id: va_pwc_applications
     state: VA

@@ -218,6 +218,11 @@ figure.heat { margin: 0; }
 .heat-canvas, .heat-wait { height: 31rem; max-height: 74vh; background: #0d151c; outline: 1px solid var(--night-line); }
 .heat-maps:not(.two) .heat-canvas { height: 35rem; }
 .heat-wait { margin: 1.8rem 0 0; }
+/* The reviewer desk draws a map on paper, not on the night band: its words take the ink. */
+.heat-maps.on-paper .heat-canvas { height: 26rem; }
+.heat-maps.on-paper figcaption { color: var(--ink); }
+.heat-maps.on-paper .heat-key { color: var(--soft); }
+.heat-maps.on-paper .heat-key-title { color: var(--ink); }
 figure.heat figcaption { display: flex; justify-content: space-between; gap: 1rem; font-family: var(--serif); font-size: 1.1rem; font-weight: 600; color: #fff; padding: 0.7rem 0 0; }
 .heat-key { display: grid; grid-template-columns: auto minmax(0, 26rem) auto; gap: 0.6rem 2rem; align-items: start; margin: 1.6rem 0 0; font-size: 0.86rem; color: var(--night-soft); }
 .heat-key-title { color: var(--night-ink); font-weight: 600; padding-top: 0.05rem; }
@@ -255,6 +260,11 @@ nav.tabs .count { margin-left: 0.35rem; font-variant-numeric: tabular-nums; colo
 /* A site that waits for this reviewer's decision. */
 table.queue tr.due td:first-child { border-left: 2px solid var(--mark); padding-left: 0.5rem; }
 table.queue td { font-size: 0.95rem; }
+/* The queue's state filter: a label and a short select on one line. */
+.queue-place { display: flex; gap: 0.7rem; align-items: baseline; margin: 0.8rem 0 0; }
+.queue-place label { margin: 0; }
+.queue-place select { width: auto; min-width: 14rem; padding: 0.4rem 0.6rem; }
+table.reads td { font-size: 0.95rem; vertical-align: top; }
 table.desk { width: auto; margin: 0.8rem 0; }
 table.desk th { font-weight: 400; padding-right: 1.4rem; }
 table.desk td.num { font-family: var(--serif); font-size: 1.3rem; font-variant-numeric: tabular-nums; padding-right: 1.4rem; }

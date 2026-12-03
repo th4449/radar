@@ -1063,15 +1063,15 @@
       "name": "Loudoun County land-use applications that say data center",
       "state": "VA",
       "url": "https://logis.loudoun.gov/gis/rest/services/COL/PlanningZoning/MapServer/3",
-      "read": false,
+      "read": true,
       "by_hand": false,
       "use": "signal",
       "cadence": "weekly",
-      "status": "allowed",
+      "status": "read",
       "kind": "local",
       "publisher": "Loudoun County, Virginia",
       "record": "A rezoning, special exception or other land-use application whose own name or description says data center, with the date it was filed or approved.",
-      "cannot": "Not read yet. It gives no applicant or acreage, and an application can name a data center in passing."
+      "cannot": "It gives no applicant or acreage, and an application can name a data center in passing. Reviewers read these records. Virginia is not on the public maps yet."
     },
     {
       "id": "va_pwc_applications",

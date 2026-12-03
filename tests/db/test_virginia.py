@@ -17,7 +17,7 @@ import uuid
 import psycopg
 import pytest
 
-from .conftest import as_anon, as_user, make_user, refused
+from .conftest import as_anon, as_user, make_reviewer, make_user, refused
 
 pytestmark = pytest.mark.db
 
@@ -66,20 +66,14 @@ def test_a_state_that_is_not_on_the_list_is_still_refused(db):
 
 
 def test_the_county_counts_give_a_virginia_county_its_state(db):
+    """Asked as a reviewer: Virginia is held from the public counts. See test_held_states.py."""
     virginia_site(db)
     virginia_site(db, PRINCE_WILLIAM)
-    with as_anon(db):
-        rows = db.execute("select * from public.county_record_counts()").fetchall()
+    with as_user(db, make_reviewer(db)):
+        rows = db.execute("select * from public.review_county_record_counts()").fetchall()
     found = {fips: (state, n) for fips, state, n in rows}
     assert found[LOUDOUN] == ("VA", 1)
     assert found[PRINCE_WILLIAM] == ("VA", 1)
-
-
-def test_the_monthly_counts_give_a_virginia_county_its_state(db):
-    virginia_site(db)
-    with as_anon(db):
-        rows = db.execute("select * from public.county_record_counts_by_month()").fetchall()
-    assert (LOUDOUN, "VA") in {(fips, state) for fips, state, _month, _n in rows}
 
 
 def test_a_county_of_another_state_is_counted_nowhere(db):

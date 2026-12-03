@@ -66,6 +66,24 @@ export function strayInBuild(dir: string, base: string): string[] {
   return found;
 }
 
+/**
+ * Each public page that names a state read for reviewers only.
+ *
+ * The reviewer desk may name it. So may the Sources page, which lists every source the radar
+ * holds and says the state is not on the public maps yet. No other page may.
+ */
+export function heldInBuild(dir: string, names: string[]): string[] {
+  const found: string[] = [];
+  for (const file of files(dir)) {
+    if (!file.endsWith(".html")) continue;
+    const page = file.slice(dir.length).replace(/^\//, "");
+    if (page.startsWith("review/") || page === "sources/index.html") continue;
+    const text = readFileSync(file, "utf8");
+    for (const name of names) if (text.includes(name)) found.push(`${page}: ${name}`);
+  }
+  return found;
+}
+
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split("/").pop() ?? "\0")) {
   const [dir, base] = process.argv.slice(2);
   if (!dir || base === undefined) {
@@ -73,6 +91,18 @@ if (process.argv[1] && import.meta.url.endsWith(process.argv[1].split("/").pop()
     process.exit(2);
   }
   const found = strayInBuild(dir, base);
+  const pilot = JSON.parse(
+    readFileSync(new URL("../src/lib/pilot.json", import.meta.url), "utf8"),
+  ) as { states: { name: string }[] };
+  const held = heldInBuild(
+    dir.replace(/\/$/, ""),
+    pilot.states.map((s) => s.name),
+  );
+  if (held.length > 0) {
+    console.error(`${held.length} public pages name a state read for reviewers only:`);
+    for (const line of held) console.error(`  ${line}`);
+    process.exit(1);
+  }
   const pages = files(dir).filter((f) => f.endsWith(".html")).length;
   if (found.length === 0) {
     console.log(`${pages} pages built for ${basePrefix(base) || "/"}: every address stays inside.`);

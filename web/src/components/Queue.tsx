@@ -5,7 +5,8 @@ import type { Account } from "../lib/session";
 import { supabase } from "../lib/supabase";
 import type { Review, Site, SiteStatus } from "../lib/types";
 import { href } from "../lib/paths";
-import { stateName, whereLine } from "../lib/places";
+import { PILOT_STATES, stateNameAny, whereLineAny } from "../lib/pilot";
+import { STATES } from "../lib/places";
 import {
   decisionName,
   myDecision,
@@ -22,8 +23,23 @@ interface Row extends Site {
 
 function where(row: Row): string {
   return row.county_fips
-    ? whereLine(row.state, row.county_fips)
-    : stateName(row.state);
+    ? whereLineAny(row.state, row.county_fips)
+    : stateNameAny(row.state);
+}
+
+/** Every state a reviewer may see: the listed ones, then those read for reviewers only. */
+const PLACES = [
+  ...STATES.map((s) => ({ code: s.code, name: s.name })),
+  ...PILOT_STATES.map((s) => ({
+    code: s.code,
+    name: `${s.name}, reviewers only`,
+  })),
+];
+
+/** The state named in the address, or "" for every state. */
+function firstPlace(): string {
+  const asked = new URLSearchParams(window.location.search).get("state");
+  return PLACES.find((p) => p.code === asked)?.code ?? "";
 }
 
 /** The tab to open with: the one named in the address, else the first. */
@@ -35,6 +51,7 @@ function firstTab(): SiteStatus {
 
 function List({ account }: { account: Account }) {
   const [status, setStatus] = useState<SiteStatus>(firstTab());
+  const [place, setPlace] = useState(firstPlace());
   const [rows, setRows] = useState<Row[] | null>(null);
   const [counts, setCounts] = useState<Record<string, number | null>>({});
   const [required, setRequired] = useState(1);
@@ -42,15 +59,6 @@ function List({ account }: { account: Account }) {
 
   useEffect(() => {
     let live = true;
-    for (const tab of QUEUE_TABS) {
-      supabase
-        .from("sites")
-        .select("id", { count: "exact", head: true })
-        .eq("status", tab.status)
-        .then(({ count }) => {
-          if (live) setCounts((c) => ({ ...c, [tab.status]: count ?? null }));
-        });
-    }
     supabase
       .from("app_settings")
       .select("confirmations_required")
@@ -65,18 +73,40 @@ function List({ account }: { account: Account }) {
 
   useEffect(() => {
     let live = true;
+    setCounts({});
+    for (const tab of QUEUE_TABS) {
+      let query = supabase
+        .from("sites")
+        .select("id", { count: "exact", head: true })
+        .eq("status", tab.status);
+      if (place) query = query.eq("state", place);
+      query.then(({ count }) => {
+        if (live) setCounts((c) => ({ ...c, [tab.status]: count ?? null }));
+      });
+    }
+    return () => {
+      live = false;
+    };
+  }, [place]);
+
+  useEffect(() => {
+    let live = true;
     setRows(null);
     setError("");
     const url = new URL(window.location.href);
     url.searchParams.set("show", status);
+    if (place) url.searchParams.set("state", place);
+    else url.searchParams.delete("state");
     window.history.replaceState(null, "", url);
-    supabase
+    let query = supabase
       .from("sites")
       .select(
         "id, state, county_fips, label, status, score, score_detail, scored_at, first_signal_at," +
           " signals(signal_type), reviews(reviewer_id, decision, reversed_at)",
       )
-      .eq("status", status)
+      .eq("status", status);
+    if (place) query = query.eq("state", place);
+    query
       .order("score", { ascending: false })
       .limit(200)
       .then(({ data, error: failed }) => {
@@ -88,7 +118,7 @@ function List({ account }: { account: Account }) {
     return () => {
       live = false;
     };
-  }, [status]);
+  }, [status, place]);
 
   const tab = QUEUE_TABS.find((t) => t.status === status)!;
   const waiting = rows?.filter((r) => needsMe(r, account.userId)).length ?? 0;
@@ -99,6 +129,20 @@ function List({ account }: { account: Account }) {
       <p class="lede">
         Each row is a place where public records cluster. The score orders the
         queue. It is not a finding.
+      </p>
+
+      <p class="queue-place">
+        <label for="place">State</label>
+        <select
+          id="place"
+          value={place}
+          onChange={(e) => setPlace((e.target as HTMLSelectElement).value)}
+        >
+          <option value="">Every state</option>
+          {PLACES.map((p) => (
+            <option value={p.code}>{p.name}</option>
+          ))}
+        </select>
       </p>
 
       <nav class="tabs" aria-label="Sites by stage">

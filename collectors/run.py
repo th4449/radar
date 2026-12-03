@@ -54,6 +54,7 @@ from collectors.us.drought_monitor import DroughtMonitor
 from collectors.us.eia_power_plants import EiaPowerPlants
 from collectors.us.qpq_data_center_feed import QpqDataCenterFeed
 from collectors.us.qpq_data_center_payers import QpqDataCenterPayers
+from collectors.va.loudoun_applications import LoudounApplications
 from pipeline.config import Source, load_sources
 from pipeline.store import MemorySink, PostgresSink
 
@@ -78,6 +79,7 @@ REGISTRY: dict[str, type[Collector]] = {
         FranchiseTaxpayers,
         EthicsLobby,
         HcadOwnership,
+        LoudounApplications,
     )
 }
 

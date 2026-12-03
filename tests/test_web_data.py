@@ -184,21 +184,25 @@ def test_citizen_portal_links_come_only_from_rows_a_person_checked(tmp_path):
 
 
 def test_a_pilot_state_is_listed_only_once_a_source_there_is_read(monkeypatch):
-    """Virginia is in config and in the database. The site lists it when the radar reads a
-    county there, and then only the counties a read source reaches."""
+    """Virginia is in config and in the database. Once it is no longer held, the site lists it
+    when the radar reads a county there, and then only the counties a read source reaches."""
     from pipeline import config
 
-    assert export.read_counties("VA") == []
+    monkeypatch.setattr(export, "HELD", frozenset())
     real = config.load_sources()
-    on = real.model_copy(
+    off = real.model_copy(
         update={
             "sources": [
-                s.model_copy(update={"method": "http"}) if s.id == "va_loudoun_applications" else s
+                s.model_copy(update={"method": "manual"}) if s.state == "VA" else s
                 for s in real.sources
             ]
         }
     )
-    monkeypatch.setattr(export, "load_sources", lambda: on)
+    monkeypatch.setattr(export, "load_sources", lambda: off)
+    assert export.read_counties("VA") == []
+    assert [s["code"] for s in export.build()["states"]] == ["TX", "MI"]
+
+    monkeypatch.setattr(export, "load_sources", lambda: real)
     assert export.read_counties("VA") == ["Loudoun"]
     states = {s["code"]: s for s in export.build()["states"]}
     assert [c["name"] for c in states["VA"]["counties"]] == ["Loudoun", "Prince William"]
@@ -208,3 +212,27 @@ def test_a_pilot_state_is_listed_only_once_a_source_there_is_read(monkeypatch):
     assert states["VA"]["read_what"] == "county land-use applications"
     # Texas and Michigan are as they were.
     assert len(states["TX"]["read_counties"]) == 30
+
+
+def test_a_held_state_is_read_and_stays_off_the_public_pages():
+    """On the owner's word of December 2, 2026: Loudoun is read so reviewers can see Virginia at
+    the reviewer desk. The public pages do not list Virginia until the owner makes it public."""
+    assert "VA" in export.HELD
+    assert export.read_counties("VA") == ["Loudoun"]
+    built = export.build()
+    assert [s["code"] for s in built["states"]] == ["TX", "MI"]
+    assert "VA" not in built["agendas"]
+    held = export.pilot()["states"]
+    assert [s["code"] for s in held] == ["VA"]
+    assert held[0]["read_counties"] == ["Loudoun"]
+    assert [c["name"] for c in held[0]["counties"]] == ["Loudoun", "Prince William"]
+    # The Sources page still says the source is read, and that Virginia is not public.
+    loudoun = next(s for s in built["sources"] if s["id"] == "va_loudoun_applications")
+    assert loudoun["read"] is True
+    assert "not on the public maps yet" in loudoun["cannot"]
+
+
+def test_the_reviewers_copy_of_held_states_is_current():
+    assert json.loads(export.PILOT_OUT.read_text(encoding="utf-8")) == export.pilot(), (
+        "web/src/lib/pilot.json is stale: run scripts/export_web_data.py"
+    )

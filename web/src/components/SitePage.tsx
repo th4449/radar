@@ -16,6 +16,7 @@ import type { Account } from "../lib/session";
 import { supabase } from "../lib/supabase";
 import type { Alert, Decision, DocumentRef, Reason, Review, Signal, Site } from "../lib/types";
 import { href } from "../lib/paths";
+import { pilotState } from "../lib/pilot";
 import { Check, ScoreKey } from "./Check";
 import {
   DECISION_CHOICES,
@@ -306,6 +307,8 @@ function AlertForm({ data, done }: { data: Loaded; done: () => void }) {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const published = Boolean(data.alert?.published_at);
+  // A state read for reviewers only. The database refuses to publish there. Say so first.
+  const held = pilotState(data.site.state);
 
   async function save(publish: boolean | null) {
     setBusy(true);
@@ -373,7 +376,7 @@ function AlertForm({ data, done }: { data: Loaded; done: () => void }) {
         <button type="button" class="quiet" disabled={busy || !ready} onClick={() => save(null)}>
           Save the draft
         </button>
-        {!published && (
+        {!published && !held && (
           <button type="button" disabled={busy || !ready} onClick={() => save(true)}>
             Publish
           </button>
@@ -384,6 +387,12 @@ function AlertForm({ data, done }: { data: Loaded; done: () => void }) {
           </button>
         )}
       </div>
+      {held && (
+        <p class="note">
+          {held.name} is read for reviewers only. You can save a draft. An alert there cannot be
+          published until the organization opens the state.
+        </p>
+      )}
       {error && <p class="warn">{error}</p>}
     </form>
   );

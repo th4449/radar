@@ -2,6 +2,21 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## December 2, 2026 — Virginia for reviewers only: a held state
+
+**On the owner's word:** let a reviewer see Virginia through the reviewer desk. Not pushed. The hosted database is untouched and Loudoun's schedule has not started.
+
+- **Why a new stage.** Until now a pilot state was listed on the site as soon as a source there was read. Switching Loudoun on for a reviewer would have put Virginia on the public maps. A held state is read and reviewed and stays off the public site. Making Virginia public later is two lines, on the owner's word: add it in `private.state_is_public` and take it out of `HELD` in `scripts/export_web_data.py`. A test fails while the two disagree.
+- **Database, tests first.** `tests/db/test_held_states.py` (14 tests), then migration `20261203000002_held_states.sql`. The public record counts, the monthly counts and the public meetings list leave a held state out. `review_county_record_counts()` gives every state's counts to an approved reviewer and no rows to anyone else; the public cannot call it. A trigger refuses to publish an alert in a held state, for an administrator too. A draft may be saved. Applied locally only.
+- **Loudoun is switched on, for reviewers.** `va_loudoun_applications` is `method: http`, registered in the run registry, with a weekly schedule on Wednesdays at 10:17 UTC. The schedule starts only when this is pushed. Prince William stays off: its terms ask for an indemnity and the owner has not accepted them.
+- **Reviewer desk.** A new page, `/review/pilot/`, for approved reviewers: what is read, a map of the two counties shaded by records, Virginia's sites by stage and the two sources with what each cannot say. The desk links to it and counts Virginia's sites. The queue has a state filter and names Virginia's counties. On a Virginia site the administrator's alert form has no Publish button and says why.
+- **The public site is unchanged but for one line.** Still 357 public pages, two maps, no `/va/`. The Sources page now says the Loudoun source is read and that Virginia is not on the public maps yet. Three guards hold the line: only reviewer-desk files may import the held states (`web/tests/pilot.test.ts`), no public page source names the state, and the built-site check fails when a public page other than Sources does.
+- **Checked locally, signed in.** With the fixtures and Loudoun's saved records in the local database: the public home page showed 3 records in 2 counties, Texas only, while Virginia held 9. A signed-in person who had not applied saw no Virginia link and was refused the page. After applying and being approved in the local database, the same person saw the desk row (70 Virginia sites), the page, Loudoun shaded for 9 records and Prince William as not read, and the queue's 6 Virginia sites waiting for review, each named "Loudoun County, Virginia". As a local administrator the alert form offered a draft and no Publish. The local database was reset afterward.
+- **Found in that check and fixed.** The map's caption and key are white for the dark band and were unreadable on the desk's paper. The desk map takes ink. Two held-state tests assumed an empty alerts table; they now look at their own site and run in CI's records-present pass.
+- Python: 1,656 pass, and the policy tests with records present: 173 pass. Site tests: 141 pass; type check clean; 358 pages build under `/radar`.
+
+**Left for the owner's word:** pushing; applying migration 20261203000002 to the hosted database; the first Loudoun run; moving the pin; approving any reviewer, which only an administrator does at `/review/admin/`. **Known limits:** the repository is public, so the pilot is visible in the code and the Sources page. A reviewer sees Virginia only after signing in and applying. **Unverified:** nothing here has run against the hosted database or Loudoun's live service.
+
 ## December 2, 2026 — Published stage two, Virginia dormant
 
 **On the owner's word:** publish dormant.

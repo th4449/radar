@@ -32,7 +32,7 @@ import {
   type MonthCount,
 } from "../lib/heat";
 import { href } from "../lib/paths";
-import { countyPath, READ_FIPS, STATES } from "../lib/places";
+import { countyPath, READ_FIPS, STATES, type StateInfo } from "../lib/places";
 import { configured, supabase } from "../lib/supabase";
 import { inStates, STATE_BOX } from "../lib/states";
 
@@ -72,6 +72,7 @@ function featuresFor(
   data: Shared,
   shown: Map<string, number>,
   drought: Map<string, CountyDrought> | null = null,
+  watched: Set<string> = READ_FIPS,
 ) {
   return data.counties
     .filter((c) => c.properties.state === state)
@@ -85,7 +86,7 @@ function featuresFor(
           records: shown.get(fips) ?? 0,
           total: data.counts.get(fips) ?? 0,
           alerts: data.alerts.get(fips) ?? 0,
-          watched: READ_FIPS.has(fips),
+          watched: watched.has(fips),
           // -1 where the drought set holds no figure for the county: it is not shaded "none".
           drought:
             drought && !drought.has(fips)
@@ -156,12 +157,26 @@ function loadShapes(): Promise<CountyFeature[]> {
   return shapes;
 }
 
+/** Where a click on a county leads. */
+type CountyLink = (
+  fips: string,
+  name: string,
+) => { href: string; text: string } | null;
+
+const publicCounty: CountyLink = (fips, name) => {
+  const path = countyPath(fips);
+  return path ? { href: href(path), text: `Open ${name} County` } : null;
+};
+
 function OneMap({
   state,
   county,
   data,
   shown,
   layers,
+  name = STATES.find((s) => s.code === state)?.name ?? state,
+  watched = READ_FIPS,
+  open = publicCounty,
 }: {
   state: string;
   county?: string;
@@ -169,6 +184,10 @@ function OneMap({
   /** The counts to color by: the past year, or one frame of the loop. */
   shown: Map<string, number>;
   layers: Layers;
+  /** The three below are given only for a state the site does not list. See ReviewMap. */
+  name?: string;
+  watched?: Set<string>;
+  open?: CountyLink;
 }) {
   const holder = useRef<HTMLDivElement>(null);
   const source = useRef<Source | null>(null);
@@ -176,12 +195,11 @@ function OneMap({
   const current = useRef(layers);
   current.current = layers;
   const [failed, setFailed] = useState(false);
-  const name = STATES.find((s) => s.code === state)?.name ?? state;
 
   useEffect(() => {
     let map: { remove: () => void } | null = null;
     let gone = false;
-    const features = featuresFor(state, data, data.counts);
+    const features = featuresFor(state, data, data.counts, null, watched);
 
     import("maplibre-gl")
       .then(({ Map, NavigationControl, LngLatBounds, Popup, setWorkerUrl }) => {
@@ -479,11 +497,11 @@ function OneMap({
               dry.textContent = droughtLine(now.drought.get(p.fips));
               box.append(dry);
             }
-            const path = countyPath(p.fips);
-            if (p.watched && path) {
+            const to = p.watched ? open(p.fips, p.name) : null;
+            if (to) {
               const link = document.createElement("a");
-              link.href = href(path);
-              link.textContent = `Open ${p.name} County`;
+              link.href = to.href;
+              link.textContent = to.text;
               box.append(link);
             }
             new Popup({ closeButton: true, maxWidth: "260px" })
@@ -507,7 +525,7 @@ function OneMap({
   useEffect(() => {
     source.current?.setData({
       type: "FeatureCollection",
-      features: featuresFor(state, data, shown, layers.drought),
+      features: featuresFor(state, data, shown, layers.drought, watched),
     });
   }, [shown, layers.drought]);
 
@@ -766,6 +784,77 @@ function Figures({ data, states }: { data: Shared; states: string[] }) {
         </dt>
       </div>
     </dl>
+  );
+}
+
+const RECORDS_ONLY: Layers = { shade: "records", drought: null, plants: null };
+
+/**
+ * One state the site does not list, for the reviewer desk.
+ *
+ * The page that draws it hands the state in. This file holds no such state itself, so no public
+ * page can draw one. The counts come from the reviewers' own function, which answers nobody
+ * else: db/migrations/20261203000002_held_states.sql.
+ */
+export function ReviewMap({
+  state,
+  open,
+}: {
+  state: StateInfo;
+  open: CountyLink;
+}) {
+  const [data, setData] = useState<Shared | null>(null);
+  const [error, setError] = useState(false);
+  const watched = useMemo(
+    () =>
+      new Set(
+        state.counties
+          .filter((c) => state.read_counties.includes(c.name))
+          .map((c) => c.fips),
+      ),
+    [state],
+  );
+
+  useEffect(() => {
+    if (!configured) return;
+    Promise.all([
+      fetch(href("/geo/counties.json"))
+        .then((r) => r.json())
+        .then((d) => countiesOf(d.features as CountyFeature[], [state.code])),
+      supabase.rpc("review_county_record_counts").then(({ data, error }) => {
+        if (error) throw error;
+        return (data ?? []) as CountyCount[];
+      }),
+    ])
+      .then(([counties, counts]) =>
+        setData({
+          counties,
+          counts: new Map(counts.map((c) => [c.county_fips, c.records])),
+          alerts: new Map(),
+          months: [],
+        }),
+      )
+      .catch(() => setError(true));
+  }, [state]);
+
+  if (!configured) return null;
+  if (error) return <p class="note">The map did not load.</p>;
+  if (!data) return <div class="heat-wait" aria-hidden="true" />;
+  return (
+    <section class="heat-maps on-paper">
+      <div class="heat-grid">
+        <OneMap
+          state={state.code}
+          data={data}
+          shown={data.counts}
+          layers={RECORDS_ONLY}
+          name={state.name}
+          watched={watched}
+          open={open}
+        />
+      </div>
+      <Key />
+    </section>
   );
 }
 

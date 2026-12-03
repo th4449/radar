@@ -2,6 +2,7 @@ import type { ComponentChildren } from "preact";
 import { signOut, useAccount, type Account } from "../lib/session";
 import { configured } from "../lib/supabase";
 import { href } from "../lib/paths";
+import { PILOT_STATES } from "../lib/pilot";
 
 type Need = "anyone" | "reviewer" | "admin";
 
@@ -18,8 +19,8 @@ export function Frame({ need, children }: Props) {
   if (!configured) {
     body = (
       <p class="warn">
-        This copy of the site was built without a database address. Set PUBLIC_SUPABASE_URL and
-        PUBLIC_SUPABASE_ANON_KEY and build it again.
+        This copy of the site was built without a database address. Set
+        PUBLIC_SUPABASE_URL and PUBLIC_SUPABASE_ANON_KEY and build it again.
       </p>
     );
   } else if (account.loading) {
@@ -27,14 +28,16 @@ export function Frame({ need, children }: Props) {
   } else if (need === "reviewer" && !account.approved) {
     body = (
       <p>
-        This page is for approved reviewers. <a href={href("/review/")}>Go to the reviewer desk</a> to sign
-        in or to see where your application stands.
+        This page is for approved reviewers.{" "}
+        <a href={href("/review/")}>Go to the reviewer desk</a> to sign in or to
+        see where your application stands.
       </p>
     );
   } else if (need === "admin" && !account.admin) {
     body = (
       <p>
-        This page is for administrators. <a href={href("/review/")}>Go to the reviewer desk.</a>
+        This page is for administrators.{" "}
+        <a href={href("/review/")}>Go to the reviewer desk.</a>
       </p>
     );
   } else {
@@ -49,6 +52,11 @@ export function Frame({ need, children }: Props) {
         </a>
         <nav aria-label="Reviewer desk">
           {account.approved && <a href={href("/review/queue/")}>Queue</a>}
+          {account.approved && PILOT_STATES.length > 0 && (
+            <a href={href("/review/pilot/")}>
+              {PILOT_STATES.map((s) => s.name).join(" and ")} pilot
+            </a>
+          )}
           {account.admin && <a href={href("/review/admin/")}>Administrator</a>}
           <a href={href("/review/terms/")}>Reviewer terms</a>
         </nav>

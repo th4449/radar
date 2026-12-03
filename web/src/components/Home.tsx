@@ -4,6 +4,7 @@ import { problem } from "../lib/format";
 import type { Account } from "../lib/session";
 import { supabase } from "../lib/supabase";
 import { absolute, href } from "../lib/paths";
+import { PILOT_STATES } from "../lib/pilot";
 import { needsMe, type QueueReview } from "../lib/queue";
 
 function SignIn() {
@@ -159,9 +160,19 @@ function Approved({ account }: { account: Account }) {
   const reviewer = account.reviewer!;
   const [waiting, setWaiting] = useState<number | null>(null);
   const [applied, setApplied] = useState<number | null>(null);
+  const [held, setHeld] = useState<Record<string, number | null>>({});
 
   useEffect(() => {
     let live = true;
+    for (const state of PILOT_STATES) {
+      supabase
+        .from("sites")
+        .select("id", { count: "exact", head: true })
+        .eq("state", state.code)
+        .then(({ count }) => {
+          if (live) setHeld((h) => ({ ...h, [state.code]: count ?? null }));
+        });
+    }
     supabase
       .from("sites")
       .select("id, status, reviews(reviewer_id, decision, reversed_at)")
@@ -207,6 +218,15 @@ function Approved({ account }: { account: Account }) {
               </a>
             </td>
           </tr>
+          {PILOT_STATES.map((state) => (
+            <tr>
+              <th>{state.name} sites, shown to reviewers only</th>
+              <td class="num">{held[state.code] ?? "…"}</td>
+              <td>
+                <a href={href("/review/pilot/")}>Open the {state.name} pilot</a>
+              </td>
+            </tr>
+          ))}
           {account.admin && (
             <tr>
               <th>People who applied to review</th>
