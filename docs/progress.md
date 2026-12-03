@@ -4,7 +4,10 @@ Newest first. Each entry says what was built, what was verified live and what is
 
 ## December 3, 2026 — Virginia's tax agreements, for reviewers, by county
 
-**On the owner's word of December 3.** Local only. Nothing is pushed, the hosted database is unchanged and no file is in the hosted archive.
+**On the owner's word of December 3.** Pushed as `ab4fac8` on the owner's word the same day, and the migration is in the hosted database. No file is in the hosted archive yet and the site's pin has not moved.
+
+- **The push.** Five commits. The patch text was scanned first and held no leak. The scanner caught a made-up key in the same way. CI passed: 1,724 Python tests, 173 policy tests on a database that holds records, 151 site tests and the build under `/radar`.
+- **Hosted database.** The dry run listed `20261203000003_tax_agreements.sql` alone. Applied. The database is up to date. Read back: row level security is on, the table holds no rows, its one policy reads for signed-in accounts, the archive has its one reading policy, a visitor has no grant on the table and may not call the file check.
 
 The organization received 51 files the Virginia Economic Development Partnership released under a records request: 49 agreements for the data center sales tax exemption, one closeout letter and one income tax agreement. 33 name Loudoun County, 17 name Prince William County and one names none. The note is `docs/sources/va_vedp_exemption_agreements.md`.
 
@@ -37,7 +40,8 @@ The organization received 51 files the Virginia Economic Development Partnership
 
 **With the owner**
 
-- Pushing, applying the migration to the hosted database, loading the release there and moving the site's pin each need the owner's word.
+- **The hosted load is the owner's command.** It asks for the database password. See "Loading a records release" in `docs/runbook.md`.
+- Moving the site's pin needs the owner's word. Until it moves, the reviewers' page on the live site does not list the agreements and the public Sources page does not name the source.
 - Whether an agreement should ever count toward a site is a scoring decision. It is not made.
 
 ## December 3, 2026 — Michigan's own-sites runs: a dead link is a note
