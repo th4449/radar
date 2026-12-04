@@ -27,9 +27,9 @@ The key is a secret. It is never written into the repository, a log or an error.
 
 The answers this is written to are the ones the storage service gave when its local copy was
 asked on November 23, 2026, and for the question before an upload on December 3, 2026. The
-hosted project has stored and returned files since November 26, 2026. **The question before
-an upload has not been asked of the hosted project.** If it answers another way there, every
-file is sent as it was before.
+hosted project has stored and returned files since November 26, 2026, and answered the
+question before an upload the same way on December 4, 2026: 200 for a stored file, 400 for
+a missing one.
 """
 
 from __future__ import annotations

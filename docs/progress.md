@@ -2,6 +2,17 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## December 4, 2026 — Virginia's tax agreements are loaded and the site is pinned at `ab4fac8`
+
+The owner ran the hosted load once more, in one window, and it ended with its summary: `ok`, 51 seen, 51 new.
+
+- **Read back from the hosted database.** 51 rows in `tax_agreements`, one for each file: 33 for Loudoun, 17 for Prince William and one that names no county. One is the income tax form. The dates run from 2011-05-05 to 2026-07-08. 51 documents under the source, none restricted, each retrieved at the time the release was saved. 51 files in the archive at the sizes the documents record, 468,029,208 bytes together. One run, `ok`. No signal comes from any of them.
+- **The question before an upload, on the hosted service.** It answers as the local one does. The service's log shows 16 uploads, all stored, and none of a file already there. It shows 34 answers of yes and 16 of no. One yes of the 35 is not in the log. The 16 missing files took 33 seconds.
+- **The pin.** On the owner's word, given for when the load was in. The SAC site's `radar.json` moved from `9671368` to `ab4fac8` in SAC commit `cb1dadb`, that file alone. Vercel built it and it was live within a minute. The public Sources page names the release and says its records are kept for reviewers and add nothing to a county's count. The reviewers' Virginia page ships the agreements code.
+- **A visitor gets nothing, checked on the hosted project with the site's own public key.** The rows are refused for want of permission. A release file asked for by its path is answered as not found, and so is a request for a signed address to it.
+- **Not checked by me:** the reviewers' Virginia page on the live site as a signed-in reviewer. It needs a reviewer's sign-in. The same page was checked locally on December 3 with a test reviewer.
+- **Still local, not pushed:** `4dee2f8`, `21b5e5b` and this entry. They change no page of the site. The archive fix reaches the scheduled jobs only once it is pushed.
+
 ## December 3, 2026 — The hosted load stopped at file 35: the archive now asks first and tries again
 
 The owner ran the hosted load of Virginia's 51 released files, in two terminal windows at once. Both stopped at file 35 with a timeout and a traceback. **No row was written. The site's pin has not moved.**
@@ -11,7 +22,6 @@ The owner ran the hosted load of Virginia's 51 released files, in two terminal w
 - **Two faults in the code, both mine.** A timeout is not the kind of error the load command catches, so it ended in a traceback where it should have said `not loaded` and `Run it again`. And a second run would have sent all 35 stored files again in full, only to be told each is a duplicate.
 - **The fix, tests first, in `collectors/hosted_archive.py`.** Before an upload the archive asks the service whether it holds a file of that name and size. A plain yes skips the upload. Any other answer sends the file and the service decides as before. An upload that gets no answer is tried three times, with the question asked again before each try, and is then reported as an error a run can catch. A refusal is not tried again. This holds for every job that stores a file, not only this load: a scheduled run now asks one short question for each file it stores.
 - **Verified.** Eight new tests: seven on a stand-in for the service and one on the command. The full suite passes: 1,732 tests. Against the local storage service: a 6 MB file was sent once, the second `put` made one HEAD request and no upload, and the file read back whole. The probe file was removed.
-- **Not verified.** The question before an upload has not been asked of the hosted service. If it answers another way there, the files are sent as before and the load still ends correctly, only slower. The owner's next run shows which: the first 35 lines should come within seconds.
 - **Runbook.** "Loading a records release" now says to keep the machine awake and to run the command once.
 
 ## December 3, 2026 — Virginia's tax agreements, for reviewers, by county
