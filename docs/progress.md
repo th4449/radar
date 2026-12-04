@@ -2,6 +2,18 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## December 3, 2026 — The hosted load stopped at file 35: the archive now asks first and tries again
+
+The owner ran the hosted load of Virginia's 51 released files, in two terminal windows at once. Both stopped at file 35 with a timeout and a traceback. **No row was written. The site's pin has not moved.**
+
+- **What happened, read from three places.** The storage service's log shows it answered both uploads of file 35 at 23:32:01 UTC: one stored, one refused as a duplicate. This machine's power log shows the lid closed at 18:31:58 local time, three seconds earlier, and the machine slept. Neither run heard its answer. Each waited 120 seconds and stopped.
+- **What the hosted project holds.** Files 1 to 35 of the release are in the archive, each at its full size. Files 36 to 51 are not. `tax_agreements` holds no rows, the source has no documents and no run.
+- **Two faults in the code, both mine.** A timeout is not the kind of error the load command catches, so it ended in a traceback where it should have said `not loaded` and `Run it again`. And a second run would have sent all 35 stored files again in full, only to be told each is a duplicate.
+- **The fix, tests first, in `collectors/hosted_archive.py`.** Before an upload the archive asks the service whether it holds a file of that name and size. A plain yes skips the upload. Any other answer sends the file and the service decides as before. An upload that gets no answer is tried three times, with the question asked again before each try, and is then reported as an error a run can catch. A refusal is not tried again. This holds for every job that stores a file, not only this load: a scheduled run now asks one short question for each file it stores.
+- **Verified.** Eight new tests: seven on a stand-in for the service and one on the command. The full suite passes: 1,732 tests. Against the local storage service: a 6 MB file was sent once, the second `put` made one HEAD request and no upload, and the file read back whole. The probe file was removed.
+- **Not verified.** The question before an upload has not been asked of the hosted service. If it answers another way there, the files are sent as before and the load still ends correctly, only slower. The owner's next run shows which: the first 35 lines should come within seconds.
+- **Runbook.** "Loading a records release" now says to keep the machine awake and to run the command once.
+
 ## December 3, 2026 — Virginia's tax agreements, for reviewers, by county
 
 **On the owner's word of December 3.** Pushed as `ab4fac8` on the owner's word the same day, and the migration is in the hosted database. No file is in the hosted archive yet and the site's pin has not moved.

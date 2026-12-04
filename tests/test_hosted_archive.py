@@ -4,6 +4,10 @@ A stand-in answers the way the storage service answered on November 23, 2026, wh
 copy was asked: a second upload of the same file is refused as a duplicate, and a missing
 file is a 400 whose body says 404. A later version may use the plain status codes, so both
 are taken.
+
+On December 3, 2026 a load of 51 large files stopped when the machine slept: the service had
+stored a file and its answer never arrived. The tests from "a file already there" down are
+for that. The stand-in answers a HEAD the way the local service answered one that day.
 """
 
 from __future__ import annotations
@@ -42,6 +46,10 @@ class Storage:
         prefix = "/storage/v1/object/archive/"
         assert request.url.path.startswith(prefix), request.url.path
         name = request.url.path[len(prefix) :]
+        if request.method == "HEAD":
+            if name not in self.objects:
+                return httpx.Response(404 if self.plain else 400)
+            return httpx.Response(200, headers={"content-length": str(len(self.objects[name]))})
         if request.method == "POST":
             if name in self.objects:
                 return self._error(409, "KeyAlreadyExists")
@@ -52,8 +60,37 @@ class Storage:
         return httpx.Response(200, content=self.objects[name])
 
 
-def archive(storage: Storage, key: str = KEY) -> SupabaseArchive:
-    return SupabaseArchive("https://project.example", key, transport=httpx.MockTransport(storage))
+class Unheard(Storage):
+    """A service whose answer to an upload is lost on the way back, `lost` times.
+
+    With `lands`, the file is stored all the same: only the answer is lost.
+    """
+
+    def __init__(self, lost: int, lands: bool = False) -> None:
+        super().__init__()
+        self.lost, self.lands = lost, lands
+
+    def __call__(self, request: httpx.Request) -> httpx.Response:
+        if request.method == "POST" and self.lost:
+            self.lost -= 1
+            self.requests.append(request)
+            if self.lands:
+                self.objects[request.url.path.split("/archive/", 1)[1]] = request.content
+            raise httpx.ReadTimeout("The read operation timed out", request=request)
+        return super().__call__(request)
+
+    @property
+    def methods(self) -> list[str]:
+        return [r.method for r in self.requests]
+
+
+def archive(storage: Storage, key: str = KEY, waits: list[float] | None = None) -> SupabaseArchive:
+    return SupabaseArchive(
+        "https://project.example",
+        key,
+        transport=httpx.MockTransport(storage),
+        sleep=(waits if waits is not None else []).append,
+    )
 
 
 @pytest.mark.parametrize("plain", [False, True])
@@ -63,7 +100,7 @@ def test_a_file_is_stored_under_its_hash_and_read_back(plain):
     assert store.put(SHA, BODY, "html") == PATH
     assert storage.objects == {PATH: BODY}
     assert store.get(PATH) == BODY
-    sent = storage.requests[0]
+    (sent,) = [r for r in storage.requests if r.method == "POST"]
     assert sent.headers["content-type"] == "text/html"
     assert "x-upsert" not in sent.headers  # a stored file is never written over
 
@@ -74,6 +111,68 @@ def test_storing_the_same_bytes_twice_is_fine(plain):
     store = archive(storage)
     assert store.put(SHA, BODY, "html") == store.put(SHA, BODY, "html") == PATH
     assert len(storage.objects) == 1
+
+
+def test_a_file_already_there_is_not_sent_again():
+    storage = Unheard(lost=0)
+    storage.objects[PATH] = BODY
+    assert archive(storage).put(SHA, BODY, "html") == PATH
+    assert storage.methods == ["HEAD"]  # asked for, not uploaded
+
+
+def test_a_file_of_another_size_under_the_name_is_left_to_the_service():
+    # The check is a shortcut and nothing more. When it is not sure, the upload decides.
+    storage = Unheard(lost=0)
+    storage.objects[PATH] = BODY[:-1]
+    assert archive(storage).put(SHA, BODY, "html") == PATH
+    assert storage.methods == ["HEAD", "POST"]
+    assert storage.objects[PATH] == BODY[:-1]  # never written over
+
+
+def test_a_check_that_gets_no_answer_does_not_stop_the_upload():
+    class Deaf(Unheard):
+        def __call__(self, request):
+            if request.method == "HEAD":
+                self.requests.append(request)
+                raise httpx.ConnectTimeout("timed out", request=request)
+            return super().__call__(request)
+
+    storage = Deaf(lost=0)
+    assert archive(storage).put(SHA, BODY, "html") == PATH
+    assert storage.objects == {PATH: BODY}
+
+
+def test_an_upload_whose_answer_is_lost_is_tried_again():
+    storage, waits = Unheard(lost=1), []
+    assert archive(storage, waits=waits).put(SHA, BODY, "html") == PATH
+    assert storage.objects == {PATH: BODY}
+    assert storage.methods == ["HEAD", "POST", "HEAD", "POST"]
+    assert len(waits) == 1 and waits[0] > 0
+
+
+def test_a_file_that_was_stored_while_its_answer_was_lost_is_not_sent_twice():
+    storage = Unheard(lost=1, lands=True)
+    assert archive(storage).put(SHA, BODY, "html") == PATH
+    assert storage.methods == ["HEAD", "POST", "HEAD"]
+
+
+def test_an_archive_that_never_answers_is_an_error_a_run_can_catch():
+    storage, waits = Unheard(lost=99), []
+    with pytest.raises(OSError, match="did not answer") as caught:
+        archive(storage, waits=waits).put(SHA, BODY, "html")
+    assert isinstance(caught.value, ArchiveError)
+    assert PATH in str(caught.value) and "ReadTimeout" in str(caught.value)
+    assert KEY not in str(caught.value)
+    assert storage.methods.count("POST") == 3
+    assert len(waits) == 2  # it waits between tries, not after the last
+
+
+def test_a_refusal_is_not_tried_again():
+    storage, waits = Unheard(lost=0), []
+    with pytest.raises(ArchiveError, match="AccessDenied"):
+        archive(storage, key="wrong-key-value", waits=waits).put(SHA, BODY, "html")
+    assert storage.methods == ["HEAD", "POST"]
+    assert waits == []
 
 
 def test_the_same_path_as_a_folder_on_disk_gives(tmp_path):

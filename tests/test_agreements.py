@@ -189,3 +189,31 @@ def test_the_command_refuses_a_bad_table_before_it_opens_the_database(
     assert code == 1
     assert "not one of the state's counties" in capsys.readouterr().err
     assert not (tmp_path / "archive").exists()
+
+
+def test_the_command_says_plainly_when_the_archive_fails_and_writes_no_row(
+    tmp_path, monkeypatch, capsys
+):
+    """The database address here leads nowhere. A connection would fail the test."""
+    from collectors.hosted_archive import ArchiveError
+    from pipeline import agreements
+
+    class Silent:
+        def put(self, sha256, body, suffix):
+            raise ArchiveError("the archive did not answer for ab/abc.pdf: ReadTimeout")
+
+    monkeypatch.setenv("DATABASE_URL", "postgresql://nowhere.invalid/none")
+    monkeypatch.setattr(agreements, "archive_from_env", lambda: Silent())
+    folder = tmp_path / "files"
+    folder.mkdir()
+    (folder / "Example MOU_Redacted.pdf").write_bytes(PDF)
+    path = table(tmp_path, [row()])
+    code = agreements.main(
+        ["va_vedp_exemption_agreements", str(path), str(folder), "--received-at",
+         "2026-12-03T14:59:00-05:00"]
+    )  # fmt: skip
+    assert code == 1
+    said = capsys.readouterr().err
+    assert "not loaded: the archive did not answer" in said
+    assert "No row was written. Run it again." in said
+    assert "Traceback" not in said

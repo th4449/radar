@@ -142,7 +142,8 @@ uv run python scripts/load_agreements_hosted.py va_vedp_exemption_agreements \
 - The command checks every row and every file first: the file is there, its hash is the table's, the county is one of the state's or `none named`, the date is a date. One bad row stops it with nothing stored and nothing asked for.
 - It then asks for **the database password** and reads **the archive's key**, as the Comptroller's command does. It prints neither.
 - The files are stored first. That takes minutes for a large release, and the command says which file it is on. The rows are then written together: all of them or none.
-- **If it stops part way, run it again.** A file already stored is left as it is.
+- **Keep the machine awake until it ends.** Leave a laptop's lid open and run the command once, in one window. On December 3, 2026 a load stopped at file 35 of 51 because the lid was closed.
+- **If it stops part way, run it again.** It says `not loaded` and why. A file already stored is not sent again, so the second run goes straight to the files still missing. An upload that gets no answer is tried three times before the command gives up.
 - **To correct a row,** change the table and run the command again. The row replaces what was stored for that file.
 
 `python -m pipeline.agreements`, the command underneath, is for a database whose settings are already in the shell, such as the local one.
