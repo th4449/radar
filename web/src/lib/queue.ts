@@ -85,12 +85,12 @@ export const QUEUE_TABS = [
   {
     status: "in_review",
     label: "Waiting for review",
-    help: "These sites are ready for a person to check. Open one, check each record against its source and decide. A site stays here until its alert is published.",
+    help: "Every site the radar finds comes here for a person to check. Open one, check each record against its source and decide. A site stays here until its alert is published.",
   },
   {
     status: "candidate",
     label: "Candidates",
-    help: "Records cluster here and nobody has reviewed them. Open one to review it. Your decision moves it to the sites waiting for review.",
+    help: "A new site passes through here. The next processing run sends it to the sites waiting for review. A reviewer may open one before then.",
   },
   {
     status: "confirmed",

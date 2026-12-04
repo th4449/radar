@@ -2,6 +2,16 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## December 4, 2026 — Every site goes straight to the reviewers
+
+**On the owner's word of December 4.** Asked "Should every candidate go straight to Waiting for review?", the owner answered: "Yes, send them." This changes what the review line did, which section 11 of the plan reserves for the owner.
+
+- **What changed.** The processing run moves every candidate site into "Waiting for review" at its next run, whatever its number. `pipeline/sites.py` no longer reads `review_threshold`. The number is still worked out and stored. It decides nothing and no page shows it.
+- **What did not change.** A job can still move a site one way only, from candidate to in review: the database guard holds that. A site that is rejected, accepted or published is left alone. No email goes out when a site enters review. `review_threshold` stays in `config/scoring.yaml` because the backtest reads it, and a comment there says the run does not.
+- **Tests first.** Four tests failed before the change and pass after it: a site with one weak record reaches the reviewers, a candidate left from an earlier run moves at the next one, a second record type leaves a site in the queue, and with the scoring file as it is every site reaches a reviewer.
+- **The words.** The queue's help for each list, its empty text and the runbook say every site the radar finds comes to the reviewers. These reach the live site only when the pin moves.
+- **Verified locally.** The full suite passes: 1,738 tests. The site's tests pass: 145. The type check is clean and the built site keeps every address inside `/radar`.
+
 ## December 4, 2026 — Virginia is public
 
 **On the owner's word of December 4,** given when asked what should happen with the six accepted Virginia sites: "Open Virginia to the public." Asked the same day whether to push the score change and move the pin: "Push and move the pin."
@@ -25,7 +35,7 @@ Newest first. Each entry says what was built, what was verified live and what is
 - **What did not change.** The processing run still works out a number for each site and uses it for one thing: to move a candidate into "Waiting for review". `config/scoring.yaml`, `pipeline/sites.py` and the `score` columns are as they were. What sends a site to review with no number is a decision, and it is the owner's.
 - **Tests first.** The queue's order is tested on counts and dates. One test reads every page and component of the site and fails on a score word, on a request for a site's score and on any file named for scoring. The export's test fails if a scoring file comes back.
 - **Verified.** The full suite passes: 1,731 tests. The site's tests pass: 145. The type check is clean and a fresh build holds none of the scoring words. Locally, as a test reviewer on seeded Texas records: the queue shows Site, Where, Records, First record, Decisions and Yours, and the site page goes from its heading straight to the signals.
-- **Asked of the owner the same day:** whether the processing run's last use of the number should go too. The answer was that every site is already reviewed, which decides nothing about the run. The run is unchanged.
+- **Asked of the owner the same day:** whether the processing run's last use of the number should go too. The answer was that every site is already reviewed, which decides nothing about the run. The run stayed as it was until the owner answered a narrower question later that day: see the entry at the top.
 
 **Accepted Virginia sites are not on a map. Read from the hosted database, nothing changed.**
 

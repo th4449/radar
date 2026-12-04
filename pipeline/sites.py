@@ -4,9 +4,11 @@ Run after processing, and once a day even when nothing new arrived, because scor
 
 - A signal with a county joins the site it fits, or starts one. See pipeline/cluster.py.
 - A signal with no county stays off every site. Its record does not say where it is.
-- Every site is scored again from all its signals. See pipeline/score.py.
-- A candidate site at or above the review threshold moves into the reviewers' queue. That is
-  the only status change made here, and the database refuses any other from a job.
+- Every site is scored again from all its signals. See pipeline/score.py. The number is
+  stored and decides nothing: no page shows it.
+- Every candidate site moves into the reviewers' queue, whatever its number. On the owner's
+  word of December 4, 2026. Until then a site waited as a candidate below a review threshold.
+  That is the only status change made here, and the database refuses any other from a job.
 - A site is never deleted, merged or split here, and a signal never leaves a site.
 """
 
@@ -154,9 +156,8 @@ def update_sites(
         )
         groups[site_id].members.append(by_id[signal_id])
 
-    # Score every site that has signals.
+    # Score every site that has signals, and send every candidate to the reviewers.
     moved = 0
-    threshold = scoring.thresholds.review_threshold
     for site_id, group in sorted(groups.items()):
         result = score_site([scored[m.signal_id] for m in group.members], as_of, scoring)
         first = min(m.event_date for m in group.members)
@@ -170,8 +171,8 @@ def update_sites(
                                else extensions.st_setsrid(
                                       extensions.st_makepoint(%(lon)s::float8, %(lat)s::float8),
                                       4326) end,
-                   status = case when s.status = 'candidate' and %(score)s >= %(threshold)s
-                                 then 'in_review' else s.status end
+                   status = case when s.status = 'candidate' then 'in_review'
+                                 else s.status end
                from old where s.id = %(id)s
                returning old.status, s.status""",
             {
@@ -181,7 +182,6 @@ def update_sites(
                 "first": dt.datetime.combine(first, dt.time(), dt.UTC),
                 "lon": center[0] if center else None,
                 "lat": center[1] if center else None,
-                "threshold": threshold,
             },
         ).fetchone()
         moved += before != after

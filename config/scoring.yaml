@@ -81,9 +81,11 @@ clustering:
   near_m: 1000
   same_company_m: 5000
 
-# A site at or above review_threshold goes to the reviewer queue.
+# The processing run does not use review_threshold. On the owner's word of December 4, 2026
+# every site goes to the reviewers, whatever its number. Only the backtest reads this bar now,
+# to say when a site would have crossed it.
 #
-# 3 is a working number, set by the owner on November 23, 2026 after the Texas backtest. It is
+# 3 was a working number, set by the owner on November 23, 2026 after the Texas backtest. It is
 # not validated: the backtest had no hit and one early record. See backtest/findings_tx.md.
 # What it means with the points above: a record that says "data center" (4.5 and up), a well
 # of a company on the Comptroller's list (7.5) or a planning file that names the county

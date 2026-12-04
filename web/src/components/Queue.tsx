@@ -168,7 +168,7 @@ function List({ account }: { account: Account }) {
         <p>
           Nothing here now.
           {status === "in_review" &&
-            " A site arrives when the radar sends it for review, or when a reviewer decides on one of the candidates."}
+            " Every site the radar finds arrives here at the next processing run."}
         </p>
       )}
       {status === "in_review" && rows !== null && rows.length > 0 && (

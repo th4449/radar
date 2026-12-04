@@ -17,8 +17,9 @@ from .test_process import Stored
 pytestmark = pytest.mark.db
 
 AS_OF = dt.date(2026, 11, 20)
-# These tests pin how a site is made, scored and queued, not the scoring file's number. They
-# were written against a bar of 40 and keep it. The file's own bar is tested at the end.
+# These tests pin how a site is made, scored and queued. They were written against a bar of 40
+# and keep it, to show that no bar decides: on the owner's word of December 4, 2026 every site
+# goes straight to the reviewers, whatever number the run works out for it.
 THRESHOLD = 40.0
 SCORING = load_scoring().model_copy(update={"thresholds": Thresholds(review_threshold=THRESHOLD)})
 
@@ -97,14 +98,37 @@ def radar(db, tmp_path) -> Radar:
 def test_signals_become_sites_named_for_what_their_first_signal_names(radar):
     summary = radar.run()
     assert [(label, county, status, n) for _, label, county, status, _, n in radar.sites()] == [
-        ("CyrusOne Bosque LLC, Bosque County", "48035", "candidate", 1),
-        ("NTT Global Data Centers AUI, LLC, Travis County", "48453", "candidate", 2),
+        ("CyrusOne Bosque LLC, Bosque County", "48035", "in_review", 1),
+        ("NTT Global Data Centers AUI, LLC, Travis County", "48453", "in_review", 2),
     ]
     assert summary.detail["sites"] == {
         "as_of": "2026-11-20", "unplaced": 6, "outside_states": 0, "sites_new": 2,
-        "signals_attached": 3, "unanchored": 1, "sites_scored": 2, "moved_to_review": 0,
+        "signals_attached": 3, "unanchored": 1, "sites_scored": 2, "moved_to_review": 2,
         "possible_same_site": [], "placeholder_scoring": True,
     }  # fmt: skip
+
+
+def test_every_new_site_goes_to_the_reviewers_whatever_its_number(radar):
+    """On the owner's word of December 4, 2026. No number decides what a reviewer sees."""
+    radar.run()
+    rows = radar.conn.execute("select status, score from public.sites").fetchall()
+    assert len(rows) == 2
+    for status, score in rows:
+        assert status == "in_review"
+        assert score < THRESHOLD  # far below the bar these tests carry
+
+
+def test_a_candidate_left_from_before_goes_to_the_reviewers_at_the_next_run(radar):
+    radar.run()
+    site_id = radar.site("NTT%")
+    radar.conn.execute("update public.sites set status = 'candidate' where id = %s", [site_id])
+    summary = radar.run()
+    assert summary.documents == 0
+    assert summary.detail["sites"]["moved_to_review"] == 1
+    status = radar.conn.execute(
+        "select status from public.sites where id = %s", [site_id]
+    ).fetchone()[0]
+    assert status == "in_review"
 
 
 def test_a_signal_with_no_county_is_on_no_site(radar):
@@ -153,14 +177,14 @@ def test_each_signal_says_why_it_is_on_its_site(radar):
     assert links == [("the first signal of this site",), ("the same company",)]
 
 
-def test_a_second_type_within_a_year_earns_the_bonus_and_the_site_enters_the_queue(radar):
+def test_a_second_type_within_a_year_earns_the_bonus_and_the_site_stays_in_the_queue(radar):
     radar.run()
     radar.add_signal("NTT%", "transmission_filing", days_ago=30)
     summary = radar.run()
 
     assert summary.detail["sites"]["signals_attached"] == 1
     assert summary.detail["sites"]["sites_new"] == 0
-    assert summary.detail["sites"]["moved_to_review"] == 1
+    assert summary.detail["sites"]["moved_to_review"] == 0  # it went at its first run
     _, _, _, status, score, n = next(s for s in radar.sites() if s[1].startswith("NTT"))
     expected = 15 * 0.9 * 0.5 ** (91 / 365) + 30 * 0.9 * 0.5 ** (30 / 365) + 20
     assert float(score) == pytest.approx(expected, abs=0.01) and score >= THRESHOLD
@@ -262,12 +286,12 @@ def test_the_run_log_carries_the_site_summary(radar):
     assert detail["sites"]["sites_new"] == 2 and detail["sites"]["unplaced"] == 6
 
 
-# --- the scoring file's own bar, and agenda records ----------------------------------------------
+# --- the scoring file as it is, and agenda records -----------------------------------------------
 
 
 def test_an_agenda_that_says_data_center_opens_a_site_and_reaches_a_reviewer(radar):
     """The owner's decisions of November 23, 2026, after the backtest: an agenda record that
-    says "data center" is held to its meeting, and the review bar is 3."""
+    says "data center" is held to its meeting. A code word alone still opens no site."""
     radar.run(scoring=None)
     court = "Example County, meeting of November 20, 2026"
     first = radar.add_agenda_signal(court, 0.9, "48331")
@@ -295,8 +319,7 @@ def test_an_agenda_that_says_data_center_opens_a_site_and_reaches_a_reviewer(rad
     }
 
 
-def test_at_the_files_bar_one_well_of_a_named_company_reaches_a_reviewer(radar):
+def test_with_the_scoring_file_as_it_is_every_site_reaches_a_reviewer(radar):
     summary = radar.run(scoring=None)
-    assert load_scoring().thresholds.review_threshold == 3
     assert summary.detail["sites"]["moved_to_review"] == 2
     assert {status for _, _, _, status, _, _ in radar.sites()} == {"in_review"}

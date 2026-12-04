@@ -5,7 +5,7 @@
 For a developer's own machine only. It refuses any database that is not on this computer.
 It stores the saved copies of real public records from tests/fixtures the way a collector
 would, runs processing on them and then, as the database owner, moves every site into the
-review queue so the screens can be tried. A real site enters the queue by its score.
+review queue so the screens can be tried. A real site enters the queue at its first run.
 
 It creates no accounts unless asked. Sign in through the app, then see web/README.md for how
 the owner makes the first administrator.
