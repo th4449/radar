@@ -11,6 +11,10 @@ Newest first. Each entry says what was built, what was verified live and what is
 - **Tests first.** Four tests failed before the change and pass after it: a site with one weak record reaches the reviewers, a candidate left from an earlier run moves at the next one, a second record type leaves a site in the queue, and with the scoring file as it is every site reaches a reviewer.
 - **The words.** The queue's help for each list, its empty text and the runbook say every site the radar finds comes to the reviewers. These reach the live site only when the pin moves.
 - **Verified locally.** The full suite passes: 1,738 tests. The site's tests pass: 145. The type check is clean and the built site keeps every address inside `/radar`.
+- **Pushed and run, on the owner's word:** "Yes, push and run." `93d9ad6` and `00db5f5` went to the radar repository after a scan of the patch that found no leak and caught two made-up keys. CI passed on `00db5f5`. The processing run was then started by hand and finished without error.
+- **Verified on hosted.** The run reported 71 sites scored and 28 moved to review: the 26 that waited (Virginia 25, Texas 1) and two Michigan sites it made from two new agenda records. Read from the database after it: no site is a candidate. Waiting for review holds Virginia 31, Michigan 16 and Texas 1. The confirmed and rejected counts are as they were, the seven published alerts are as they were, and the run wrote no alert and no review.
+- **Not done.** The SAC pin is still `8a512e5`, so the live queue shows the older help text until the owner gives the word to move it. The words differ. What the queue lists does not: it reads the database.
+- **What the owner still does.** A decision on each site now waiting, and an alert for each accepted site, written and published from its page.
 
 ## December 4, 2026 — Virginia is public
 
