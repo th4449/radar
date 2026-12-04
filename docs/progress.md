@@ -11,7 +11,7 @@ The owner ran the hosted load once more, in one window, and it ended with its su
 - **The pin.** On the owner's word, given for when the load was in. The SAC site's `radar.json` moved from `9671368` to `ab4fac8` in SAC commit `cb1dadb`, that file alone. Vercel built it and it was live within a minute. The public Sources page names the release and says its records are kept for reviewers and add nothing to a county's count. The reviewers' Virginia page ships the agreements code.
 - **A visitor gets nothing, checked on the hosted project with the site's own public key.** The rows are refused for want of permission. A release file asked for by its path is answered as not found, and so is a request for a signed address to it.
 - **Not checked by me:** the reviewers' Virginia page on the live site as a signed-in reviewer. It needs a reviewer's sign-in. The same page was checked locally on December 3 with a test reviewer.
-- **Still local, not pushed:** `4dee2f8`, `21b5e5b` and this entry. They change no page of the site. The archive fix reaches the scheduled jobs only once it is pushed.
+- **Pushed on the owner's word of December 4:** `4dee2f8`, the archive fix `21b5e5b` and this entry as `5dfc5d4`. The patch text was scanned first and held no leak, and the scanner caught a made-up key. CI passed on `5dfc5d4`. No migration came with it and the site's pin stays at `ab4fac8`: none of the three changes a page. The scheduled jobs now run with the archive fix.
 
 ## December 3, 2026 — The hosted load stopped at file 35: the archive now asks first and tries again
 
