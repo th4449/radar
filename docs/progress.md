@@ -2,6 +2,17 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## December 4, 2026 — One page to publish accepted sites
+
+**Why.** The owner accepted every waiting site and none appeared on the map. Read from the hosted database: 47 sites hold an acceptance (Virginia 31, Michigan 15, Texas 1), one Michigan site is marked unsure and no alert is drafted or published for any of them. Accepting and publishing are two steps, and the second meant opening 47 pages. Asked whether to build one page for it, the owner answered: "Yes, build it."
+
+- **What was built.** `/review/publish/`, for administrators. It lists every site waiting for review that holds the acceptances it needs, no standing rejection and no public alert, by state. Each site shows its records, then a headline and a body filled with the saved draft or with a draft made from the records, and says which. Publish and Save the draft work as they do on the site's page. A published site turns into one line with a link to its public alert.
+- **What it does not do.** No control publishes the list: each alert is read and published one at a time, and a test holds that. The page changes no rule. The database still decides whether a site may be published, and an administrator is still the one who publishes.
+- **Links to it.** The desk's menu for administrators, the administrator desk and a line above the queue's list for administrators, which says an accepted site is not on the map until its alert is published.
+- **Tests first.** Twelve tests on which sites the list holds, their order, the text the boxes start with and the count lines. The site's tests pass: 157. The type check is clean.
+- **Verified locally,** as a test administrator on seeded Texas records: the page listed the one accepted site with its two well reports and a draft from them, left out the site with no decision and said so, saved a draft, then published. The database then held the alert as published with one acceptance counted and the site as published. I removed the test records and put the test reviewer's role back.
+- **Not verified:** the page on the live site, and the drafts for Virginia's applications and Michigan's agendas as they read on real records. The draft code for those is the one the site's page already uses.
+
 ## December 4, 2026 — Every site goes straight to the reviewers
 
 **On the owner's word of December 4.** Asked "Should every candidate go straight to Waiting for review?", the owner answered: "Yes, send them." This changes what the review line did, which section 11 of the plan reserves for the owner.

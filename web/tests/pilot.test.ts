@@ -54,6 +54,7 @@ test("only the reviewer desk loads the held states", () => {
     "components/Frame.tsx",
     "components/Home.tsx",
     "components/Pilot.tsx",
+    "components/Publish.tsx",
     "components/Queue.tsx",
     "components/SitePage.tsx",
     "lib/pilot.ts",
@@ -65,6 +66,7 @@ test("only the reviewer desk loads the held states", () => {
     "Frame",
     "Home",
     "Pilot",
+    "Publish",
     "Queue",
     "SitePage",
   ]) {

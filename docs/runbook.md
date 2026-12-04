@@ -169,6 +169,8 @@ uv run python scripts/load_agreements_hosted.py va_vedp_exemption_agreements \
 
 On a site's page an administrator writes a headline and a body, saves a draft and publishes.
 
+**Accepting a site does not put it on the public map. Publishing its alert does.** The administrator's page `/review/publish/` lists every accepted site that has no public alert, by state. Each comes with its records and a draft made from them, or the draft already saved. Read it, correct it and press Publish. Each alert is published one at a time. No control publishes the list.
+
 - The database publishes only when the site has the confirmations it needs and no standing rejection.
 - **The body restates the records.** Say which government, which meeting or filing, and what the record says. Use the word signal. Do not say a data center is planned, coming or approved unless the record says it in those words.
 - A site held by a meeting's agenda says where the record is, not where a project is. Say so if the record gives no place.

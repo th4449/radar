@@ -178,7 +178,15 @@ function List({ account }: { account: Account }) {
               ? "You have decided every site waiting for review."
               : `${waiting} ${waiting === 1 ? "site waits" : "sites wait"} for your decision.`}
           </strong>{" "}
-          {waiting > 0 && "They are listed first."}
+          {waiting > 0 &&
+            (waiting === 1 ? "It is listed first." : "They are listed first.")}
+        </p>
+      )}
+      {status === "in_review" && account.admin && rows !== null && rows.length > 0 && (
+        <p>
+          An accepted site is not on the public map until its alert is
+          published.{" "}
+          <a href={href("/review/publish/")}>Publish accepted sites from one page.</a>
         </p>
       )}
       {rows !== null && rows.length > 0 && (

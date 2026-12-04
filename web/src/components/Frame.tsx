@@ -61,6 +61,7 @@ export function Frame({ need, children }: Props) {
           {account.approved && SOURCES.some((s) => s.released) && (
             <a href={href("/review/agreements/")}>Tax agreements</a>
           )}
+          {account.admin && <a href={href("/review/publish/")}>Publish</a>}
           {account.admin && <a href={href("/review/admin/")}>Administrator</a>}
           <a href={href("/review/terms/")}>Reviewer terms</a>
         </nav>

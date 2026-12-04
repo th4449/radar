@@ -103,6 +103,13 @@ dl.facts.states dt a:hover { text-decoration: underline; text-decoration-color: 
 .check p { margin: 0.5rem 0 0.2rem; }
 /* The alert form's reminder that its text is public. A rule above and below, no box. */
 .public-text { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--rule); padding: 0.6rem 0; margin: 0.6rem 0 0.2rem; }
+/* One accepted site on the administrator's publish list. A rule above, no box. */
+.publish-one { border-top: 1px solid var(--hair); padding: 1.1rem 0 0.6rem; }
+.publish-one h3 { margin-top: 0; }
+.publish-one > p { margin: 0.2rem 0; }
+.publish-records { margin: 0.5rem 0 0.2rem; padding-left: 1.1rem; max-width: 46rem; }
+.publish-records li { margin: 0.2rem 0; }
+.publish-one textarea { min-height: 9rem; }
 .check ul { margin: 0.2rem 0 0.6rem; padding-left: 1.1rem; }
 .check li { margin: 0.15rem 0; }
 dl.key { grid-template-columns: 7rem 1fr; gap: 0.5rem 1.2rem; }

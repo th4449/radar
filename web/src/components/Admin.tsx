@@ -557,6 +557,10 @@ export default function Admin() {
             For Dekleptocracy Alliance staff. Approving a reviewer, suspending one and publishing
             an alert are always a person's decision. Nothing here is automated.
           </p>
+          <p>
+            <a href={href("/review/publish/")}>Accepted sites without an alert</a>: read each
+            draft and publish it from one page.
+          </p>
           <People account={account} />
           <CorrectionsDesk />
           <Pipeline />
