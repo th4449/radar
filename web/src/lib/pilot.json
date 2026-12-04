@@ -1,25 +1,3 @@
 {
-  "states": [
-    {
-      "code": "VA",
-      "name": "Virginia",
-      "slug": "va",
-      "counties": [
-        {
-          "fips": "51107",
-          "name": "Loudoun",
-          "slug": "loudoun"
-        },
-        {
-          "fips": "51153",
-          "name": "Prince William",
-          "slug": "prince-william"
-        }
-      ],
-      "read_counties": [
-        "Loudoun"
-      ],
-      "read_what": "county land-use applications"
-    }
-  ]
+  "states": []
 }

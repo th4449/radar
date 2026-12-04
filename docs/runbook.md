@@ -148,7 +148,7 @@ uv run python scripts/load_agreements_hosted.py va_vedp_exemption_agreements \
 
 `python -m pipeline.agreements`, the command underneath, is for a database whose settings are already in the shell, such as the local one.
 
-**What a release is not.** It makes no signal, joins no site and changes no score. Approved reviewers read the rows on the reviewers' pilot page and may open each file there. No public page shows them. The monitor does not watch this source: nothing is due.
+**What a release is not.** It makes no signal, joins no site and changes no score. Approved reviewers read the rows on the reviewers' agreements page, `/review/agreements/`, and may open each file there. No public page shows them. The monitor does not watch this source: nothing is due.
 
 ## Reviewers
 

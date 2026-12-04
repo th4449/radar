@@ -66,7 +66,7 @@ def test_a_state_that_is_not_on_the_list_is_still_refused(db):
 
 
 def test_the_county_counts_give_a_virginia_county_its_state(db):
-    """Asked as a reviewer: Virginia is held from the public counts. See test_held_states.py."""
+    """Asked as a reviewer, whose counts hold every state, public or held."""
     virginia_site(db)
     virginia_site(db, PRINCE_WILLIAM)
     with as_user(db, make_reviewer(db)):

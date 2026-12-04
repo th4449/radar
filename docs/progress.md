@@ -2,22 +2,34 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## December 4, 2026 — Virginia is public
+
+**On the owner's word of December 4,** given when asked what should happen with the six accepted Virginia sites: "Open Virginia to the public." Asked the same day whether to push the score change and move the pin: "Push and move the pin."
+
+- **The database, tests first.** Migration `20261204000001_virginia_public.sql` adds Virginia to the one function that says which states are public. The public county counts, the counts by month and the public meetings list now hold Virginia's counties. An accepted Virginia site's alert can be published by an administrator. It still needs its acceptance: a test holds that. No alert is published by the migration.
+- **The site.** `HELD` in the export script is empty, so the pages list Virginia beside Texas and Michigan: its page, a page for Loudoun and for Prince William, the map, the sign-up and the thread. The pages say the radar reads county land-use applications in one of the two counties, Loudoun, and nothing in the other yet. The Sources page no longer says Virginia is off the public maps.
+- **The tax agreements stay for reviewers.** They moved from the pilot page to a page of their own at the reviewer desk, `/review/agreements/`, since no state is held now. The database rule did not change: approved reviewers only, rows and files. The Sources page says no public page shows them.
+- **Holding a state still works.** The code and the database rule stay. Their tests put Virginia back on hold inside a transaction that is rolled back.
+- **Verified locally.** The full suite passes: 1,736 tests. The site's tests pass: 145. The type check is clean and the built site keeps every address inside `/radar`. In a browser on the local database, which holds no records: the home page names the three states and draws three maps, the Virginia page draws Loudoun as read and Prince William as not, both county pages open, the reviewer desk shows Tax agreements in place of the pilot, and the queue lists Virginia with the other states.
+- **A mistake of mine, put right.** To look at the queue I seeded the local database with test records and left them in. The next full run failed on 62 tests that expect an empty database. I removed the rows and the suite passed. Nothing hosted was touched.
+- **What the owner still does.** Each of the six accepted sites needs its alert written and published from its page. Until then the Virginia map shows its counties' record counts and no alert.
+
 ## December 4, 2026 — The reviewers' pages show no score
 
-**On the owner's word of December 4:** "remove the scoring system in the review queue." Not pushed. The site's pin stays at `ab4fac8`, so the live queue still shows the score.
+**On the owner's word of December 4:** "remove the scoring system in the review queue." Committed as `d6cf928`.
 
 - **What changed.** The queue has no Score column. The site page has no score table, no key to it and no confidence figure beside a record. The queue lists the sites that wait for the reviewer first, then the sites with the most records, then the newest first record. Neither page asks the database for a site's score any more. `scoring.json`, the two library files that read it and the export that wrote it are removed, so the site is built with no scoring number in it. The runbook and the site's README say the same.
 - **What did not change.** The processing run still works out a number for each site and uses it for one thing: to move a candidate into "Waiting for review". `config/scoring.yaml`, `pipeline/sites.py` and the `score` columns are as they were. What sends a site to review with no number is a decision, and it is the owner's.
 - **Tests first.** The queue's order is tested on counts and dates. One test reads every page and component of the site and fails on a score word, on a request for a site's score and on any file named for scoring. The export's test fails if a scoring file comes back.
 - **Verified.** The full suite passes: 1,731 tests. The site's tests pass: 145. The type check is clean and a fresh build holds none of the scoring words. Locally, as a test reviewer on seeded Texas records: the queue shows Site, Where, Records, First record, Decisions and Yours, and the site page goes from its heading straight to the signals.
-- **Not verified:** the live queue. That needs a push and the pin moved, each on the owner's word.
+- **Asked of the owner the same day:** whether the processing run's last use of the number should go too. The answer was that every site is already reviewed, which decides nothing about the run. The run is unchanged.
 
 **Accepted Virginia sites are not on a map. Read from the hosted database, nothing changed.**
 
 - Six Virginia sites hold one acceptance each, all from the evening of December 3. All six are in "Waiting for review". The other 25 Virginia sites are candidates with no decision.
 - None of the six has an alert. A site reaches the public map when an administrator publishes its alert, and acceptance alone does not do that. Thirteen accepted Michigan sites wait the same way.
 - In Virginia that last step is closed. The state is read for reviewers only on the owner's word of December 2: the site page offers no Publish there and the database refuses one. The reviewers' Virginia map shades counties by their records and draws no site.
-- Opening Virginia is one migration and the held list in the export script, then an alert for each site. It makes Virginia public, so it waits for the owner's word.
+- Opening Virginia is one migration and the held list in the export script, then an alert for each site. The owner gave the word the same day: see the entry above.
 
 ## December 4, 2026 — Virginia's tax agreements are loaded and the site is pinned at `ab4fac8`
 

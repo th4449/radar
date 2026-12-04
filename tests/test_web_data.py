@@ -49,9 +49,9 @@ def test_every_listed_source_says_who_publishes_it_and_what_a_record_cannot_say(
 
 def test_every_county_has_its_own_page_address():
     data = export.build()
-    # Virginia is set up and switched off, so the site does not list it yet.
-    assert [s["code"] for s in data["states"]] == ["TX", "MI"]
-    assert [len(s["counties"]) for s in data["states"]] == [30, 83]
+    # Virginia lists the two counties of its pilot.
+    assert [s["code"] for s in data["states"]] == ["TX", "MI", "VA"]
+    assert [len(s["counties"]) for s in data["states"]] == [30, 83, 2]
     for state in data["states"]:
         slugs = [c["slug"] for c in state["counties"]]
         assert len(set(slugs)) == len(slugs)
@@ -195,10 +195,29 @@ def test_a_pilot_state_is_listed_only_once_a_source_there_is_read(monkeypatch):
     assert len(states["TX"]["read_counties"]) == 30
 
 
-def test_a_held_state_is_read_and_stays_off_the_public_pages():
-    """On the owner's word of December 2, 2026: Loudoun is read so reviewers can see Virginia at
-    the reviewer desk. The public pages do not list Virginia until the owner makes it public."""
-    assert "VA" in export.HELD
+def test_virginia_is_public_and_no_state_is_held():
+    """On the owner's word of December 4, 2026 Virginia is open: the public pages list it, with
+    the one county a source reads. No state is read for reviewers only now."""
+    assert not export.HELD
+    built = export.build()
+    assert [s["code"] for s in built["states"]] == ["TX", "MI", "VA"]
+    virginia = built["states"][2]
+    assert virginia["read_counties"] == ["Loudoun"]
+    assert [c["name"] for c in virginia["counties"]] == ["Loudoun", "Prince William"]
+    assert export.pilot() == {"states": []}
+    # No source says the state is off the public maps any more.
+    for source in built["sources"]:
+        assert "not on the public maps" not in source["cannot"], source["id"]
+    # The released agreements are still for reviewers, and their line says so.
+    released = next(s for s in built["sources"] if s["id"] == "va_vedp_exemption_agreements")
+    assert released["released"] is True
+    assert "Reviewers read these records" in released["cannot"]
+
+
+def test_a_held_state_is_read_and_stays_off_the_public_pages(monkeypatch):
+    """A state can still be read for reviewers only, as Virginia was from December 2 to
+    December 4, 2026. The public pages do not list it and the reviewer desk does."""
+    monkeypatch.setattr(export, "HELD", frozenset({"VA"}))
     assert export.read_counties("VA") == ["Loudoun"]
     built = export.build()
     assert [s["code"] for s in built["states"]] == ["TX", "MI"]
@@ -207,10 +226,6 @@ def test_a_held_state_is_read_and_stays_off_the_public_pages():
     assert [s["code"] for s in held] == ["VA"]
     assert held[0]["read_counties"] == ["Loudoun"]
     assert [c["name"] for c in held[0]["counties"]] == ["Loudoun", "Prince William"]
-    # The Sources page still says the source is read, and that Virginia is not public.
-    loudoun = next(s for s in built["sources"] if s["id"] == "va_loudoun_applications")
-    assert loudoun["read"] is True
-    assert "not on the public maps yet" in loudoun["cannot"]
 
 
 def test_the_reviewers_copy_of_held_states_is_current():

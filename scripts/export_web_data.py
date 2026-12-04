@@ -35,8 +35,9 @@ PILOT = frozenset({"VA"})
 # A held state is read for reviewers only. The public pages never list it, whatever is read
 # there. The reviewer desk does: see pilot(). The database holds the same line, in
 # private.state_is_public, and a test keeps the two together. Taking a state off this list
-# makes it public and needs the owner's word.
-HELD = frozenset({"VA"})
+# makes it public and needs the owner's word. Virginia was held from December 2, 2026 and
+# came off on the owner's word of December 4, 2026. No state is held now.
+HELD: frozenset[str] = frozenset()
 # What the radar reads in a state it reads only in some counties, for the sentence that says
 # so. Michigan's are local meeting agendas, the default.
 PARTLY_READS = {"VA": "county land-use applications"}

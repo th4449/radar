@@ -81,7 +81,8 @@ point on record is in the list and not on the map.
 | `/review/` | anyone | Sign in by emailed link. Apply to review. See where an application stands. |
 | `/review/terms/` | anyone | The reviewer terms. A draft until the organization adopts them. |
 | `/review/queue/` | approved reviewers | Sites by status, the most records first. No score is shown. |
-| `/review/pilot/` | approved reviewers | The states read for reviewers only: a map, their sites by stage, the state tax agreements released under a records request, by county, and what is read there. No public page shows them. |
+| `/review/pilot/` | approved reviewers | The states read for reviewers only: a map, their sites by stage and what is read there. No state is held since December 4, 2026, and the page says so. |
+| `/review/agreements/` | approved reviewers | The state tax agreements released under a records request, by county, each with its file. No public page shows them. |
 | `/review/site/?id=` | approved reviewers | One site: every signal with its reason and source, the decisions so far, and the review form. Administrators also get the alert form and the merge form. |
 | `/review/admin/` | administrators | Applications and reviewers, corrections from readers, sites flagged as the same place, records held back, recent runs, the email job's dry runs and the audit log. |
 

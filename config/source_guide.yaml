@@ -185,7 +185,7 @@ sources:
     kind: local
     publisher: Loudoun County, Virginia
     record: A rezoning, special exception or other land-use application whose own name or description says data center, with the date it was filed or approved.
-    cannot: It gives no applicant or acreage, and an application can name a data center in passing. Reviewers read these records. Virginia is not on the public maps yet.
+    cannot: It gives no applicant or acreage, and an application can name a data center in passing.
   va_pwc_applications:
     kind: local
     publisher: Prince William County, Virginia
@@ -195,4 +195,4 @@ sources:
     kind: money
     publisher: Virginia Economic Development Partnership
     record: An agreement between the state and a data center company for the sales tax exemption, with the county, the date and the investment and jobs the company promised.
-    cannot: It names a county and a company, never a parcel, and the company is often a holding company. It does not say what was built or what tax went uncollected. Reviewers read these records. Virginia is not on the public maps yet.
+    cannot: It names a county and a company, never a parcel, and the company is often a holding company. It does not say what was built or what tax went uncollected. Reviewers read these records. No public page shows them.

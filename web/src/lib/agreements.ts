@@ -1,7 +1,7 @@
-// State tax agreements an agency released under a records request, as the reviewers' pilot
-// page lists them. Pure, so the tests run it as it is. Only an approved reviewer reads the
-// rows: db/migrations/20261203000003_tax_agreements.sql. They are reference records. They
-// make no signal and count toward no site.
+// State tax agreements an agency released under a records request, as the reviewers'
+// agreements page lists them. Pure, so the tests run it as it is. Only an approved reviewer
+// reads the rows: db/migrations/20261203000003_tax_agreements.sql. They are reference
+// records. They make no signal and count toward no site.
 import { longDate } from "./format.ts";
 
 export interface Agreement {

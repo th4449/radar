@@ -1,5 +1,7 @@
 // A held state is read for reviewers only. The reviewer desk shows it. No public page does.
 // Written first. See scripts/export_web_data.py and db/migrations/20261203000002_held_states.sql.
+// Virginia was held from December 2, 2026 and is public since December 4, 2026, on the owner's
+// word. No state is held now, and the code that holds one stays.
 
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync, statSync } from "node:fs";
@@ -22,16 +24,19 @@ function files(dir: string): string[] {
   });
 }
 
-test("Virginia is held: the public list leaves it out and the reviewers' list has it", () => {
+test("Virginia is public and no state is held", () => {
   assert.deepEqual(
     STATES.map((s) => s.code),
-    ["TX", "MI"],
+    ["TX", "MI", "VA"],
   );
+  assert.deepEqual(PILOT_STATES, []);
+  assert.deepEqual([...PILOT_READ_FIPS], []);
+  // Loudoun is read, Prince William is not.
+  assert.deepEqual(STATES[2].read_counties, ["Loudoun"]);
   assert.deepEqual(
-    PILOT_STATES.map((s) => s.code),
-    ["VA"],
+    STATES[2].counties.map((c) => c.name),
+    ["Loudoun", "Prince William"],
   );
-  assert.deepEqual([...PILOT_READ_FIPS], ["51107"]); // Loudoun is read, Prince William is not
 });
 
 test("only the reviewer desk loads the held states", () => {
@@ -45,6 +50,7 @@ test("only the reviewer desk loads the held states", () => {
     .map((f) => f.slice(root.length))
     .sort();
   assert.deepEqual(importers, [
+    "components/Agreements.tsx",
     "components/Frame.tsx",
     "components/Home.tsx",
     "components/Pilot.tsx",
@@ -54,7 +60,14 @@ test("only the reviewer desk loads the held states", () => {
   ]);
   // Each of those is drawn only by a page under /review/.
   const pages = files(join(root, "pages")).filter((f) => f.endsWith(".astro"));
-  for (const name of ["Frame", "Home", "Pilot", "Queue", "SitePage"]) {
+  for (const name of [
+    "Agreements",
+    "Frame",
+    "Home",
+    "Pilot",
+    "Queue",
+    "SitePage",
+  ]) {
     const users = pages
       .filter((f) =>
         new RegExp(`from "(\\.\\./)+components/${name}"`).test(
@@ -64,18 +77,20 @@ test("only the reviewer desk loads the held states", () => {
       .map((f) => f.slice(root.length));
     for (const page of users) assert.match(page, /^pages\/review\//, page);
   }
-  // No public page names the state.
+  // No public page names a held state. tests/built.ts checks the built pages the same way.
   for (const page of pages.map((f) => f.slice(root.length))) {
     if (page.startsWith("pages/review/")) continue;
-    assert.doesNotMatch(
-      readFileSync(join(root, page), "utf8"),
-      /Virginia/,
-      page,
-    );
+    for (const state of PILOT_STATES) {
+      assert.equal(
+        readFileSync(join(root, page), "utf8").includes(state.name),
+        false,
+        page,
+      );
+    }
   }
 });
 
-test("the reviewer desk names a held state's counties", () => {
+test("the reviewer desk names a county of any state it may see", () => {
   assert.equal(whereLineAny("VA", "51107"), "Loudoun County, Virginia");
   assert.equal(whereLineAny("VA", "51153"), "Prince William County, Virginia");
   assert.equal(whereLineAny("TX", "48221"), "Hood County, Texas");

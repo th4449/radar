@@ -1,7 +1,7 @@
 name: Collect va_loudoun_applications
 
 # Loudoun County land-use applications whose own name or description says data center. Two
-# queries a week to the County's map service. Read for reviewers only: Virginia is not public.
+# queries a week to the County's map service. Virginia is public since December 4, 2026.
 # Cadence: weekly, on the owner's word of December 2, 2026. See docs/sources.
 
 on:

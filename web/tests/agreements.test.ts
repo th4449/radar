@@ -1,4 +1,4 @@
-// State tax agreements on the reviewers' pilot page. See src/lib/agreements.ts.
+// State tax agreements on the reviewers' agreements page. See src/lib/agreements.ts.
 
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync, statSync } from "node:fs";
@@ -145,21 +145,27 @@ function files(dir: string): string[] {
   });
 }
 
-test("only the reviewers' pilot page reads the agreements or opens an archive file", () => {
+test("only the reviewers' agreements page reads the agreements or opens an archive file", () => {
   const root = new URL("../src/", import.meta.url).pathname;
   const sources = files(root).filter((f) => /\.(astro|tsx?)$/.test(f));
   const using = (pattern: RegExp) =>
     sources
       .filter((f) => pattern.test(readFileSync(f, "utf8")))
       .map((f) => f.slice(root.length));
-  assert.deepEqual(using(/lib\/agreements(\.ts)?"/), ["components/Pilot.tsx"]);
+  assert.deepEqual(using(/lib\/agreements(\.ts)?"/), [
+    "components/Agreements.tsx",
+  ]);
   assert.deepEqual(using(/tax_agreements/), [
-    "components/Pilot.tsx",
+    "components/Agreements.tsx",
     "lib/agreements.ts",
   ]);
-  assert.deepEqual(using(/\.storage\b/), ["components/Pilot.tsx"]);
+  assert.deepEqual(using(/\.storage\b/), ["components/Agreements.tsx"]);
   assert.match(
-    readFileSync(join(root, "components/Pilot.tsx"), "utf8"),
+    readFileSync(join(root, "components/Agreements.tsx"), "utf8"),
     /<Frame need="reviewer">/,
   );
+  // The one page that draws it is at the reviewer desk.
+  assert.deepEqual(using(/components\/Agreements"/), [
+    "pages/review/agreements.astro",
+  ]);
 });

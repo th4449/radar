@@ -1,14 +1,16 @@
-"""A state read for reviewers only. Written before the migration.
+"""A state read for reviewers only, and Virginia made public. Written before each migration.
 
-On the owner's word of December 2, 2026, a colleague sees Virginia through the reviewer desk,
-and the public does not see it yet. So a state can be read and held:
+On the owner's word of December 2, 2026, a colleague saw Virginia through the reviewer desk
+before the public did. So a state can be read and held:
 
   Its records are in the database and its sites reach the review queue.
   The public count functions leave it out.
   An approved reviewer, and nobody else, gets its counts from a separate function.
   No alert in it can be published, by anyone, until the state is made public.
 
-Texas and Michigan are public and read as before.
+On the owner's word of December 4, 2026, Virginia is public: its counties are in the public
+counts and an accepted site's alert there can be published. No state is held now. The tests of
+holding put Virginia back on hold inside their own transaction, which is rolled back.
 """
 
 from __future__ import annotations
@@ -24,16 +26,93 @@ pytestmark = pytest.mark.db
 HOOD = "48221"
 
 
-def test_texas_and_michigan_are_public_and_virginia_is_held(db):
+@pytest.fixture
+def held(db):
+    """Virginia read for reviewers only, as it was until December 4, 2026."""
+    db.execute(
+        """create or replace function private.state_is_public(p_state text) returns boolean
+             language sql immutable set search_path = ''
+           as $$ select coalesce(p_state in ('TX', 'MI'), false); $$"""
+    )
+
+
+def test_texas_michigan_and_virginia_are_public(db):
     got = db.execute(
         "select private.state_is_public('TX'), private.state_is_public('MI'), "
-        "private.state_is_public('VA'), private.state_is_public(null)"
+        "private.state_is_public('VA'), private.state_is_public('OH'), "
+        "private.state_is_public(null)"
     ).fetchone()
-    assert got[:3] == (True, True, False)
-    assert not got[3]
+    assert got[:3] == (True, True, True)
+    assert not got[3] and not got[4]
 
 
-def test_the_public_counts_leave_a_held_state_out(db):
+def test_the_public_counts_hold_virginia(db):
+    virginia_site(db)
+    with as_anon(db):
+        rows = db.execute("select county_fips, state from public.county_record_counts()").fetchall()
+        months = db.execute(
+            "select county_fips from public.county_record_counts_by_month()"
+        ).fetchall()
+    assert (LOUDOUN, "VA") in rows
+    assert (LOUDOUN,) in months
+
+
+def test_an_accepted_virginia_sites_alert_is_published_and_public(db):
+    admin = make_reviewer(db, role="admin")
+    reviewer = make_reviewer(db)
+    site = virginia_site(db)
+    confirm(db, reviewer, site)
+    with as_user(db, admin):
+        db.execute(
+            """insert into public.alerts (site_id, headline, body, published_at)
+               values (%s, 'Records in Loudoun County', 'Body', now())""",
+            [site],
+        )
+    with as_anon(db):
+        seen = db.execute(
+            "select count(*) from public.public_alerts where site_id = %s", [site]
+        ).fetchone()[0]
+    assert seen == 1
+    assert db.execute("select status from public.sites where id = %s", [site]).fetchone()[0] == (
+        "confirmed"
+    )
+
+
+def test_a_virginia_alert_still_needs_an_acceptance(db):
+    """Opening the state changes nothing about review."""
+    admin = make_reviewer(db, role="admin")
+    site = virginia_site(db)
+    with (
+        as_user(db, admin),
+        pytest.raises(psycopg.errors.CheckViolation, match="confirmations"),
+        db.transaction(),
+    ):
+        db.execute(
+            """insert into public.alerts (site_id, headline, body, published_at)
+               values (%s, 'Records in Loudoun County', 'Body', now())""",
+            [site],
+        )
+
+
+def test_the_public_meetings_list_holds_virginia(db):
+    site = virginia_site(db)
+    db.execute(
+        """update public.signals
+              set signal_type = 'agenda_keyword', event_date = current_date + 7,
+                  extracted = '{"meeting": "Board of Supervisors",
+                                "reasons": [{"term": "data center"}]}'
+            where site_id = %s""",
+        [site],
+    )
+    with as_anon(db):
+        rows = db.execute("select county_fips from public.upcoming_meetings()").fetchall()
+    assert (LOUDOUN,) in rows
+
+
+# --- holding a state, which no state is under now ----------------------------------------------
+
+
+def test_the_public_counts_leave_a_held_state_out(db, held):
     virginia_site(db)
     make_site(db, "A Texas tract")
     with as_anon(db):
@@ -46,7 +125,7 @@ def test_the_public_counts_leave_a_held_state_out(db):
     assert (HOOD,) in months and (LOUDOUN,) not in months
 
 
-def test_a_signed_in_reader_who_is_no_reviewer_sees_the_same_as_the_public(db):
+def test_a_signed_in_reader_who_is_no_reviewer_sees_the_same_as_the_public(db, held):
     virginia_site(db)
     reader = make_user(db, "reader", verified=True)
     with as_user(db, reader):
@@ -97,7 +176,7 @@ def test_the_public_cannot_call_the_reviewers_counts(db):
         assert refused(db, "select * from public.review_county_record_counts()")
 
 
-def test_no_alert_in_a_held_state_can_be_published(db):
+def test_no_alert_in_a_held_state_can_be_published(db, held):
     """Not by an administrator, and not with every reviewer's acceptance."""
     admin = make_reviewer(db, role="admin")
     reviewer = make_reviewer(db)
@@ -162,7 +241,7 @@ def test_a_reviewer_reads_a_held_states_sites_like_any_other(db):
         assert refused(db, "select state from public.sites")
 
 
-def test_the_public_meetings_list_leaves_a_held_state_out(db):
+def test_the_public_meetings_list_leaves_a_held_state_out(db, held):
     site = virginia_site(db)
     db.execute(
         """update public.signals

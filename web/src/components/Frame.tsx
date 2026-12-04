@@ -3,6 +3,7 @@ import { signOut, useAccount, type Account } from "../lib/session";
 import { configured } from "../lib/supabase";
 import { href } from "../lib/paths";
 import { PILOT_STATES } from "../lib/pilot";
+import { SOURCES } from "../lib/places";
 
 type Need = "anyone" | "reviewer" | "admin";
 
@@ -56,6 +57,9 @@ export function Frame({ need, children }: Props) {
             <a href={href("/review/pilot/")}>
               {PILOT_STATES.map((s) => s.name).join(" and ")} pilot
             </a>
+          )}
+          {account.approved && SOURCES.some((s) => s.released) && (
+            <a href={href("/review/agreements/")}>Tax agreements</a>
           )}
           {account.admin && <a href={href("/review/admin/")}>Administrator</a>}
           <a href={href("/review/terms/")}>Reviewer terms</a>
