@@ -18,19 +18,20 @@ def test_the_sites_copy_is_current():
     assert json.loads(export.OUT.read_text(encoding="utf-8")) == export.build(), (
         "run: uv run python scripts/export_web_data.py"
     )
-    assert json.loads(export.SCORING_OUT.read_text(encoding="utf-8")) == export.scoring(), (
-        "run: uv run python scripts/export_web_data.py"
-    )
 
 
-def test_the_public_copy_holds_no_scoring_number():
-    """On the owner's word of December 2, 2026: scoring is for reviewers. The file every public
-    page loads holds none of it. The reviewers' pages load their own file."""
+def test_the_site_gets_no_scoring_number():
+    """On the owner's word of December 2, 2026 no public page shows scoring. On the owner's word
+    of December 4, 2026 the reviewers' pages show none either. No file the site is built from
+    holds a scoring number, and the export writes no scoring file."""
     data = export.build()
     assert "scoring" not in data
-    text = json.dumps(data).lower()
-    for word in ("points", "half_life", "threshold", "confidence", "bonus"):
-        assert word not in text, word
+    for copy in (data, export.pilot()):
+        text = json.dumps(copy).lower()
+        for word in ("points", "half_life", "threshold", "confidence", "bonus"):
+            assert word not in text, word
+    assert not hasattr(export, "scoring")
+    assert not (REPO / "web" / "src" / "lib" / "scoring.json").exists()
 
 
 def test_every_listed_source_says_who_publishes_it_and_what_a_record_cannot_say():
@@ -77,26 +78,6 @@ def test_a_page_a_person_saves_is_listed_as_read_and_said_to_be_saved_by_hand():
     (lists,) = [s for s in data["sources"] if s["name"] == "Comptroller registered data centers"]
     assert lists["read"] and lists["by_hand"]
     assert [s["name"] for s in data["sources"] if s["by_hand"]] == [lists["name"]]
-
-
-def test_the_site_gets_the_scoring_numbers_its_key_explains():
-    """The reviewer's page explains points, confidence, decay and the bonus from these."""
-    from pipeline.config import load_scoring
-
-    scoring = export.scoring()
-    real = load_scoring()
-    assert scoring["placeholder"] is real.placeholder
-    assert scoring["points"] == {k: v.points for k, v in real.signal_types.items()}
-    assert scoring["half_life_days"] == {k: v.half_life_days for k, v in real.signal_types.items()}
-    assert scoring["confidence"] == real.confidence
-    assert scoring["bonus"] == {
-        "min_signal_types": real.multi_signal_bonus.min_signal_types,
-        "window_days": real.multi_signal_bonus.window_days,
-        "points": real.multi_signal_bonus.points,
-    }
-    assert scoring["review_threshold"] == real.thresholds.review_threshold
-    # How signals are joined into sites is not part of the key, and stays out of the copy.
-    assert "clustering" not in scoring
 
 
 def test_the_site_is_told_which_counties_a_read_source_reaches():

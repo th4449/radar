@@ -1,13 +1,12 @@
-"""Write the places and sources the site shows, and the reviewers' scoring key, from config/.
+"""Write the places and sources the site shows from config/.
 
     uv run python scripts/export_web_data.py
 
 The site is built without Python, so it reads web/src/lib/places.json. That file is a copy.
 config/ is the record. tests/test_web_data.py fails when the copy is out of date.
 
-The scoring numbers go to a file of their own, web/src/lib/scoring.json, which only the
-reviewers' pages load. On the owner's word of December 2, 2026, scoring is a tool for
-reviewers and no public page shows it.
+No scoring number is written. On the owner's word of December 2, 2026 no public page shows
+scoring, and on the owner's word of December 4, 2026 the reviewers' pages show none either.
 """
 
 from __future__ import annotations
@@ -23,10 +22,9 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO))
 
 from pipeline.agenda_inventory import agenda_counties  # noqa: E402
-from pipeline.config import load_counties, load_scoring, load_sources  # noqa: E402
+from pipeline.config import load_counties, load_sources  # noqa: E402
 
 OUT = REPO / "web" / "src" / "lib" / "places.json"
-SCORING_OUT = REPO / "web" / "src" / "lib" / "scoring.json"
 PILOT_OUT = REPO / "web" / "src" / "lib" / "pilot.json"
 GUIDE = REPO / "config" / "source_guide.yaml"
 STATES = (("TX", "Texas"), ("MI", "Michigan"), ("VA", "Virginia"))
@@ -233,32 +231,11 @@ def agenda_governments(code: str) -> list[dict]:
     return sorted(rows, key=lambda r: (r["counties"][0], r["government"], r["url"]))
 
 
-def scoring() -> dict:
-    """The numbers the reviewer's page explains beside a site's score."""
-    file = load_scoring()
-    return {
-        "placeholder": file.placeholder,
-        "points": {kind: t.points for kind, t in file.signal_types.items()},
-        "half_life_days": {kind: t.half_life_days for kind, t in file.signal_types.items()},
-        "confidence": dict(file.confidence),
-        "bonus": {
-            "min_signal_types": file.multi_signal_bonus.min_signal_types,
-            "window_days": file.multi_signal_bonus.window_days,
-            "points": file.multi_signal_bonus.points,
-        },
-        "review_threshold": file.thresholds.review_threshold,
-    }
-
-
 def main() -> int:
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(build(), indent=2) + "\n", encoding="utf-8")
-    SCORING_OUT.write_text(json.dumps(scoring(), indent=2) + "\n", encoding="utf-8")
     PILOT_OUT.write_text(json.dumps(pilot(), indent=2) + "\n", encoding="utf-8")
-    print(
-        f"wrote {OUT.relative_to(REPO)}, {SCORING_OUT.relative_to(REPO)} and "
-        f"{PILOT_OUT.relative_to(REPO)}"
-    )
+    print(f"wrote {OUT.relative_to(REPO)} and {PILOT_OUT.relative_to(REPO)}")
     return 0
 
 

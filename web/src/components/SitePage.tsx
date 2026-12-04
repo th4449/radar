@@ -17,7 +17,7 @@ import { supabase } from "../lib/supabase";
 import type { Alert, Decision, DocumentRef, Reason, Review, Signal, Site } from "../lib/types";
 import { href } from "../lib/paths";
 import { pilotState } from "../lib/pilot";
-import { Check, ScoreKey } from "./Check";
+import { Check } from "./Check";
 import {
   DECISION_CHOICES,
   draftAlert,
@@ -36,13 +36,17 @@ interface Loaded {
 }
 
 async function load(id: number): Promise<Loaded> {
-  const site = await supabase.from("sites").select("*").eq("id", id).maybeSingle();
+  const site = await supabase
+    .from("sites")
+    .select("id, state, county_fips, label, status, first_signal_at")
+    .eq("id", id)
+    .maybeSingle();
   if (site.error) throw site.error;
   if (!site.data) throw new Error("There is no site with that number, or you may not see it.");
   const signals = await supabase
     .from("signals")
     .select(
-      "id, document_id, signal_type, event_date, summary, confidence, county_fips, extracted," +
+      "id, document_id, signal_type, event_date, summary, county_fips, extracted," +
         " entities(name, kind, entity_study_payers(basis," +
         " study_payers(name, payer_class, url, states)))",
     )
@@ -117,10 +121,7 @@ function SignalBlock({ signal, source }: { signal: Signal; source: DocumentRef |
       <p>{signal.summary}</p>
 
       <p>
-        <strong>Why it is here.</strong> {reasons.map(reasonText).join(" ") || "No reason is recorded."}{" "}
-        {signal.confidence !== null && (
-          <span class="note">Confidence {Number(signal.confidence).toFixed(1)} of 1.</span>
-        )}
+        <strong>Why it is here.</strong> {reasons.map(reasonText).join(" ") || "No reason is recorded."}
       </p>
       {x.site_link && (
         <p class="note">On this site because: {String(x.site_link)}.</p>
@@ -435,7 +436,7 @@ function MergeForm({ site }: { site: Site }) {
       <p>
         If this site and another in the county are the same place, fold this one into the other.
         Its signals move there and this site is removed. A site that has been reviewed cannot be
-        folded away. The other site's score is worked out again at the next processing run.
+        folded away.
       </p>
       <label for="into">Fold this site into</label>
       <select id="into" value={into} onChange={(e) => setInto((e.target as HTMLSelectElement).value)}>
@@ -506,7 +507,6 @@ function Page({ account }: { account: Account }) {
   if (!data) return <p class="note">Loading.</p>;
 
   const { site, signals, refs, reviews, required } = data;
-  const detail = site.score_detail ?? {};
   const standing = reviews.filter((r) => !r.reversed_at);
   const mine = standing.find((r) => r.reviewer_id === account.userId);
   const confirms = standing.filter((r) => r.decision === "confirm").length;
@@ -522,55 +522,6 @@ function Page({ account }: { account: Account }) {
         {signals.length} {signals.length === 1 ? "signal" : "signals"}, the first dated{" "}
         {longDate(site.first_signal_at)}.
       </p>
-
-      <h2>Why it scores {Number(site.score).toFixed(1)}</h2>
-      <p class="note">
-        A score orders the queue. It is not a finding.
-        {detail.placeholder && " Every number below is a placeholder until the backtest."}
-        {detail.as_of && ` Worked out for ${longDate(detail.as_of)}.`}
-      </p>
-      {(detail.contributions ?? []).length > 0 && (
-        <div class="scroll">
-          <table>
-            <thead>
-              <tr>
-                <th>Signal type</th>
-                <th>Strongest signal dated</th>
-                <th class="num">Points</th>
-                <th class="num">Confidence</th>
-                <th class="num">Decay</th>
-                <th class="num">Counts for</th>
-              </tr>
-            </thead>
-            <tbody>
-              {(detail.contributions ?? []).map((c) => (
-                <tr>
-                  <td>{signalName(c.signal_type)}</td>
-                  <td>{longDate(c.event_date)}</td>
-                  <td class="num">{c.points}</td>
-                  <td class="num">{c.confidence}</td>
-                  <td class="num">{c.decay}</td>
-                  <td class="num">{c.value}</td>
-                </tr>
-              ))}
-              <tr>
-                <td colSpan={5}>
-                  Bonus for different kinds of record within a year of each other
-                  {detail.bonus?.types?.length
-                    ? `: ${detail.bonus.types.map(signalName).join(" and ").toLowerCase()}`
-                    : ": not earned"}
-                </td>
-                <td class="num">{detail.bonus?.points ?? 0}</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      )}
-      <p class="note">
-        Each signal type counts once, by its strongest signal. {detail.signals_total ?? signals.length}{" "}
-        signals, {detail.signals_counted ?? 0} counted.
-      </p>
-      <ScoreKey first={(detail.contributions ?? [])[0]} />
 
       <h2>The signals</h2>
       <p>Ask three things of every record below. Each record then says where to look.</p>

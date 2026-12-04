@@ -1,4 +1,4 @@
-// What the Sources page says, and that scoring stays off every public page. Written with them.
+// What the Sources page says, and that no page of the site holds a score. Written with them.
 
 import assert from "node:assert/strict";
 import { readdirSync, readFileSync, statSync } from "node:fs";
@@ -68,30 +68,34 @@ function files(dir: string): string[] {
   });
 }
 
-test("scoring is for reviewers: no public page or shared file holds it", () => {
-  // The file every public page loads has no scoring number.
+test("no page holds a score: not a public page, not a reviewer page, not a shared file", () => {
+  // On the owner's word of December 4, 2026 the reviewers' pages show no score either. The
+  // site counts records. No file of scoring numbers is built into it.
   assert.equal(places.scoring, undefined);
-  // Only the reviewers' check panel imports the scoring file.
-  const importers = files(root)
-    .filter((f) => /\.(astro|tsx?|ts)$/.test(f))
-    .filter((f) =>
-      /from "(\.\.?\/)+(lib\/)?scoring(\.json)?"/.test(readFileSync(f, "utf8")),
-    )
-    .map((f) => f.slice(root.length))
-    .sort();
-  assert.deepEqual(importers, ["components/Check.tsx", "lib/scoring.ts"]);
-  // The public pages do not describe scoring.
+  const all = files(root);
+  assert.deepEqual(
+    all.filter((f) => /scor/i.test(f.slice(root.length))),
+    [],
+  );
+  const pages = all.filter((f) => /\.(astro|tsx)$/.test(f));
+  assert.ok(pages.length > 20);
+  for (const f of pages) {
+    const text = readFileSync(f, "utf8");
+    assert.doesNotMatch(
+      text,
+      /half[- ]life|\bscor(e|es|ed|ing)\b|threshold|review line/i,
+      f.slice(root.length),
+    );
+    // A row never asks the database for a site's score.
+    assert.doesNotMatch(text, /score_detail|scored_at/, f.slice(root.length));
+  }
+  // The public pages do not speak of points either.
   for (const page of [
     "pages/methodology/index.astro",
     "pages/index.astro",
     "pages/sources/index.astro",
   ]) {
-    const text = readFileSync(join(root, page), "utf8");
-    assert.doesNotMatch(
-      text,
-      /\bpoints\b|half[- ]life|\bscored?\b|\bscoring\b|threshold/i,
-      page,
-    );
+    assert.doesNotMatch(readFileSync(join(root, page), "utf8"), /\bpoints\b/i, page);
   }
 });
 

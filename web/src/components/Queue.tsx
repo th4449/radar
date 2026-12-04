@@ -101,13 +101,13 @@ function List({ account }: { account: Account }) {
     let query = supabase
       .from("sites")
       .select(
-        "id, state, county_fips, label, status, score, score_detail, scored_at, first_signal_at," +
+        "id, state, county_fips, label, status, first_signal_at," +
           " signals(signal_type), reviews(reviewer_id, decision, reversed_at)",
       )
       .eq("status", status);
     if (place) query = query.eq("state", place);
     query
-      .order("score", { ascending: false })
+      .order("first_signal_at", { ascending: false })
       .limit(200)
       .then(({ data, error: failed }) => {
         if (!live) return;
@@ -127,8 +127,8 @@ function List({ account }: { account: Account }) {
     <>
       <h1>Review queue</h1>
       <p class="lede">
-        Each row is a place where public records cluster. The score orders the
-        queue. It is not a finding.
+        Each row is a place where public records cluster. The sites with the
+        most records come first. A count is not a finding.
       </p>
 
       <p class="queue-place">
@@ -168,7 +168,7 @@ function List({ account }: { account: Account }) {
         <p>
           Nothing here now.
           {status === "in_review" &&
-            " A site arrives when its score reaches the review line, or when a reviewer opens it from the candidates."}
+            " A site arrives when the radar sends it for review, or when a reviewer decides on one of the candidates."}
         </p>
       )}
       {status === "in_review" && rows !== null && rows.length > 0 && (
@@ -188,7 +188,6 @@ function List({ account }: { account: Account }) {
               <tr>
                 <th>Site</th>
                 <th>Where</th>
-                <th class="num">Score</th>
                 <th>Records</th>
                 <th>First record</th>
                 <th>Decisions</th>
@@ -210,9 +209,6 @@ function List({ account }: { account: Account }) {
                       </a>
                     </td>
                     <td data-label="Where">{where(row)}</td>
-                    <td class="num" data-label="Score">
-                      {Number(row.score).toFixed(1)}
-                    </td>
                     <td data-label="Records">
                       {row.signals.length}: {kinds.join(", ").toLowerCase()}
                     </td>
@@ -238,10 +234,6 @@ function List({ account }: { account: Account }) {
           </table>
         </div>
       )}
-      <p class="note">
-        The scoring numbers are placeholders until the backtest. Each site's
-        page explains its score.
-      </p>
     </>
   );
 }

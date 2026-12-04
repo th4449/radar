@@ -64,14 +64,20 @@ export function needsMe(
   return row.status === "in_review" && !myDecision(row.reviews, userId);
 }
 
-/** Sites waiting for this reviewer first, then the highest score. */
+/** Sites waiting for this reviewer first, then the most records, then the newest first record. */
 export function orderForMe<
-  T extends { status: string; score: number; reviews: QueueReview[] },
+  T extends {
+    status: string;
+    first_signal_at: string | null;
+    signals: unknown[];
+    reviews: QueueReview[];
+  },
 >(rows: T[], userId: string | null): T[] {
   return [...rows].sort(
     (a, b) =>
       Number(needsMe(b, userId)) - Number(needsMe(a, userId)) ||
-      Number(b.score) - Number(a.score),
+      b.signals.length - a.signals.length ||
+      (b.first_signal_at ?? "").localeCompare(a.first_signal_at ?? ""),
   );
 }
 
@@ -79,12 +85,12 @@ export const QUEUE_TABS = [
   {
     status: "in_review",
     label: "Waiting for review",
-    help: "These sites scored high enough for a person to check. Open one, check each record against its source and decide. A site stays here until its alert is published.",
+    help: "These sites are ready for a person to check. Open one, check each record against its source and decide. A site stays here until its alert is published.",
   },
   {
     status: "candidate",
     label: "Candidates",
-    help: "Records cluster here, but the score is below the review line. A reviewer may open one to review it early.",
+    help: "Records cluster here and nobody has reviewed them. Open one to review it. Your decision moves it to the sites waiting for review.",
   },
   {
     status: "confirmed",

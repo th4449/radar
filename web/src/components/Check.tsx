@@ -1,10 +1,7 @@
-// What a reviewer needs beside a record and beside a score: where to look, what to check,
-// and what the score's columns mean. The words come from lib/guidance and lib/scorekey.
+// What a reviewer needs beside a record: where to look and what to check. The words come
+// from lib/guidance.
 
-import { signalName } from "../lib/format";
 import type { Guide } from "../lib/guidance";
-import { SCORING } from "../lib/scoring";
-import { scoreKey, workedRow, type WorkedRow } from "../lib/scorekey";
 
 /** What to check for one record, and where to look. */
 export function Check({ guide }: { guide: Guide }) {
@@ -49,24 +46,5 @@ export function Check({ guide }: { guide: Guide }) {
         ))}
       </ul>
     </div>
-  );
-}
-
-/** The key under the score table. Every number in it comes from config/scoring.yaml. */
-export function ScoreKey({ first }: { first: WorkedRow | undefined }) {
-  const worked = workedRow(first, signalName);
-  return (
-    <>
-      <h3>What the columns mean</h3>
-      <dl class="facts key">
-        {scoreKey(SCORING, signalName).map((row) => (
-          <>
-            <dt>{row.term}</dt>
-            <dd>{row.meaning}</dd>
-          </>
-        ))}
-      </dl>
-      {worked && <p class="note">{worked}</p>}
-    </>
   );
 }

@@ -13,36 +13,12 @@ export interface Reviewer {
   approved_at: string | null;
 }
 
-export interface Contribution {
-  signal_type: string;
-  signal_id: number | null;
-  event_date: string;
-  points: number;
-  confidence: number;
-  age_days: number;
-  decay: number;
-  value: number;
-}
-
-export interface ScoreDetail {
-  as_of?: string;
-  score?: number;
-  placeholder?: boolean;
-  signals_total?: number;
-  signals_counted?: number;
-  contributions?: Contribution[];
-  bonus?: { points: number; types: string[] };
-}
-
 export interface Site {
   id: number;
   state: string;
   county_fips: string;
   label: string;
   status: SiteStatus;
-  score: number;
-  score_detail: ScoreDetail;
-  scored_at: string | null;
   first_signal_at: string | null;
 }
 
@@ -61,7 +37,6 @@ export interface Signal {
   signal_type: string;
   event_date: string;
   summary: string;
-  confidence: number | null;
   county_fips: string | null;
   extracted: Record<string, unknown> & { reasons?: Reason[] };
   entities: { name: string; kind: string; entity_study_payers?: StudyMatch[] } | null;

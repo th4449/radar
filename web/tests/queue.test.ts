@@ -84,21 +84,48 @@ test("a site in review waits for me until I decide", () => {
   assert.equal(needsMe({ status: "confirmed", reviews: [] }, me), false);
 });
 
-test("rows that wait for me come first, then by score", () => {
+test("rows that wait for me come first, then the most records, then the newest", () => {
   const rows = [
     {
       id: 1,
       status: "in_review",
-      score: 90,
+      first_signal_at: "2026-11-01",
+      signals: [{}, {}, {}, {}],
       reviews: [{ reviewer_id: me, decision: "confirm", reversed_at: null }],
     },
-    { id: 2, status: "in_review", score: 40, reviews: [] },
-    { id: 3, status: "in_review", score: 70, reviews: [] },
+    {
+      id: 2,
+      status: "in_review",
+      first_signal_at: "2026-10-01",
+      signals: [{}],
+      reviews: [],
+    },
+    {
+      id: 3,
+      status: "in_review",
+      first_signal_at: "2026-09-01",
+      signals: [{}, {}],
+      reviews: [],
+    },
+    {
+      id: 4,
+      status: "in_review",
+      first_signal_at: "2026-11-15",
+      signals: [{}],
+      reviews: [],
+    },
+    { id: 5, status: "in_review", first_signal_at: null, signals: [{}], reviews: [] },
   ];
   assert.deepEqual(
     orderForMe(rows, me).map((r) => r.id),
-    [3, 2, 1],
+    [3, 4, 2, 5, 1],
   );
+});
+
+test("the queue's words name no score", () => {
+  for (const tab of QUEUE_TABS) {
+    assert.doesNotMatch(tab.help, /scor|review line|threshold|points/i, tab.status);
+  }
 });
 
 test("the queue's tabs are named in words and in the order a reviewer works", () => {

@@ -11,7 +11,7 @@ BUILD_PLAN.md milestone M10. Written November 23, 2026, before launch. It says w
 ## Each weekday
 
 1. **Read the monitor.** See "The monitor" below. It runs each day at 14:30 UTC. A failed run arrives as an email from GitHub to the account that set the schedule.
-2. **Open the queue** at `/review/queue/`. A site is there because its score reached the review bar or a reviewer opened it.
+2. **Open the queue** at `/review/queue/`. A site is there because the processing run sent it for review or a reviewer decided on a candidate. The pages show no score. The sites with the most records come first.
 3. **Read corrections** on the administrator's desk at `/review/admin/`. Anyone can send one, with no account.
 4. **During the first 30 days, approve alerts.** While the approval gate is on, only an administrator can publish.
 

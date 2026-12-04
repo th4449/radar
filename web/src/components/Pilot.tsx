@@ -168,8 +168,8 @@ function Agreements({ state }: { state: StateInfo }) {
         agreement names a county and never a parcel.
       </p>
       <p>
-        These rows are not signals and they change no score. Read the file
-        before you rely on a row, and report a row that is wrong.
+        These rows are not signals and they count toward no site. Read the
+        file before you rely on a row, and report a row that is wrong.
       </p>
       {groups.map((group) => (
         <>
