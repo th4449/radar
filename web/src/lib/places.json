@@ -638,7 +638,8 @@
         }
       ],
       "read_counties": [
-        "Loudoun"
+        "Loudoun",
+        "Prince William"
       ],
       "read_what": "county land-use applications"
     }
@@ -1129,16 +1130,16 @@
       "name": "Prince William County pending planning cases on the County's data center campus list",
       "state": "VA",
       "url": "https://gisweb.pwcva.gov/arcgis/rest/services/CountyMapper/LandDevelopment/MapServer/11",
-      "read": false,
+      "read": true,
       "by_hand": false,
       "released": false,
       "use": "signal",
       "cadence": "weekly",
-      "status": "allowed",
+      "status": "read",
       "kind": "local",
       "publisher": "Prince William County, Virginia",
       "record": "A pending rezoning or permit case that the County's own data center campus list names, with the date it was sent on for review.",
-      "cannot": "Not read yet. The County's terms ask the user to indemnify it, and the owner has not accepted them."
+      "cannot": "It gives no applicant or acreage. A campus on the County's list with no pending case makes no record, and a case can be named for a property."
     },
     {
       "id": "va_vedp_exemption_agreements",

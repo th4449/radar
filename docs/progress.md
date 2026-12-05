@@ -2,6 +2,20 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## December 5, 2026 — Prince William County switched on
+
+**On the owner's word of December 4.** Asked "Do you accept Prince William County's indemnity terms so I can switch that source on?", the owner answered: "Yes, switch it on." Automating a source whose terms restrict it is the owner's call under section 11 of the plan.
+
+- **Checked again first.** The County's GIS host still answers 404 for a robots file. The GIS Data Portal terms are the same six points as on December 2.
+- **One thing the earlier note left out.** The indemnity covers claims from use of the data by the user, its employees or assignees and by any third parties. The note of December 2 stopped at the user. The owner was told with this entry.
+- **Tests first.** Three tests failed before the change and pass after it: the source may be fetched and is in the run registry, a run uses the source as configured, and the source is on the list of those whose stored copies are restricted. Three site-data tests that held "one county read" were missed in that pass. The full run caught them and they were changed after the switch. The suite passes: 1,738, and the site's 157. The type check is clean and the site builds.
+- **What changed.** `va_pwc_applications` is `method: http` and `personal_rows: true` in `config/sources.yaml`. The collector is in the run registry. A workflow file schedules it for Wednesdays at 10:32 UTC, fifteen minutes after Loudoun's. The source guide says what the record cannot show in place of "Not read yet". `places.json` is regenerated, so the Virginia page will say both counties are read.
+- **Run once, locally.** Two queries to the County's map service, eight seconds apart. 80 campus rows naming 63 zoning cases and 132 pending cases came back. Processing made 13 signals and 13 sites in Prince William County, all sent to the reviewers. They are the same 13 cases the November copy held.
+- **Found on the way.** Seven of the 13 cases were sent on for review in 2022 or 2023, and the layer gives no decision. Two cases are named for a family's property. Two cases the campus list marks pending are not in the pending layer. See `docs/sources/va_pwc_applications.md`.
+- **Local rows removed.** The local database is as it was before the run.
+- **Not live.** Nothing is pushed. The hosted database holds no Prince William record, the weekly schedule has not started and the live Virginia page still says one county is read. Each waits for the owner's word.
+- **Not verified:** a run from GitHub's servers, which the County's host may answer differently, and where each of the 13 cases stands today.
+
 ## December 4, 2026 — The public text of all 57 alerts rewritten from the records
 
 **Why.** The owner published 50 alerts from the new page on the evening of December 4. Read from the hosted database, their headlines and bodies were short notes: "land-use application", "Map board meeting minutes", "bears watching". The seven older alerts read the same way, and one predicted a data center. Asked whether to draft text from the records, the owner answered: "Yes, draft them." Asked whether to put the drafts live, the owner answered "Yes, put them live", once for the 50 and once for the 7.

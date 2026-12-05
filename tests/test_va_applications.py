@@ -21,7 +21,7 @@ from collectors.arcgis import day, rows
 from collectors.base import Fetcher, FetchResult, LayoutChanged, LocalArchive
 from collectors.va import loudoun_applications as loudoun
 from collectors.va import pwc_applications as pwc
-from pipeline.config import Source, load_sources
+from pipeline.config import load_sources
 from pipeline.signals import Doc, Rules, loudoun_applications_list, pwc_applications_list
 from pipeline.store import MemorySink
 
@@ -202,10 +202,8 @@ def test_a_run_reads_the_campus_list_first_and_stores_marked_cases(tmp_path):
         },
         robots=404,  # the host publishes no robots file
     )
-    # The source is switched off in config. The test runs it as it will be once switched on.
-    off = next(s for s in load_sources().sources if s.id == "va_pwc_applications")
-    assert not off.may_fetch_automatically
-    src = Source.model_validate({**off.model_dump(mode="json"), "method": "http"})
+    src = load_sources().by_id("va_pwc_applications")
+    assert src.may_fetch_automatically
     clock, sink = FakeClock(), MemorySink()
     with Fetcher(
         src, contact=CONTACT, transport=web.transport, clock=clock, sleep=clock.sleep
@@ -235,17 +233,18 @@ def test_pending_cases_without_the_campus_list_stop_the_run():
         collector.reduce(result)
 
 
-def test_loudoun_is_read_and_prince_william_waits_on_its_terms():
-    """Loudoun is read for reviewers on the owner's word of December 2, 2026. Prince William's
-    terms ask for an indemnity the owner has not accepted, so no program reads it."""
+def test_both_virginia_counties_are_read():
+    """Loudoun is read on the owner's word of December 2, 2026. Prince William's terms ask for an
+    indemnity. The owner accepted them on December 4, 2026, so it is read too."""
     from collectors.run import REGISTRY
 
     by_id = {s.id: s for s in load_sources().sources}
-    loudoun_source = by_id["va_loudoun_applications"]
-    assert loudoun_source.state == "VA" and loudoun_source.may_fetch_automatically
-    assert "va_loudoun_applications" in REGISTRY
-    held = by_id["va_pwc_applications"]
-    assert held.method == "manual" and not held.may_fetch_automatically
-    assert "va_pwc_applications" not in REGISTRY
-    for sid in by_id.keys() & {"va_loudoun_applications", "va_pwc_applications"}:
+    for sid in ("va_loudoun_applications", "va_pwc_applications"):
+        source = by_id[sid]
+        assert source.state == "VA" and source.method == "http"
+        assert source.may_fetch_automatically and source.cadence == "weekly"
+        assert sid in REGISTRY
+        # A stored copy can name a person, so it is closed to reviewers from the start.
+        assert source.personal_rows
         assert (FIXTURES.parents[1] / "docs" / "sources" / f"{sid}.md").exists()
+    assert "2026-12-04" in by_id["va_pwc_applications"].notes

@@ -184,10 +184,10 @@ def test_a_pilot_state_is_listed_only_once_a_source_there_is_read(monkeypatch):
     assert [s["code"] for s in export.build()["states"]] == ["TX", "MI"]
 
     monkeypatch.setattr(export, "load_sources", lambda: real)
-    assert export.read_counties("VA") == ["Loudoun"]
+    assert export.read_counties("VA") == ["Loudoun", "Prince William"]
     states = {s["code"]: s for s in export.build()["states"]}
     assert [c["name"] for c in states["VA"]["counties"]] == ["Loudoun", "Prince William"]
-    assert states["VA"]["read_counties"] == ["Loudoun"]
+    assert states["VA"]["read_counties"] == ["Loudoun", "Prince William"]
     assert states["VA"]["slug"] == "va"
     # The pages say what is read there. It is not meeting agendas.
     assert states["VA"]["read_what"] == "county land-use applications"
@@ -197,12 +197,13 @@ def test_a_pilot_state_is_listed_only_once_a_source_there_is_read(monkeypatch):
 
 def test_virginia_is_public_and_no_state_is_held():
     """On the owner's word of December 4, 2026 Virginia is open: the public pages list it, with
-    the one county a source reads. No state is read for reviewers only now."""
+    both counties read since Prince William was switched on. No state is read for reviewers
+    only now."""
     assert not export.HELD
     built = export.build()
     assert [s["code"] for s in built["states"]] == ["TX", "MI", "VA"]
     virginia = built["states"][2]
-    assert virginia["read_counties"] == ["Loudoun"]
+    assert virginia["read_counties"] == ["Loudoun", "Prince William"]
     assert [c["name"] for c in virginia["counties"]] == ["Loudoun", "Prince William"]
     assert export.pilot() == {"states": []}
     # No source says the state is off the public maps any more.
@@ -218,13 +219,13 @@ def test_a_held_state_is_read_and_stays_off_the_public_pages(monkeypatch):
     """A state can still be read for reviewers only, as Virginia was from December 2 to
     December 4, 2026. The public pages do not list it and the reviewer desk does."""
     monkeypatch.setattr(export, "HELD", frozenset({"VA"}))
-    assert export.read_counties("VA") == ["Loudoun"]
+    assert export.read_counties("VA") == ["Loudoun", "Prince William"]
     built = export.build()
     assert [s["code"] for s in built["states"]] == ["TX", "MI"]
     assert "VA" not in built["agendas"]
     held = export.pilot()["states"]
     assert [s["code"] for s in held] == ["VA"]
-    assert held[0]["read_counties"] == ["Loudoun"]
+    assert held[0]["read_counties"] == ["Loudoun", "Prince William"]
     assert [c["name"] for c in held[0]["counties"]] == ["Loudoun", "Prince William"]
 
 

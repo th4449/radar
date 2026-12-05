@@ -514,12 +514,13 @@ sources:
     name: Prince William County pending planning cases on the County's data center campus list
     url: https://gisweb.pwcva.gov/arcgis/rest/services/CountyMapper/LandDevelopment/MapServer/11
     layer: signal
-    method: manual
+    method: http
     intended_method: http
     cadence: weekly
     robots_status: allowed
-    verified_at: 2026-12-02
-    notes: Virginia pilot, on the owner's word of 2026-12-02. Two queries a week to the County's GIS host, its data center campus list and its pending planning cases. No robots file and no bar on programs, but the County's GIS Data Portal terms ask the user to indemnify the County. Accepting that is the owner's call, so no data query has been made and the source stays manual. The collector is built and tested on copies saved by hand on 2026-11-02. See docs/sources/va_pwc_applications.md.
+    verified_at: 2026-12-05
+    personal_rows: true
+    notes: Virginia pilot, on the owner's word of 2026-12-02. Two queries a week to the County's GIS host, its data center campus list and its pending planning cases. No robots file and no bar on programs. The County's GIS Data Portal terms ask the user to indemnify the County, for the user's own use of the data and for use by third parties. The owner accepted those terms on 2026-12-04 and the source was switched on. The robots file and the terms were read again on 2026-12-05 and had not changed. A pending case is often named for a property, and so for a family, so stored copies are restricted. See docs/sources/va_pwc_applications.md.
 
   - id: va_vedp_exemption_agreements
     state: VA

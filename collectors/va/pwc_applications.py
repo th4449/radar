@@ -15,8 +15,8 @@ stored as it came. The pending cases are stored as that marked extract, with the
 and hash of the County's answer.
 
 The host publishes no robots file. The County's GIS Data Portal terms disclaim liability and
-ask the user to indemnify the County. That is the owner's to accept, so the source is switched
-off until the owner says so. See docs/sources/va_pwc_applications.md.
+ask the user to indemnify the County. The owner accepted them on December 4, 2026, and the
+source is read weekly since. See docs/sources/va_pwc_applications.md.
 
 Case names are the County's. Some are named for a property. A reviewer reads the County's
 record before anything is said about a case.

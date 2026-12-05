@@ -226,6 +226,8 @@ def test_the_lists_that_name_people_are_marked():
         "tx_hcad_ownership",
         # Loudoun's free-text descriptions can name the person who wrote to the County.
         "va_loudoun_applications",
+        # Prince William's pending cases are often named for a property, and so for a family.
+        "va_pwc_applications",
     }
 
 

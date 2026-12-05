@@ -1,0 +1,27 @@
+name: Collect va_pwc_applications
+
+# Prince William County pending planning cases that the County's own data center campus list
+# names. Two queries a week to the County's map service. The County's terms ask for an
+# indemnity, which the owner accepted on December 4, 2026.
+# Cadence: weekly. See docs/sources.
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Wednesdays at 10:32 UTC. GitHub may start it some minutes late.
+    - cron: "32 10 * * 3"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: collect-va_pwc_applications
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    uses: ./.github/workflows/collect.yml
+    with:
+      source_id: va_pwc_applications
+    # A real run reads the database address and the archive key. A dry run uses neither.
+    secrets: inherit

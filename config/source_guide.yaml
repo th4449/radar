@@ -190,7 +190,7 @@ sources:
     kind: local
     publisher: Prince William County, Virginia
     record: A pending rezoning or permit case that the County's own data center campus list names, with the date it was sent on for review.
-    cannot: Not read yet. The County's terms ask the user to indemnify it, and the owner has not accepted them.
+    cannot: It gives no applicant or acreage. A campus on the County's list with no pending case makes no record, and a case can be named for a property.
   va_vedp_exemption_agreements:
     kind: money
     publisher: Virginia Economic Development Partnership

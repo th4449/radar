@@ -31,8 +31,8 @@ test("Virginia is public and no state is held", () => {
   );
   assert.deepEqual(PILOT_STATES, []);
   assert.deepEqual([...PILOT_READ_FIPS], []);
-  // Loudoun is read, Prince William is not.
-  assert.deepEqual(STATES[2].read_counties, ["Loudoun"]);
+  // Both counties are read.
+  assert.deepEqual(STATES[2].read_counties, ["Loudoun", "Prince William"]);
   assert.deepEqual(
     STATES[2].counties.map((c) => c.name),
     ["Loudoun", "Prince William"],
