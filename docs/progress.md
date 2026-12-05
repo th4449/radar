@@ -13,8 +13,13 @@ Newest first. Each entry says what was built, what was verified live and what is
 - **Run once, locally.** Two queries to the County's map service, eight seconds apart. 80 campus rows naming 63 zoning cases and 132 pending cases came back. Processing made 13 signals and 13 sites in Prince William County, all sent to the reviewers. They are the same 13 cases the November copy held.
 - **Found on the way.** Seven of the 13 cases were sent on for review in 2022 or 2023, and the layer gives no decision. Two cases are named for a family's property. Two cases the campus list marks pending are not in the pending layer. See `docs/sources/va_pwc_applications.md`.
 - **Local rows removed.** The local database is as it was before the run.
-- **Not live.** Nothing is pushed. The hosted database holds no Prince William record, the weekly schedule has not started and the live Virginia page still says one county is read. Each waits for the owner's word.
-- **Not verified:** a run from GitHub's servers, which the County's host may answer differently, and where each of the 13 cases stands today.
+- **Pushed and run, on the owner's word:** "Yes, push and run." `f5f5abe`, `766dda0` and `075db67` went to the radar repository after a scan of the patch that found no leak and caught a made-up key. CI passed on `075db67`.
+- **The hosted run.** The collector, started by hand on GitHub, got both answers from the County's host and stored two documents, both restricted. Processing, started by hand, read 132 pending cases and made 13 signals and 13 sites.
+- **Verified on hosted.** The database holds the two documents with their hashes and stored copies, 13 `zoning_application` signals dated April 20, 2022 to June 3, 2026 and 13 sites in Prince William County, all waiting for review. None has an alert. The 57 published alerts are as they were.
+- **The schedule is live.** The workflow file is on `main`, so GitHub starts the collector on Wednesdays at 10:32 UTC. The first scheduled run is December 9.
+- **No email was sent.** The email job runs only when started by hand.
+- **Not on the live site yet.** The site is pinned at `551e344`, so the Virginia page and the sources page still say Prince William is not read. Moving the pin needs the owner's word.
+- **Not verified:** where each of the 13 cases stands today, and a scheduled run, which has not happened yet.
 
 ## December 4, 2026 — The public text of all 57 alerts rewritten from the records
 
