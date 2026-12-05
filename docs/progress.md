@@ -11,7 +11,9 @@ Newest first. Each entry says what was built, what was verified live and what is
 - **Links to it.** The desk's menu for administrators, the administrator desk and a line above the queue's list for administrators, which says an accepted site is not on the map until its alert is published.
 - **Tests first.** Twelve tests on which sites the list holds, their order, the text the boxes start with and the count lines. The site's tests pass: 157. The type check is clean.
 - **Verified locally,** as a test administrator on seeded Texas records: the page listed the one accepted site with its two well reports and a draft from them, left out the site with no decision and said so, saved a draft, then published. The database then held the alert as published with one acceptance counted and the site as published. I removed the test records and put the test reviewer's role back.
-- **Not verified:** the page on the live site, and the drafts for Virginia's applications and Michigan's agendas as they read on real records. The draft code for those is the one the site's page already uses.
+- **Live, on the owner's word:** "Yes, go live." `a21d9c0`, `fa1903a` and `551e344` went to the radar repository after a scan of the patch that found no leak and caught a made-up key. CI passed on `551e344`. The SAC site's `radar.json` moved from `00db5f5` to `551e344` in SAC commit `eb4ae4b`, that file alone.
+- **Verified live.** Within a minute `/radar/review/publish/` answered with its title and its script held the page. The home page, the three state pages, the queue, the administrator desk and the agreements page answer.
+- **Not verified:** the page as a signed-in administrator on the live site, and the drafts for Virginia's applications and Michigan's agendas as they read on real records. The draft code for those is the one the site's page already uses.
 
 ## December 4, 2026 — Every site goes straight to the reviewers
 
