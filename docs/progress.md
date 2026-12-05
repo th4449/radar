@@ -2,6 +2,41 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## December 5, 2026 — Reviewed alerts drawn on the map, Virginia cases given a place
+
+**Built locally. Nothing is pushed, the hosted database is as it was and the site's pin has not moved.**
+
+**The owner's words:** "the data centers still aren't showing up on the Virginia map. It's just a colored map of the county".
+
+**Why nothing showed.** Two causes, both checked.
+
+- The map draws no site. Since November 30, on the owner's word then, it shades counties by record counts in place of dots. The older dot map is still in the code and no page uses it.
+- No Virginia site had a location. Both county collectors asked each layer for its fields and no shapes. On the hosted database 31 Loudoun alerts are published and none has a location. The 13 Prince William sites are in the queue with no review and no alert. Texas has 8 published alerts, 4 with a point from a well report. Michigan has 18, none with a location.
+
+**Checked live before building.** Each of the four county layers describes itself as a polygon layer. Asked the way a weekly run asks, with boundaries in longitude and latitude thinned to about ten meters: Loudoun's Legislative Applications gave 41 rows and 41 boundaries, its plans layer 148 and 148, Prince William's pending cases 132 and 132. Every boundary's center fell inside its county.
+
+**What was built, tests first.**
+
+- **A boundary becomes one point.** `collectors/arcgis.py` can ask a layer for boundaries and keeps the center of a boundary's largest part, to five places. No point is kept for a row with no boundary, or where the center falls outside the county's box. A service that ignored the request and answered in feet gives no point.
+- **Both Virginia collectors ask for boundaries** on their case layers. Prince William's campus list is still asked for none, and the stored Prince William extract holds the point and not the boundary.
+- **A place, not a point.** The first local run turned 45 records into 21 sites in place of 44. A point groups records within 1,000 meters, which is right for wells and wrong for land-use cases: Loudoun's applications crowd one corridor. So a boundary's center is stored with the signal as `place`. It puts the site on the map and groups nothing. The county's own number still says which records are one site. A test holds that neighbors stay separate.
+- **Records already stored gain their place.** The same fact read from a later copy was skipped whole. Now it gives the stored signal its place, with the copy it came from, and nothing else. A place once stored is not written over. The run log counts them as `places_added`.
+- **Markers on the map.** The state, county and alert maps draw each published alert that has a place as a white marker over the shading. A click lists the alerts at that spot with links. The alert page draws its own marker larger. The key gains "Reviewed alert". The map note says what a marker is and, where some alerts have no place, how many do. The method page says where a marker's place comes from. The publish page no longer says every published site goes on the map.
+
+**Verified locally.** 1,747 Python tests pass, up from 1,738, with the database and the scan reader required. Lint and format are clean. 164 site tests pass, up from 157. The type check is clean and the site builds 367 pages for `/radar` with every address inside. A real run of both collectors against the local database, then processing: 4 documents, 45 signals, 44 sites, 31 in Loudoun and 13 in Prince William, each with a place and none grouped by distance. With 44 sample alerts published locally, the Virginia page drew the markers, a click on a crowded spot listed 10 alerts, the Loudoun page drew them inside the outlined county and an alert page drew its own marker larger. The local rows were removed afterwards.
+
+**Live requests for this work, December 5.** Fifteen, with the radar's user agent, at least five seconds apart: four layer descriptions, three queries with boundaries, and two local runs of four queries each.
+
+**What a push would change.** Nothing until the collectors run. Then each county's next copy is stored with its points, the 44 Virginia sites on the hosted database gain a place, and the 31 published Loudoun alerts gain markers once the site is pinned to the new code. The 13 Prince William sites show only after the owner reviews them and publishes their alerts. The 4 Texas alerts with a well's coordinates gain markers too.
+
+**For the owner.**
+
+- This puts markers back on a map the owner asked on November 30 to shade in place of dots. Only published alerts are drawn. No unreviewed record is.
+- No person checked the 44 places. Each is the center of the boundary the County draws for the case. A boundary can take in more land than any building, and a large rezoning's center can sit far from any road.
+- Clearing the local trial also emptied the local copies of the agreements table and the study tables. That is the local database only. The loaders refill them.
+
+**Not verified.** The fill-in of places on the hosted database, which is tested locally only. Whether each center falls on the land its case is about. The popup on a phone.
+
 ## December 5, 2026 — Prince William County switched on
 
 **On the owner's word of December 4.** Asked "Do you accept Prince William County's indemnity terms so I can switch that source on?", the owner answered: "Yes, switch it on." Automating a source whose terms restrict it is the owner's call under section 11 of the plan.
