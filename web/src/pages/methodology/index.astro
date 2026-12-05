@@ -57,8 +57,14 @@ const waiting = SOURCES.filter((s) => !s.read);
       The map colors each county by how many public records the radar gathered there in the past
       twelve months. The colors run from green for one record, through yellow, orange and red,
       to violet for sixteen or more. It counts every record with a county, except records on a site that
-      reviewers rejected. It shows a number for each county and nothing else: no record, no
+      reviewers rejected. The shade shows a number for each county and nothing else: no record, no
       place inside the county and no name.
+    </p>
+    <p>
+      A white marker is a reviewed alert. It is drawn only once the alert is published, at the
+      place its public record gives: the center of the boundary a county draws for a land-use
+      case, or the coordinates on a well report. A boundary can take in more land than any
+      building. An alert whose record gives no place has no marker. It is in the lists.
     </p>
     <p>
       A county high on the scale has more records. That is all the shade says. It is not a

@@ -181,9 +181,10 @@ function List() {
     <>
       <h1>Accepted sites without an alert</h1>
       <p class="lede">
-        Each site here holds the acceptances it needs and is not on the public
-        map. It goes on the map when its alert is published. Read the text,
-        correct it and publish, one site at a time.
+        Each site here holds the acceptances it needs and is not public. It
+        goes on the public site when its alert is published, and on the map
+        where its record gives a place. Read the text, correct it and publish,
+        one site at a time.
       </p>
       <p class="public-text">
         <strong>{PUBLIC_TEXT_WARNING}</strong>

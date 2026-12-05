@@ -1,5 +1,7 @@
 import { supabase } from "./supabase";
 
+export { alertMarkers, markerNote, pointOf, type AlertMarker } from "./markers.ts";
+
 /** One source record behind an alert, as the public view gives it. */
 export interface SourceRef {
   url: string;
@@ -53,16 +55,6 @@ export async function fetchAlert(id: number): Promise<PublicAlert | null> {
     .maybeSingle();
   if (error) throw error;
   return (data as unknown as PublicAlert | null) ?? null;
-}
-
-/** [longitude, latitude] when the alert's site has a point on record. */
-export function pointOf(alert: PublicAlert): [number, number] | null {
-  const g = alert.geometry;
-  if (!g || g.type !== "Point" || !Array.isArray(g.coordinates)) return null;
-  const [lng, lat] = g.coordinates as unknown[];
-  if (typeof lng !== "number" || typeof lat !== "number") return null;
-  if (lng < -180 || lng > 180 || lat < -90 || lat > 90) return null;
-  return [lng, lat];
 }
 
 export function recordCount(count: number): string {

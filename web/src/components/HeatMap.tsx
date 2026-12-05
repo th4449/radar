@@ -1,7 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from "preact/hooks";
 import "maplibre-gl/dist/maplibre-gl.css";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
-import { fetchAlerts, type PublicAlert } from "../lib/alerts";
+import {
+  alertMarkers,
+  fetchAlerts,
+  markerNote,
+  type PublicAlert,
+} from "../lib/alerts";
 import {
   DROUGHT_CLASSES,
   NO_DROUGHT,
@@ -49,6 +54,8 @@ interface Shared {
   counties: CountyFeature[];
   counts: Map<string, number>;
   alerts: Map<string, number>;
+  /** The reviewed alerts themselves. Those with a place on record are drawn as markers. */
+  list: PublicAlert[];
   /** Records by county and month, for the loop. Empty where the database has no such list. */
   months: MonthCount[];
 }
@@ -65,6 +72,9 @@ interface Layers {
 const LISTED = STATES.map((s) => s.code);
 const PLANT_RUNNING = "#8fe3f2";
 const PLANT_LAYERS = ["plants-running", "plants-planned"];
+const MARKER = "#ffffff";
+/** How many alerts one click lists before it says to zoom in. */
+const POP_LIMIT = 4;
 
 /** The state's counties as map features, colored by the counts given. */
 function featuresFor(
@@ -171,6 +181,7 @@ const publicCounty: CountyLink = (fips, name) => {
 function OneMap({
   state,
   county,
+  alert,
   data,
   shown,
   layers,
@@ -180,6 +191,8 @@ function OneMap({
 }: {
   state: string;
   county?: string;
+  /** The alert the page is about. Its marker is drawn larger. */
+  alert?: number;
   data: Shared;
   /** The counts to color by: the past year, or one frame of the loop. */
   shown: Map<string, number>;
@@ -403,6 +416,63 @@ function OneMap({
               "circle-stroke-width": 1.2,
             },
           });
+          // Reviewed alerts, each where its record places it. Over the plants, so one is never
+          // hidden under a plant.
+          made.addSource("alerts", {
+            type: "geojson",
+            data: {
+              type: "FeatureCollection",
+              features: alertMarkers(data.list, state, alert),
+            } as never,
+          });
+          made.addLayer({
+            id: "alerts",
+            type: "circle",
+            source: "alerts",
+            paint: {
+              "circle-radius": ["case", ["get", "chosen"], 8, 4.5] as never,
+              "circle-color": MARKER,
+              "circle-stroke-color": GROUND,
+              "circle-stroke-width": ["case", ["get", "chosen"], 2.4, 1.4] as never,
+            },
+          });
+          made.on("click", "alerts", (e) => {
+            const seen = new Set<number>();
+            const here = (e.features ?? [])
+              .map((f) => f.properties as { id: number; headline: string })
+              .filter((p) => !seen.has(p.id) && Boolean(seen.add(p.id)));
+            if (!here.length) return;
+            const box = document.createElement("div");
+            box.className = "county-pop";
+            const title = document.createElement("p");
+            title.className = "pop-soft";
+            title.textContent =
+              here.length === 1
+                ? "Reviewed alert"
+                : `${here.length} reviewed alerts here`;
+            box.append(title);
+            for (const p of here.slice(0, POP_LIMIT)) {
+              const line = document.createElement("p");
+              const link = document.createElement("a");
+              link.href = href(`/alert/?id=${Number(p.id)}`);
+              link.textContent = String(p.headline);
+              line.append(link);
+              box.append(line);
+            }
+            if (here.length > POP_LIMIT) {
+              const more = document.createElement("p");
+              more.className = "pop-soft";
+              more.textContent = `And ${here.length - POP_LIMIT} more. Zoom in to tell them apart.`;
+              box.append(more);
+            }
+            new Popup({ closeButton: true, maxWidth: "300px" })
+              .setLngLat(e.lngLat)
+              .setDOMContent(box)
+              .addTo(made);
+          });
+          made.on("mouseenter", "alerts", () => {
+            made.getCanvas().style.cursor = "pointer";
+          });
           drawn.current = made as unknown as MapLike;
           applyLayers(drawn.current, state, current.current);
           for (const id of PLANT_LAYERS) {
@@ -467,10 +537,13 @@ function OneMap({
             made.getCanvas().style.cursor = "";
           });
           made.on("click", "heat", (e) => {
-            const onPlant = made
+            const onMark = made
               .queryRenderedFeatures(e.point)
-              .some((f) => PLANT_LAYERS.includes(f.layer.id));
-            if (onPlant) return;
+              .some(
+                (f) =>
+                  PLANT_LAYERS.includes(f.layer.id) || f.layer.id === "alerts",
+              );
+            if (onMark) return;
             const p = e.features?.[0]?.properties as
               | {
                   fips: string;
@@ -519,7 +592,7 @@ function OneMap({
       drawn.current = null;
       map?.remove();
     };
-  }, [state, county, data]);
+  }, [state, county, alert, data]);
 
   // A frame of the loop, or drought figures arriving, recolors the counties.
   useEffect(() => {
@@ -540,9 +613,12 @@ function OneMap({
         class="heat-canvas"
         role="img"
         aria-label={
-          layers.shade === "drought"
+          (layers.shade === "drought"
             ? `Map of ${name} counties shaded by drought this week.`
-            : `Map of ${name} counties shaded by records gathered in the past year.`
+            : `Map of ${name} counties shaded by records gathered in the past year.`) +
+          (alertMarkers(data.list, state).length
+            ? " White markers are reviewed alerts."
+            : "")
         }
       />
       <figcaption>{name}</figcaption>
@@ -555,7 +631,25 @@ function OneMap({
   );
 }
 
-function DroughtKey({ set, states }: { set: DroughtSet; states: string[] }) {
+/** The key's line for a reviewed alert's marker. */
+function MarkerKey() {
+  return (
+    <li>
+      <b class="dot alert" aria-hidden="true" />
+      Reviewed alert
+    </li>
+  );
+}
+
+function DroughtKey({
+  set,
+  states,
+  markers,
+}: {
+  set: DroughtSet;
+  states: string[];
+  markers: boolean;
+}) {
   return (
     <div class="heat-key drought" aria-label="Key">
       <span class="heat-key-title">Drought this week</span>
@@ -578,6 +672,7 @@ function DroughtKey({ set, states }: { set: DroughtSet; states: string[] }) {
             No drought figure read
           </li>
         )}
+        {markers && <MarkerKey />}
       </ul>
       <p class="heat-credit">
         {states
@@ -673,7 +768,7 @@ function LayerControls({
   );
 }
 
-function Key() {
+function Key({ markers = false }: { markers?: boolean }) {
   return (
     <div class="heat-key" aria-label="Key">
       <span class="heat-key-title">Records in the past year</span>
@@ -694,6 +789,7 @@ function Key() {
           <i class="unread" style={{ background: NOT_WATCHED }} />
           Not read yet
         </li>
+        {markers && <MarkerKey />}
       </ul>
     </div>
   );
@@ -831,6 +927,7 @@ export function ReviewMap({
           counties,
           counts: new Map(counts.map((c) => [c.county_fips, c.records])),
           alerts: new Map(),
+          list: [],
           months: [],
         }),
       )
@@ -862,10 +959,13 @@ export function ReviewMap({
 export default function HeatMaps({
   state,
   county,
+  alert,
   figures = false,
 }: {
   state?: string;
   county?: string;
+  /** The alert the page is about, where there is one. */
+  alert?: number;
   figures?: boolean;
 }) {
   const [data, setData] = useState<Shared | null>(null);
@@ -936,6 +1036,7 @@ export default function HeatMaps({
           counties,
           counts: new Map(counts.map((c) => [c.county_fips, c.records])),
           alerts: byAlert,
+          list: alerts,
           months,
         });
       })
@@ -951,6 +1052,7 @@ export default function HeatMaps({
   const shown = looping
     ? countsThrough(data.months, months[frame])
     : data.counts;
+  const markers = markerNote(data.list, states);
   return (
     <section
       class={
@@ -967,6 +1069,7 @@ export default function HeatMaps({
           <OneMap
             state={s}
             county={county}
+            alert={alert}
             data={data}
             shown={shown}
             layers={layers}
@@ -985,13 +1088,14 @@ export default function HeatMaps({
         <Loop months={months} frame={frame} setFrame={setFrame} />
       )}
       {shade === "drought" && droughtSet ? (
-        <DroughtKey set={droughtSet} states={states} />
+        <DroughtKey set={droughtSet} states={states} markers={markers !== ""} />
       ) : (
-        <Key />
+        <Key markers={markers !== ""} />
       )}
       {showPlants && plantSet && <PlantKey set={plantSet} states={states} />}
       <p class="heat-note">
         {shade === "drought" ? DROUGHT_NOTE : MAP_NOTE}
+        {markers ? ` ${markers}` : ""}
         {showPlants ? ` ${PLANT_NOTE}` : ""}
       </p>
     </section>

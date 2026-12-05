@@ -1,7 +1,12 @@
 import { useEffect, useState } from "preact/hooks";
 import { StageTrack } from "./Stages";
 import HeatMaps from "./HeatMap";
-import { fetchAlert, recordCount, type PublicAlert } from "../lib/alerts";
+import {
+  fetchAlert,
+  pointOf,
+  recordCount,
+  type PublicAlert,
+} from "../lib/alerts";
 import { publicLink } from "../lib/guidance";
 import { idFrom } from "../lib/choices";
 import {
@@ -182,8 +187,14 @@ export default function AlertPage() {
         {whereLine(alert.state, alert.county_fips)}, outlined on the map. The
         colors show how many public records the radar gathered in each county in
         the past year.
+        {pointOf(alert) &&
+          " The larger white marker is where this alert's record places it."}
       </p>
-      <HeatMaps state={alert.state} county={alert.county_fips} />
+      <HeatMaps
+        state={alert.state}
+        county={alert.county_fips}
+        alert={alert.alert_id}
+      />
       <p>
         {county && <a href={href(county)}>Every alert in this county</a>}
         {county && state && ". "}
