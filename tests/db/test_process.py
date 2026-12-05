@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import json
 from pathlib import Path
 
 import psycopg
@@ -12,6 +13,7 @@ from collectors.base import FetchResult, LocalArchive, archive
 from collectors.tx import comptroller_data_centers as comptroller
 from collectors.tx import tceq_air_pending_legacy as tceq
 from collectors.tx import twdb_well_reports as twdb
+from collectors.va import loudoun_applications as loudoun
 from pipeline import process
 from pipeline.config import load_counties, load_sources
 from pipeline.store import PostgresSink
@@ -378,3 +380,90 @@ def test_model_usage_is_for_administrators(stored):
         assert stored.conn.execute("select count(*) from public.model_usage").fetchone() == (1,)
     with as_user(stored.conn, reviewer):
         assert stored.conn.execute("select count(*) from public.model_usage").fetchone() == (0,)
+
+
+def test_a_record_read_again_with_its_boundary_gives_the_stored_signal_its_place(stored):
+    """Loudoun was first read without boundaries. The next copy brings them, and the facts
+    already stored gain their place on the map instead of being stored twice."""
+    shaped = (FIXTURES / "va_loudoun_applications" / "plans.json").read_bytes()
+    answer = json.loads(shaped)
+    for feature in answer["features"]:
+        del feature["geometry"]
+    url = loudoun.plans_url(dt.date(2026, 12, 2))
+
+    first = stored.add("va_loudoun_applications", url, json.dumps(answer).encode(), "text/json")
+    before = stored.run(runner="test")
+    made = before.detail["by_source"]["va_loudoun_applications"]["new"]
+    assert made > 20
+    rows = stored.conn.execute(
+        """select count(*), count(*) filter (where extracted ? 'place') from public.signals
+           where county_fips = '51107'"""
+    ).fetchone()
+    assert rows == (made, 0)
+    bare_sites, bare_placed = stored.conn.execute(
+        "select count(*), count(geom) from public.sites where county_fips = '51107'"
+    ).fetchone()
+    assert bare_sites > 0 and bare_placed == 0
+
+    second = stored.add("va_loudoun_applications", url, shaped, "text/json", day=7)
+    after = stored.run(runner="test")
+    totals = after.detail["by_source"]["va_loudoun_applications"]
+    assert totals["new"] == 0 and totals["places_added"] == made
+    assert after.signals_new == 0
+    kept = stored.conn.execute(
+        """select document_id, extracted->'place' from public.signals
+           where county_fips = '51107' order by id"""
+    ).fetchall()
+    assert len(kept) == made
+    for document_id, point in kept:
+        assert document_id == first  # the fact is still tied to the copy it was first read from
+        assert point["document_id"] == second  # and the place to the copy that brought it
+        assert -78.0 <= point["lon"] <= -77.3 and 38.8 <= point["lat"] <= 39.35
+        assert point["from"].startswith("the center of the application's boundary")
+    sites, placed = stored.conn.execute(
+        "select count(*), count(geom) from public.sites where county_fips = '51107'"
+    ).fetchone()
+    assert sites == bare_sites and placed == sites  # the same sites, each now on the map
+
+    # A third copy changes nothing: a place, once stored, is not written over.
+    stored.add("va_loudoun_applications", url, shaped + b" ", "text/json", day=14)
+    again = stored.run(runner="test")
+    assert again.detail["by_source"]["va_loudoun_applications"].get("places_added", 0) == 0
+    assert (
+        stored.conn.execute(
+            """select count(*) from public.signals
+           where county_fips = '51107' and (extracted->'place'->>'document_id')::int = %s""",
+            [second],
+        ).fetchone()[0]
+        == made
+    )
+
+
+def test_cases_drawn_side_by_side_stay_separate_sites(stored):
+    """A place puts a site on the map. It never groups records the way a measured point does:
+    Loudoun's cases crowd one corridor, and each keeps the site its own number gives it."""
+    shaped = (FIXTURES / "va_loudoun_applications" / "plans.json").read_bytes()
+    stored.add(
+        "va_loudoun_applications", loudoun.plans_url(dt.date(2026, 12, 2)), shaped, "text/json"
+    )
+    stored.run(runner="test")
+    signals, numbers, sites, placed = stored.conn.execute(
+        """select count(*), count(distinct sg.extracted->'row'->>'number'),
+                  count(distinct sg.site_id), count(distinct sg.site_id) filter (
+                    where st.geom is not null)
+           from public.signals sg join public.sites st on st.id = sg.site_id
+           where sg.county_fips = '51107'"""
+    ).fetchone()
+    assert signals > 20 and sites == numbers and placed == sites
+    # Some of them are within a kilometer of another, the distance at which points are grouped.
+    close = stored.conn.execute(
+        """select count(*) from public.sites a join public.sites b on a.id < b.id
+           where a.county_fips = '51107' and b.county_fips = '51107'
+             and extensions.st_distance(a.geom::extensions.geography,
+                                        b.geom::extensions.geography) < 1000"""
+    ).fetchone()[0]
+    assert close > 0
+    assert not stored.conn.execute(
+        """select 1 from public.signals
+           where county_fips = '51107' and extracted->>'site_link' like 'coordinates within%'"""
+    ).fetchone()

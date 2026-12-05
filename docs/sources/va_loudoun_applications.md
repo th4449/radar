@@ -28,16 +28,22 @@
 
 See `collectors/va/loudoun_applications.py` and `loudoun_applications_list` in `pipeline/signals.py`.
 
-1. Once a week, two queries: each layer's rows that say data center, dated in the last 730 days. Fields named one by one, no shapes.
+1. Once a week, two queries: each layer's rows that say data center, dated in the last 730 days. Fields named one by one. Since December 5, 2026 each row comes with the boundary the County draws for it, in longitude and latitude, thinned to about ten meters.
 2. Each answer is stored as it came, restricted. A query the service refuses or cuts short stops the run.
 3. Processing makes one `zoning_application` signal for each land-use application, dated by its filing or approval, in Loudoun County. A filing and its later approval are two records.
+4. One point is kept from each boundary: the center of its largest part. It is stored with the signal as a `place` and puts the site on the map. It never groups records. Two applications side by side are two sites, held apart by the County's own numbers. A point outside the County's box is not kept.
 
 ## What was not verified
 
 - Whether the plans layer drops a row when an application is withdrawn.
 - How long after a filing the layer shows it.
 - The County's record pages (LandMARC). They were not opened in this check. The plan's id forms the address a reviewer follows.
+- Whether the center of a boundary falls on the land the application is about. A boundary of several parts gives the center of its largest part. Nobody compared the points against the County's map viewer.
 
 ## Requests made, December 2, 2026
 
 - logis.loudoun.gov: robots, the two layers' descriptions, the service description, the disclaimer page and the two queries. Seven requests with the radar's user agent, at least five seconds apart.
+
+## Requests made, December 5, 2026
+
+- logis.loudoun.gov, for boundaries: the two layers' descriptions, the two queries with boundaries, and two local runs of the two queries. Eight requests with the radar's user agent, at least five seconds apart, robots read before each batch. Both layers hold polygons. Legislative Applications answered 41 rows, each with a boundary, in 23,512 bytes. The plans layer answered 148 rows, each with a boundary, in 145,986 bytes.

@@ -5,6 +5,10 @@ was asked for all dates, so it holds older rows than a weekly run will see. Ever
 free-text description in the plans fixture was replaced, because two named a person or a
 phone number. Prince William's fixtures are cut from copies the data center map project saved
 by hand on November 2, 2026: the whole campus list and 21 of 133 pending cases.
+
+Each case row also holds its boundary, as the three case layers gave it on December 5, 2026 to
+the radar's own queries: in longitude and latitude, thinned to about ten meters. The rows
+themselves are as they were.
 """
 
 from __future__ import annotations
@@ -17,7 +21,7 @@ from urllib.parse import parse_qs, urlsplit
 import httpx
 import pytest
 
-from collectors.arcgis import day, rows
+from collectors.arcgis import center, day, query_url, rows
 from collectors.base import Fetcher, FetchResult, LayoutChanged, LocalArchive
 from collectors.va import loudoun_applications as loudoun
 from collectors.va import pwc_applications as pwc
@@ -62,6 +66,71 @@ def test_a_date_in_milliseconds_reads_as_a_day():
     assert day(None) is None
 
 
+def test_a_boundary_is_kept_as_the_center_of_its_largest_part():
+    box = (-78.0, 38.0, -77.0, 40.0)
+    square = [[-77.5, 39.0], [-77.5, 39.2], [-77.3, 39.2], [-77.3, 39.0], [-77.5, 39.0]]
+    speck = [[-77.9, 38.1], [-77.9, 38.11], [-77.89, 38.11], [-77.89, 38.1], [-77.9, 38.1]]
+    assert center({"rings": [square]}, box) == {"lon": -77.4, "lat": 39.1}
+    assert center({"rings": [speck, square]}, box) == {"lon": -77.4, "lat": 39.1}
+    # The same ring drawn the other way round is the same place.
+    assert center({"rings": [square[::-1]]}, box) == {"lon": -77.4, "lat": 39.1}
+
+
+def test_no_point_is_kept_where_none_can_be_trusted():
+    box = (-78.0, 38.0, -77.0, 40.0)
+    assert center(None, box) is None
+    assert center({}, box) is None
+    assert center({"rings": []}, box) is None
+    assert center({"rings": [[[-77.5, 39.0], [-77.4, 39.0]]]}, box) is None
+    assert center({"rings": [[["a", "b"], [1, 2], [3, 4]]]}, box) is None
+    # A service that ignored the request for longitude and latitude answers in feet.
+    feet = [[11700000, 7100000], [11700000, 7100500], [11700500, 7100500], [11700000, 7100000]]
+    assert center({"rings": [feet]}, box) is None
+    # A place outside the county's own box is not kept either.
+    away = [[-80.0, 39.0], [-80.0, 39.2], [-79.8, 39.2], [-79.8, 39.0], [-80.0, 39.0]]
+    assert center({"rings": [away]}, box) is None
+
+
+def test_a_query_asks_for_boundaries_only_when_told_to():
+    plain = parse_qs(urlsplit(query_url("https://h/layer/0", "1=1", ("OBJECTID",))).query)
+    assert plain["returnGeometry"] == ["false"] and "outSR" not in plain
+    shaped = parse_qs(
+        urlsplit(query_url("https://h/layer/0", "1=1", ("OBJECTID",), shapes=True)).query
+    )
+    assert shaped["returnGeometry"] == ["true"]
+    assert shaped["outSR"] == ["4326"]  # longitude and latitude
+    assert shaped["maxAllowableOffset"] == ["0.0001"]  # thinned to about ten meters
+    body = b'{"features": [{"attributes": {"OBJECTID": 1}}]}'
+    assert rows(body, ("OBJECTID",)) == [{"OBJECTID": 1}]
+    assert rows(body, ("OBJECTID",), shapes_in=(-78.0, 38.0, -77.0, 40.0)) == [
+        {"OBJECTID": 1, "point": None}
+    ]
+
+
+def test_each_countys_box_holds_the_county_and_not_the_other():
+    outlines = json.loads((FIXTURES.parents[1] / "web/public/geo/counties.json").read_text())
+
+    def corners(fips: str) -> list[list[float]]:
+        found: list[list[float]] = []
+
+        def walk(c: list) -> None:
+            if isinstance(c[0], (int, float)):
+                found.append(c)
+            else:
+                for part in c:
+                    walk(part)
+
+        shape = next(f for f in outlines["features"] if f["properties"]["fips"] == fips)
+        walk(shape["geometry"]["coordinates"])
+        return found
+
+    for module in (loudoun, pwc):
+        west, south, east, north = module.COUNTY_BOX
+        own = corners(module.COUNTY_FIPS)
+        assert all(west <= x <= east and south <= y <= north for x, y in own)
+        assert north - south < 0.7 and east - west < 0.8  # a county, not a state
+
+
 # --- Loudoun ------------------------------------------------------------------------------------
 
 
@@ -70,7 +139,7 @@ def test_loudoun_asks_for_two_years_of_named_fields_and_no_staff_names():
         q = parse_qs(urlsplit(url).query)
         assert "DATE '2024-12-02'" in q["where"][0]
         assert "'%DATA CENTER%'" in q["where"][0]
-        assert q["returnGeometry"] == ["false"]
+        assert q["returnGeometry"] == ["true"] and q["outSR"] == ["4326"]
         assert "Assigned" not in q["outFields"][0] and q["outFields"][0] != "*"
 
 
@@ -83,6 +152,25 @@ def test_loudoun_rows_read_the_same_way_from_both_layers():
     permit = next(r for r in filed if r["number"] == "CMPT-2025-0008")
     assert permit["type"] == "Commission Permit" and permit["date"] == "2025-07-09"
     assert permit["page"].startswith("https://loudouncountyvaeg.tylerhost.net/")
+    # Every row's boundary gives one point, inside the County.
+    west, south, east, north = loudoun.COUNTY_BOX
+    for row in approved + filed:
+        assert west <= row["point"]["lon"] <= east and south <= row["point"]["lat"] <= north
+    assert permit["point"] == {"lon": -77.43751, "lat": 38.98131}
+
+
+def test_a_loudoun_row_with_no_boundary_is_still_read():
+    answer = json.loads(read("va_loudoun_applications/plans.json"))
+    for feature in answer["features"]:
+        del feature["geometry"]
+    bare = json.dumps(answer).encode()
+    filed = loudoun.parse(bare, loudoun.PLANS)
+    assert len(filed) == 148 and all(r["point"] is None for r in filed)
+    out = loudoun_applications_list(
+        doc("va_loudoun_applications", loudoun.plans_url(TODAY), bare), rules()
+    )
+    assert 20 <= len(out.drafts) <= 35
+    assert all("place" not in d.extracted for d in out.drafts)
 
 
 def test_loudoun_signals_are_land_use_decisions_only_and_never_quote_free_text():
@@ -108,6 +196,15 @@ def test_loudoun_signals_are_land_use_decisions_only_and_never_quote_free_text()
         "filed on July 9, 2025."
     )
     assert permit.event_date == dt.date(2025, 7, 9)
+    # Where the County's map draws it. Said as a place on a map, not as a building.
+    assert permit.extracted["place"] == {
+        "lon": -77.43751,
+        "lat": 38.98131,
+        "from": "the center of the application's boundary on Loudoun County's map. "
+        "A boundary can take in more land than any building.",
+    }
+    # A place, not a point: it puts a site on the map and never groups records.
+    assert all("place" in d.extracted and "point" not in d.extracted for d in out.drafts)
 
 
 def test_a_filing_and_its_approval_are_two_records():
@@ -162,6 +259,16 @@ def test_the_campus_list_ties_cases_to_data_centers():
     vulcan = next(c for c in cases if c["number"] == "REZ2022-00031")
     assert vulcan["name"] == "Vulcan" and vulcan["campus"]["campus"] == "Ashton Data Center"
     assert vulcan["type"] == "Rezoning"
+    west, south, east, north = pwc.COUNTY_BOX
+    for case in cases:
+        assert west <= case["point"]["lon"] <= east and south <= case["point"]["lat"] <= north
+
+
+def test_prince_william_asks_for_boundaries_of_cases_and_not_of_campuses():
+    cases = parse_qs(urlsplit(pwc.pending_url()).query)
+    assert cases["returnGeometry"] == ["true"] and cases["outSR"] == ["4326"]
+    listed = parse_qs(urlsplit(pwc.campuses_url()).query)
+    assert listed["returnGeometry"] == ["false"]
 
 
 def extract() -> bytes:
@@ -180,6 +287,24 @@ def test_prince_william_signals_are_the_cases_the_county_ties_to_a_campus():
     assert vulcan.extracted["reasons"][-1]["field"] == "the County's data center campus list"
     assert vulcan.extracted["page"].endswith("REZ2022-00031.pdf")
     assert vulcan.extracted["project_numbers"] == ["REZ2022-00031"]
+    point = vulcan.extracted["place"]
+    assert point["from"] == (
+        "the center of the case's boundary on Prince William County's map. "
+        "A boundary can take in more land than any building."
+    )
+    assert -77.75 <= point["lon"] <= -77.2 and 38.45 <= point["lat"] <= 39.0
+    # A place, not a point: it puts a site on the map and never groups records.
+    assert all("place" in d.extracted and "point" not in d.extracted for d in out.drafts)
+
+
+def test_a_stored_prince_william_copy_from_before_boundaries_is_still_read():
+    kept = json.loads(extract())
+    for case in kept["cases"]:
+        del case["point"]
+    out = pwc_applications_list(
+        doc("va_pwc_applications", pwc.pending_url(), json.dumps(kept).encode()), rules()
+    )
+    assert len(out.drafts) == 13 and all("place" not in d.extracted for d in out.drafts)
 
 
 def test_the_campus_list_itself_makes_no_signal():
@@ -217,6 +342,8 @@ def test_a_run_reads_the_campus_list_first_and_stores_marked_cases(tmp_path):
     stored = {d.url: d for d in sink.documents.values()}
     kept = json.loads((tmp_path / stored[pwc.pending_url()].storage_path).read_bytes())
     assert sum(1 for c in kept["cases"] if c["campus"]) == 13
+    assert all(set(c["point"]) == {"lon", "lat"} for c in kept["cases"])
+    assert "rings" not in json.dumps(kept)  # the point is kept, the boundary is not
     assert stored[pwc.pending_url()].raw_meta["on_campus_list"] == 13
     assert "original_kept" not in stored[pwc.campuses_url()].raw_meta  # kept as it came
 

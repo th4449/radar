@@ -45,9 +45,10 @@ Two queries, eight seconds apart, into a local database. Both answered.
 
 See `collectors/va/pwc_applications.py` and `pwc_applications_list` in `pipeline/signals.py`.
 
-1. Once a week, two queries: the campus list, then the pending cases. Fields named one by one, no shapes.
+1. Once a week, two queries: the campus list, then the pending cases. Fields named one by one. Since December 5, 2026 each pending case comes with the boundary the County draws for it, in longitude and latitude, thinned to about ten meters. The campus list is asked for no boundaries.
 2. The campus list is stored as it came. The pending cases are stored as an extract that marks each case with the campus the County ties it to, with the address, size and hash of the County's answer.
 3. Processing makes one `zoning_application` signal for each pending case on the campus list or named for a data center, dated by its transmittal, in Prince William County.
+4. One point is kept from each boundary: the center of its largest part. The boundary itself is not stored. The point is stored with the signal as a `place` and puts the site on the map. It never groups records. A point outside the County's box is not kept.
 
 ## For the owner
 
@@ -62,3 +63,4 @@ See `collectors/va/pwc_applications.py` and `pwc_applications_list` in `pipeline
 
 - gisweb.pwcva.gov: robots, which answered 404 as before. Then one run: robots, the campus list and the pending cases, with the radar's user agent, at least five seconds apart.
 - The terms page, read with a web reading tool.
+- Later that day, for boundaries: the two layers' descriptions, one query of the pending cases with boundaries, and two local runs of the campus list and the pending cases. Seven requests with the radar's user agent, at least five seconds apart, robots read before each batch. Both layers hold polygons. The pending cases answered 132 rows, each with a boundary, in 89,702 bytes.

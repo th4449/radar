@@ -105,23 +105,35 @@ def _entity_id(conn: psycopg.Connection, draft: Draft) -> int | None:
     ).fetchone()[0]
 
 
-def _save(conn: psycopg.Connection, document_id: int, doc: Doc, draft: Draft, version: str) -> bool:
-    """Store one signal. False when the same fact is already stored."""
+def _save(conn: psycopg.Connection, document_id: int, doc: Doc, draft: Draft, version: str) -> str:
+    """Store one signal. "new", "placed" or "known".
+
+    The same fact read from a later copy is not stored twice. One thing is taken from the later
+    copy: a place, when the stored fact has none. A county's list first read without boundaries
+    gains them this way. The place names the copy it came from, and one already stored is never
+    written over.
+    """
     row = conn.execute(
         """insert into public.signals
              (document_id, signal_type, event_date, summary, entity_id, confidence, extracted,
               fingerprint, county_fips)
            values (%s, %s, %s, %s, %s, %s, %s::jsonb, %s, %s)
-           on conflict (fingerprint) do nothing
-           returning id""",
+           on conflict (fingerprint) do update
+             set extracted = public.signals.extracted || jsonb_build_object(
+                   'place', excluded.extracted->'place' || jsonb_build_object('document_id', %s))
+             where jsonb_typeof(public.signals.extracted->'place') is distinct from 'object'
+               and jsonb_typeof(excluded.extracted->'place') = 'object'
+           returning (xmax = 0)""",
         [
             document_id, draft.signal_type, draft.event_date, draft.summary,
             _entity_id(conn, draft), draft.confidence,
             json.dumps({**draft.extracted, "rules_version": version}),
-            draft.fingerprint(doc.source_id), draft.county_fips,
+            draft.fingerprint(doc.source_id), draft.county_fips, document_id,
         ],
     ).fetchone()  # fmt: skip
-    return row is not None
+    if row is None:
+        return "known"
+    return "new" if row[0] else "placed"
 
 
 def store_draft(
@@ -131,7 +143,7 @@ def store_draft(
 
     For a record entered by hand. See pipeline/hand_entry.py.
     """
-    return _save(conn, document_id, doc, draft, version)
+    return _save(conn, document_id, doc, draft, version) == "new"
 
 
 def run(
@@ -172,7 +184,8 @@ def run(
                 outcome = process(doc, rules)
                 drafts = annotate(slug, outcome.drafts, triager, document_id)
                 with conn.transaction():
-                    new = sum(_save(conn, document_id, doc, d, version) for d in drafts)
+                    saved = [_save(conn, document_id, doc, d, version) for d in drafts]
+                    new, placed = saved.count("new"), saved.count("placed")
                     conn.execute(
                         """update public.documents
                            set processed_at = now(), processed_version = %s,
@@ -193,6 +206,8 @@ def run(
             totals = summary.detail["by_source"].setdefault(slug, {"documents": 0, "new": 0})
             totals["documents"] += 1
             totals["new"] += new
+            if placed:  # facts already stored that this copy gave a place on the map
+                totals["places_added"] = totals.get("places_added", 0) + placed
             for name, count in outcome.counts().items():
                 totals[name] = totals.get(name, 0) + count
             room = MAX_HELD_REFS - len(summary.detail["held_refs"])

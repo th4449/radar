@@ -14,6 +14,11 @@ and stores the pending cases with the campus the County ties each one to. The ca
 stored as it came. The pending cases are stored as that marked extract, with the address, size
 and hash of the County's answer.
 
+Each pending case comes with the boundary the County draws for it. One point is kept from it,
+the center of its largest part, so a site can be shown where the County's map shows the case.
+The boundary itself is not stored. The campus list is asked for no boundaries. See
+collectors/arcgis.py.
+
 The host publishes no robots file. The County's GIS Data Portal terms disclaim liability and
 ask the user to indemnify the County. The owner accepted them on December 4, 2026, and the
 source is read weekly since. See docs/sources/va_pwc_applications.md.
@@ -33,6 +38,9 @@ HOST = "https://gisweb.pwcva.gov/arcgis/rest/services"
 CAMPUSES = f"{HOST}/CountyMapper/LandDevelopment/MapServer/11"
 PENDING = f"{HOST}/Planning/Land_Development/MapServer/4"
 COUNTY_FIPS = "51153"
+# West, south, east, north. A point outside it is not kept. The County's outline runs from
+# -77.716 to -77.221 and from 38.501 to 38.943.
+COUNTY_BOX = (-77.75, 38.45, -77.2, 39.0)
 
 CAMPUS_FIELDS = (
     "OBJECTID", "CaseNumber", "CaseName", "CampusName", "ProjectStatus", "ZoningDistrict",
@@ -52,7 +60,7 @@ def campuses_url() -> str:
 
 
 def pending_url() -> str:
-    return query_url(PENDING, "OBJECTID > 0", PENDING_FIELDS)
+    return query_url(PENDING, "OBJECTID > 0", PENDING_FIELDS, shapes=True)
 
 
 def parse_campuses(body: bytes) -> dict[str, dict]:
@@ -74,7 +82,7 @@ def parse_campuses(body: bytes) -> dict[str, dict]:
 def parse_pending(body: bytes, campuses: dict[str, dict]) -> list[dict]:
     """Each pending case, with the campus the County's list ties it to."""
     out = []
-    for r in rows(body, PENDING_FIELDS):
+    for r in rows(body, PENDING_FIELDS, shapes_in=COUNTY_BOX):
         number = text(r["PlanningCaseNumber"])
         if not number:
             raise LayoutChanged("a pending case has no number")
@@ -88,6 +96,8 @@ def parse_pending(body: bytes, campuses: dict[str, dict]) -> list[dict]:
                 "staff_report": text(r["StaffReportLink"]),
                 "district": text(r["MagisterialDistrict"]),
                 "campus": campuses.get(number),
+                # The center of the case's boundary. The boundary itself is not kept.
+                "point": r["point"],
             }
         )
     return sorted(out, key=lambda c: c["number"])

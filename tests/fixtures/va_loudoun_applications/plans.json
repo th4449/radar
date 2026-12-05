@@ -70,7 +70,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "LOUDOUN BUSINESS PARK: A Special Exception for data center use, a Special Exception to increase the FAR up to 0.8, a Special Exception for each utility substation (3), and a Commission Permit to permit substation use.",
     "PlanName": "Loudoun Business Park"
-   }
+   },
+   "geometry": {"rings":[[[-77.43694,38.98312],[-77.43672,38.98289],[-77.4358,38.98295],[-77.43559,38.98218],[-77.43493,38.98117],[-77.43605,38.98088],[-77.43673,38.98104],[-77.43723,38.98146],[-77.43743,38.98125],[-77.43618,38.98071],[-77.43479,38.98088],[-77.43463,38.98037],[-77.4347,38.97938],[-77.43827,38.97932],[-77.43928,38.98038],[-77.44033,38.98116],[-77.44064,38.98209],[-77.43795,38.98374],[-77.43752,38.98369],[-77.43694,38.98312]],[[-77.43021,38.98072],[-77.4325,38.98226],[-77.43164,38.98433],[-77.43036,38.98455],[-77.4299,38.98326],[-77.42958,38.98162],[-77.4297,38.98152],[-77.42965,38.98109],[-77.43021,38.98072]],[[-77.43464,38.9813],[-77.43537,38.98247],[-77.43556,38.98464],[-77.43581,38.98494],[-77.43386,38.98619],[-77.43303,38.98595],[-77.4324,38.98551],[-77.432,38.98495],[-77.43192,38.98426],[-77.43254,38.9826],[-77.43292,38.98202],[-77.43357,38.98155],[-77.43464,38.9813]]]}
   },
   {
    "attributes": {
@@ -82,7 +83,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "LOUDOUN BUSINESS PARK\n\nCMPT-2026-0010: A Commission Permit to permit a public utility.\n\nCMPT-2025-0008: A Commission Permit to permit a public utility.\n\nSPEX-2025-0061: A Special Exception to permit a data center in the Industrial Park (IP) Zoning District.\n\nSPEX-2025-0072: A Special Exception to permit up to 0.8 floor area ratio (FAR) of data centers uses.\n\nSPEX-2025-0073: A Special Exception to permit a utility substation in the IP Zoning District (Landbay A).\n\n(WITHDRAWN) SPEX-2025-0077: A Special Exception to permit a utility substation in the IP Zoning District (Landbay B).\n\nSPEX-2025-0097: A Special Exception to permit a utility substation in the IP Zoning District (Landbay C).",
     "PlanName": "Loudoun Business Park"
-   }
+   },
+   "geometry": {"rings":[[[-77.43694,38.98312],[-77.43672,38.98289],[-77.4358,38.98295],[-77.43559,38.98218],[-77.43493,38.98117],[-77.43605,38.98088],[-77.43673,38.98104],[-77.43723,38.98146],[-77.43743,38.98125],[-77.43618,38.98071],[-77.43479,38.98088],[-77.43463,38.98037],[-77.4347,38.97938],[-77.43827,38.97932],[-77.43928,38.98038],[-77.44033,38.98116],[-77.44064,38.98209],[-77.43795,38.98374],[-77.43752,38.98369],[-77.43694,38.98312]],[[-77.43021,38.98072],[-77.4325,38.98226],[-77.43164,38.98433],[-77.43036,38.98455],[-77.4299,38.98326],[-77.42958,38.98162],[-77.4297,38.98152],[-77.42965,38.98109],[-77.43021,38.98072]],[[-77.43464,38.9813],[-77.43537,38.98247],[-77.43556,38.98464],[-77.43581,38.98494],[-77.43386,38.98619],[-77.43303,38.98595],[-77.4324,38.98551],[-77.432,38.98495],[-77.43192,38.98426],[-77.43254,38.9826],[-77.43292,38.98202],[-77.43357,38.98155],[-77.43464,38.9813]]]}
   },
   {
    "attributes": {
@@ -94,7 +96,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "Comprehensive Plan Amendment Data Centers Standards and Locations Phase 2",
     "PlanName": "Data Center Standards and Locations Phase 2"
-   }
+   },
+   "geometry": {"rings":[[[-77.57863,39.11752],[-77.57834,39.11766],[-77.57804,39.11756],[-77.5779,39.11728],[-77.57799,39.11697],[-77.57826,39.11682],[-77.57857,39.1169],[-77.57874,39.11723],[-77.57863,39.11752]]]}
   },
   {
    "attributes": {
@@ -106,7 +109,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "PARAGON PARK III TECH PARK: STPL for two Data Centers building,  ROW dedication for right turn lane off Pacific Blvd,  parking, SWM/BMP, public water and sanitary sewer lines, and landscaping.\nThis Application is Superseding STMP-2022-0024. ",
     "PlanName": "ParagonPark III Technology Park"
-   }
+   },
+   "geometry": {"rings":[[[-77.57863,39.11752],[-77.57834,39.11766],[-77.57804,39.11756],[-77.5779,39.11728],[-77.57799,39.11697],[-77.57826,39.11682],[-77.57857,39.1169],[-77.57874,39.11723],[-77.57863,39.11752]]]}
   },
   {
    "attributes": {
@@ -118,7 +122,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "Site plan for the construction of 3 Data Center buildings, a warehouse building, and associated infrastructure",
     "PlanName": "Tech Park at Dulles"
-   }
+   },
+   "geometry": {"rings":[[[-77.49621,38.95134],[-77.50845,38.95491],[-77.50055,38.95824],[-77.49634,38.9518],[-77.49621,38.95134]]]}
   },
   {
    "attributes": {
@@ -130,7 +135,8 @@
     "PlanStatus": "Approved",
     "PlanDescription": "DATA CENTERS @ COMPASS CREEK SPAM: Site Plan Amendment to existing EPLAN-2024-0114",
     "PlanName": "Compass Creek Section 4"
-   }
+   },
+   "geometry": {"rings":[[[-77.57863,39.11752],[-77.57834,39.11766],[-77.57804,39.11756],[-77.5779,39.11728],[-77.57799,39.11697],[-77.57826,39.11682],[-77.57857,39.1169],[-77.57874,39.11723],[-77.57863,39.11752]]]}
   },
   {
    "attributes": {
@@ -142,7 +148,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "SAMUELS MILL ASSEMBLAGE: 2-story data center and associated infrastructure.",
     "PlanName": "Samuels Mill Assemblage"
-   }
+   },
+   "geometry": {"rings":[[[-77.52678,39.0802],[-77.52662,39.07963],[-77.52672,39.07877],[-77.52805,39.07819],[-77.52754,39.07797],[-77.52846,39.07696],[-77.52867,39.07738],[-77.53027,39.07823],[-77.53061,39.07784],[-77.53134,39.07929],[-77.52975,39.07976],[-77.52936,39.079],[-77.52744,39.07968],[-77.5277,39.08019],[-77.52815,39.08005],[-77.52821,39.08019],[-77.52712,39.08077],[-77.52678,39.0802]]]}
   },
   {
    "attributes": {
@@ -154,7 +161,8 @@
     "PlanStatus": "Approved",
     "PlanDescription": "(Conditional Approval) PROJECT MOTION - PH 4: Site Plan for Data Center and support facilities.",
     "PlanName": "Project Motion - Phase 4"
-   }
+   },
+   "geometry": {"rings":[[[-77.52482,38.94488],[-77.52443,38.94474],[-77.52403,38.9448],[-77.52322,38.94566],[-77.52297,38.94541],[-77.52377,38.94466],[-77.52152,38.94312],[-77.52305,38.94221],[-77.52337,38.94223],[-77.52498,38.9414],[-77.52707,38.93988],[-77.52756,38.94005],[-77.52856,38.93828],[-77.52927,38.93863],[-77.52971,38.93864],[-77.53539,38.94047],[-77.53466,38.9422],[-77.53394,38.94306],[-77.53272,38.94359],[-77.52959,38.94427],[-77.52852,38.94477],[-77.52757,38.9457],[-77.52673,38.94721],[-77.52541,38.9467],[-77.52526,38.94601],[-77.52566,38.9453],[-77.52482,38.94488]]]}
   },
   {
    "attributes": {
@@ -166,7 +174,8 @@
     "PlanStatus": "Approved",
     "PlanDescription": "Gen yard design for a data center",
     "PlanName": "Parcel J at Ashburn Center"
-   }
+   },
+   "geometry": {"rings":[[[-77.48069,39.0168],[-77.4816,39.01425],[-77.48407,39.01459],[-77.48391,39.01576],[-77.48357,39.01676],[-77.48268,39.01665],[-77.48069,39.0168]]]}
   },
   {
    "attributes": {
@@ -178,7 +187,8 @@
     "PlanStatus": "Approved",
     "PlanDescription": "Proposed Data Center",
     "PlanName": "H&M Property"
-   }
+   },
+   "geometry": {"rings":[[[-77.47914,38.92297],[-77.47752,38.91916],[-77.48719,38.91967],[-77.48696,38.92244],[-77.48511,38.92234],[-77.48491,38.92458],[-77.47914,38.92297]]]}
   },
   {
    "attributes": {
@@ -190,7 +200,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "(Conditional Approval) Sterling Technology Park - Proposed Construction of Data Center Building ,Mechanical Yards, Guard Booth, and related infrastructure",
     "PlanName": "Sterling Technology Park"
-   }
+   },
+   "geometry": {"rings":[[[-77.42663,38.99581],[-77.43048,38.99483],[-77.43125,38.99692],[-77.42807,38.99633],[-77.427,38.99654],[-77.42663,38.99581]]]}
   },
   {
    "attributes": {
@@ -202,7 +213,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "(Conditional Approval) Ashburn Shallow Bay - Proposed Construction of one Data Center building, Guard Booth, Circulation Drives, and associated infrastructure.",
     "PlanName": "Ashburn Shallow Bay"
-   }
+   },
+   "geometry": {"rings":[[[-77.45591,39.02161],[-77.45561,39.02095],[-77.45617,39.02059],[-77.45669,39.02],[-77.45845,39.0205],[-77.45787,39.02172],[-77.45626,39.0222],[-77.45591,39.02161]]]}
   },
   {
    "attributes": {
@@ -214,7 +226,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "ASHBROOK TECH CENTER: Site plan application for the development of three data center buildings with one substation and improvements per applicable proffers.",
     "PlanName": "Ashbrook Tech Center"
-   }
+   },
+   "geometry": {"rings":[[[-77.47714,39.06203],[-77.47641,39.06149],[-77.47657,39.06113],[-77.4771,39.06187],[-77.47738,39.06199],[-77.47797,39.06179],[-77.47756,39.06238],[-77.47714,39.06203]],[[-77.47119,39.06564],[-77.47074,39.06461],[-77.47017,39.06415],[-77.47071,39.06345],[-77.47133,39.06301],[-77.47477,39.06228],[-77.47614,39.06177],[-77.47735,39.06267],[-77.47468,39.06645],[-77.47428,39.06625],[-77.47353,39.06728],[-77.47182,39.0664],[-77.47119,39.06564]]]}
   },
   {
    "attributes": {
@@ -226,7 +239,8 @@
     "PlanStatus": "Approved",
     "PlanDescription": "AREP BEAUMEADE DATA CENTER - Revision to previously approved STMP-2021-0006 and SPAM-2022-0033 to add 19 parking spaces",
     "PlanName": "AREP BEAUMEADE DATA CENTER"
-   }
+   },
+   "geometry": {"rings":[[[-77.44972,39.01912],[-77.45128,39.01863],[-77.45208,39.01986],[-77.44889,39.02068],[-77.44811,39.02021],[-77.44884,39.01956],[-77.44972,39.01912]]]}
   },
   {
    "attributes": {
@@ -238,7 +252,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "THE SUBJECT OF THIS APPLICATION CONSISTS OF THE DESIGN OF A 1-STORY DATA CENTER BUILDING AND ASSOCIATED UTILITIES AND INFRASTRUCTURE.",
     "PlanName": "Prologis Park Building 4"
-   }
+   },
+   "geometry": {"rings":[[[-77.49544,38.95602],[-77.49834,38.95486],[-77.50055,38.95824],[-77.49661,38.95999],[-77.49627,38.95986],[-77.49588,38.95884],[-77.49544,38.95688],[-77.49594,38.95679],[-77.49544,38.95602]]]}
   },
   {
    "attributes": {
@@ -250,7 +265,8 @@
     "PlanStatus": "Approved",
     "PlanDescription": "CYRUSONE STERLING 11 DATA CENTER - PHASE 2: Revision to the approved plan (STMP-2022-0017)  showing electrical & telecom duct banks as well as an updated loading dock footprint.",
     "PlanName": "CyrusOne Sterling 11 Data Center Phase 2"
-   }
+   },
+   "geometry": {"rings":[[[-77.50084,38.95874],[-77.50593,38.95656],[-77.50739,38.95831],[-77.5087,38.95783],[-77.50934,38.95887],[-77.5054,38.96033],[-77.5035,38.95979],[-77.50341,38.95998],[-77.50128,38.95938],[-77.50084,38.95874]]]}
   },
   {
    "attributes": {
@@ -262,7 +278,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "GREENLIN PARK: The properties are currently zoned PD-IP, located in the ariport impact OD, and is under the 1993 Revised Loudoun County Zoning Ordinance. The properties will be developed into four 1-story data centers with a substation and associated improvements. The total disturbed area is 51.62 AC.",
     "PlanName": "Greenlin Park"
-   }
+   },
+   "geometry": {"rings":[[[-77.55278,39.0603],[-77.5525,39.06018],[-77.55218,39.05921],[-77.55076,39.05759],[-77.55031,39.05613],[-77.55056,39.05565],[-77.55039,39.0556],[-77.5502,39.05586],[-77.54783,39.05315],[-77.54654,39.05128],[-77.5462,39.05035],[-77.55171,39.05415],[-77.55292,39.05481],[-77.55548,39.05666],[-77.5559,39.05679],[-77.5575,39.05789],[-77.55903,39.0592],[-77.55976,39.06033],[-77.55722,39.05993],[-77.55712,39.06021],[-77.55613,39.06038],[-77.55469,39.06048],[-77.55278,39.0603]]]}
   },
   {
    "attributes": {
@@ -274,7 +291,8 @@
     "PlanStatus": "Approved",
     "PlanDescription": "Site Plan Amendment to previously approved EPLAN-2023-0087 which is a 42 megawatt data center with the associated infrastructure, roads, parking, & utilities.",
     "PlanName": "1501 Moran Road - AS02 Final Site Plan REVISION"
-   }
+   },
+   "geometry": {"rings":[[[-77.44717,38.99456],[-77.4469,38.99526],[-77.44633,38.99572],[-77.44487,38.9962],[-77.44452,38.99564],[-77.44514,38.99542],[-77.4452,38.99499],[-77.44507,38.99468],[-77.44551,38.99449],[-77.44515,38.99386],[-77.44717,38.99456]]]}
   },
   {
    "attributes": {
@@ -286,7 +304,8 @@
     "PlanStatus": "Approved",
     "PlanDescription": "CORSCALE VA2 BLDG 1 (SPAM): Revision to STPL-2022-0012, a data center within the Kincora IP District.",
     "PlanName": "Corscale VA2 Building 1 SPAM 1"
-   }
+   },
+   "geometry": {"rings":[[[-77.43224,39.03734],[-77.43222,39.03612],[-77.43425,39.03632],[-77.43483,39.03706],[-77.43519,39.0368],[-77.43528,39.03689],[-77.43493,39.03717],[-77.4357,39.03795],[-77.43601,39.03856],[-77.43552,39.03895],[-77.4322,39.03909],[-77.43224,39.03734]],[[-77.43185,39.03168],[-77.43201,39.03157],[-77.43183,39.03914],[-77.43164,39.03914],[-77.43162,39.0359],[-77.43178,39.03549],[-77.43161,39.03453],[-77.43186,39.03436],[-77.43185,39.03168]]]}
   },
   {
    "attributes": {
@@ -298,7 +317,8 @@
     "PlanStatus": "Approved",
     "PlanDescription": "(Conditional Approval) Datacenter site revision updated building footprint for Building 2, revised storm sewer layout, revised parking, gate and fence location, access road and curb and gutter updated, water and reclaimed water realigned, water service line and sanitary sewer lateral locations updated.",
     "PlanName": "21673 Beaumeade Cirlce"
-   }
+   },
+   "geometry": {"rings":[[[-77.45661,39.02007],[-77.45699,39.01874],[-77.4578,39.01711],[-77.46197,39.01738],[-77.46043,39.01912],[-77.45954,39.01873],[-77.45845,39.0205],[-77.45759,39.02018],[-77.45661,39.02007]]]}
   },
   {
    "attributes": {
@@ -310,7 +330,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "Revisions to an approved Data Center Site plan to make minor site design adjustments to accommodate the updated security gate, gate equipment and security fence. This plan is associated with EPLAN-2023-0078",
     "PlanName": "Site Plan Amendment for H5 Data Center"
-   }
+   },
+   "geometry": {"rings":[[[-77.45215,39.0143],[-77.45063,39.01413],[-77.4509,39.0132],[-77.45118,39.01294],[-77.45278,39.0132],[-77.4525,39.01383],[-77.45259,39.0144],[-77.45223,39.01451],[-77.45215,39.0143]]]}
   },
   {
    "attributes": {
@@ -322,7 +343,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "LC11 & LC12 DATA CENTER - REVISION TO APPROVED STPL-2023-0001.  REVISIONS INCLUDEADDITION OF SECURITY FENCE AND GUARD SHACK, PAVEMENT/PARKING REVISIONS AND MINOR UTILITY REVISIONS.",
     "PlanName": "LC11 & LC12 DATA CENTER"
-   }
+   },
+   "geometry": {"rings":[[[-77.47547,39.00881],[-77.47515,39.00814],[-77.47469,39.00767],[-77.47285,39.00694],[-77.47407,39.0056],[-77.47484,39.00401],[-77.47673,39.00406],[-77.47593,39.00295],[-77.48021,39.00481],[-77.47933,39.00781],[-77.4783,39.00926],[-77.47734,39.00897],[-77.47645,39.00894],[-77.4759,39.0087],[-77.47547,39.00881]]]}
   },
   {
    "attributes": {
@@ -334,7 +356,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "BELMONT INNOVATION CAMPUS BUILDINGS 3 & 4 - Site Plan Amendment for EPLAN-2025-0107 to add two sanitary Force Mains, to add a security fence and gates. To relocate storm sewer structures at the northeast corner and associated infrastructure. Data Center",
     "PlanName": "BELMONT INNOVATION CAMPUS BUILDINGS 3 & 4"
-   }
+   },
+   "geometry": {"rings":[[[-77.50682,39.07222],[-77.50749,39.07232],[-77.50934,39.07377],[-77.50922,39.07386],[-77.50927,39.07427],[-77.50869,39.07471],[-77.50852,39.07545],[-77.50771,39.07608],[-77.50796,39.07638],[-77.50579,39.07467],[-77.50653,39.07322],[-77.50682,39.07222]]]}
   },
   {
    "attributes": {
@@ -346,7 +369,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "(Conditional Approval) BELMONT INNOVATION CAMPUS BUILDINGS 1, 2 and 5 - CONSTRUCTION OF 3 DATA CENTER BUILDINGS WITH ALL ASSOCIATED ACCESS & UTILITIES.",
     "PlanName": "BELMONT INNOVATION CAMPUS BUILDINGS 1,2 & 5"
-   }
+   },
+   "geometry": {"rings":[[[-77.50772,39.06864],[-77.50806,39.06791],[-77.509,39.06865],[-77.50975,39.06807],[-77.51187,39.06975],[-77.51053,39.07079],[-77.5105,39.07092],[-77.51119,39.07146],[-77.51039,39.07209],[-77.51039,39.07273],[-77.50937,39.07362],[-77.50759,39.07224],[-77.50685,39.07196],[-77.50772,39.06864]]]}
   },
   {
    "attributes": {
@@ -358,7 +382,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "This revision proposes updates to storm, sanitary and water utilities and profiles as well as other minor updates to post-development BMP calculations and pavement designations. Data Center",
     "PlanName": "Vantage-VA16"
-   }
+   },
+   "geometry": {"rings":[[[-77.44029,38.99948],[-77.43994,38.99819],[-77.44078,38.99781],[-77.44157,38.99888],[-77.44253,38.99845],[-77.44345,38.99909],[-77.44303,38.99989],[-77.44284,38.99994],[-77.44104,38.99975],[-77.44029,38.99948]]]}
   },
   {
    "attributes": {
@@ -370,7 +395,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "(conditional approval) SPAM to approved STMP-2020-0017 & SPAM-2021-0072; to incorporate the substation infrastructure authorized under ZCPA-2020-0014. Data Center",
     "PlanName": "Waterside Landbay B Substation"
-   }
+   },
+   "geometry": {"rings":[[[-77.41615,38.97887],[-77.41664,38.97827],[-77.41683,38.97829],[-77.41632,38.97922],[-77.41359,38.98255],[-77.41327,38.98239],[-77.41615,38.97887]],[[-77.41387,38.98269],[-77.41698,38.97898],[-77.41723,38.97836],[-77.42059,38.97841],[-77.42144,38.97857],[-77.42147,38.98124],[-77.4209,38.98096],[-77.41717,38.98513],[-77.41582,38.98437],[-77.41491,38.98321],[-77.41387,38.98269]]]}
   },
   {
    "attributes": {
@@ -382,7 +408,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "DULLES BERRY LC8 DATA CENTER - This application is for the revision to approved EPLAN-2024-0093 Dulles Berry LC8 Data Center. Revisions include a proposed retaining wall, revisions to the limits of disturbance, associated grading, and minor revisions to utilities and tree conservation areas.",
     "PlanName": "DULLES BERRY LC8 DATA CENTER"
-   }
+   },
+   "geometry": {"rings":[[[-77.46466,39.00199],[-77.46486,39.00101],[-77.46459,39.00069],[-77.46698,38.99977],[-77.46769,39.00077],[-77.46764,39.00092],[-77.46969,39.00133],[-77.47002,39.00021],[-77.4731,38.99903],[-77.47514,39.00184],[-77.4746,39.00323],[-77.47442,39.00331],[-77.47434,39.004],[-77.46435,39.00375],[-77.46466,39.00199]],[[-77.47539,39.0025],[-77.47546,39.00229],[-77.47673,39.00406],[-77.47484,39.00401],[-77.47511,39.00369],[-77.4752,39.00344],[-77.47506,39.00329],[-77.47539,39.0025]]]}
   },
   {
    "attributes": {
@@ -394,7 +421,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "LC9 & LC10 DATA CENTER - CONSTRUCTION OF A TWO (2) 2-STORY DATA CENTER BUILDINGS AND ASSOCIATED INFRASTRUCTURE",
     "PlanName": "LC9 & LC10 Data Center"
-   }
+   },
+   "geometry": {"rings":[[[-77.47539,39.0025],[-77.47546,39.00229],[-77.47673,39.00406],[-77.47484,39.00401],[-77.47511,39.00369],[-77.4752,39.00344],[-77.47506,39.00329],[-77.47539,39.0025]],[[-77.46466,39.00199],[-77.46486,39.00101],[-77.46459,39.00069],[-77.46698,38.99977],[-77.46769,39.00077],[-77.46764,39.00092],[-77.46969,39.00133],[-77.47002,39.00021],[-77.4731,38.99903],[-77.47514,39.00184],[-77.4746,39.00323],[-77.47442,39.00331],[-77.47441,39.00386],[-77.47363,39.00549],[-77.47232,39.00691],[-77.4704,39.00615],[-77.46938,39.00544],[-77.46884,39.00472],[-77.46869,39.00386],[-77.46435,39.00375],[-77.46466,39.00199]]]}
   },
   {
    "attributes": {
@@ -406,7 +434,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "Proposed Site Plan Amendment to previously approved (EPLAN-2024-0024) to revise two storm outfalls that convey runoff from Phase V to the existing pond at the intersection of Gloucester Parkway and Loudoun County Parkway, as well as adjust the plantings and tree preservation easement along Gloucester Parkway. Data Center?",
     "PlanName": "Ashburn Crossing Phase V Site Plan Amendment"
-   }
+   },
+   "geometry": {"rings":[[[-77.44838,39.02948],[-77.44856,39.02828],[-77.44869,39.02819],[-77.45146,39.02824],[-77.45367,39.02809],[-77.45471,39.02834],[-77.45416,39.02977],[-77.45367,39.03022],[-77.45057,39.03014],[-77.45058,39.0296],[-77.44838,39.02948]]]}
   },
   {
    "attributes": {
@@ -418,7 +447,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "TECH PARK @ BRAMBLETON SPAM: Plan revision to add electrical equipment pad and retaining wall. Amending STMP-2022-0018. Data Center",
     "PlanName": "Tech Park at Brambleton"
-   }
+   },
+   "geometry": {"rings":[[[-77.52724,38.95686],[-77.52598,38.95656],[-77.52581,38.95667],[-77.52376,38.95609],[-77.52232,38.95616],[-77.5223,38.95544],[-77.52566,38.95602],[-77.52631,38.95651],[-77.53226,38.95427],[-77.53714,38.95576],[-77.53765,38.95527],[-77.53879,38.95621],[-77.53822,38.95711],[-77.53744,38.95897],[-77.53263,38.95802],[-77.53192,38.95768],[-77.53106,38.95757],[-77.532,38.95564],[-77.53022,38.95511],[-77.52849,38.95574],[-77.52825,38.95626],[-77.53118,38.95709],[-77.53092,38.95764],[-77.5374,38.95905],[-77.53733,38.9592],[-77.5325,38.95825],[-77.5318,38.95792],[-77.53019,38.95775],[-77.52966,38.95746],[-77.52892,38.95741],[-77.52813,38.95705],[-77.52724,38.95686]]]}
   },
   {
    "attributes": {
@@ -430,7 +460,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "Site Plan Amendment to previously approved STMP-2022-0016 and EPLAN-2024-0004 proposing revision to reduce building gross floor area, proposed building stories, BMP facilities and related infrastructure. Data Center",
     "PlanName": "Vantage - VA3"
-   }
+   },
+   "geometry": {"rings":[[[-77.50265,39.07771],[-77.50745,39.07997],[-77.50734,39.08063],[-77.50559,39.07968],[-77.50402,39.08144],[-77.50523,39.0821],[-77.50544,39.08262],[-77.50096,39.08011],[-77.50094,39.07976],[-77.50265,39.07771]]]}
   },
   {
    "attributes": {
@@ -442,7 +473,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "Revision associated with this site plan revision include additional floor area for the guard shack booth at the secure entrance to the subject site per approved site plan STMP-2022-0004. Data Center",
     "PlanName": "Site Plan Amendment for NTT Global Data Centers VA"
-   }
+   },
+   "geometry": {"rings":[[[-77.47362,39.01954],[-77.47412,39.0176],[-77.47479,39.01694],[-77.47304,39.01571],[-77.47225,39.01471],[-77.47147,39.01448],[-77.47211,39.01432],[-77.47259,39.01515],[-77.47319,39.01577],[-77.47556,39.01741],[-77.47678,39.01794],[-77.47631,39.0197],[-77.47759,39.02049],[-77.47723,39.02084],[-77.47677,39.02097],[-77.47556,39.02105],[-77.47413,39.02069],[-77.47394,39.0205],[-77.47439,39.01974],[-77.47362,39.01954]]]}
   },
   {
    "attributes": {
@@ -454,7 +486,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "TWIN CREEKS DATA CENTERS: Site containing two data center buildings with associated infrastructure and landscaping. (REVISION OF APPROVED PLAN STPL-2022-0040)",
     "PlanName": "Twin Creeks Buildings 4 & 5"
-   }
+   },
+   "geometry": {"rings":[[[-77.52477,39.07479],[-77.52492,39.07375],[-77.52554,39.07337],[-77.52756,39.0736],[-77.52798,39.07389],[-77.52747,39.07449],[-77.52676,39.07484],[-77.52477,39.07479]]]}
   },
   {
    "attributes": {
@@ -466,7 +499,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "Site Plan for 2 proposed Data Center buildings, guard booth and all associated infrastructure.",
     "PlanName": "Arcola Grove Data Centers Site Plan"
-   }
+   },
+   "geometry": {"rings":[[[-77.53587,38.94093],[-77.53929,38.94339],[-77.53905,38.944],[-77.5356,38.94138],[-77.53587,38.94093]]]}
   },
   {
    "attributes": {
@@ -478,7 +512,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "THAYER RD DATA CENTER SPAM: THIS SPAM IS TO ADJUST THE BUILDING HEIGHT OF THE PROPOSED BUILDING FROM 45' TO 65'. NOTE THAT THE SIGNING ENGINEER FOR GORDON IS ONLY VALIDATING THE CHANGE IN BUILDING HEIGHT ON THE CLOUDED SHEETS IN THE SHEET INDEX ONLY. Amending EPLAN-2024-0058",
     "PlanName": "Thayer Road"
-   }
+   },
+   "geometry": {"rings":[[[-77.42303,39.02576],[-77.42489,39.02542],[-77.42509,39.02759],[-77.4232,39.02793],[-77.42303,39.02576]]]}
   },
   {
    "attributes": {
@@ -490,7 +525,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "Sterling Park - Site plan amendment to switch the location of the building with that of the mechanical yard. Data Center",
     "PlanName": "Sterling Park"
-   }
+   },
+   "geometry": {"rings":[[[-77.57863,39.11752],[-77.57834,39.11766],[-77.57804,39.11756],[-77.5779,39.11728],[-77.57799,39.11697],[-77.57826,39.11682],[-77.57857,39.1169],[-77.57874,39.11723],[-77.57863,39.11752]]]}
   },
   {
    "attributes": {
@@ -502,7 +538,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "PROJECT CELTIC PH 1 & 2 BRIDGING POWER - This proposed site plan adds temporary NOVEC electrical power line from north of the project near Cochran Mill Road routed through Phases 1 & 2 to a point parallel to Patriot Park Drive and terminating on the western side of the existing gas transmission lines, connecting to utility infrastructure established with conditionally approved EPLAN-2025-0058. Data Center",
     "PlanName": "Project Celtic Phases 1 & 2 - Novec Bridging Power"
-   }
+   },
+   "geometry": {"rings":[[[-77.54494,39.06123],[-77.54578,39.0568],[-77.54264,39.05619],[-77.54267,39.05601],[-77.54057,39.05572],[-77.54195,39.04917],[-77.5437,39.04943],[-77.54507,39.05005],[-77.54544,39.05088],[-77.54596,39.05107],[-77.54625,39.05171],[-77.54726,39.05307],[-77.54921,39.05513],[-77.54816,39.0569],[-77.54759,39.05872],[-77.54819,39.05891],[-77.54861,39.06034],[-77.54871,39.06206],[-77.54811,39.06233],[-77.54757,39.06235],[-77.54629,39.06136],[-77.54494,39.06123]],[[-77.54747,39.0546],[-77.5471,39.05424],[-77.54724,39.05379],[-77.54665,39.053],[-77.54548,39.05277],[-77.54483,39.05479],[-77.54336,39.0545],[-77.543,39.0556],[-77.54312,39.05578],[-77.54595,39.05634],[-77.54556,39.05858],[-77.54702,39.05875],[-77.54726,39.0586],[-77.54768,39.05672],[-77.54849,39.05535],[-77.54833,39.055],[-77.54747,39.0546]]]}
   },
   {
    "attributes": {
@@ -514,7 +551,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "Revision to STMP-2022-0003 and subsequent approved plans SPAM-2022-0072 and SPAM-2023-0018 proposing minor changes to curb and gutter, sidewalks, mechanical yard access. Data Center",
     "PlanName": "IAD03 Relocation Drive"
-   }
+   },
+   "geometry": {"rings":[[[-77.4396,38.98867],[-77.44033,38.98716],[-77.44227,38.98816],[-77.44138,38.98986],[-77.4396,38.98867]]]}
   },
   {
    "attributes": {
@@ -526,7 +564,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "Revision to VA14 Site plan to shift the security gate and include a Guard booth with waterline and sanitary Connections (revision to SPAM-2021-0065) Data Center",
     "PlanName": "Buildings VA13 & 14"
-   }
+   },
+   "geometry": {"rings":[[[-77.43801,39.00397],[-77.43949,39.00177],[-77.44068,39.00226],[-77.4406,39.00209],[-77.44108,39.00109],[-77.44228,39.00158],[-77.44004,39.00491],[-77.43801,39.00397]]]}
   },
   {
    "attributes": {
@@ -538,7 +577,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "Project proposing Data Center buildings 1-3 of the Twin Creeks site with associated landscaping and infrastructure.",
     "PlanName": "Twin Creeks Buildings 1-3"
-   }
+   },
+   "geometry": {"rings":[[[-77.5187,39.0729],[-77.51869,39.07334],[-77.51906,39.07313],[-77.52024,39.07487],[-77.51743,39.07576],[-77.51657,39.07574],[-77.5157,39.07539],[-77.51404,39.07359],[-77.51759,39.07213],[-77.51806,39.0727],[-77.5187,39.0729]]]}
   },
   {
    "attributes": {
@@ -550,7 +590,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "The applicant requests approval for a minor addition to a principal building on an approved Special Exception pursuant to Section 10.11.01.H.2. for a 14,177-square-foot footprint addition to the existing data center facility (Building 081) at 42949 Fadeley Lane. The proposed minor addition to the existing building will provide additional floorspace for data center uses and will be connected to the existing facility within the boundaries of the established data center campus. No new roads, parking, utilities, or site expansion are proposed, and the project is not expected to increase employment, traffic, or parking demand. Amends STMP-2021-0017.",
     "PlanName": "AWS 42949 Fadeley Lane"
-   }
+   },
+   "geometry": {"rings":[[[-77.51757,38.95057],[-77.51887,38.9507],[-77.51978,38.95039],[-77.519,38.949],[-77.51819,38.94927],[-77.51935,38.94667],[-77.52124,38.94657],[-77.52291,38.94576],[-77.52339,38.94617],[-77.5244,38.94804],[-77.52539,38.94889],[-77.52337,38.95064],[-77.52243,38.95112],[-77.52123,38.95148],[-77.52047,38.95162],[-77.51845,38.95136],[-77.51697,38.95181],[-77.51757,38.95057]]]}
   },
   {
    "attributes": {
@@ -562,7 +603,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "Site Plan Amendment (SPAM) to SPAM-2019-0102 (Approved 04/22/2020)\n\nTHE INTENT OF THIS SITE PLAN AMENDMENT IS TO MODIFY THE EXISTING PARKING LOT NORTH OF THE D2 BUILDING AND ADD MECHANICAL EQUIPMENT TO THE\nAREA. ADDITIONAL IMPROVEMENTS INCLUDE MODIFIED SIDEWALK CIRCULATION, DRIVEWAY CIRCULATION, AND ASSOCIATED UTILITY INFRASTRUCTURE. \n\nTHE PLAN ALSO INCLUDES SECURITY IMPROVEMENTS TO THE FRONT OF THE D2 BUILDING. NO NEW BUILDING\nSQUARE FOOTAGE IS PROPOSED WITH THIS PLAN.\n\nTHE OVERALL DISTURBED AREA WITH THIS APPLICATION BECOMES 1.64 AC. Data Center?",
     "PlanName": "American Square at Quantum C1 Upgrades"
-   }
+   },
+   "geometry": {"rings":[[[-77.46691,39.0138],[-77.46574,39.01108],[-77.46592,39.00923],[-77.46838,39.00917],[-77.46947,39.00892],[-77.47159,39.00795],[-77.47266,39.00714],[-77.47367,39.00751],[-77.47459,39.00825],[-77.47439,39.00859],[-77.47091,39.00953],[-77.47109,39.00994],[-77.47223,39.00966],[-77.47242,39.01023],[-77.47184,39.01043],[-77.47222,39.01099],[-77.47281,39.01083],[-77.47268,39.01039],[-77.47308,39.0103],[-77.47326,39.01071],[-77.47385,39.01056],[-77.47366,39.00999],[-77.47311,39.01005],[-77.47282,39.00951],[-77.47377,39.00926],[-77.47492,39.01194],[-77.47663,39.01149],[-77.47713,39.01265],[-77.47672,39.01278],[-77.47629,39.01179],[-77.46709,39.0142],[-77.46691,39.0138]],[[-77.46863,39.01354],[-77.46819,39.01253],[-77.46736,39.01275],[-77.4678,39.01376],[-77.46863,39.01354]],[[-77.4684,39.01248],[-77.46884,39.01349],[-77.46967,39.01327],[-77.46923,39.01226],[-77.4684,39.01248]],[[-77.46944,39.0122],[-77.46988,39.01321],[-77.47071,39.01299],[-77.47027,39.01198],[-77.46944,39.0122]],[[-77.47088,39.01199],[-77.47104,39.01236],[-77.47217,39.01206],[-77.47138,39.01051],[-77.47087,39.01045],[-77.47047,39.01075],[-77.47018,39.0102],[-77.46959,39.01036],[-77.46978,39.01093],[-77.46943,39.01102],[-77.46914,39.01048],[-77.46855,39.01063],[-77.46874,39.0112],[-77.46838,39.01129],[-77.46809,39.01075],[-77.46751,39.0109],[-77.46768,39.01142],[-77.46721,39.01168],[-77.4675,39.01223],[-77.46809,39.01207],[-77.4679,39.0115],[-77.46825,39.01141],[-77.46854,39.01195],[-77.46913,39.0118],[-77.46894,39.01123],[-77.46929,39.01114],[-77.46958,39.01168],[-77.47017,39.01153],[-77.46998,39.01096],[-77.4705,39.01082],[-77.47063,39.011],[-77.4705,39.01125],[-77.47079,39.01137],[-77.47071,39.0116],[-77.47088,39.01199]],[[-77.47353,39.01113],[-77.47397,39.01214],[-77.4748,39.01192],[-77.47437,39.01091],[-77.47353,39.01113]],[[-77.47376,39.01219],[-77.47333,39.01118],[-77.47249,39.0114],[-77.47293,39.01241],[-77.47376,39.01219]]]}
   },
   {
    "attributes": {
@@ -574,7 +616,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "CROSS MILL CENTER - This plan proposes the development of two data center buildings with associated infrastructure and construction of proffered road improvmeents along Sycolin Road",
     "PlanName": "Cross Mill Center"
-   }
+   },
+   "geometry": {"rings":[[[-77.55097,39.06132],[-77.55232,39.06123],[-77.55206,39.06417],[-77.54989,39.06415],[-77.54871,39.06451],[-77.54792,39.0629],[-77.54923,39.06239],[-77.55097,39.06132]]]}
   },
   {
    "attributes": {
@@ -586,7 +629,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "A site plan amendment to STMP-2022-0011. This project proposes revisions to the utility yard and the addition of the adiabatic system. Data Center",
     "PlanName": "Intergate Ashburn Building 'A'"
-   }
+   },
+   "geometry": {"rings":[[[-77.47913,39.01334],[-77.4782,39.01455],[-77.47771,39.01449],[-77.47591,39.01484],[-77.47513,39.01425],[-77.4748,39.01367],[-77.47489,39.01353],[-77.47745,39.01292],[-77.4782,39.01298],[-77.47913,39.01334]]]}
   },
   {
    "attributes": {
@@ -598,7 +642,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "SPAM submission to add a proposed reclaim water filtration system to the DC-12 Building in Ashburn North Phase 2. System is proposed within existing parking area and revisions also include landscaping changes. Data Center",
     "PlanName": "Ashburn North Phase 2 - DC12 Building"
-   }
+   },
+   "geometry": {"rings":[[[-77.44761,39.02269],[-77.44745,39.02163],[-77.44791,39.02042],[-77.45554,39.02501],[-77.45411,39.02644],[-77.4508,39.02449],[-77.45013,39.02442],[-77.4486,39.02467],[-77.44835,39.02447],[-77.44761,39.02269]]]}
   },
   {
    "attributes": {
@@ -610,7 +655,8 @@
     "PlanStatus": "Submitted - Online",
     "PlanDescription": "THIS SPAM IS FOR THE REVISION TO THE APPROVED SPAM-2023-0032.  REVISIONS INCLUDE THE REMOVAL OF THE PREVIOUSLY PROPOSED GUARD SHACK AND ASSOCIATED DETAILS.  THE TOTAL CUMULATIVE GFA FOR LC4A/LC4B HAS NOT CHANGED.  THERE ARE NO CHANGES TO THE SWM PLAN, TREE CONSERVATION AREAS OR LANDSCAPE PLAN WITH THIS APPLICATION. Data Center",
     "PlanName": "LC4 Data Center SPAM2"
-   }
+   },
+   "geometry": {"rings":[[[-77.46955,39.00265],[-77.47001,39.00078],[-77.47199,39.00117],[-77.47228,39.00027],[-77.47358,38.99971],[-77.47514,39.00184],[-77.4744,39.00361],[-77.46955,39.00265]]]}
   },
   {
    "attributes": {
@@ -622,7 +668,8 @@
     "PlanStatus": "Submitted - Online",
     "PlanDescription": "The construction of Data Center buildings, associated infrastructure, roads, parking, and utilities.",
     "PlanName": "Tuscarora Landbay 3 Site Plan"
-   }
+   },
+   "geometry": {"rings":[[[-77.53143,39.0769],[-77.53268,39.07548],[-77.53448,39.07498],[-77.53769,39.07709],[-77.53776,39.07732],[-77.5335,39.07853],[-77.53287,39.07883],[-77.53207,39.07727],[-77.53168,39.07739],[-77.53143,39.0769]]]}
   },
   {
    "attributes": {
@@ -634,7 +681,8 @@
     "PlanStatus": "Approved",
     "PlanDescription": "This project is located at the parcel between Leesburg Pike, Ashburn Village Blvd, and Russell Branch Pkwy in Ashburn, VA 20147. Scope of development includes data center buildings with one substation and improvements per applicable proffers. Site access is provided from Ashburn Village Blvd and Russell Branch Pkwy. The site is surrounded by perimeter fence with two secured entrances. The disturbed area on site is 35.41 AC.",
     "PlanName": "Ashbrook Tech Center Floodplain Study"
-   }
+   },
+   "geometry": {"rings":[[[-77.4785,39.06308],[-77.47641,39.06149],[-77.47642,39.06129],[-77.47657,39.06113],[-77.4771,39.06187],[-77.47738,39.06199],[-77.47797,39.06179],[-77.47813,39.06156],[-77.48007,39.06356],[-77.47934,39.06351],[-77.4785,39.06308]],[[-77.46762,39.0632],[-77.46611,39.0633],[-77.46508,39.0631],[-77.4596,39.06034],[-77.46052,39.05915],[-77.46098,39.05948],[-77.46234,39.06102],[-77.46205,39.06132],[-77.46567,39.0631],[-77.47063,39.06262],[-77.46988,39.063],[-77.46972,39.0629],[-77.46959,39.06301],[-77.46974,39.0631],[-77.46905,39.06356],[-77.46762,39.0632]],[[-77.47468,39.06645],[-77.47428,39.06625],[-77.47353,39.06728],[-77.47202,39.06653],[-77.47132,39.06589],[-77.4707,39.06454],[-77.47017,39.06415],[-77.4708,39.06337],[-77.47157,39.0629],[-77.47477,39.06228],[-77.47614,39.06177],[-77.47758,39.06297],[-77.47908,39.06379],[-77.48002,39.06414],[-77.48054,39.06411],[-77.48098,39.06463],[-77.48071,39.06577],[-77.47924,39.06503],[-77.47688,39.06798],[-77.47778,39.06842],[-77.47731,39.06901],[-77.47502,39.06789],[-77.47568,39.06693],[-77.47468,39.06645]]]}
   },
   {
    "attributes": {
@@ -646,7 +694,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "Project is called \"Clintmar\". It is a proposed datacenter encompassing 182,254 sf.",
     "PlanName": "Clintmar"
-   }
+   },
+   "geometry": {"rings":[[[-77.53479,38.95504],[-77.53165,38.95408],[-77.53335,38.95309],[-77.53328,38.95302],[-77.53404,38.9527],[-77.53523,38.95272],[-77.53592,38.953],[-77.53563,38.95335],[-77.53643,38.95493],[-77.53727,38.95465],[-77.53769,38.95523],[-77.53714,38.95576],[-77.53479,38.95504]]]}
   },
   {
    "attributes": {
@@ -658,7 +707,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "Floodplain Alteration for Clintmar plan. Data Center encompassing 182,254 sf.",
     "PlanName": "Clintmar"
-   }
+   },
+   "geometry": {"rings":[[[-77.53479,38.95504],[-77.53165,38.95408],[-77.53335,38.95309],[-77.53328,38.95302],[-77.53404,38.9527],[-77.53523,38.95272],[-77.53592,38.953],[-77.53563,38.95335],[-77.53643,38.95493],[-77.53727,38.95465],[-77.53769,38.95523],[-77.53714,38.95576],[-77.53479,38.95504]]]}
   },
   {
    "attributes": {
@@ -670,7 +720,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "KIMLEY-HORN HAS PREPARED THIS FLOODPLAIN ALTERATION TO\nDETERMINE THE PROPOSED 100-YEAR FLOOD ELEVATIONS AND EXTENTS WITHIN THE SITE BASED ON THE PROPOSED SITE ALTERATIONS IN\nACCORDANCE WITH THE FACILITIES STANDARDS MANUAL.",
     "PlanName": "Ashburn Data Center Floodplain Alteration"
-   }
+   },
+   "geometry": {"rings":[[[-77.44225,39.02782],[-77.44323,39.02689],[-77.44335,39.02654],[-77.44393,39.02618],[-77.44478,39.02456],[-77.44525,39.02419],[-77.44608,39.023],[-77.44659,39.02258],[-77.4471,39.02073],[-77.44743,39.02015],[-77.44754,39.02022],[-77.44711,39.02109],[-77.44701,39.02205],[-77.44808,39.02527],[-77.44817,39.02644],[-77.44806,39.02772],[-77.44755,39.02785],[-77.44225,39.02782]]]}
   },
   {
    "attributes": {
@@ -682,7 +733,8 @@
     "PlanStatus": "Approved",
     "PlanDescription": "Existing Data Center equipment yard improvements associated with STMP-2021-0006 & SPAM-2022-0033",
     "PlanName": "AREP Beaumeade Data Center"
-   }
+   },
+   "geometry": {"rings":[[[-77.44972,39.01912],[-77.45128,39.01863],[-77.45208,39.01986],[-77.44889,39.02068],[-77.44811,39.02021],[-77.44884,39.01956],[-77.44972,39.01912]]]}
   },
   {
    "attributes": {
@@ -694,7 +746,8 @@
     "PlanStatus": "Submitted",
     "PlanDescription": "This project is located at the parcel between Leesburg Pike, Ashburn Village Blvd, and Russell Branch Pkwy in Ashburn, VA 20147. Scope of development includes data center buildings with one substation and improvements per applicable proffers. Site access is provided from Ashburn Village Blvd and Russell Branch Pkwy. The site is surrounded by perimeter fence with two secured entrances. The disturbed area on site is 35.41 AC.",
     "PlanName": ""
-   }
+   },
+   "geometry": {"rings":[[[-77.47714,39.06203],[-77.47641,39.06149],[-77.47657,39.06113],[-77.4771,39.06187],[-77.47738,39.06199],[-77.47797,39.06179],[-77.47756,39.06238],[-77.47714,39.06203]],[[-77.47119,39.06564],[-77.47074,39.06461],[-77.47017,39.06415],[-77.47071,39.06345],[-77.47133,39.06301],[-77.47477,39.06228],[-77.47614,39.06177],[-77.47735,39.06267],[-77.47468,39.06645],[-77.47428,39.06625],[-77.47353,39.06728],[-77.47182,39.0664],[-77.47119,39.06564]]]}
   },
   {
    "attributes": {
@@ -706,7 +759,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "EQUINIX ASHBURN EAST: \n\nSPEX-2024-0063: A Special Exception to allow data center development up to a 1.0 floor area ratio (FAR).\n\nSPEX-2025-0057: A Special Exception to permit a data center use in the Industrial Park (IP) Zoning District.",
     "PlanName": "Equinix Ashburn East"
-   }
+   },
+   "geometry": {"rings":[[[-77.45457,39.01505],[-77.45348,39.01488],[-77.45306,39.01462],[-77.45278,39.01394],[-77.45282,39.01362],[-77.45304,39.01346],[-77.45299,39.0133],[-77.45118,39.01294],[-77.45129,39.01265],[-77.45153,39.01268],[-77.45157,39.01184],[-77.45213,39.01153],[-77.45176,39.01121],[-77.45148,39.01051],[-77.45269,39.00982],[-77.45551,39.01083],[-77.456,39.01132],[-77.456,39.01181],[-77.45519,39.0131],[-77.45473,39.01496],[-77.45457,39.01505]]]}
   },
   {
    "attributes": {
@@ -718,7 +772,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "SPRING VALLEY TECHNOLOGY PARK: \nA Zoning Map Amendment for 362 acres from TR-10 to IP to permit up to 3.5 million square feet of data center use.\n\nA Special Exception to establish 3 utility substations \"Utility, Major\".\n\nA Minor Special Exception to permit Utility Scale Energy Storag, battery energy storage system, on the property.\n\nA Minor Special Exception to reduce the setback adjacent to zoning districts permitting residential use.\n\nA Minor Special Exception to eliminate the Type C buffer requirement between substation and data center uses.",
     "PlanName": "Spring Valley Technology Park"
-   }
+   },
+   "geometry": {"rings":[[[-77.58136,39.00458],[-77.58142,39.00441],[-77.58742,39.00565],[-77.58648,39.00766],[-77.58439,39.00815],[-77.58137,39.0068],[-77.5806,39.00661],[-77.58136,39.00458]],[[-77.5657,39.00765],[-77.56513,39.00725],[-77.56457,39.00766],[-77.56416,39.00732],[-77.56418,39.00704],[-77.56447,39.00676],[-77.5645,39.00416],[-77.56438,39.0044],[-77.56046,39.00462],[-77.56122,38.99912],[-77.56646,38.99653],[-77.56869,38.99916],[-77.57223,39.00082],[-77.57102,39.00296],[-77.5704,39.00624],[-77.57446,39.00667],[-77.57353,39.0124],[-77.57358,39.01293],[-77.57394,39.01417],[-77.57376,39.01422],[-77.57405,39.01483],[-77.57546,39.0163],[-77.57481,39.01655],[-77.57413,39.01659],[-77.57064,39.01575],[-77.5684,39.01457],[-77.56874,39.01352],[-77.56826,39.01041],[-77.5685,39.01017],[-77.56727,39.00981],[-77.5657,39.00765]],[[-77.56923,38.99999],[-77.56865,38.99983],[-77.56835,39.00047],[-77.56892,39.00064],[-77.56923,38.99999]]]}
   },
   {
    "attributes": {
@@ -730,7 +785,8 @@
     "PlanStatus": "Approved",
     "PlanDescription": "SDC ASHBURN 1\n\nSPEX-2025-0031: A Special Exception to permit the expansion of a data center building footprint from 14,386 square feet to 20,000 square feet.",
     "PlanName": "SDC Ashburn I"
-   }
+   },
+   "geometry": {"rings":[[[-77.46685,38.996],[-77.46658,38.99404],[-77.47042,38.99415],[-77.47203,38.99452],[-77.47261,38.99481],[-77.47092,38.99441],[-77.47025,38.99452],[-77.4679,38.99664],[-77.46765,38.99759],[-77.46572,38.9977],[-77.46685,38.996]],[[-77.46972,38.99708],[-77.46835,38.99749],[-77.46814,38.99721],[-77.46837,38.99658],[-77.47017,38.99488],[-77.47068,38.99466],[-77.47228,38.99507],[-77.47266,38.99534],[-77.47305,38.99536],[-77.47318,38.99523],[-77.47306,38.99501],[-77.47344,38.99512],[-77.47472,38.99588],[-77.4752,38.9964],[-77.47265,38.99777],[-77.47203,38.99726],[-77.47129,38.99697],[-77.4705,38.9969],[-77.46972,38.99708]]]}
   },
   {
    "attributes": {
@@ -742,7 +798,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "EQUINIX ASHBURN NORTH: A Special Exception (SPEX) for Data Center Use and a Special Exception to exceed a 0.60 Floor Area Ratio on a 44-acre property in the Industrial Park (IP) Zoning District.",
     "PlanName": "EQUINIX ASHBURN NORTH"
-   }
+   },
+   "geometry": {"rings":[[[-77.44761,39.02269],[-77.44745,39.02163],[-77.44791,39.02042],[-77.45554,39.02501],[-77.45411,39.02644],[-77.4508,39.02449],[-77.45013,39.02442],[-77.4486,39.02467],[-77.44835,39.02447],[-77.44761,39.02269]]]}
   },
   {
    "attributes": {
@@ -754,7 +811,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "LOUDOUN BUSINESS PARK\n\nCMPT-2026-0010: A Commission Permit to permit a public utility.\n\nCMPT-2025-0008: A Commission Permit to permit a public utility.\n\nSPEX-2025-0061: A Special Exception to permit a data center in the Industrial Park (IP) Zoning District.\n\nSPEX-2025-0072: A Special Exception to permit up to 0.8 floor area ratio (FAR) of data centers uses.\n\nSPEX-2025-0073: A Special Exception to permit a utility substation in the IP Zoning District (Landbay A).\n\nSPEX-2025-0097: A Special Exception to permit a utility substation in the IP Zoning District (Landbay C).",
     "PlanName": "LOUDOUN BUSINESS PARK"
-   }
+   },
+   "geometry": {"rings":[[[-77.43694,38.98312],[-77.43672,38.98289],[-77.4358,38.98295],[-77.43559,38.98218],[-77.43493,38.98117],[-77.43605,38.98088],[-77.43673,38.98104],[-77.43723,38.98146],[-77.43743,38.98125],[-77.43618,38.98071],[-77.43479,38.98088],[-77.43463,38.98037],[-77.4347,38.97938],[-77.43827,38.97932],[-77.43928,38.98038],[-77.44033,38.98116],[-77.44064,38.98209],[-77.43795,38.98374],[-77.43752,38.98369],[-77.43694,38.98312]],[[-77.43021,38.98072],[-77.4325,38.98226],[-77.43164,38.98433],[-77.43036,38.98455],[-77.4299,38.98326],[-77.42958,38.98162],[-77.4297,38.98152],[-77.42965,38.98109],[-77.43021,38.98072]],[[-77.43464,38.9813],[-77.43537,38.98247],[-77.43556,38.98464],[-77.43581,38.98494],[-77.43386,38.98619],[-77.43303,38.98595],[-77.4324,38.98551],[-77.432,38.98495],[-77.43192,38.98426],[-77.43254,38.9826],[-77.43292,38.98202],[-77.43357,38.98155],[-77.43464,38.9813]]]}
   },
   {
    "attributes": {
@@ -766,7 +824,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "YONDR-TARRING\n\nSPEX-2025-0128: A Special Exception to permit a data center use in the General Industry (GI) Zoning District\n\nSPEX-2025-0144:  A Minor Special Exception to eliminate the berm and fencing requirements along a portion of the frontage of Youngwood Lane.\n\nSPEX-2026-0018: A Minor Special Exception to reduce the required structure setback from 200 feet to 100 feet along the southern and eastern boundaries of the subject property.\n\nSPEX-2026-0019: A Minor Special Exception to eliminate the building height requirement for a building located within 400 feet measured from the property line adjacent to property with existing residential development, an approved Concept Development Plan (CDP) or plat or plan showing residential development, or zoning district permitting residential uses.\n\nSPEX-2026-0020: A Minor Special Exception to eliminate the required building step-back for a building located within 400 feet measured from the property line adjacent to property with existing residential development, an approved Concept Development Plan (CDP) or plat or plan showing residential development, or zoning district permitting residential uses.\n\nSPEX-2026-0021: A Minor Special Exception to eliminate the required Type C Buffer with specified buffer and berm requirements along the northern boundary of the subject property.",
     "PlanName": "YONDR-TARRING"
-   }
+   },
+   "geometry": {"rings":[[[-77.57863,39.11752],[-77.57834,39.11766],[-77.57804,39.11756],[-77.5779,39.11728],[-77.57799,39.11697],[-77.57826,39.11682],[-77.57857,39.1169],[-77.57874,39.11723],[-77.57863,39.11752]]]}
   },
   {
    "attributes": {
@@ -778,7 +837,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "Relocation Drive Data Center: A Zoning Concept Plan Amendment and Special Exception to permit the redevelopment of existing Data Center uses at a 0.86 FAR.",
     "PlanName": "Relocation Drive Data Center"
-   }
+   },
+   "geometry": {"rings":[[[-77.44163,38.98537],[-77.44261,38.98484],[-77.44421,38.98623],[-77.44227,38.98816],[-77.44039,38.98719],[-77.44104,38.98589],[-77.44163,38.98537]]]}
   },
   {
    "attributes": {
@@ -790,7 +850,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "Performace Bond for STPL-2023-0029",
     "PlanName": "Brambleton Shreveport South Data Center"
-   }
+   },
+   "geometry": {"rings":[[[-77.52232,38.95616],[-77.52376,38.95609],[-77.52581,38.95667],[-77.52598,38.95656],[-77.52813,38.95705],[-77.52892,38.95741],[-77.52966,38.95746],[-77.53019,38.95775],[-77.5318,38.95792],[-77.5325,38.95825],[-77.53733,38.9592],[-77.53686,38.96018],[-77.53368,38.95926],[-77.53267,38.96137],[-77.52952,38.96031],[-77.52838,38.96011],[-77.52725,38.96021],[-77.52599,38.96066],[-77.52507,38.96065],[-77.52422,38.96031],[-77.52241,38.95903],[-77.52232,38.95616]]]}
   },
   {
    "attributes": {
@@ -802,7 +863,8 @@
     "PlanStatus": "Approved",
     "PlanDescription": "Site Plan Performance Bond for STPL-2023-0029",
     "PlanName": "Brambleton Shreveport South Data Center"
-   }
+   },
+   "geometry": {"rings":[[[-77.52232,38.95616],[-77.52376,38.95609],[-77.52581,38.95667],[-77.52598,38.95656],[-77.52813,38.95705],[-77.52892,38.95741],[-77.52966,38.95746],[-77.53019,38.95775],[-77.5318,38.95792],[-77.5325,38.95825],[-77.53733,38.9592],[-77.53686,38.96018],[-77.53368,38.95926],[-77.53267,38.96137],[-77.52952,38.96031],[-77.52838,38.96011],[-77.52725,38.96021],[-77.52599,38.96066],[-77.52507,38.96065],[-77.52422,38.96031],[-77.52241,38.95903],[-77.52232,38.95616]]]}
   },
   {
    "attributes": {
@@ -814,7 +876,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "(Conditional Approval) RIDGETOP CENTER : REQUEST APPROVAL OF A SITE PLAN (STPL) FOR THE CONSTRUCTION OF TWO    DATA CENTER BUILDINGS, IN THE PLANNED DEVELOPMENT - INDUSTRIAL PARK   (PDIP) ZONING DISTRICT.                                               EK",
     "PlanName": "RIDGETOP CENTER"
-   }
+   },
+   "geometry": {"rings":[[[-77.40923,39.02455],[-77.40962,39.02321],[-77.41157,39.02375],[-77.4109,39.02518],[-77.4106,39.02509],[-77.40996,39.0264],[-77.40867,39.02599],[-77.40923,39.02455]]]}
   },
   {
    "attributes": {
@@ -826,7 +889,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "(Conditional Approval) RIDGETOP CENTER : REQUEST APPROVAL OF A SITE PLAN (STPL) FOR THE CONSTRUCTION OF TWO    DATA CENTER BUILDINGS, IN THE PLANNED DEVELOPMENT - INDUSTRIAL PARK   (PDIP) ZONING DISTRICT.                                               EK",
     "PlanName": "RIDGETOP CENTER"
-   }
+   },
+   "geometry": {"rings":[[[-77.40923,39.02455],[-77.40962,39.02321],[-77.41157,39.02375],[-77.4109,39.02518],[-77.4106,39.02509],[-77.40996,39.0264],[-77.40867,39.02599],[-77.40923,39.02455]]]}
   },
   {
    "attributes": {
@@ -838,7 +902,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "MANEKIN PLAZA : REQUEST APPROVAL FOR A SITE PLAN (STPL) TO CONSTRUCT ONE DATA CENTER, IN THE PLANNED DEVELOPMENT - INDUSTRIAL PARK (PDIP) ZONING DISTRICT.  EK",
     "PlanName": "MANEKIN PLAZA"
-   }
+   },
+   "geometry": {"rings":[[[-77.40655,39.02349],[-77.40668,39.02351],[-77.40725,39.02276],[-77.40829,39.02283],[-77.40935,39.02315],[-77.40886,39.02499],[-77.40613,39.02438],[-77.40579,39.02393],[-77.40655,39.02349]]]}
   },
   {
    "attributes": {
@@ -850,7 +915,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "MANEKIN PLAZA : REQUEST APPROVAL FOR A SITE PLAN (STPL) TO CONSTRUCT ONE DATA CENTER, IN THE PLANNED DEVELOPMENT - INDUSTRIAL PARK (PDIP) ZONING DISTRICT.  EK",
     "PlanName": "MANEKIN PLAZA"
-   }
+   },
+   "geometry": {"rings":[[[-77.40655,39.02349],[-77.40668,39.02351],[-77.40725,39.02276],[-77.40829,39.02283],[-77.40935,39.02315],[-77.40886,39.02499],[-77.40613,39.02438],[-77.40579,39.02393],[-77.40655,39.02349]]]}
   },
   {
    "attributes": {
@@ -862,7 +928,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "LSDOPA for EPLAN-2024-0154",
     "PlanName": "Dulles Electric Data Centers"
-   }
+   },
+   "geometry": {"rings":[[[-77.42736,38.99331],[-77.42606,38.99268],[-77.42553,38.99291],[-77.42522,38.99212],[-77.4262,38.99189],[-77.42574,38.99096],[-77.42785,38.99009],[-77.42931,38.99263],[-77.42736,38.99331]]]}
   },
   {
    "attributes": {
@@ -874,7 +941,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "ZOPA for EPLAN-2024-0154",
     "PlanName": "Dulles Electric Data Centers"
-   }
+   },
+   "geometry": {"rings":[[[-77.42736,38.99331],[-77.42606,38.99268],[-77.42553,38.99291],[-77.42522,38.99212],[-77.4262,38.99189],[-77.42574,38.99096],[-77.42785,38.99009],[-77.42931,38.99263],[-77.42736,38.99331]]]}
   },
   {
    "attributes": {
@@ -886,7 +954,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "(Conditional Approval) Sterling Technology Park - Proposed Construction of Data Center Building ,Mechanical Yards, Guard Booth, and related infrastructure",
     "PlanName": "Sterling Technology Park"
-   }
+   },
+   "geometry": {"rings":[[[-77.42663,38.99581],[-77.43048,38.99483],[-77.43125,38.99692],[-77.42807,38.99633],[-77.427,38.99654],[-77.42663,38.99581]]]}
   },
   {
    "attributes": {
@@ -898,7 +967,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "PROLOGIS PARK BUILDING 4 - THE SUBJECT OF THIS APPLICATION CONSISTS OF THE DESIGN OF A 1-STORY DATA CENTER BUILDING AND ASSOCIATED UTILITIES AND INFRASTRUCTURE ON AN EXISTING DATA CENTER SITE.",
     "PlanName": "Prologis Park Building 4"
-   }
+   },
+   "geometry": {"rings":[[[-77.49252,38.95094],[-77.49244,38.95077],[-77.49351,38.95054],[-77.49621,38.95134],[-77.49634,38.9518],[-77.50055,38.95824],[-77.49661,38.95999],[-77.49627,38.95986],[-77.49527,38.95641],[-77.49279,38.95125],[-77.49282,38.951],[-77.49252,38.95094]]]}
   },
   {
    "attributes": {
@@ -910,7 +980,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "PROLOGIS PARK BUILDING 4 - THE SUBJECT OF THIS APPLICATION CONSISTS OF THE DESIGN OF A 1-STORY DATA CENTER BUILDING AND ASSOCIATED UTILITIES AND INFRASTRUCTURE ON AN EXISTING DATA CENTER SITE.",
     "PlanName": "Prologis Park Building 4"
-   }
+   },
+   "geometry": {"rings":[[[-77.49252,38.95094],[-77.49244,38.95077],[-77.49351,38.95054],[-77.49621,38.95134],[-77.49634,38.9518],[-77.50055,38.95824],[-77.49661,38.95999],[-77.49627,38.95986],[-77.49527,38.95641],[-77.49279,38.95125],[-77.49282,38.951],[-77.49252,38.95094]]]}
   },
   {
    "attributes": {
@@ -922,7 +993,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "LOUDOUN CENTER - LOT 1, ASH 2 DATA CENTER - STMP-2018-0003 Revised by SPAM-2020-0061 -AGED -Stays w/ BMT (9-22-26)",
     "PlanName": "LOUDOUN CENTER - LOT 1, ASH 2"
-   }
+   },
+   "geometry": {"rings":[[[-77.57863,39.11752],[-77.57834,39.11766],[-77.57804,39.11756],[-77.5779,39.11728],[-77.57799,39.11697],[-77.57826,39.11682],[-77.57857,39.1169],[-77.57874,39.11723],[-77.57863,39.11752]]]}
   },
   {
    "attributes": {
@@ -934,7 +1006,8 @@
     "PlanStatus": "Approved",
     "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
     "PlanName": "Approved Site Plan (EPLAN-2023-0045)"
-   }
+   },
+   "geometry": {"rings":[[[-77.45661,39.02007],[-77.45699,39.01874],[-77.4578,39.01711],[-77.46197,39.01738],[-77.46043,39.01912],[-77.45954,39.01873],[-77.45845,39.0205],[-77.45759,39.02018],[-77.45661,39.02007]]]}
   },
   {
    "attributes": {
@@ -946,7 +1019,8 @@
     "PlanStatus": "Approved",
     "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
     "PlanName": "APPLICATION FOR A MINOR NSR PERMIT TO CONSTRUCT"
-   }
+   },
+   "geometry": {"rings":[[[-77.48147,39.00625],[-77.48154,39.00574],[-77.48123,39.0051],[-77.48126,39.00478],[-77.48245,39.00417],[-77.48373,39.00555],[-77.48385,39.00586],[-77.48406,39.00585],[-77.4846,39.00644],[-77.48205,39.00693],[-77.4816,39.00668],[-77.48147,39.00625]],[[-77.46466,39.00199],[-77.46486,39.00101],[-77.46459,39.00069],[-77.46698,38.99977],[-77.46769,39.00077],[-77.46764,39.00092],[-77.46969,39.00133],[-77.47002,39.00021],[-77.4731,38.99903],[-77.47514,39.00184],[-77.4746,39.00323],[-77.47442,39.00331],[-77.47441,39.00386],[-77.47363,39.00549],[-77.47232,39.00691],[-77.4704,39.00615],[-77.46938,39.00544],[-77.46884,39.00472],[-77.46869,39.00386],[-77.46435,39.00375],[-77.46466,39.00199]],[[-77.47713,39.01265],[-77.4751,39.00806],[-77.47437,39.00748],[-77.47285,39.00694],[-77.47407,39.0056],[-77.47493,39.00377],[-77.47511,39.00369],[-77.4752,39.00344],[-77.47506,39.00329],[-77.47546,39.00229],[-77.47593,39.00295],[-77.48021,39.00481],[-77.48064,39.0034],[-77.48211,39.00393],[-77.48211,39.00409],[-77.4812,39.00455],[-77.481,39.00493],[-77.48133,39.00573],[-77.48132,39.00658],[-77.48171,39.00701],[-77.48215,39.0071],[-77.48485,39.00668],[-77.47933,39.00781],[-77.47718,39.0109],[-77.47982,39.01211],[-77.47782,39.01263],[-77.47713,39.01265]]]}
   },
   {
    "attributes": {
@@ -958,7 +1032,8 @@
     "PlanStatus": "Submitted - Online",
     "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
     "PlanName": "Digital Western Lands, LLC (IAD44) Data Center"
-   }
+   },
+   "geometry": {"rings":[[[-77.48222,38.96795],[-77.48242,38.9536],[-77.49055,38.9506],[-77.49097,38.9498],[-77.49194,38.95008],[-77.49411,38.95456],[-77.49424,38.95452],[-77.49494,38.95598],[-77.49586,38.959],[-77.49638,38.96016],[-77.49561,38.9607],[-77.49506,38.96146],[-77.49385,38.96558],[-77.48937,38.96697],[-77.48843,38.96502],[-77.48728,38.96537],[-77.48821,38.96729],[-77.48428,38.96847],[-77.48357,38.96841],[-77.48222,38.96795]]]}
   },
   {
    "attributes": {
@@ -970,7 +1045,8 @@
     "PlanStatus": "Approved",
     "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
     "PlanName": "Relocation Drive Data Center"
-   }
+   },
+   "geometry": {"rings":[[[-77.44163,38.98537],[-77.44261,38.98484],[-77.44421,38.98623],[-77.44227,38.98816],[-77.44039,38.98719],[-77.44104,38.98589],[-77.44163,38.98537]]]}
   },
   {
    "attributes": {
@@ -982,7 +1058,8 @@
     "PlanStatus": "Approved",
     "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
     "PlanName": "Wade Drive"
-   }
+   },
+   "geometry": {"rings":[[[-77.47581,38.91952],[-77.47537,38.91929],[-77.47531,38.91906],[-77.47652,38.91969],[-77.47699,38.91914],[-77.47752,38.91916],[-77.47932,38.92339],[-77.4747,38.92213],[-77.47649,38.92006],[-77.47581,38.91952]]]}
   },
   {
    "attributes": {
@@ -994,7 +1071,8 @@
     "PlanStatus": "Approved",
     "PlanDescription": "Easement documents associated with STMP-2022-0017",
     "PlanName": "CYRUSONE STERLING 11 DATA CENTER PH 2"
-   }
+   },
+   "geometry": {"rings":[[[-77.50084,38.95874],[-77.50593,38.95656],[-77.50739,38.95831],[-77.5087,38.95783],[-77.50934,38.95887],[-77.5054,38.96033],[-77.5035,38.95979],[-77.50341,38.95998],[-77.50128,38.95938],[-77.50084,38.95874]]]}
   },
   {
    "attributes": {
@@ -1006,7 +1084,8 @@
     "PlanStatus": "Submitted",
     "PlanDescription": "BB session number for 6th submission is#992-877-495. COCHRAN MILL ROAD : REQUEST APPROVAL OF A SITE PLAN (STPL) FOR THE REDEVELOPMENT OF       MULTIPLE MATERIAL MANUFACTURING PLANTS AND NEW DEVELOPMENT CONSISTING OF THREE (3) DATA CENTERS, TWO (2) WAREHOUSES AND ASSOCIATED          INFRASTRUCTURE IN THE MRHI ZONING DISTRICT.                           ZDF\nBluebeam session Number for 4th submission is 901-520-916\nThe 6th submission will be considered 1st submission since applicant decided to use the new Zoning ordinance. but only 6th submission fee shall be paid. \nReferral must be sent to PRCS Mark Novak",
     "PlanName": "COCHRAN MILL ROAD"
-   }
+   },
+   "geometry": {"rings":[[[-77.51663,39.07642],[-77.51619,39.07594],[-77.5159,39.07595],[-77.51532,39.07554],[-77.51404,39.07543],[-77.51404,39.0756],[-77.51321,39.07559],[-77.51326,39.07502],[-77.51387,39.07517],[-77.51429,39.07432],[-77.51277,39.0735],[-77.51392,39.07263],[-77.51593,39.07192],[-77.517,39.07073],[-77.51831,39.07024],[-77.51876,39.07014],[-77.51871,39.0724],[-77.51975,39.07243],[-77.52071,39.07207],[-77.52237,39.07265],[-77.52278,39.07264],[-77.52404,39.07329],[-77.52455,39.07307],[-77.52463,39.07248],[-77.52646,39.07303],[-77.52798,39.07389],[-77.52728,39.07462],[-77.52643,39.0749],[-77.52108,39.07457],[-77.52106,39.0747],[-77.518,39.07567],[-77.51663,39.07642]],[[-77.52185,39.07475],[-77.52558,39.07505],[-77.52547,39.07544],[-77.52565,39.07598],[-77.52679,39.07714],[-77.52572,39.07744],[-77.52118,39.07477],[-77.52185,39.07475]]]}
   },
   {
    "attributes": {
@@ -1018,7 +1097,8 @@
     "PlanStatus": "Approved",
     "PlanDescription": "DIGITAL FILIGREE DATA CENTER Easement Plan:  Plat for site plan easements for plan with Modified Processing (Fast-Track) for proposed Data Center building, with improvements including but not limited to a proposed guard booth, proposed drives aisles, parking, utilities, SWM facilities, sanitary sewer lines, water lines, and landscaping.",
     "PlanName": "Digital Filigree"
-   }
+   },
+   "geometry": {"rings":[[[-77.45565,39.01324],[-77.45627,39.01233],[-77.45742,39.01282],[-77.45752,39.01357],[-77.45735,39.01375],[-77.45757,39.0139],[-77.45764,39.01454],[-77.45743,39.01505],[-77.45697,39.0155],[-77.45523,39.0151],[-77.45565,39.01324]]]}
   },
   {
    "attributes": {
@@ -1030,7 +1110,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "DATA CENTERS @ COMPASS CREEK SPAM: Site Plan Amendment to existing EPLAN-2024-0114",
     "PlanName": "Compass Creek Section 4"
-   }
+   },
+   "geometry": {"rings":[[[-77.57863,39.11752],[-77.57834,39.11766],[-77.57804,39.11756],[-77.5779,39.11728],[-77.57799,39.11697],[-77.57826,39.11682],[-77.57857,39.1169],[-77.57874,39.11723],[-77.57863,39.11752]]]}
   },
   {
    "attributes": {
@@ -1042,7 +1123,8 @@
     "PlanStatus": "Approved",
     "PlanDescription": "DULLES NORTH INDUSTRIAL PARK-LOT4 : REQUEST APPROVAL OF A MODIFIED PROCESS SITE PLAN (STMP) FOR THE       CONSTRUCTION OF ONE, TWO-STORY 212,960 SQUARE FOOT DATA CENTER AND    ASSOCIATED SITE, GRADING, AND UTILITY IMPROVEMENTS, IN THE PLANNED    DEVELOPMENT-INDUSTRIAL PARK (PDIP) ZONING DISTRICT.                   ACOLE",
     "PlanName": "DULLES NORTH INDUSTRIAL PARK-LOT4"
-   }
+   },
+   "geometry": {"rings":[[[-77.41533,39.0231],[-77.41636,39.02135],[-77.41838,39.0224],[-77.42129,39.02324],[-77.42098,39.02572],[-77.41917,39.02521],[-77.41668,39.02351],[-77.41533,39.0231]]]}
   },
   {
    "attributes": {
@@ -1054,7 +1136,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "This project consists of a proposed 2-story data center with a road around it, utilities, and other associated infrastructure.",
     "PlanName": "Thayer Rd"
-   }
+   },
+   "geometry": {"rings":[[[-77.42303,39.02576],[-77.42489,39.02542],[-77.42509,39.02759],[-77.4232,39.02793],[-77.42303,39.02576]]]}
   },
   {
    "attributes": {
@@ -1066,7 +1149,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "This project consists of a proposed 2-story data center with a road around it, utilities, and other associated infrastructure.",
     "PlanName": "Thayer Rd"
-   }
+   },
+   "geometry": {"rings":[[[-77.42303,39.02576],[-77.42489,39.02542],[-77.42509,39.02759],[-77.4232,39.02793],[-77.42303,39.02576]]]}
   },
   {
    "attributes": {
@@ -1078,7 +1162,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "This project consists of a proposed 2-story data center with a road around it, utilities, and other associated infrastructure.",
     "PlanName": "Thayer Rd"
-   }
+   },
+   "geometry": {"rings":[[[-77.42303,39.02576],[-77.42489,39.02542],[-77.42509,39.02759],[-77.4232,39.02793],[-77.42303,39.02576]]]}
   },
   {
    "attributes": {
@@ -1090,7 +1175,8 @@
     "PlanStatus": "Submitted - Online",
     "PlanDescription": "ARCOLA LAKHVINDER PROPERTY : REQUEST APPROVAL OF A SITE PLAN (STPL) FOR TWO DATA CENTER BUILDINGS  WITH ASSOCIATED INFRASTRUCTURE, IN THE PLANNED DEVELOPMENT- GENERAL   INDUSTRIAL (PDGI) ZONING DISTRICT.                                    HV",
     "PlanName": "ARCOLA LAKHVINDER PROPERTY"
-   }
+   },
+   "geometry": {"rings":[[[-77.54532,38.9409],[-77.54563,38.94008],[-77.54575,38.94013],[-77.54556,38.94128],[-77.54622,38.94138],[-77.54643,38.9404],[-77.54948,38.94172],[-77.54729,38.94319],[-77.54425,38.94373],[-77.54532,38.9409]]]}
   },
   {
    "attributes": {
@@ -1102,7 +1188,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "BELMONT LANDBAY KK DATA CENTER : REQUEST APPROVAL OF A SITE PLAN (STPL) FOR THE CONSTRUCTION OF A DATA CENTER, OFFICE, AND ASSOCIATED SITE INFRASTRUCTURE TO SUPPORT THE     DEVELOPMENT, IN THE PLANNED DEVELOPMENT   OFFICE PARK (PDOP) ZONING   DISTRICT.                                                             DS",
     "PlanName": "BELMONT LANDBAY KK DATA CENTER"
-   }
+   },
+   "geometry": {"rings":[[[-77.57863,39.11752],[-77.57834,39.11766],[-77.57804,39.11756],[-77.5779,39.11728],[-77.57799,39.11697],[-77.57826,39.11682],[-77.57857,39.1169],[-77.57874,39.11723],[-77.57863,39.11752]]]}
   },
   {
    "attributes": {
@@ -1114,7 +1201,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "BELMONT LANDBAY KK DATA CENTER : REQUEST APPROVAL OF A SITE PLAN (STPL) FOR THE CONSTRUCTION OF A DATA CENTER, OFFICE, AND ASSOCIATED SITE INFRASTRUCTURE TO SUPPORT THE     DEVELOPMENT, IN THE PLANNED DEVELOPMENT   OFFICE PARK (PDOP) ZONING   DISTRICT.                                                             DS",
     "PlanName": "BELMONT LANDBAY KK DATA CENTER"
-   }
+   },
+   "geometry": {"rings":[[[-77.57863,39.11752],[-77.57834,39.11766],[-77.57804,39.11756],[-77.5779,39.11728],[-77.57799,39.11697],[-77.57826,39.11682],[-77.57857,39.1169],[-77.57874,39.11723],[-77.57863,39.11752]]]}
   },
   {
    "attributes": {
@@ -1126,7 +1214,8 @@
     "PlanStatus": "Approved",
     "PlanDescription": "Bluebeam session # 981-200-327   DULLES BERRY LC8 DATA CENTER: THIS SPAM IS FOR THE REVISION TO CONDITIONALLY APPROVED STMP-2022-0009 LC8 DATA CENTER.  REVISIONS INCLUDE MINOR CHANGES TO THE BUILDING FOOTPRINT, GRADING, UTILITIES AND PARKING.",
     "PlanName": "Dulles Berry LC8 Data Center"
-   }
+   },
+   "geometry": {"rings":[[[-77.57863,39.11752],[-77.57834,39.11766],[-77.57804,39.11756],[-77.5779,39.11728],[-77.57799,39.11697],[-77.57826,39.11682],[-77.57857,39.1169],[-77.57874,39.11723],[-77.57863,39.11752]]]}
   },
   {
    "attributes": {
@@ -1138,7 +1227,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "DEDI and easements associated with EPLAN-2024-0154",
     "PlanName": "Dulles Electric Data Centers (8399)"
-   }
+   },
+   "geometry": {"rings":[[[-77.42598,38.99144],[-77.42574,38.99096],[-77.42785,38.99009],[-77.42836,38.99085],[-77.42767,38.99124],[-77.42613,38.99174],[-77.42598,38.99144]]]}
   },
   {
    "attributes": {
@@ -1150,7 +1240,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "R-O-W dedication, creation & vacation of easements on PIN 033-35-7335, 033-35-6754 & 033-36-2355",
     "PlanName": "Dulles Electric Data Centers (7335)"
-   }
+   },
+   "geometry": {"rings":[[[-77.42642,38.99234],[-77.42613,38.99174],[-77.42767,38.99124],[-77.42836,38.99085],[-77.42893,38.99191],[-77.42659,38.99267],[-77.42642,38.99234]]]}
   },
   {
    "attributes": {
@@ -1162,7 +1253,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "This project proposes construction of an approximately 100,000 SF data center, parking lot and associated utilities to serve the building. The total disturbed area is 10.58 AC.",
     "PlanName": "Farah-Naples Data Center Site Plan"
-   }
+   },
+   "geometry": {"rings":[[[-77.50928,38.95762],[-77.51295,38.95623],[-77.51443,38.95668],[-77.51539,38.95469],[-77.51598,38.95611],[-77.51582,38.95632],[-77.51615,38.95718],[-77.51554,38.95701],[-77.51539,38.9574],[-77.51024,38.95917],[-77.50928,38.95762]]]}
   },
   {
    "attributes": {
@@ -1174,7 +1266,8 @@
     "PlanStatus": "Approved",
     "PlanDescription": "TELOS DATA CENTER (ESMT): Easement Plat Showing Creation and Vacation of Various Easements in relation to STPL-2023-0007.",
     "PlanName": "Telos Data Center"
-   }
+   },
+   "geometry": {"rings":[[[-77.47731,39.06901],[-77.47778,39.06842],[-77.47688,39.06798],[-77.47924,39.06503],[-77.48071,39.06577],[-77.48001,39.06912],[-77.47981,39.06904],[-77.47914,39.06981],[-77.47731,39.06901]]]}
   },
   {
    "attributes": {
@@ -1186,7 +1279,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "Easement plat to dedicate and vacate easement associated with the H5 Data Center SPAM 2 EPLAN-2025-0180",
     "PlanName": "H5 Data Center SPAM 2 Easement Plat"
-   }
+   },
+   "geometry": {"rings":[[[-77.45215,39.0143],[-77.45063,39.01413],[-77.4509,39.0132],[-77.45118,39.01294],[-77.45278,39.0132],[-77.4525,39.01383],[-77.45259,39.0144],[-77.45223,39.01451],[-77.45215,39.0143]]]}
   },
   {
    "attributes": {
@@ -1198,7 +1292,8 @@
     "PlanStatus": "Approved",
     "PlanDescription": "Site Plan Amendment to previously approved EPLAN-2023-0087 which is a 42 megawatt data center with the associated infrastructure, roads, parking, & utilities.",
     "PlanName": "1501 Moran Road - AS02 Final Site Plan REVISION"
-   }
+   },
+   "geometry": {"rings":[[[-77.44717,38.99456],[-77.4469,38.99526],[-77.44633,38.99572],[-77.44487,38.9962],[-77.44452,38.99564],[-77.44514,38.99542],[-77.4452,38.99499],[-77.44507,38.99468],[-77.44551,38.99449],[-77.44515,38.99386],[-77.44717,38.99456]]]}
   },
   {
    "attributes": {
@@ -1210,7 +1305,8 @@
     "PlanStatus": "Approved",
     "PlanDescription": "EASMEMENT PLAT FOR ALLEGRO NORTH CAMPUS BLDG 2F: Site Plan for a data center development on approximately 11.19 acres. Consists of approximately 126,990 SF of data center (2-story), 19,485 SF of office space (2-story), and 4,800 SF of loading dock area (1-story).",
     "PlanName": "Allegro North Campus- Building 2F Site Plan"
-   }
+   },
+   "geometry": {"rings":[[[-77.57863,39.11752],[-77.57834,39.11766],[-77.57804,39.11756],[-77.5779,39.11728],[-77.57799,39.11697],[-77.57826,39.11682],[-77.57857,39.1169],[-77.57874,39.11723],[-77.57863,39.11752]]]}
   },
   {
    "attributes": {
@@ -1222,7 +1318,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "Consolidation of 4 properties to support EPLAN-2024-0154.",
     "PlanName": "Dulles Electric Data Centers Consolidation"
-   }
+   },
+   "geometry": {"rings":[[[-77.42736,38.99331],[-77.42606,38.99268],[-77.42553,38.99291],[-77.42522,38.99212],[-77.4262,38.99189],[-77.42574,38.99096],[-77.42785,38.99009],[-77.42931,38.99263],[-77.42736,38.99331]]]}
   },
   {
    "attributes": {
@@ -1234,7 +1331,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "110 TERMINAL DRIVE DATA CENTER Easement Plat: Easement plat for onsite easements associated with EPLAN-2024-0105",
     "PlanName": "110 Terminal Drive Data Center"
-   }
+   },
+   "geometry": {"rings":[[[-77.41815,38.98568],[-77.4175,38.98643],[-77.41665,38.98596],[-77.41833,38.98406],[-77.42063,38.98538],[-77.42052,38.98552],[-77.42061,38.98566],[-77.4204,38.98567],[-77.41965,38.9865],[-77.41815,38.98568]]]}
   },
   {
    "attributes": {
@@ -1246,7 +1344,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "110 TERMINAL DRIVE DATA CENTER Easement Plat: Easement plat for offsite easements associated with EPLAN-2024-0105",
     "PlanName": "110 Terminal Drive Data Center"
-   }
+   },
+   "geometry": {"rings":[[[-77.41815,38.98568],[-77.4175,38.98643],[-77.41665,38.98596],[-77.41833,38.98406],[-77.42063,38.98538],[-77.42052,38.98552],[-77.42061,38.98566],[-77.4204,38.98567],[-77.41965,38.9865],[-77.41815,38.98568]]]}
   },
   {
    "attributes": {
@@ -1258,7 +1357,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "Site plan for the construction of 3 Data Center buildings, a warehouse building, and associated infrastructure",
     "PlanName": "Tech Park at Dulles"
-   }
+   },
+   "geometry": {"rings":[[[-77.49621,38.95134],[-77.50845,38.95491],[-77.50055,38.95824],[-77.49634,38.9518],[-77.49621,38.95134]]]}
   },
   {
    "attributes": {
@@ -1270,7 +1370,8 @@
     "PlanStatus": "Submitted",
     "PlanDescription": "EASEMENT PLAT FOR ALLEGRO NORTH CAMPUS - BLDG 2B-2E: The Site Plan is for Buildings 2B-2E of the North Campus of a data center complex with associated support facilities.",
     "PlanName": "Allegro North Campus - Building 2B-2E Site Plan"
-   }
+   },
+   "geometry": {"rings":[[[-77.57863,39.11752],[-77.57834,39.11766],[-77.57804,39.11756],[-77.5779,39.11728],[-77.57799,39.11697],[-77.57826,39.11682],[-77.57857,39.1169],[-77.57874,39.11723],[-77.57863,39.11752]]]}
   },
   {
    "attributes": {
@@ -1282,7 +1383,8 @@
     "PlanStatus": "Approved",
     "PlanDescription": "Premeeting to discuss the upcoming submission of a Site Plan for Buildings 1, 2, & 5 of the Belmont Innovation Campus. Submission will include 3 data center buildings, 3 guard booths and the associated infrastructure and drive aisles.",
     "PlanName": "Belmont Innovation Campus - Buildings 1, 2, & 5"
-   }
+   },
+   "geometry": {"rings":[[[-77.57863,39.11752],[-77.57834,39.11766],[-77.57804,39.11756],[-77.5779,39.11728],[-77.57799,39.11697],[-77.57826,39.11682],[-77.57857,39.1169],[-77.57874,39.11723],[-77.57863,39.11752]]]}
   },
   {
    "attributes": {
@@ -1294,7 +1396,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "SEE LEGI-2024-0047 FOR ALL TIMELINE, WORKFLOW, AND DOCUMENTS: EQUINIX ASHBURN EAST: A Special Exception to allow data center development up to a 1.0 floor area ratio (FAR).",
     "PlanName": "Equinix Ashburn East"
-   }
+   },
+   "geometry": {"rings":[[[-77.45457,39.01505],[-77.45348,39.01488],[-77.45306,39.01462],[-77.45278,39.01394],[-77.45282,39.01362],[-77.45304,39.01346],[-77.45299,39.0133],[-77.45118,39.01294],[-77.45129,39.01265],[-77.45153,39.01268],[-77.45157,39.01184],[-77.45213,39.01153],[-77.45176,39.01121],[-77.45148,39.01051],[-77.45269,39.00982],[-77.45551,39.01083],[-77.456,39.01132],[-77.456,39.01181],[-77.45519,39.0131],[-77.45473,39.01496],[-77.45457,39.01505]]]}
   },
   {
    "attributes": {
@@ -1306,7 +1409,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "GLOBAL PLAZA: A Special Exceptions to allow for a 1.0 floor area ratio (FAR) of data center uses. A Minor Special Exception to modify the building setback along the northern property boundary.",
     "PlanName": "Global Plaza"
-   }
+   },
+   "geometry": {"rings":[[[-77.43886,38.98841],[-77.43725,38.98779],[-77.43735,38.98706],[-77.43724,38.98635],[-77.43786,38.9863],[-77.44018,38.98692],[-77.43938,38.98859],[-77.43886,38.98841]]]}
   },
   {
    "attributes": {
@@ -1318,7 +1422,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "COCHRAN TECH: See LEGI-2024-0037 for all timelines, document, and updates. A Special Exception to allow data center use in the IP Zoning District.",
     "PlanName": "Cochran Tech Park"
-   }
+   },
+   "geometry": {"rings":[[[-77.51321,39.07559],[-77.51404,39.0756],[-77.51404,39.07543],[-77.51532,39.07554],[-77.5159,39.07595],[-77.51619,39.07594],[-77.51663,39.07642],[-77.51626,39.07662],[-77.51562,39.07772],[-77.51435,39.07849],[-77.51384,39.07864],[-77.5131,39.07708],[-77.51321,39.07559]]]}
   },
   {
    "attributes": {
@@ -1330,7 +1435,8 @@
     "PlanStatus": "Approved",
     "PlanDescription": "SEE LEGI-2025-0015 for all timelines, workflow and documents. A Special Exception application to permit the addition of roughly 20,000 square foot data center building on the Property.",
     "PlanName": "SDC Ashburn I"
-   }
+   },
+   "geometry": {"rings":[[[-77.4691,38.99589],[-77.47026,38.99481],[-77.47121,38.9955],[-77.47058,38.99573],[-77.47018,38.99547],[-77.46955,38.99601],[-77.4691,38.99589]]]}
   },
   {
    "attributes": {
@@ -1342,7 +1448,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "SEE LEGI-2025-0027 FOR TIMELINE, WORKFLOW, AND DOCUMENTS. A Special Exception (SPEX) for Data Center Use.",
     "PlanName": "EQUINIX ASHBURN NORTH"
-   }
+   },
+   "geometry": {"rings":[[[-77.44761,39.02269],[-77.44745,39.02163],[-77.44791,39.02042],[-77.45554,39.02501],[-77.45411,39.02644],[-77.4508,39.02449],[-77.45013,39.02442],[-77.4486,39.02467],[-77.44835,39.02447],[-77.44761,39.02269]]]}
   },
   {
    "attributes": {
@@ -1354,7 +1461,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "COCHRAN TECH: See LEGI-2024-0037 for all timelines, document, and updates. A Special Exception to allow a data center development on moderately steep slopes in the IP Zoning District.",
     "PlanName": "Cochran Tech Park"
-   }
+   },
+   "geometry": {"rings":[[[-77.51321,39.07559],[-77.51404,39.0756],[-77.51404,39.07543],[-77.51532,39.07554],[-77.5159,39.07595],[-77.51619,39.07594],[-77.51663,39.07642],[-77.51626,39.07662],[-77.51562,39.07772],[-77.51435,39.07849],[-77.51384,39.07864],[-77.5131,39.07708],[-77.51321,39.07559]]]}
   },
   {
    "attributes": {
@@ -1366,7 +1474,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "HORSESHOE DRIVE: A Special Exception to allow for a 1.0 floor area ratio (FAR) of data center uses.",
     "PlanName": "Horseshoe Drive"
-   }
+   },
+   "geometry": {"rings":[[[-77.41016,39.02646],[-77.4099,39.0264],[-77.4106,39.02509],[-77.41327,39.02577],[-77.41282,39.02741],[-77.41177,39.02721],[-77.41016,39.02646]]]}
   },
   {
    "attributes": {
@@ -1378,7 +1487,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "SEE LEGI-2024-0047 FOR ALL TIMELINE, WORKFLOW, AND DOCUMENTS: EQUINIX ASHBURN EAST: A Special Exception to permit a data center use in the Industrial Park (IP) Zoning District.",
     "PlanName": "Equinix Ashburn East"
-   }
+   },
+   "geometry": {"rings":[[[-77.45457,39.01505],[-77.45348,39.01488],[-77.45306,39.01462],[-77.45278,39.01394],[-77.45282,39.01362],[-77.45304,39.01346],[-77.45299,39.0133],[-77.45118,39.01294],[-77.45129,39.01265],[-77.45153,39.01268],[-77.45157,39.01184],[-77.45213,39.01153],[-77.45176,39.01121],[-77.45148,39.01051],[-77.45269,39.00982],[-77.45551,39.01083],[-77.456,39.01132],[-77.456,39.01181],[-77.45519,39.0131],[-77.45473,39.01496],[-77.45457,39.01505]]]}
   },
   {
    "attributes": {
@@ -1390,7 +1500,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "SEE LEGI-2025-0034 FOR TIMELINE, WORKFLOW AND DOCUMENTS: A Special Exception for data center use.",
     "PlanName": "Loudoun Business Park"
-   }
+   },
+   "geometry": {"rings":[[[-77.43694,38.98312],[-77.43672,38.98289],[-77.4358,38.98295],[-77.43559,38.98218],[-77.43493,38.98117],[-77.43605,38.98088],[-77.43673,38.98104],[-77.43723,38.98146],[-77.43743,38.98125],[-77.43618,38.98071],[-77.43479,38.98088],[-77.43463,38.98037],[-77.4347,38.97938],[-77.43827,38.97932],[-77.43928,38.98038],[-77.44033,38.98116],[-77.44064,38.98209],[-77.43795,38.98374],[-77.43752,38.98369],[-77.43694,38.98312]],[[-77.43021,38.98072],[-77.4325,38.98226],[-77.43164,38.98433],[-77.43036,38.98455],[-77.4299,38.98326],[-77.42958,38.98162],[-77.4297,38.98152],[-77.42965,38.98109],[-77.43021,38.98072]],[[-77.43464,38.9813],[-77.43537,38.98247],[-77.43556,38.98464],[-77.43581,38.98494],[-77.43386,38.98619],[-77.43303,38.98595],[-77.4324,38.98551],[-77.432,38.98495],[-77.43192,38.98426],[-77.43254,38.9826],[-77.43292,38.98202],[-77.43357,38.98155],[-77.43464,38.9813]]]}
   },
   {
    "attributes": {
@@ -1402,7 +1513,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "LOUDOUN BUSINESS PARK: A Special Exception for data center use, a Special Exception to increase the FAR up to 0.8, a Special Exception for each utility substation (3), and a Commission Permit to permit substation use.",
     "PlanName": "Loudoun Business Park"
-   }
+   },
+   "geometry": {"rings":[[[-77.43694,38.98312],[-77.43672,38.98289],[-77.4358,38.98295],[-77.43559,38.98218],[-77.43493,38.98117],[-77.43605,38.98088],[-77.43673,38.98104],[-77.43723,38.98146],[-77.43743,38.98125],[-77.43618,38.98071],[-77.43479,38.98088],[-77.43463,38.98037],[-77.4347,38.97938],[-77.43827,38.97932],[-77.43928,38.98038],[-77.44033,38.98116],[-77.44064,38.98209],[-77.43795,38.98374],[-77.43752,38.98369],[-77.43694,38.98312]],[[-77.43021,38.98072],[-77.4325,38.98226],[-77.43164,38.98433],[-77.43036,38.98455],[-77.4299,38.98326],[-77.42958,38.98162],[-77.4297,38.98152],[-77.42965,38.98109],[-77.43021,38.98072]],[[-77.43464,38.9813],[-77.43537,38.98247],[-77.43556,38.98464],[-77.43581,38.98494],[-77.43386,38.98619],[-77.43303,38.98595],[-77.4324,38.98551],[-77.432,38.98495],[-77.43192,38.98426],[-77.43254,38.9826],[-77.43292,38.98202],[-77.43357,38.98155],[-77.43464,38.9813]]]}
   },
   {
    "attributes": {
@@ -1414,7 +1526,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "SEE LEGI-2025-0049 FOR TIMELINE, WORKFLOW AND DOCUMENTS. YONDR-TARRING: A Special Exception to permit a data center use in the General Industry (GI) Zoning District.",
     "PlanName": "Yondr - Tarring"
-   }
+   },
+   "geometry": {"rings":[[[-77.57863,39.11752],[-77.57834,39.11766],[-77.57804,39.11756],[-77.5779,39.11728],[-77.57799,39.11697],[-77.57826,39.11682],[-77.57857,39.1169],[-77.57874,39.11723],[-77.57863,39.11752]]]}
   },
   {
    "attributes": {
@@ -1426,7 +1539,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "See LEGI-2024-0074 for all documents, timelines and workflow. Minor Special Exception to Modify Type C Buffer requirements for Utility Substations along portions of the proposed substation that are adjacent to compatible data center development",
     "PlanName": "Spring Valley Technology Park"
-   }
+   },
+   "geometry": {"rings":[[[-77.56934,39.0031],[-77.57102,39.00015],[-77.57223,39.00082],[-77.57102,39.00296],[-77.57082,39.00398],[-77.56934,39.0031]]]}
   },
   {
    "attributes": {
@@ -1438,7 +1552,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "See LEGI-2024-0074 for all documents, timelines and workflow. Special Exception to permit data center use in the IP Zoning District",
     "PlanName": "Spring Valley Technology Park"
-   }
+   },
+   "geometry": {"rings":[[[-77.58136,39.00458],[-77.58142,39.00441],[-77.58742,39.00565],[-77.58648,39.00766],[-77.58439,39.00815],[-77.58137,39.0068],[-77.5806,39.00661],[-77.58136,39.00458]],[[-77.5657,39.00765],[-77.56513,39.00725],[-77.56457,39.00766],[-77.56416,39.00732],[-77.56418,39.00704],[-77.56447,39.00676],[-77.5645,39.00416],[-77.56438,39.0044],[-77.56046,39.00462],[-77.56122,38.99912],[-77.56646,38.99653],[-77.56869,38.99916],[-77.57223,39.00082],[-77.57102,39.00296],[-77.5704,39.00624],[-77.57446,39.00667],[-77.57353,39.0124],[-77.57358,39.01293],[-77.57394,39.01417],[-77.57376,39.01422],[-77.57405,39.01483],[-77.57546,39.0163],[-77.57481,39.01655],[-77.57413,39.01659],[-77.57064,39.01575],[-77.5684,39.01457],[-77.56874,39.01352],[-77.56826,39.01041],[-77.5685,39.01017],[-77.56727,39.00981],[-77.5657,39.00765]],[[-77.56923,38.99999],[-77.56865,38.99983],[-77.56835,39.00047],[-77.56892,39.00064],[-77.56923,38.99999]]]}
   },
   {
    "attributes": {
@@ -1450,7 +1565,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "SEE LEGI-2024-0074 FOR DOCUMENTS, TIMELINE AND WORKFLOW. SPRING VALLEY TECHNOLOGY PARK: 4.06.02.D.2 Separation from Residential. Ground mounted Data Center Mechanical Equipment must be separated from adjacent property that has existing residential development, an approved CDP or plat or plan showing residential development, or Zoning District permitting residential uses, by a principal building, or is otherwise not permitted adjacent to property with existing residential development, an approved CDP or plat or plan showing residential development, or Zoning District permitting residential uses",
     "PlanName": "Spring Valley Technology Park"
-   }
+   },
+   "geometry": {"rings":[[[-77.58136,39.00458],[-77.58142,39.00441],[-77.58742,39.00565],[-77.58648,39.00766],[-77.58439,39.00815],[-77.58137,39.0068],[-77.5806,39.00661],[-77.58136,39.00458]],[[-77.5657,39.00765],[-77.56513,39.00725],[-77.56457,39.00766],[-77.56416,39.00732],[-77.56418,39.00704],[-77.56447,39.00676],[-77.5645,39.00416],[-77.56438,39.0044],[-77.56046,39.00462],[-77.56122,38.99912],[-77.56646,38.99653],[-77.56869,38.99916],[-77.57223,39.00082],[-77.57102,39.00296],[-77.5704,39.00624],[-77.57446,39.00667],[-77.57353,39.0124],[-77.57358,39.01293],[-77.57394,39.01417],[-77.57376,39.01422],[-77.57405,39.01483],[-77.57546,39.0163],[-77.57481,39.01655],[-77.57413,39.01659],[-77.57064,39.01575],[-77.5684,39.01457],[-77.56874,39.01352],[-77.56826,39.01041],[-77.5685,39.01017],[-77.56727,39.00981],[-77.5657,39.00765]],[[-77.56923,38.99999],[-77.56865,38.99983],[-77.56835,39.00047],[-77.56892,39.00064],[-77.56923,38.99999]]]}
   },
   {
    "attributes": {
@@ -1462,7 +1578,8 @@
     "PlanStatus": "Submitted",
     "PlanDescription": "SEE LEGI-2026-0020 FOR DOCUMENTS, TIMELINE AND WORKFLOW. Relocation Drive Data Center-A Special Exception to permit the redevelopment of existing Data Center uses at a 0.86 FAR.",
     "PlanName": "Relocation Drive Data Center"
-   }
+   },
+   "geometry": {"rings":[[[-77.44163,38.98537],[-77.44261,38.98484],[-77.44421,38.98623],[-77.44227,38.98816],[-77.44039,38.98719],[-77.44104,38.98589],[-77.44163,38.98537]]]}
   },
   {
    "attributes": {
@@ -1474,7 +1591,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "SEE LEGI-2026-0019 FOR DOCUMENTS, TIMELINE AND WORKFLOW. Relocation Drive Data Center-- A Special Exception to permit the redevelopment of existing Data Center uses.",
     "PlanName": "Relocation Drive Data Center"
-   }
+   },
+   "geometry": {"rings":[[[-77.44163,38.98537],[-77.44261,38.98484],[-77.44421,38.98623],[-77.44227,38.98816],[-77.44039,38.98719],[-77.44104,38.98589],[-77.44163,38.98537]]]}
   },
   {
    "attributes": {
@@ -1486,7 +1604,8 @@
     "PlanStatus": "Approved",
     "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
     "PlanName": "45365 Vintage Park Plaza VERIF"
-   }
+   },
+   "geometry": {"rings":[[[-77.43338,38.98374],[-77.43349,38.98292],[-77.4325,38.9827],[-77.43318,38.9818],[-77.43478,38.98297],[-77.43497,38.98297],[-77.43475,38.9837],[-77.43422,38.98418],[-77.43376,38.98434],[-77.43338,38.98374]]]}
   },
   {
    "attributes": {
@@ -1498,7 +1617,8 @@
     "PlanStatus": "Approved",
     "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
     "PlanName": "45335 Vintage Park Plaza VERIF"
-   }
+   },
+   "geometry": {"rings":[[[-77.4325,38.9827],[-77.43349,38.98292],[-77.43338,38.98374],[-77.43367,38.98427],[-77.4319,38.98443],[-77.4325,38.9827]]]}
   },
   {
    "attributes": {
@@ -1510,7 +1630,8 @@
     "PlanStatus": "Approved",
     "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
     "PlanName": "22894 Pacific Blvd VERIF"
-   }
+   },
+   "geometry": {"rings":[[[-77.43464,38.9813],[-77.43527,38.98223],[-77.43548,38.98296],[-77.43478,38.98297],[-77.43318,38.9818],[-77.43357,38.98155],[-77.43464,38.9813]]]}
   },
   {
    "attributes": {
@@ -1522,7 +1643,8 @@
     "PlanStatus": "Approved",
     "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
     "PlanName": "45200 Business Court VERIF"
-   }
+   },
+   "geometry": {"rings":[[[-77.4358,38.98295],[-77.43572,38.98253],[-77.43611,38.98246],[-77.43602,38.9822],[-77.43707,38.98155],[-77.43711,38.98139],[-77.43813,38.98239],[-77.43694,38.98312],[-77.43672,38.98289],[-77.4358,38.98295]]]}
   },
   {
    "attributes": {
@@ -1534,7 +1656,8 @@
     "PlanStatus": "Approved",
     "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
     "PlanName": "45195 Business Court VERIF"
-   }
+   },
+   "geometry": {"rings":[[[-77.4364,38.98075],[-77.43806,38.9807],[-77.43901,38.98013],[-77.44009,38.98104],[-77.44007,38.98123],[-77.43842,38.98224],[-77.4374,38.98121],[-77.4364,38.98075]]]}
   },
   {
    "attributes": {
@@ -1546,7 +1669,8 @@
     "PlanStatus": "Approved",
     "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
     "PlanName": "45240 Business Court VERIF"
-   }
+   },
+   "geometry": {"rings":[[[-77.43711,38.98139],[-77.43707,38.98155],[-77.43602,38.9822],[-77.43611,38.98246],[-77.43572,38.98253],[-77.43493,38.98118],[-77.43615,38.98088],[-77.43682,38.98109],[-77.43711,38.98139]]]}
   },
   {
    "attributes": {
@@ -1558,7 +1682,8 @@
     "PlanStatus": "Approved",
     "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
     "PlanName": "22870 Pacific Blvd VERIF"
-   }
+   },
+   "geometry": {"rings":[[[-77.4319,38.98443],[-77.43294,38.98443],[-77.43415,38.98421],[-77.43475,38.9837],[-77.43497,38.98297],[-77.43548,38.98296],[-77.43556,38.98464],[-77.43581,38.98494],[-77.43386,38.98619],[-77.43315,38.986],[-77.4325,38.9856],[-77.43203,38.98503],[-77.4319,38.98443]]]}
   },
   {
    "attributes": {
@@ -1570,7 +1695,8 @@
     "PlanStatus": "Approved",
     "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
     "PlanName": "Project Aspen DETER"
-   }
+   },
+   "geometry": {"rings":[[[-77.53627,39.04786],[-77.53781,39.04835],[-77.54201,39.0489],[-77.54057,39.05572],[-77.53857,39.05547],[-77.53852,39.05566],[-77.53821,39.05512],[-77.538,39.05526],[-77.53818,39.05542],[-77.53783,39.05538],[-77.53739,39.05377],[-77.5308,39.05207],[-77.53127,39.05178],[-77.53166,39.05103],[-77.53202,39.04998],[-77.53208,39.04916],[-77.53586,39.04934],[-77.53627,39.04786]]]}
   },
   {
    "attributes": {
@@ -1582,7 +1708,8 @@
     "PlanStatus": "Approved",
     "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
     "PlanName": "Sterling Blvd Williamsbrg Rd Chase Heritage Cir"
-   }
+   },
+   "geometry": {"rings":[[[-77.57863,39.11752],[-77.57834,39.11766],[-77.57804,39.11756],[-77.5779,39.11728],[-77.57799,39.11697],[-77.57826,39.11682],[-77.57857,39.1169],[-77.57874,39.11723],[-77.57863,39.11752]]]}
   },
   {
    "attributes": {
@@ -1594,7 +1721,8 @@
     "PlanStatus": "Approved",
     "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
     "PlanName": "Kincora Determination Request - Utility Substation"
-   }
+   },
+   "geometry": {"rings":[[[-77.43224,39.03734],[-77.43222,39.03612],[-77.43425,39.03632],[-77.43483,39.03706],[-77.43519,39.0368],[-77.43528,39.03689],[-77.43493,39.03717],[-77.4357,39.03795],[-77.43601,39.03856],[-77.43552,39.03895],[-77.4322,39.03909],[-77.43224,39.03734]],[[-77.43185,39.03168],[-77.43201,39.03157],[-77.43183,39.03914],[-77.43164,39.03914],[-77.43162,39.0359],[-77.43178,39.03549],[-77.43161,39.03453],[-77.43186,39.03436],[-77.43185,39.03168]]]}
   },
   {
    "attributes": {
@@ -1606,7 +1734,8 @@
     "PlanStatus": "Approved",
     "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
     "PlanName": "Prologis Park Building 4"
-   }
+   },
+   "geometry": {"rings":[[[-77.49544,38.95602],[-77.49834,38.95486],[-77.50055,38.95824],[-77.49661,38.95999],[-77.49627,38.95986],[-77.49588,38.95884],[-77.49544,38.95688],[-77.49594,38.95679],[-77.49544,38.95602]]]}
   },
   {
    "attributes": {
@@ -1618,7 +1747,8 @@
     "PlanStatus": "Approved",
     "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
     "PlanName": "True Noth Data Center Informal PROF"
-   }
+   },
+   "geometry": {"rings":[[[-77.53342,39.04305],[-77.53446,39.04291],[-77.53571,39.04298],[-77.53634,39.04257],[-77.53677,39.04176],[-77.53691,39.04105],[-77.53665,39.04025],[-77.53621,39.03958],[-77.53744,39.03956],[-77.53889,39.04013],[-77.53908,39.0405],[-77.53985,39.04112],[-77.54295,39.04459],[-77.53888,39.0459],[-77.53823,39.04771],[-77.53804,39.04769],[-77.53632,39.04705],[-77.53195,39.04399],[-77.53219,39.04353],[-77.53271,39.04318],[-77.53342,39.04305]]]}
   },
   {
    "attributes": {
@@ -1630,7 +1760,8 @@
     "PlanStatus": "Approved",
     "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
     "PlanName": "Sterling Technology Park DETER"
-   }
+   },
+   "geometry": {"rings":[[[-77.42663,38.99581],[-77.43048,38.99483],[-77.43125,38.99692],[-77.42807,38.99633],[-77.427,38.99654],[-77.42663,38.99581]]]}
   },
   {
    "attributes": {
@@ -1642,7 +1773,8 @@
     "PlanStatus": "Approved",
     "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
     "PlanName": ""
-   }
+   },
+   "geometry": {"rings":[[[-77.44717,38.99456],[-77.4469,38.99526],[-77.44633,38.99572],[-77.44487,38.9962],[-77.44452,38.99564],[-77.44514,38.99542],[-77.4452,38.99499],[-77.44507,38.99468],[-77.44551,38.99449],[-77.44515,38.99386],[-77.44717,38.99456]]]}
   },
   {
    "attributes": {
@@ -1654,7 +1786,8 @@
     "PlanStatus": "Approved",
     "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
     "PlanName": "22990 Indian Creek Dr DETER"
-   }
+   },
+   "geometry": {"rings":[[[-77.43314,38.98157],[-77.4325,38.98226],[-77.43021,38.98072],[-77.43075,38.98041],[-77.43103,38.98004],[-77.43314,38.98157]]]}
   },
   {
    "attributes": {
@@ -1666,7 +1799,8 @@
     "PlanStatus": "Approved",
     "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
     "PlanName": "Dulles North Industrial Park - Lot 4 DETER"
-   }
+   },
+   "geometry": {"rings":[[[-77.41533,39.0231],[-77.41636,39.02135],[-77.41838,39.0224],[-77.41724,39.02389],[-77.41668,39.02351],[-77.41533,39.0231]]]}
   },
   {
    "attributes": {
@@ -1678,7 +1812,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
     "PlanName": "Terminal Drive Buffer Waiver"
-   }
+   },
+   "geometry": {"rings":[[[-77.41815,38.98568],[-77.4175,38.98643],[-77.41665,38.98596],[-77.41833,38.98406],[-77.42063,38.98538],[-77.42052,38.98552],[-77.42061,38.98566],[-77.4204,38.98567],[-77.41965,38.9865],[-77.41815,38.98568]]]}
   },
   {
    "attributes": {
@@ -1690,7 +1825,8 @@
     "PlanStatus": "Approved",
     "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
     "PlanName": "Tech Park at Brambleton"
-   }
+   },
+   "geometry": {"rings":[[[-77.52724,38.95686],[-77.52598,38.95656],[-77.52581,38.95667],[-77.52376,38.95609],[-77.52232,38.95616],[-77.5223,38.95544],[-77.52566,38.95602],[-77.52631,38.95651],[-77.53226,38.95427],[-77.53714,38.95576],[-77.53765,38.95527],[-77.53879,38.95621],[-77.53822,38.95711],[-77.53744,38.95897],[-77.53263,38.95802],[-77.53192,38.95768],[-77.53106,38.95757],[-77.532,38.95564],[-77.53022,38.95511],[-77.52849,38.95574],[-77.52825,38.95626],[-77.53118,38.95709],[-77.53092,38.95764],[-77.5374,38.95905],[-77.53733,38.9592],[-77.5325,38.95825],[-77.5318,38.95792],[-77.53019,38.95775],[-77.52966,38.95746],[-77.52892,38.95741],[-77.52813,38.95705],[-77.52724,38.95686]]]}
   },
   {
    "attributes": {
@@ -1702,7 +1838,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
     "PlanName": "Vantage Data Centers VA31"
-   }
+   },
+   "geometry": {"rings":[[[-77.50567,39.07472],[-77.50579,39.07467],[-77.51079,39.07862],[-77.51006,39.08362],[-77.51062,39.08494],[-77.51093,39.08533],[-77.50953,39.08496],[-77.50094,39.08007],[-77.50094,39.07976],[-77.50239,39.078],[-77.50567,39.07472]]]}
   },
   {
    "attributes": {
@@ -1714,7 +1851,8 @@
     "PlanStatus": "Approved",
     "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
     "PlanName": "JK Tech Park No. 1 Vesting DETER"
-   }
+   },
+   "geometry": {"rings":[[[-77.57863,39.11752],[-77.57834,39.11766],[-77.57804,39.11756],[-77.5779,39.11728],[-77.57799,39.11697],[-77.57826,39.11682],[-77.57857,39.1169],[-77.57874,39.11723],[-77.57863,39.11752]]]}
   },
   {
    "attributes": {
@@ -1726,7 +1864,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
     "PlanName": "Vantage Data Centers VA16"
-   }
+   },
+   "geometry": {"rings":[[[-77.44029,38.99948],[-77.43994,38.99819],[-77.44078,38.99781],[-77.44157,38.99888],[-77.44253,38.99845],[-77.44345,38.99909],[-77.44303,38.99989],[-77.44284,38.99994],[-77.44104,38.99975],[-77.44029,38.99948]]]}
   },
   {
    "attributes": {
@@ -1738,7 +1877,8 @@
     "PlanStatus": "Approved",
     "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
     "PlanName": "Davis Drive DETER"
-   }
+   },
+   "geometry": {"rings":[[[-77.57863,39.11752],[-77.57834,39.11766],[-77.57804,39.11756],[-77.5779,39.11728],[-77.57799,39.11697],[-77.57826,39.11682],[-77.57857,39.1169],[-77.57874,39.11723],[-77.57863,39.11752]]]}
   },
   {
    "attributes": {
@@ -1750,7 +1890,8 @@
     "PlanStatus": "Approved",
     "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
     "PlanName": "Data Centers AO"
-   }
+   },
+   "geometry": {"rings":[[[-77.57863,39.11752],[-77.57834,39.11766],[-77.57804,39.11756],[-77.5779,39.11728],[-77.57799,39.11697],[-77.57826,39.11682],[-77.57857,39.1169],[-77.57874,39.11723],[-77.57863,39.11752]]]}
   },
   {
    "attributes": {
@@ -1762,7 +1903,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
     "PlanName": "45415 Leesburg Pike DETER"
-   }
+   },
+   "geometry": {"rings":[[[-77.44417,39.05705],[-77.44366,39.05623],[-77.44282,39.05567],[-77.44008,39.05523],[-77.44042,39.05441],[-77.44204,39.05244],[-77.44496,39.05396],[-77.4471,39.05557],[-77.447,39.05617],[-77.44593,39.05693],[-77.44435,39.05715],[-77.44417,39.05705]],[[-77.44395,39.06305],[-77.44298,39.06214],[-77.44173,39.06274],[-77.44109,39.06141],[-77.44091,39.05988],[-77.44214,39.05974],[-77.443,39.05925],[-77.44226,39.0587],[-77.44222,39.05803],[-77.44275,39.0576],[-77.44384,39.0574],[-77.44417,39.05811],[-77.44483,39.05878],[-77.44894,39.06063],[-77.44894,39.06145],[-77.44926,39.06209],[-77.4473,39.06303],[-77.4468,39.06365],[-77.44617,39.06388],[-77.44395,39.06305]]]}
   },
   {
    "attributes": {
@@ -1774,7 +1916,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
     "PlanName": "24141 Upper Woodside Ln DETER"
-   }
+   },
+   "geometry": {"rings":[[[-77.51757,38.95057],[-77.51887,38.9507],[-77.51978,38.95039],[-77.519,38.949],[-77.51819,38.94927],[-77.51935,38.94667],[-77.52124,38.94657],[-77.52291,38.94576],[-77.52339,38.94617],[-77.5244,38.94804],[-77.52539,38.94889],[-77.52337,38.95064],[-77.52243,38.95112],[-77.52123,38.95148],[-77.52047,38.95162],[-77.51845,38.95136],[-77.51697,38.95181],[-77.51757,38.95057]]]}
   },
   {
    "attributes": {
@@ -1786,7 +1929,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
     "PlanName": "Allegro North Parcel 2A"
-   }
+   },
+   "geometry": {"rings":[[[-77.57863,39.11752],[-77.57834,39.11766],[-77.57804,39.11756],[-77.5779,39.11728],[-77.57799,39.11697],[-77.57826,39.11682],[-77.57857,39.1169],[-77.57874,39.11723],[-77.57863,39.11752]]]}
   },
   {
    "attributes": {
@@ -1798,7 +1942,8 @@
     "PlanStatus": "Submitted - Online",
     "PlanDescription": "A letter to the County about a data center. The text is replaced in this fixture.",
     "PlanName": "Twin Creeks"
-   }
+   },
+   "geometry": {"rings":[[[-77.51663,39.07642],[-77.51619,39.07594],[-77.5159,39.07595],[-77.51532,39.07554],[-77.51404,39.07543],[-77.51404,39.0756],[-77.51321,39.07559],[-77.51326,39.07502],[-77.51387,39.07517],[-77.51429,39.07432],[-77.51277,39.0735],[-77.51392,39.07263],[-77.51593,39.07192],[-77.517,39.07073],[-77.51763,39.07041],[-77.51876,39.07014],[-77.51871,39.0724],[-77.5192,39.07305],[-77.51906,39.07313],[-77.51923,39.07339],[-77.52276,39.07337],[-77.52383,39.07394],[-77.52372,39.0747],[-77.52108,39.07457],[-77.52106,39.0747],[-77.518,39.07567],[-77.51663,39.07642]]]}
   },
   {
    "attributes": {
@@ -1810,7 +1955,8 @@
     "PlanStatus": "In Review",
     "PlanDescription": "SEE LEGI-2026-0019 FOR DOCUMENTS, TIMELINE AND WORKFLOW. Relocation Drive Data Center - A Zoning Concept Plan Amendment and Special Exception to permit the redevelopment of existing Data Center uses at a 0.86 FAR.",
     "PlanName": "Relocation Drive Data Center"
-   }
+   },
+   "geometry": {"rings":[[[-77.44163,38.98537],[-77.44261,38.98484],[-77.44421,38.98623],[-77.44227,38.98816],[-77.44039,38.98719],[-77.44104,38.98589],[-77.44163,38.98537]]]}
   },
   {
    "attributes": {
@@ -1820,9 +1966,10 @@
     "PlanApplicationDate": 1771511338000,
     "PlanType": "Zoning Map Amendment",
     "PlanStatus": "In Review",
-    "PlanDescription": "GLENN DRIVE NORTH & SOUTH\n\nZMAP-2024-0002: A Zoning Conversion in the Route 28 Tax District of 42.3 acres from the Planned Development\u2013Industrial Park (PD-IP) Zoning District under the 1972 Zoning Ordinance to the Industrial Park (IP) Zoning District under the Zoning Ordinance.\n\nSPEX-2024-0010: A Special Exception to allow for a 1.0 floor area ratio (FAR) of data centers uses.\n\nSPEX-2024-0062: A Special Exception to permit a Utility Substation on PIN # 033-29-0948-000.\n\nSPEX-2024-0065: A Special Exception to permit a Utility Substation on PIN # 033-17-9880-000.\n\nSPEX-2024-0116: A Minor Special Exception to permit Energy Storage, Utility Scale use.",
+    "PlanDescription": "GLENN DRIVE NORTH & SOUTH\n\nZMAP-2024-0002: A Zoning Conversion in the Route 28 Tax District of 42.3 acres from the Planned Development–Industrial Park (PD-IP) Zoning District under the 1972 Zoning Ordinance to the Industrial Park (IP) Zoning District under the Zoning Ordinance.\n\nSPEX-2024-0010: A Special Exception to allow for a 1.0 floor area ratio (FAR) of data centers uses.\n\nSPEX-2024-0062: A Special Exception to permit a Utility Substation on PIN # 033-29-0948-000.\n\nSPEX-2024-0065: A Special Exception to permit a Utility Substation on PIN # 033-17-9880-000.\n\nSPEX-2024-0116: A Minor Special Exception to permit Energy Storage, Utility Scale use.",
     "PlanName": "Glenn Drive North & South"
-   }
+   },
+   "geometry": {"rings":[[[-77.41393,38.98817],[-77.41295,38.98675],[-77.4129,38.98589],[-77.41637,38.98773],[-77.41815,38.98568],[-77.42045,38.98695],[-77.41993,38.98848],[-77.4182,38.98813],[-77.41725,38.98813],[-77.41464,38.9891],[-77.41393,38.98817]],[[-77.41776,38.98826],[-77.41812,38.98831],[-77.41805,38.9887],[-77.4169,38.99113],[-77.41573,38.99056],[-77.41474,38.98931],[-77.41661,38.98845],[-77.41776,38.98826]],[[-77.41871,38.99147],[-77.41787,38.99141],[-77.41715,38.99117],[-77.41837,38.98834],[-77.4225,38.98923],[-77.42218,38.98972],[-77.41922,38.99034],[-77.41966,38.99117],[-77.41923,38.99156],[-77.41871,38.99147]]]}
   },
   {
    "attributes": {
@@ -1834,7 +1981,13 @@
     "PlanStatus": "In Review",
     "PlanDescription": "Zoning Ordinance Amendment - Data Center Standards and Locations Phase 2 - For more information and documentation please see CPAM-2025-0001.",
     "PlanName": "Data Center Standards and Locations Phase 2"
-   }
+   },
+   "geometry": {"rings":[[[-77.57863,39.11752],[-77.57834,39.11766],[-77.57804,39.11756],[-77.5779,39.11728],[-77.57799,39.11697],[-77.57826,39.11682],[-77.57857,39.1169],[-77.57874,39.11723],[-77.57863,39.11752]]]}
   }
- ]
+ ],
+ "geometryType": "esriGeometryPolygon",
+ "spatialReference": {
+  "wkid": 4326,
+  "latestWkid": 4326
+ }
 }

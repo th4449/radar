@@ -8,9 +8,12 @@ Loudoun County, Virginia publishes two layers on its GIS host, logis.loudoun.gov
   it was filed. That includes applications still in review.
 
 The radar asks each layer for rows whose own name or description says "data center", dated in
-the last two years. It names only the fields it keeps and asks for no shapes. The plans layer
-also holds the name and email of the County employee a plan is assigned to. Those two fields
-are never asked for.
+the last two years. It names only the fields it keeps. The plans layer also holds the name and
+email of the County employee a plan is assigned to. Those two fields are never asked for.
+
+Each row comes with the boundary the County draws for it. One point is kept from it, the center
+of its largest part, so a site can be shown where the County's map shows the application. See
+collectors/arcgis.py.
 
 The host publishes no robots file. The County's GIS disclaimer covers liability only. See
 docs/sources/va_loudoun_applications.md. The records carry no applicant. A reviewer opens the
@@ -33,6 +36,9 @@ RECORD_PAGE = "https://loudouncountyvaeg.tylerhost.net/prod/selfservice#/plan/"
 TERMS = ("DATA CENTER", "DATACENTER", "DATA CTR")
 WINDOW_DAYS = 730
 COUNTY_FIPS = "51107"
+# West, south, east, north. A point outside it is not kept. The County's outline runs from
+# -77.962 to -77.328 and from 38.847 to 39.324.
+COUNTY_BOX = (-78.0, 38.8, -77.3, 39.35)
 
 LEGISLATIVE_FIELDS = (
     "OBJECTID", "LA_APPLICATION_NUMBER", "LA_APPLICATION_NAME", "LA_PROJECT_NAME",
@@ -49,14 +55,22 @@ def legislative_url(today: dt.date) -> str:
     since = (today - dt.timedelta(days=WINDOW_DAYS)).isoformat()
     words = text_filter(("LA_APPLICATION_NAME", "LA_PROJECT_NAME", "LA_DESCRIPTION"), TERMS)
     return query_url(
-        LEGISLATIVE, f"({words}) AND LA_APPROVAL_DATE >= DATE '{since}'", LEGISLATIVE_FIELDS
+        LEGISLATIVE,
+        f"({words}) AND LA_APPROVAL_DATE >= DATE '{since}'",
+        LEGISLATIVE_FIELDS,
+        shapes=True,
     )
 
 
 def plans_url(today: dt.date) -> str:
     since = (today - dt.timedelta(days=WINDOW_DAYS)).isoformat()
     words = text_filter(("PlanName", "PlanDescription"), TERMS)
-    return query_url(PLANS, f"({words}) AND PlanApplicationDate >= DATE '{since}'", PLAN_FIELDS)
+    return query_url(
+        PLANS,
+        f"({words}) AND PlanApplicationDate >= DATE '{since}'",
+        PLAN_FIELDS,
+        shapes=True,
+    )
 
 
 def is_plans(url: str) -> bool:
@@ -67,7 +81,7 @@ def parse(body: bytes, url: str) -> list[dict]:
     """One application per row, in the same shape for both layers."""
     out = []
     if is_plans(url):
-        for r in rows(body, PLAN_FIELDS):
+        for r in rows(body, PLAN_FIELDS, shapes_in=COUNTY_BOX):
             number = text(r["PlanNumber"])
             if not number:
                 raise LayoutChanged("a plan has no number")
@@ -83,10 +97,11 @@ def parse(body: bytes, url: str) -> list[dict]:
                     "date": day(r["PlanApplicationDate"]),
                     "date_is": "filed",
                     "page": f"{RECORD_PAGE}{guid}?tab=attachments" if guid else None,
+                    "point": r["point"],
                 }
             )
     else:
-        for r in rows(body, LEGISLATIVE_FIELDS):
+        for r in rows(body, LEGISLATIVE_FIELDS, shapes_in=COUNTY_BOX):
             number = text(r["LA_APPLICATION_NUMBER"])
             if not number:
                 raise LayoutChanged("a legislative application has no number")
@@ -101,6 +116,7 @@ def parse(body: bytes, url: str) -> list[dict]:
                     "date": day(r["LA_APPROVAL_DATE"]),
                     "date_is": "approved",
                     "page": None,
+                    "point": r["point"],
                 }
             )
     return sorted(out, key=lambda a: a["number"])

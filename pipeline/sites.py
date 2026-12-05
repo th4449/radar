@@ -10,6 +10,11 @@ Run after processing, and once a day even when nothing new arrived, because scor
   word of December 4, 2026. Until then a site waited as a candidate below a review threshold.
   That is the only status change made here, and the database refuses any other from a job.
 - A site is never deleted, merged or split here, and a signal never leaves a site.
+- A site sits at the middle of where its signals are. A signal says where in one of two ways.
+  A point is a measured spot, such as a well's coordinates, and points close together are one
+  site. A place is the center of a boundary a county draws for a case. It puts the site on the
+  map and groups nothing: two cases side by side are two cases, and the county's own number
+  already says which records are one.
 """
 
 from __future__ import annotations
@@ -70,8 +75,23 @@ def _label(group: Group, entity_names: dict[int, str]) -> str:
     return f"Unnamed site, {county} County"
 
 
-def _centroid(members: list[Item]) -> tuple[float, float] | None:
-    points = [m.point for m in members if m.point is not None]
+def _place(extracted: dict) -> tuple[float, float] | None:
+    """Where a county's map draws a case. For the map only: it never groups records."""
+    place = extracted.get("place")
+    if not isinstance(place, dict):
+        return None
+    try:
+        return float(place["lon"]), float(place["lat"])
+    except (KeyError, TypeError, ValueError):
+        return None
+
+
+def _centroid(
+    members: list[Item], places: dict[int, tuple[float, float]]
+) -> tuple[float, float] | None:
+    """The middle of the members' points, or of their places where a member has no point."""
+    spots = [m.point or places.get(m.signal_id) for m in members]
+    points = [p for p in spots if p is not None]
     if not points:
         return None
     return sum(p[0] for p in points) / len(points), sum(p[1] for p in points) / len(points)
@@ -101,6 +121,7 @@ def update_sites(
     scored: dict[int, Scored] = {}
     groups: dict[int, Group] = {}
     waiting: list[Item] = []
+    places: dict[int, tuple[float, float]] = {}
     summary = {"as_of": as_of.isoformat(), "unplaced": 0, "outside_states": 0}
     for signal_id, site_id, fips, entity_id, day, kind, confidence, extracted, slug, name in rows:
         if entity_id is not None:
@@ -115,6 +136,8 @@ def update_sites(
         if county[:2] not in STATES:
             summary["outside_states"] += 1
             continue
+        if (place := _place(extracted)) is not None:
+            places[signal_id] = place
         item = Item(
             signal_id, county, entity_id, _point(extracted), _names(extracted), day,
             _meeting(extracted),
@@ -129,7 +152,7 @@ def update_sites(
     # New sites, oldest first, then every waiting signal onto its site.
     stored_key: dict[int | str, int] = {key: key for key in groups}
     for group in plan.new_sites:
-        center = _centroid(group.members)
+        center = _centroid(group.members, places)
         stored_key[group.key] = conn.execute(
             """insert into public.sites (state, county_fips, label, geom)
                values (%s, %s, %s,
@@ -161,7 +184,7 @@ def update_sites(
     for site_id, group in sorted(groups.items()):
         result = score_site([scored[m.signal_id] for m in group.members], as_of, scoring)
         first = min(m.event_date for m in group.members)
-        center = _centroid(group.members)
+        center = _centroid(group.members, places)
         before, after = conn.execute(
             """with old as (select status from public.sites where id = %(id)s)
                update public.sites s

@@ -1159,6 +1159,24 @@ _LAND_USE = re.compile(
 )
 
 
+def _boundary_place(point: object, what: str, county: str) -> dict:
+    """Where a county's map draws a case, with where that came from. Empty if there is none.
+
+    Stored as "place", not "point". A point groups records that are close together. Two cases
+    side by side are two cases, so a place only puts a site on the map. See pipeline/sites.py.
+    """
+    if not isinstance(point, dict) or "lon" not in point or "lat" not in point:
+        return {}
+    return {
+        "place": {
+            "lon": point["lon"],
+            "lat": point["lat"],
+            "from": f"the center of the {what}'s boundary on {county} County's map. "
+            "A boundary can take in more land than any building.",
+        }
+    }
+
+
 def loudoun_applications_list(doc: Doc, rules: Rules) -> Outcome:
     """One signal for each Loudoun land-use application whose own name or description says
     "data center".
@@ -1212,6 +1230,7 @@ def loudoun_applications_list(doc: Doc, rules: Rules) -> Outcome:
                         "layer": row["layer"],
                     },
                     **({"page": row["page"]} if row["page"] else {}),
+                    **_boundary_place(row.get("point"), "application", "Loudoun"),
                 },
             )
         )
@@ -1283,6 +1302,7 @@ def pwc_applications_list(doc: Doc, rules: Rules) -> Outcome:
                         "district": case["district"],
                     },
                     **({"page": case["staff_report"]} if case["staff_report"] else {}),
+                    **_boundary_place(case.get("point"), "case", "Prince William"),
                 },
             )
         )
