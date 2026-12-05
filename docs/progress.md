@@ -2,6 +2,21 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## December 4, 2026 — The public text of all 57 alerts rewritten from the records
+
+**Why.** The owner published 50 alerts from the new page on the evening of December 4. Read from the hosted database, their headlines and bodies were short notes: "land-use application", "Map board meeting minutes", "bears watching". The seven older alerts read the same way, and one predicted a data center. Asked whether to draft text from the records, the owner answered: "Yes, draft them." Asked whether to put the drafts live, the owner answered "Yes, put them live", once for the 50 and once for the 7.
+
+- **What the text says now.** Each alert says what its records say. A Loudoun County application gives the County's type, number, name, filing date and status as read on December 3, and what the County's description says is asked for. An agenda gives the items it lists. A set of well reports gives the count, the date, the owner, the proposed use and the city, and says the reports do not say what is to be built.
+- **Where the text came from.** The signal's fields and the text of the document the signal was made from, read from the hosted database. No new request went to any source.
+- **Names.** No alert names a private individual. Four source files do, and the names are left out.
+- **How it was applied.** Six updates to `alerts.headline` and `alerts.body` through the database connector, on the owner's word. The database kept each alert's publish time, approval and count as they were, and logged each change as `alert.edited`.
+- **Verified on hosted.** The stored text of all 57 matches the drafts the owner read, by checksum. All 57 are still published and their sites are still published. For 29 Virginia drafts the number, type, name, date, status and alert were checked against the signals by program. The well report counts, dates, owners and uses were checked the same way. The agenda drafts were checked by reading the full text.
+- **Verified live.** The Virginia page lists the 31 new headlines and none of the old ones. The Texas page lists its 8. Alerts 56 and 95 show the new text and link their sources.
+- **No email was sent.** The email job runs only when started by hand.
+- **Found on the way.** The 31 Virginia alerts cover 13 named projects and one County rule-making. Two of the 31 are the County's own amendments on data center standards. Three are for a utility or a substation and are tied to a data center only by the project's other applications. One Michigan file says no application for a data center had been brought to the township. One Texas site is matched on a code name alone and no record there mentions data centers. Whether any of these should stay up is the owner's call.
+- **The publish page.** Its draft for a Loudoun application is one sentence: the number and the date. That is thinner than what the record holds. The page was not changed.
+- **Not verified:** whether the boxes on the publish page came up filled on the owner's screen.
+
 ## December 4, 2026 — One page to publish accepted sites
 
 **Why.** The owner accepted every waiting site and none appeared on the map. Read from the hosted database: 47 sites hold an acceptance (Virginia 31, Michigan 15, Texas 1), one Michigan site is marked unsure and no alert is drafted or published for any of them. Accepting and publishing are two steps, and the second meant opening 47 pages. Asked whether to build one page for it, the owner answered: "Yes, build it."
