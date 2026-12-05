@@ -18,7 +18,7 @@ Newest first. Each entry says what was built, what was verified live and what is
 - **Verified on hosted.** The database holds the two documents with their hashes and stored copies, 13 `zoning_application` signals dated April 20, 2022 to June 3, 2026 and 13 sites in Prince William County, all waiting for review. None has an alert. The 57 published alerts are as they were.
 - **The schedule is live.** The workflow file is on `main`, so GitHub starts the collector on Wednesdays at 10:32 UTC. The first scheduled run is December 9.
 - **No email was sent.** The email job runs only when started by hand.
-- **Not on the live site yet.** The site is pinned at `551e344`, so the Virginia page and the sources page still say Prince William is not read. Moving the pin needs the owner's word.
+- **On the live site, on the owner's word:** "Yes, move the pin." The SAC site's `radar.json` moved from `551e344` to `075db67` in SAC commit `7910a5f`, that file alone. The deployment finished. The live sources page carries the new line for Prince William and no longer says "Not read yet". The Virginia page lists both counties. The home page, the Texas and Michigan pages, the queue, the publish page and alert 95 answer.
 - **Not verified:** where each of the 13 cases stands today, and a scheduled run, which has not happened yet.
 
 ## December 4, 2026 — The public text of all 57 alerts rewritten from the records
