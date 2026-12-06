@@ -47,7 +47,18 @@ Loudoun County holds 228 of Virginia's rows and Prince William County 72. A camp
 OpenStreetMap's operator field can hold a person's name. The atlas says it removes such rows. The radar adds its own check.
 
 - **Operators.** The three states' rows named 64 operators on December 5, 2026. Each was read and each is a company. They are listed in the collector. An operator that is not on the list is not shown until a person has read it and added it.
-- **Facility names.** A name is shown when it reads as a company or a public body, when it carries a number, or when it begins with a listed operator's name. Of 479 named rows, 19 are shown without their name. The place stays on the map.
+- **Facility names.** On the owner's word of December 5, 2026, a facility shows the name the atlas's own map shows. The first build held back 19 of 479 names that did not plainly read as a facility. All 19 were read that day and each is a facility. Nothing now stands between a name tag on OpenStreetMap and the page, so a name that is a person's would show. The atlas says it removes such rows.
+
+## The check on a record's place
+
+On the owner's word of December 5, 2026, the site holds each record's place against this list.
+
+- **What it says.** One line, in one of four forms: the marker falls on a data center that already stands, it falls inside a campus the atlas maps as a data center, the nearest one is so far away with so many within 2 km, or none stands within 5 km. Distance is measured to a building's or campus's outline.
+- **Where.** Under the map on a public alert's page, where the built data centers are drawn from the start. And beside each record on the reviewer's page, with the reason a record has no place where it has none.
+- **What it is not.** It is not a signal and no score reads it. It cannot show a marker is right. It shows what stands at and around it. The line ends by saying the list is a volunteer map and that a data center that stands says nothing about a new one.
+- **Kept apart.** The check is worked out in the reader's browser from the set. Nothing from the atlas is written into a radar record.
+- **Run by hand on the 48 live places, December 5, 2026.** Of the 39 Virginia places that are not on the County's stand-in shape, 4 fall inside a mapped campus, 24 are within 1 km of a built data center, 6 are between 1 and 5 km and 5 have none within 5 km. The 5 on the stand-in are 3.9 km from the nearest. Texas: one place falls inside a mapped campus, two are 1.4 and 2.4 km from the nearest and one has none within 5 km.
+- **One thing it turned up.** Alert 50's place comes from well reports whose owner is Amazon Data Services, in Carson County, Texas. It falls inside a campus OpenStreetMap names Fermi Matador. Two sources name two parties for one piece of land. Nobody has looked into why.
 
 ## How the collector works
 
@@ -72,7 +83,7 @@ Every place the rows are shown says: "© OpenStreetMap contributors, Open Databa
 
 - **Switching it on** is three small changes: `method: http` in `config/sources.yaml`, the collector's line in `collectors/run.py` and a workflow file with a monthly schedule. Then one migration on the hosted database, one collector run and one processing run. The site's pin should move after that run, or the layer's switch will show and find nothing.
 - **The license reaches what the radar gives out.** The extract the map fetches is an adapted database under the Open Database License. That is stated in the set itself, in the map's key and on the method page. It does not reach the radar's own records, which are kept apart.
-- **The layer is off until a reader turns it on.** It can be on from the start if the owner wants it.
+- **The layer is off until a reader turns it on,** except on an alert's own page, where the check refers to it. It can be on from the start everywhere if the owner wants it.
 
 ## Requests made, December 5, 2026
 

@@ -43,6 +43,7 @@ import {
   type CountyCount,
   type MonthCount,
 } from "../lib/heat";
+import { loadBuilt } from "../lib/builtset";
 import { href } from "../lib/paths";
 import { countyPath, READ_FIPS, STATES, type StateInfo } from "../lib/places";
 import { configured, supabase } from "../lib/supabase";
@@ -1167,12 +1168,18 @@ export default function HeatMaps({
   county,
   alert,
   figures = false,
+  built = false,
+  paper = false,
 }: {
   state?: string;
   county?: string;
   /** The alert the page is about, where there is one. */
   alert?: number;
   figures?: boolean;
+  /** Start with the data centers already built drawn. */
+  built?: boolean;
+  /** The map sits on a paper page, outside the night band, so its words take the ink. */
+  paper?: boolean;
 }) {
   const [data, setData] = useState<Shared | null>(null);
   const [error, setError] = useState(false);
@@ -1210,11 +1217,20 @@ export default function HeatMaps({
   };
   const chooseBuilt = (on: boolean) => {
     setShowBuilt(on);
-    if (on && !builtSet)
-      fetchSet<BuiltSet>("existing_data_centers").then(
-        (d) => d && setBuiltSet(d),
-      );
+    if (!on || builtSet) return;
+    setWaiting(true);
+    setLayerFailed(false);
+    // The same copy the check under an alert's map reads, so a page asks for it once.
+    loadBuilt().then((d) => {
+      setWaiting(false);
+      if (d) setBuiltSet(d);
+      else setLayerFailed(true);
+    });
   };
+  // An alert's own page holds its place against the built data centers, so it draws them.
+  useEffect(() => {
+    if (built) chooseBuilt(true);
+  }, [built]);
   const droughtMap = useMemo(
     () => (droughtSet ? droughtByCounty(droughtSet) : null),
     [droughtSet],
@@ -1272,11 +1288,11 @@ export default function HeatMaps({
   return (
     <section
       class={
-        states.length > 2
+        (states.length > 2
           ? "heat-maps two three"
           : states.length > 1
             ? "heat-maps two"
-            : "heat-maps"
+            : "heat-maps") + (paper ? " paper" : "")
       }
     >
       {figures && <Figures data={data} states={states} />}

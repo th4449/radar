@@ -17,6 +17,7 @@ import { supabase } from "../lib/supabase";
 import type { Alert, Decision, DocumentRef, Reason, Review, Signal, Site } from "../lib/types";
 import { href } from "../lib/paths";
 import { pilotState } from "../lib/pilot";
+import { BuiltCheck } from "./BuiltCheck";
 import { Check } from "./Check";
 import {
   DECISION_CHOICES,
@@ -105,8 +106,18 @@ function Facts({ rows }: { rows: [string, unknown][] }) {
   );
 }
 
-function SignalBlock({ signal, source }: { signal: Signal; source: DocumentRef | undefined }) {
+function SignalBlock({
+  signal,
+  source,
+  state,
+}: {
+  signal: Signal;
+  source: DocumentRef | undefined;
+  state: string;
+}) {
   const x = signal.extracted as Record<string, any>;
+  // A measured point, or the center of the boundary a county draws for the record.
+  const spot: { lon: unknown; lat: unknown } | undefined = x.point ?? x.place ?? undefined;
   const reasons: Reason[] = x.reasons ?? [];
   const snippets: string[] = x.snippets ?? [];
   const freeText: Record<string, string[]> = x.free_text_matches ?? {};
@@ -197,6 +208,15 @@ function SignalBlock({ signal, source }: { signal: Signal; source: DocumentRef |
           {String(x.point.from)}
         </p>
       )}
+      {spot && (
+        <BuiltCheck
+          state={state}
+          lon={Number(spot.lon)}
+          lat={Number(spot.lat)}
+          lead="Place check. "
+        />
+      )}
+      {!spot && typeof x.no_place === "string" && <p class="note">No place. {x.no_place}</p>}
 
       <Check guide={guide} />
 
@@ -531,7 +551,11 @@ function Page({ account }: { account: Account }) {
         ))}
       </ol>
       {signals.map((signal) => (
-        <SignalBlock signal={signal} source={refs.get(signal.document_id)} />
+        <SignalBlock
+          signal={signal}
+          source={refs.get(signal.document_id)}
+          state={site.state}
+        />
       ))}
 
       <h2>Decisions so far</h2>

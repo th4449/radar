@@ -23,7 +23,6 @@ from __future__ import annotations
 import json
 
 from collectors.base import Collector, FetchResult, LayoutChanged, Reduced
-from pipeline.entities import classify_party
 
 SITE = "https://immm-sfa.github.io/datacenter-atlas/"
 CENTROIDS = f"{SITE}im3_datacenter_centroids.geojson"
@@ -110,12 +109,6 @@ REVIEWED_OPERATORS = frozenset(
         "Yondr",
     }
 )
-# How a reviewed operator's name begins, and three short forms the atlas's facility names use.
-_OPERATOR_WORDS = frozenset(o.split()[0].lower() for o in REVIEWED_OPERATORS) | {
-    "amazon",
-    "aws",
-    "qts",
-}
 
 
 def _features(body: bytes) -> list[dict]:
@@ -138,29 +131,21 @@ def _operator(value: object) -> str | None:
     """The operator, if it is one a person has read and found to be an organization.
 
     OpenStreetMap's operator field can hold a person's name. The atlas says it removes such
-    rows. This is a second check, and the radar's own rule: a name that is not plainly an
-    organization is not shown. The place stays on the map without it.
+    rows. This is a second check, and the radar's own rule: an operator nobody has read is
+    not shown. The place stays on the map without it.
     """
     cleaned = _clean(value)
     return cleaned if cleaned in REVIEWED_OPERATORS else None
 
 
 def _name(value: object) -> str | None:
-    """A facility's name, if it reads as a facility and not as a person.
+    """A facility's name, as the atlas has it.
 
-    Kept when it shows a company or public body, when it carries a number, as "Amazon IAD-10"
-    and a street address do, or when it begins with a reviewed operator's name.
+    On the owner's word of December 5, 2026: a facility shows the name the atlas's own map
+    shows. Until then a name was shown only when it read as a facility, and 19 of 479 were
+    held back. All 19 were read that day and each is a facility.
     """
-    cleaned = _clean(value)
-    if cleaned is None:
-        return None
-    if classify_party(cleaned).kind in ("company", "public_body"):
-        return cleaned
-    if any(ch.isdigit() for ch in cleaned):
-        return cleaned
-    if cleaned.split()[0].strip(",:").lower() in _OPERATOR_WORDS:
-        return cleaned
-    return None
+    return _clean(value)
 
 
 def _row(feature: object) -> tuple[dict, dict] | None:

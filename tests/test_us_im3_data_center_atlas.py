@@ -91,22 +91,25 @@ def test_outlines_are_buildings_and_campuses_and_never_bare_points():
     )
 
 
-def test_a_name_that_is_not_plainly_an_organization_is_left_out_and_the_place_kept():
+def test_an_operator_nobody_has_read_is_left_out_and_a_facility_keeps_the_atlas_name():
     """OpenStreetMap's operator field can hold a person. Only an operator a person has read is
-    shown, and a facility name only when it reads as a facility."""
+    shown. A facility shows the name the atlas's own map shows, on the owner's word of
+    December 5, 2026."""
     cut = json.loads(read("centroids-cut.geojson"))
     row = next(f for f in cut["features"] if f["properties"]["name"] == "Equinix Infomart")
     row["properties"]["operator"] = "John Q. Smith"
-    other = next(f for f in cut["features"] if f["properties"]["name"] == "VIRTBIZ")
-    other["properties"]["name"] = "Mary Jones"
     kept = read_centroids(json.dumps(cut).encode())["places"]
     infomart = next(p for p in kept if p["name"] == "Equinix Infomart")
     assert infomart["operator"] is None and infomart["kind"] == "building"
-    assert not any(p["name"] == "Mary Jones" for p in kept) and len(kept) == 27
-    # Names that read as facilities are kept: a legal form, a number, a reviewed operator.
-    names = {p["name"] for p in kept}
-    assert {"VeriSign Incorporated", "Amazon IAD-10", "Equinix DC14", "DataBank"} <= names
     assert all(p["operator"] in REVIEWED_OPERATORS for p in kept if p["operator"])
+    # Every name the atlas gives in the three states is kept, with its spaces tidied.
+    given = {
+        " ".join(f["properties"]["name"].split())
+        for f in cut["features"]
+        if f["properties"]["state_abb"] in ("TX", "VA", "MI") and f["properties"]["name"]
+    }
+    assert {p["name"] for p in kept if p["name"]} == given
+    assert {"VIRTBIZ", "VeriSign Incorporated", "Amazon IAD-10", "DataBank"} <= given
 
 
 @pytest.mark.parametrize(

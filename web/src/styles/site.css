@@ -230,6 +230,14 @@ figure.heat { margin: 0; }
 .heat-maps.on-paper figcaption { color: var(--ink); }
 .heat-maps.on-paper .heat-key { color: var(--soft); }
 .heat-maps.on-paper .heat-key-title { color: var(--ink); }
+/* An alert's page draws the map on paper too, with its controls and keys. They take the ink. */
+.heat-maps.paper figcaption, .heat-maps.paper .heat-key-title, .heat-maps.paper .loop output { color: var(--ink); }
+.heat-maps.paper .heat-key, .heat-maps.paper .plant-key, .heat-maps.paper .heat-credit, .heat-maps.paper .layers legend, .heat-maps.paper .layers-wait { color: var(--soft); }
+.heat-maps.paper .layers { color: var(--ink); border-top-color: var(--rule); }
+.heat-maps.paper .layers input, .heat-maps.paper .loop input[type="range"] { accent-color: var(--ink); }
+.heat-maps.paper .loop { border-color: var(--rule); }
+.heat-maps.paper .loop-play { color: var(--ink); border-color: var(--ink); }
+.heat-maps.paper .loop-play:hover:not(:disabled) { background: var(--ink); border-color: var(--ink); color: var(--paper); }
 figure.heat figcaption { display: flex; justify-content: space-between; gap: 1rem; font-family: var(--serif); font-size: 1.1rem; font-weight: 600; color: #fff; padding: 0.7rem 0 0; }
 .heat-key { display: grid; grid-template-columns: auto minmax(0, 26rem) auto; gap: 0.6rem 2rem; align-items: start; margin: 1.6rem 0 0; font-size: 0.86rem; color: var(--night-soft); }
 .heat-key-title { color: var(--night-ink); font-weight: 600; padding-top: 0.05rem; }

@@ -2,6 +2,35 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## December 5, 2026 — Every facility name shown, and each place held against the built data centers
+
+**Built locally. Nothing is pushed, the hosted database is as it was and the site's pin has not moved.**
+
+**The owner's words:** "The facilities can display the names that are on the layer I just shared. Our site should use that data layer to double check our data. What we can display is much richer data".
+
+- **Names.** A facility shows the name the atlas's own map shows. The 19 names held back were read first and each is a facility. Operators still come from the list a person has read.
+- **The check.** A new line holds a record's place against the built data centers: on one, inside a mapped campus, the nearest and how far with the count within 2 km, or none within 5 km. It is under the map on a public alert's page and beside each record on the reviewer's page. It is worked out in the browser from the set, feeds no score and writes nothing into a radar record. See `web/src/lib/builtcheck.ts`.
+- **An alert's page draws the built data centers from the start,** because the line refers to them.
+- **The reviewer's page says why a record has no place,** where it has none.
+- **An older flaw, fixed.** On an alert's page the map's controls and keys were pale text on the pale page. They take the ink now.
+
+**The check, run by hand on the 48 live places.** Read-only, against the atlas files of November 14.
+
+- Virginia, 39 places off the stand-in shape: 4 fall inside a mapped campus, 24 are within 1 km of a built data center, 6 are between 1 and 5 km and 5 have none within 5 km. Nothing in this says a marker is wrong.
+- The 5 places on the County's stand-in shape are 3.9 km from the nearest built data center.
+- Texas, 4 places: one falls inside a mapped campus, two are 1.4 and 2.4 km from the nearest and one has none within 5 km.
+- **Alert 50.** Its place comes from well reports whose owner is Amazon Data Services, in Carson County. It falls inside a campus OpenStreetMap names Fermi Matador. Two sources name two parties for one piece of land. Nobody has looked into why.
+
+**Verified locally.** 1,765 Python tests and 176 site tests pass, up from 168. Lint, format and the type check are clean and the site builds 367 pages for `/radar`. In the preview, with sample alerts: one alert's page said "The nearest data center already built is Equinix DC21, about 50 meters away. 88 stand within 2 km." with the layer on and its key legible, one said none stands within 5 km, one fell inside a mapped campus, and an alert on the stand-in shape showed no line and no layer. The local rows were removed afterwards.
+
+**For the owner.**
+
+- I read the third sentence as: the atlas is the check, and the radar's own records are the richer thing to show. If it meant more of the atlas on the page, that is a different build.
+- With the name rule gone, a name tag on OpenStreetMap that is a person's name would show. None is one today.
+- A campus is land and a map can draw it before its buildings are done. The line says "a campus the atlas maps as a data center", not "already stands".
+
+**Not verified.** The check line on the reviewer's page in a browser: it is the same part as on the alert's page and passes the type check, and I did not sign in to see it. The layer and the line on a phone.
+
 ## December 5, 2026 — Five markers were wrong, and data centers already built become a layer
 
 **Built locally. Nothing is pushed, the hosted database is as it was and the site's pin has not moved.**

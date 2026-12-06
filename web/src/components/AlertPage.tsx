@@ -1,5 +1,6 @@
 import { useEffect, useState } from "preact/hooks";
 import { StageTrack } from "./Stages";
+import { BuiltCheck } from "./BuiltCheck";
 import HeatMaps from "./HeatMap";
 import {
   fetchAlert,
@@ -150,6 +151,7 @@ export default function AlertPage() {
   if (alert === undefined) return <p class="note">Loading.</p>;
 
   const state = stateByCode(alert.state);
+  const at = pointOf(alert);
   const county = countyPath(alert.county_fips);
   const reviewers =
     alert.confirmed_by_count === 1
@@ -187,14 +189,17 @@ export default function AlertPage() {
         {whereLine(alert.state, alert.county_fips)}, outlined on the map. The
         colors show how many public records the radar gathered in each county in
         the past year.
-        {pointOf(alert) &&
+        {at &&
           " The larger white marker is where this alert's record places it."}
       </p>
       <HeatMaps
         state={alert.state}
         county={alert.county_fips}
         alert={alert.alert_id}
+        built={at !== null}
+        paper
       />
+      {at && <BuiltCheck state={alert.state} lon={at[0]} lat={at[1]} />}
       <p>
         {county && <a href={href(county)}>Every alert in this county</a>}
         {county && state && ". "}
