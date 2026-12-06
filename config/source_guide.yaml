@@ -10,6 +10,7 @@
 #   water    water
 #   permits  state permits
 #   money    tax breaks, lobbying and political money
+#   built    data centers already built
 # Each kind's "about" line names what the site reads today in that kind. Change it when a
 # source in the kind starts or stops being read.
 
@@ -29,6 +30,9 @@ kinds:
   money:
     name: Tax breaks, lobbying and political money
     about: Tax limit applications, registered data centers, lobby registrations and the QPQ Tracker's study.
+  built:
+    name: Data centers already built
+    about: A research atlas of data centers that stand today, drawn from a map volunteers keep. Context for the map. It is not a public record and makes no signal.
 
 sources:
   tx_agendas_legistar:
@@ -102,6 +106,11 @@ sources:
     publisher: Michigan Public Service Commission
     record: A utility docket or order.
     cannot: Not read. The state's terms bar a program.
+  us_im3_data_center_atlas:
+    kind: built
+    publisher: IM3 Open Source Data Center Atlas, Pacific Northwest National Laboratory, from OpenStreetMap
+    record: A data center that stands today, as a point, a building outline or a campus outline, with its name and operator where volunteers have mapped them.
+    cannot: It is a volunteer map, not a public record. It misses data centers nobody has mapped, and a data center that stands says nothing about a new one.
   us_eia_power_plants:
     kind: power
     publisher: U.S. Energy Information Administration, Form EIA-860M

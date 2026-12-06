@@ -1,7 +1,10 @@
-"""Context for the maps and pages, rebuilt from the newest stored copies of three sources.
+"""Context for the maps and pages, rebuilt from the newest stored copies of their sources.
 
     power_plants  EIA's generator inventory: Texas and Michigan plants, operating and planned.
     drought       the Drought Monitor's newest week for each state's counties.
+    existing_data_centers
+                  data centers that stand today in Texas, Virginia and Michigan, from the IM3
+                  atlas: a point for each and the outline of each building and campus.
     tax_breaks    Texas JETI applications, each with its documents, its county and, once signed,
                   the terms in the current agreements table.
 
@@ -27,6 +30,7 @@ from collectors.base import ArchiveStore, LayoutChanged
 from collectors.tx import comptroller_jeti as jeti
 from collectors.tx import ethics_lobby, franchise_taxpayers, puc_interchange
 from collectors.us import drought_monitor, eia_power_plants
+from collectors.us import im3_data_center_atlas as im3
 from pipeline.config import CONFIG_DIR
 from pipeline.counties import CountyIndex
 from pipeline.districts import county_by_number, district_home
@@ -89,6 +93,41 @@ def drought(conn: psycopg.Connection, store: ArchiveStore) -> dict | None:
         ]
         sources.append(_source(row))
     return {"credit": "Data courtesy of NDMC.", "states": states, "sources": sources}
+
+
+def existing_data_centers(conn: psycopg.Connection, store: ArchiveStore) -> dict | None:
+    """The atlas's points, and its outlines where a copy of them is stored.
+
+    The rows are OpenStreetMap's under the Open Database License. The set says so, so every
+    page that draws them can.
+    """
+    slug = im3.Im3DataCenterAtlas.source_id
+    points = _newest(conn, slug, im3.CENTROIDS)
+    if not points:
+        return None
+    sources = []
+    kept: dict[str, list] = {"places": [], "outlines": []}
+    for key, rows in (("places", points), ("outlines", _newest(conn, slug, im3.FOOTPRINTS))):
+        if not rows:
+            continue
+        row = rows[0]
+        kept[key] = json.loads(store.get(row[2]))[key]
+        meta = row[5] or {}
+        sources.append(
+            _source(
+                row,
+                original_sha256=meta.get("original_sha256"),
+                file_last_modified=meta.get("file_last_modified"),
+            )
+        )
+    return {
+        "credit": im3.CREDIT,
+        "license": im3.LICENSE,
+        "license_url": im3.LICENSE_URL,
+        "atlas": im3.SITE,
+        **kept,
+        "sources": sources,
+    }
 
 
 TERMS = ("applicant", "project_type", "investment", "limitation", "jobs")
@@ -386,6 +425,7 @@ def water_releases(conn: psycopg.Connection, store: ArchiveStore) -> dict | None
 BUILDERS = {
     "power_plants": power_plants,
     "drought": drought,
+    "existing_data_centers": existing_data_centers,
     "tax_breaks": tax_breaks,
     "new_companies": new_companies,
     "lobby_clients": lobby_clients,

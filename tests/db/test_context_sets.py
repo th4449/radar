@@ -7,7 +7,10 @@ was built from.
 
   public.context_sets        written by the pipeline only. No one reads the table directly.
   public.context_set(name)   anyone. One set: power_plants, drought, tax_breaks, new_companies,
-                             lobby_clients or water_releases.
+                             lobby_clients, water_releases or existing_data_centers.
+
+The last was added December 5, 2026: data centers that stand today, from the IM3 atlas. Its rows
+are OpenStreetMap's under the Open Database License, so the set must say so to whoever reads it.
 """
 
 from __future__ import annotations
@@ -59,6 +62,20 @@ def test_the_lists_from_the_method_experiments_can_be_stored_and_read(db, name):
     put(db, name, {"sources": [SOURCE], "rows": []})
     with as_anon(db):
         assert db.execute("select public.context_set(%s)", [name]).fetchone()[0]["rows"] == []
+
+
+def test_existing_data_centers_can_be_stored_and_anyone_reads_them_with_their_license(db):
+    payload = {
+        "sources": [SOURCE],
+        "license": "Open Database License (ODbL) 1.0",
+        "credit": "© OpenStreetMap contributors",
+        "places": [{"state": "VA", "lon": -77.45, "lat": 39.02}],
+    }
+    put(db, "existing_data_centers", payload)
+    with as_anon(db):
+        got = db.execute("select public.context_set('existing_data_centers')").fetchone()[0]
+    assert got["license"].startswith("Open Database License")
+    assert "OpenStreetMap" in got["credit"] and len(got["places"]) == 1
 
 
 def test_a_set_must_name_its_sources(db):

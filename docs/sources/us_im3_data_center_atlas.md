@@ -1,0 +1,81 @@
+# IM3 Open Source Data Center Atlas, existing data centers
+
+- Source id: `us_im3_data_center_atlas`
+- Site: https://immm-sfa.github.io/datacenter-atlas/
+- Checked: December 5, 2026
+- Result: **allowed. Built and switched off.** The data is open under the Open Database License and the atlas's own site publishes no robots file. The source stays `manual`, with no schedule and no run on the hosted database, until the owner switches it on.
+- Layer: context
+
+## What it is
+
+A research data set of the IM3 project at Pacific Northwest National Laboratory. It maps data centers that stand today in the United States. The atlas takes them from OpenStreetMap, a map that volunteers keep. It also publishes where a model places new data centers by 2035, with transmission lines, water service areas and fiber density as layers of its own map.
+
+The owner asked on December 5, 2026 to bring in its data and functions "where allowed and useful".
+
+## What was verified
+
+- **The data license.** The atlas's record in the MSD-LIVE repository gives the license as the Open Database License 1.0, because the rows come from OpenStreetMap. Anyone may copy, use and adapt the data. Three duties follow. Credit OpenStreetMap's contributors. Say the data is under the license. Keep any adapted database that is given to others under the same license.
+- **The citation the atlas asks for.** Mongird, K., Thurber, T., Vernon, C., Burleyson, C., Akdemir, K. Z., & Rice, J. (2026). IM3 Open Source Data Center Atlas (v2026.11.02) [Data set]. MSD-LIVE Data Repository. https://doi.org/10.57931/17054299
+- **The code license.** The atlas's code is on GitHub as `IMMM-SFA/datacenter-atlas` under a BSD 2-Clause license held by Battelle. Read at commit `472c679`. The radar copies none of its code.
+- **Robots rules, the atlas's site.** `https://immm-sfa.github.io/robots.txt` answered 404. The host publishes none.
+- **Robots rules, MSD-LIVE.** `https://data.msdlive.org/robots.txt` answered 502. A robots file that cannot be read is a closed door. No program of the radar's asks that host for anything. Its record page was read once with a web reading tool, for the license and the citation.
+- **The two files the atlas's own map loads,** both from `immm-sfa.github.io/datacenter-atlas/`:
+  - `im3_datacenter_centroids.geojson`: one point for each data center. 497,573 bytes, 1,850 rows, last changed November 14, 2026. SHA-256 `b55d72a8a5887a2d1d0390894eced810f06b789ecc2a5652b4675c82a2bfd28c`.
+  - `im3_datacenter_footprints.geojson`: the outline of each building and campus. 1,397,092 bytes, 2,008 rows. SHA-256 `68dd8aa5bf025bc75338607d0056ed6624a325bb33b8308662d1f9faa5945d6f`.
+- **Fields,** the same in both: state, county, operator, name, floor or land area in square feet, and type. A type is a point, a building or a campus.
+- **The radar's three states,** from the point file:
+
+| State | Buildings | Campuses | Single points | Outlines |
+|---|---|---|---|---|
+| Virginia | 377 | 9 | 6 | 415 |
+| Texas | 205 | 12 | 3 | 238 |
+| Michigan | 10 | 1 | 1 | 12 |
+
+Loudoun County holds 228 of Virginia's rows and Prince William County 72. A campus and the buildings on it are separate rows, so the columns are not added.
+
+- **The repository's own data file is older.** `im3_us_data_center_locations.gpkg` in the GitHub repository is the February 2026 version. The radar reads the two files the site serves.
+
+## What the radar uses, and what it leaves
+
+- **Used: existing data centers in Texas, Virginia and Michigan.** A layer a reader can turn on over the map. A dot from far out, the outline of each building close in, a dashed line for a campus. A click gives the name, the size, the operator and the county, and says the row is not a radar record.
+- **Left out: the 2035 locations.** They are a model's forecast. The site counts records and predicts nothing. The collector never reads those files, and a test holds it to that.
+- **Left out for now: transmission lines, water service areas and fiber density.** They are large, each has its own publisher and terms, and none was checked. Each would be a source of its own.
+- **Never a signal.** OpenStreetMap is not a public record. A row here makes no signal, joins no site and counts toward no county's shade.
+
+## Names
+
+OpenStreetMap's operator field can hold a person's name. The atlas says it removes such rows. The radar adds its own check.
+
+- **Operators.** The three states' rows named 64 operators on December 5, 2026. Each was read and each is a company. They are listed in the collector. An operator that is not on the list is not shown until a person has read it and added it.
+- **Facility names.** A name is shown when it reads as a company or a public body, when it carries a number, or when it begins with a listed operator's name. Of 479 named rows, 19 are shown without their name. The place stays on the map.
+
+## How the collector works
+
+See `collectors/us/im3_data_center_atlas.py`, `existing_data_centers` in `pipeline/context.py` and the map in `web/src/components/HeatMap.tsx`.
+
+1. Once a month, two requests: the point file and the outline file.
+2. Keep the rows for Texas, Virginia and Michigan. Round coordinates to five places, about a meter.
+3. Store that extract in place of each file, with the file's address, size, hash and the date the site says it last changed. The whole file is not kept. The three states' extract is about 94 KB of points and 297 KB of outlines.
+4. Processing writes the newest extract to `public.context_sets` as `existing_data_centers`, with the credit and the license. The map fetches it only when a reader turns the layer on.
+5. A file whose layout has changed, or that holds no row for one of the three states, stops the run.
+
+Every place the rows are shown says: "© OpenStreetMap contributors, Open Database License", with the atlas named and linked. The method page carries the full citation.
+
+## What was not verified
+
+- The rows against any other list. The atlas says its list is as complete as the volunteers' map. A data center nobody has drawn is missing, and a building drawn years ago may have changed hands.
+- Whether a row marked as a data center is one. That is the volunteers' tag.
+- How often the atlas refreshes its files. The point file's date is November 14, 2026 and the version is named 2026.11.02.
+- The layer on a phone.
+
+## For the owner
+
+- **Switching it on** is three small changes: `method: http` in `config/sources.yaml`, the collector's line in `collectors/run.py` and a workflow file with a monthly schedule. Then one migration on the hosted database, one collector run and one processing run. The site's pin should move after that run, or the layer's switch will show and find nothing.
+- **The license reaches what the radar gives out.** The extract the map fetches is an adapted database under the Open Database License. That is stated in the set itself, in the map's key and on the method page. It does not reach the radar's own records, which are kept apart.
+- **The layer is off until a reader turns it on.** It can be on from the start if the owner wants it.
+
+## Requests made, December 5, 2026
+
+- immm-sfa.github.io: the atlas's page, robots (404) and the two files once each for the check. Then one local run of the collector, which read robots and the two files again with the radar's user agent and its usual pace.
+- GitHub, through its API: the repository's file list, its license, its readme and the older data file.
+- data.msdlive.org: robots, which answered 502. Nothing more by program. The record page was read once with a web reading tool.

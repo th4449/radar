@@ -1183,6 +1183,11 @@
       "id": "money",
       "name": "Tax breaks, lobbying and political money",
       "about": "Tax limit applications, registered data centers, lobby registrations and the QPQ Tracker's study."
+    },
+    {
+      "id": "built",
+      "name": "Data centers already built",
+      "about": "A research atlas of data centers that stand today, drawn from a map volunteers keep. Context for the map. It is not a public record and makes no signal."
     }
   ],
   "agendas": {

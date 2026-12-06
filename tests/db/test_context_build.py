@@ -11,6 +11,7 @@ import pytest
 
 from collectors.base import LocalArchive, sha256_hex
 from collectors.tx.comptroller_jeti import AGREEMENTS, detail_url, parse_detail
+from collectors.us import im3_data_center_atlas as im3
 from collectors.us.drought_monitor import stats_url
 from collectors.us.eia_power_plants import read_workbook
 from pipeline import context
@@ -214,3 +215,35 @@ def test_water_releases_lists_company_petitions_in_watched_counties(db, tmp_path
     assert "59953" not in by  # Williamson is not watched, whatever the utility's name says
     assert "59264" not in by  # Brazoria, and a petition by people: never shown
     assert all(p["page"].endswith(p["docket"]) for p in built["petitions"])
+
+
+def test_existing_data_centers_carry_their_license_and_the_copies_they_came_from(db, tmp_path):
+    archive = LocalArchive(tmp_path)
+    assert context.existing_data_centers(db, archive) is None
+    folder = FIXTURES / "us_im3_data_center_atlas"
+    places = im3.read_centroids((folder / "centroids-cut.geojson").read_bytes())
+    outlines = im3.read_footprints((folder / "footprints-cut.geojson").read_bytes())
+    slug = im3.Im3DataCenterAtlas.source_id
+    meta = {"original_sha256": "b" * 64, "file_last_modified": "Sat, 14 Nov 2026 00:00:35 GMT"}
+
+    first = store_copy(db, archive, slug, im3.CENTROIDS, json.dumps(places).encode(),
+                       "2026-12-05T12:00:00+00:00", meta)  # fmt: skip
+    built = context.existing_data_centers(db, archive)
+    assert len(built["places"]) == 27 and built["outlines"] == []
+    assert [s["document_id"] for s in built["sources"]] == [first]
+
+    second = store_copy(db, archive, slug, im3.FOOTPRINTS, json.dumps(outlines).encode(),
+                        "2026-12-05T12:00:10+00:00", meta)  # fmt: skip
+    built = context.existing_data_centers(db, archive)
+    assert len(built["outlines"]) == 22
+    assert {s["document_id"] for s in built["sources"]} == {first, second}
+    assert all(s["sha256"] and s["original_sha256"] == "b" * 64 for s in built["sources"])
+    assert built["license"] == "Open Database License (ODbL) 1.0"
+    assert "OpenStreetMap contributors" in built["credit"] and "IM3" in built["credit"]
+    assert built["atlas"] == "https://immm-sfa.github.io/datacenter-atlas/"
+
+    out = context.update(db, archive)
+    assert out["existing_data_centers"] == "built from 2 stored copies"
+    with as_anon(db):
+        got = db.execute("select public.context_set('existing_data_centers')").fetchone()[0]
+    assert len(got["places"]) == 27 and got["license"].startswith("Open Database License")
