@@ -1,7 +1,8 @@
-// State tax agreements an agency released under a records request, as the reviewers'
-// agreements page lists them. Pure, so the tests run it as it is. Only an approved reviewer
-// reads the rows: db/migrations/20261203000003_tax_agreements.sql. They are reference
-// records. They make no signal and count toward no site.
+// State tax agreements an agency released under a records request. Pure, so the tests run it
+// as it is. On the owner's word of December 6, 2026 the agreements and their files are public:
+// anyone reads the list through public.tax_agreement_list, and the reviewers' page reads the
+// table itself. See db/migrations/20261206000001_public_tax_agreements.sql. They are
+// reference records. They make no signal and count toward no site.
 import { longDate } from "./format.ts";
 
 export interface Agreement {
@@ -64,6 +65,23 @@ export function fromRows(data: unknown): Agreement[] {
     });
   }
   return found;
+}
+
+/** The public list's rows, which carry the file's place beside the terms. */
+export function fromList(data: unknown): Agreement[] {
+  if (!Array.isArray(data)) return [];
+  return fromRows(
+    data.map((raw) =>
+      raw && typeof raw === "object"
+        ? {
+            ...(raw as Record<string, unknown>),
+            document: {
+              storage_path: (raw as Record<string, unknown>).storage_path,
+            },
+          }
+        : raw,
+    ),
+  );
 }
 
 /** "May 15, 2018", or "August 2013" when the agreement's day is not known. */

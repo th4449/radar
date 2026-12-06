@@ -7,6 +7,7 @@ import { test } from "node:test";
 import {
   byCounty,
   datedLine,
+  fromList,
   fromRows,
   promised,
   spanLine,
@@ -145,27 +146,84 @@ function files(dir: string): string[] {
   });
 }
 
-test("only the reviewers' agreements page reads the agreements or opens an archive file", () => {
+// On the owner's word of December 6, 2026 the agreements and their files are public. The
+// database still gives the table to approved reviewers alone and gives everyone one list.
+// These keep the site's code to that: one page reads the table, the public pages read the
+// list, and one link opens a file.
+test("the table is read by the reviewers' page alone, and the public pages read the list", () => {
   const root = new URL("../src/", import.meta.url).pathname;
   const sources = files(root).filter((f) => /\.(astro|tsx?)$/.test(f));
   const using = (pattern: RegExp) =>
     sources
       .filter((f) => pattern.test(readFileSync(f, "utf8")))
-      .map((f) => f.slice(root.length));
-  assert.deepEqual(using(/lib\/agreements(\.ts)?"/), [
-    "components/Agreements.tsx",
-  ]);
-  assert.deepEqual(using(/tax_agreements/), [
-    "components/Agreements.tsx",
-    "lib/agreements.ts",
-  ]);
-  assert.deepEqual(using(/\.storage\b/), ["components/Agreements.tsx"]);
+      .map((f) => f.slice(root.length))
+      .sort();
+  assert.deepEqual(using(/from\("tax_agreements"\)/), ["components/Agreements.tsx"]);
   assert.match(
     readFileSync(join(root, "components/Agreements.tsx"), "utf8"),
     /<Frame need="reviewer">/,
   );
-  // The one page that draws it is at the reviewer desk.
   assert.deepEqual(using(/components\/Agreements"/), [
     "pages/review/agreements.astro",
   ]);
+  assert.deepEqual(using(/tax_agreement_list/), [
+    "lib/agreements.ts",
+    "lib/agreementset.ts",
+  ]);
+  assert.deepEqual(using(/lib\/agreementset(\.ts)?"/), [
+    "components/CountyAgreements.tsx",
+    "components/DataCenterPage.tsx",
+  ]);
+});
+
+test("one link opens an archive file, and only pages about agreements use it", () => {
+  const root = new URL("../src/", import.meta.url).pathname;
+  const sources = files(root).filter((f) => /\.(astro|tsx?)$/.test(f));
+  const using = (pattern: RegExp) =>
+    sources
+      .filter((f) => pattern.test(readFileSync(f, "utf8")))
+      .map((f) => f.slice(root.length))
+      .sort();
+  assert.deepEqual(using(/\.storage\b/), ["components/FileLink.tsx"]);
+  assert.deepEqual(using(/<FileLink\b/), [
+    "components/Agreements.tsx",
+    "components/CountyAgreements.tsx",
+    "components/DataCenterPage.tsx",
+  ]);
+  // Each gives it the place of an agreement's own file and nothing else.
+  for (const file of using(/<FileLink\b/)) {
+    const text = readFileSync(join(root, file), "utf8");
+    const given = [...text.matchAll(/<FileLink\b[^>]*?path=\{([^}]+)\}/gs)].map(
+      (m) => m[1],
+    );
+    assert.ok(given.length > 0, file);
+    for (const path of given) assert.equal(path, "a.storage_path", file);
+  }
+});
+
+test("the public list's rows read like the table's, with the file's place beside the terms", () => {
+  const rows = fromList([
+    {
+      id: 21,
+      state: "VA",
+      county_fips: "51107",
+      program: "Data center sales tax exemption",
+      kind: "Landlord-tenant",
+      company: "Equinix Operating Co., Inc.",
+      dated: "2012-10-31",
+      capital_investment: "$150,000,000",
+      new_jobs: 50,
+      performance_date: "December 31, 2014",
+      note: "",
+      storage_path: "va/agreements/21.pdf",
+    },
+    { id: 22, company: "Kept Back LLC", storage_path: null },
+    "not a row",
+  ]);
+  assert.equal(rows.length, 2);
+  assert.equal(rows[0].storage_path, "va/agreements/21.pdf");
+  assert.equal(rows[0].county_fips, "51107");
+  // A file kept for administrators comes with no place.
+  assert.equal(rows[1].storage_path, "");
+  assert.deepEqual(fromList(null), []);
 });

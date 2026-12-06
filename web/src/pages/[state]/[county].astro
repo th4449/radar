@@ -2,12 +2,20 @@
 import Base from "../../layouts/Base.astro";
 import Alerts from "../../components/Alerts";
 import BuiltHere from "../../components/BuiltHere";
+import CountyAgreements from "../../components/CountyAgreements";
 import HeatMaps from "../../components/HeatMap";
 import Meetings from "../../components/Meetings";
 import TaxBreaks from "../../components/TaxBreaks";
 import NewCompanies from "../../components/NewCompanies";
 import WaterPetitions from "../../components/WaterPetitions";
-import { AGENDAS, STATES, TRANSCRIPTS, type County, type StateInfo } from "../../lib/places";
+import {
+  AGENDAS,
+  SOURCES,
+  STATES,
+  TRANSCRIPTS,
+  type County,
+  type StateInfo,
+} from "../../lib/places";
 import { href } from "../../lib/paths";
 
 export function getStaticPaths() {
@@ -25,6 +33,8 @@ interface Props {
 const { state, county } = Astro.props;
 // A page on Citizen Portal that a person opened and checked. See config/citizenportal_places.csv.
 const transcripts = TRANSCRIPTS[county.fips] ?? null;
+// A state where an agency released tax agreements to the organization. They are public.
+const released = SOURCES.some((s) => s.state === state.code && s.released);
 ---
 
 <Base title={`${county.name} County, ${state.name}`}>
@@ -79,6 +89,17 @@ const transcripts = TRANSCRIPTS[county.fips] ?? null;
           client:only="preact"
           county={county.fips}
           title={`Water service petitions in ${county.name} County`}
+        />
+      )
+    }
+
+    {
+      released && (
+        <CountyAgreements
+          client:only="preact"
+          state={state.code}
+          county={county.fips}
+          name={county.name}
         />
       )
     }

@@ -1,7 +1,9 @@
-// State tax agreements an agency released under a records request. Approved reviewers only:
-// the database gives the rows and the files to nobody else, whether the state is public or
-// held. See db/migrations/20261203000003_tax_agreements.sql.
+// State tax agreements an agency released under a records request, every row with its notes,
+// for reviewers. The agreements and their files are public since December 6, 2026: a county's
+// page lists them and a data center's page lists those tied to its operator. This page reads
+// the table itself, which only an approved reviewer may.
 import { useEffect, useState } from "preact/hooks";
+import { FileLink } from "./FileLink";
 import { Frame } from "./Frame";
 import {
   AGREEMENT_COLUMNS,
@@ -16,41 +18,6 @@ import { problem } from "../lib/format";
 import { PILOT_STATES } from "../lib/pilot";
 import { SOURCES, STATES, type StateInfo } from "../lib/places";
 import { supabase } from "../lib/supabase";
-
-/** How long a link to a released file works, in seconds. Long enough to start a large one. */
-const FILE_LINK_SECONDS = 300;
-
-/** Opens the released file in a new tab. The archive checks the reader each time. */
-function FileLink({ path, company }: { path: string; company: string }) {
-  const [error, setError] = useState("");
-
-  async function open(event: Event) {
-    event.preventDefault();
-    setError("");
-    // Opened before the wait, or the browser treats it as a pop-up and stops it.
-    const tab = window.open("", "_blank");
-    if (tab) tab.opener = null;
-    const { data, error: failed } = await supabase.storage
-      .from("archive")
-      .createSignedUrl(path, FILE_LINK_SECONDS);
-    if (failed || !data?.signedUrl) {
-      tab?.close();
-      setError(failed ? problem(failed) : "The file could not be opened.");
-      return;
-    }
-    if (tab) tab.location.href = data.signedUrl;
-    else window.location.assign(data.signedUrl);
-  }
-
-  return (
-    <>
-      <a href="#" onClick={open} aria-label={`Open the file for ${company}`}>
-        Open the file
-      </a>
-      {error && <p class="warn">{error}</p>}
-    </>
-  );
-}
 
 function StateAgreements({ state }: { state: StateInfo }) {
   const [rows, setRows] = useState<Agreement[] | null>(null);
@@ -147,8 +114,9 @@ export default function Agreements() {
           <h1>Tax agreements</h1>
           <p class="lede">
             Agreements between a state and a data center company, released to
-            the organization under a records request. Reviewers read them. No
-            public page shows them.
+            the organization under a records request. The files are public. A
+            county's page lists its agreements, and a data center's page lists
+            those tied to its operator.
           </p>
           {RELEASE_STATES.length === 0 && <p>No release is loaded.</p>}
           {RELEASE_STATES.map((state) => (
