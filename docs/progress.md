@@ -2,6 +2,54 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## December 6, 2026 — A page for each built data center: its alerts, tax agreements and political money
+
+**The owner's request:** a reader points at a data center and sees whose it is, and clicks it to see what the radar and the QPQ Tracker hold about it. Three answers set the rules: the tax agreements and their files go public, records are tied to a data center by place with the atlas as the cross-check, and the money comes from the study's feed now with a map of it later.
+
+**Not pushed. Nothing here is on the hosted database or the live site.** Ten commits, `dc3ff96` to this one. The migration is applied on the local database only.
+
+**Built.**
+
+- **The study's feed reads Virginia and keeps votes.** For each of a state's twelve largest recipients: the measure, the position, the day and how the measure ended.
+- **Each built data center has an address,** made from its state, kind and place, such as `va-bdb498d171`. Processing writes it into the set.
+- **Tax agreements are public.** Migration `20261206000001_public_tax_agreements`: anyone reads the list through one function and opens an agreement's file, and no other file. A file marked restricted stays with administrators. The policy tests were written first: 29 pass, among them that a visitor still has no right to the table, to `documents` or to the private schema.
+- **`config/company_ties.yaml`,** a list kept by hand that says whose a company is, each line with its reason. Two ties rest on a filing, six on the name the agency gave the released file, one joins Amazon Web Services to the study's payer Amazon.
+- **The page,** `/data-center/?id=...`. What the map says. Reviewed alerts inside the outline, and within 500 meters with the distance. The tax agreements tied to the operator in the county, each with its reason and its file. The study's money from the operator's family in the state, the recipients it gave to and their yes and no votes. One caution. A map that opens on the building.
+- **The map's card.** Pointing at a data center shows its name, operator and size. A click adds the link to its page. On every state's map.
+- **An alert's page** links the data centers its marker falls inside or near. **A county's page** lists every released agreement that names the county, with its file and whether it is tied to an operator on the map.
+- **The method page** has a section on the page and its rules. The Sources page, the runbook and three source notes say what changed.
+
+**Rules that changed, each on the owner's word of December 6.**
+
+- The atlas layer now ties radar records to a mapped building by place. It still makes no signal and counts toward nothing, and nothing from it is written into a record.
+- Votes are kept from the study's feed. Party is still not kept.
+- The agreements and their files are public. Loading a release now publishes it.
+
+**Verified, on the local database with fixture data, in a browser.**
+
+- The page for Amazon IAD-10: an alert on the site with the line that it does not name the operator, one about 100 meters away that does, the Vadata agreement with the Commission's order as its reason and a file that opens, $1.2M from Amazon with 11 recipients and their vote counts, and the map opening on the building.
+- A data center with a name tie and no payer in the study, one with no operator, one mapped as a single point and an address that matches nothing. Each reads right.
+- The card on pointing and on clicking at state zoom, the county's list, the links under an alert's map, and the page at a phone's width with nothing running off the side. No console error.
+- Through the local storage service as a visitor: a released agreement's file opens, a restricted one is refused and another archive file is refused.
+- 1,814 Python tests pass, and the linter is clean. One older test of the archive's policies still expected the reviewers' rule alone and was brought up to the public rule. 216 site tests pass. The type check is clean and the site builds 368 pages for `/radar`.
+
+**Still unverified.**
+
+- Anything on the hosted database or the live site. The page's figures there come only after the migration, a feed run and a processing run.
+- The 51 real agreements on the page. The preview used six made-up rows. The ties were tested against the real list of 51 company names: 28 are tied to an operator in their county.
+- A real phone and a slow connection.
+
+**For the owner.**
+
+- **The files you sent are tax agreements, not board minutes.** The zip holds 50 agreements with the state and one closeout letter. The 45 Virginia records behind alerts are county zoning applications. The radar holds no board minutes about a named data center.
+- **Nothing says who built a data center.** The atlas names an operator. The page says so.
+- **No county board vote is held.** The votes on the page are state officials' votes on state measures.
+- **An agreement names a company and a county, never a building.** It is listed on every data center of that operator in the county.
+- **Two ties rest on filings the program's author read, not you:** Vadata to Amazon Web Services and QualityTech to Quality Technology Services. A third rule ties by name alone. `config/study_payers.yaml` asks for your word before a company is joined to a payer. Say if these should come out until you have read them.
+- **The released scans carry officers' and officials' names and signatures.** They are public once the migration is applied.
+- **A tie cannot yet be corrected by a reviewer.** It is fixed in the rules or the list.
+- **An address changes if a mapper moves the building.** An old link then says no such data center.
+
 ## December 6, 2026 — After going live: Texas and Michigan checked, and a sentence for an alert with no marker
 
 **Checked live, in a browser.**

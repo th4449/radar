@@ -37,7 +37,7 @@ Loudoun County holds 228 of Virginia's rows and Prince William County 72. A camp
 
 ## What the radar uses, and what it leaves
 
-- **Used: existing data centers in Texas, Virginia and Michigan.** A layer over the map. A dot from far out, the outline of each building close in, a dashed line for a campus. A click gives the name, the size, the operator and the county, and says the row is not a radar record.
+- **Used: existing data centers in Texas, Virginia and Michigan.** A layer over the map. A dot from far out, the outline of each building close in, a dashed line for a campus. Pointing at one or clicking it gives the name, the size, the operator and the county, and says the row is not a radar record. A click also links to the data center's own page.
 - **Used: the same rows as figures.** A state's page and a county's page count them: buildings, campuses and single points, the ground the building outlines cover, and a table by county or by operator. Ground covered is not floor space. The pages link to the atlas's own download.
 - **Used: transmission lines and water service areas.** Each is a source of its own, with its own publisher and terms. See `us_im3_transmission_lines.md` and `us_im3_water_service_areas.md`.
 - **Left out: the 2035 locations.** They are a model's forecast. The site counts records and predicts nothing. The collector never reads those files, and a test holds it to that. Two more things stand in the way. The forecast's record at DataCite lists no license, and its files sit at MSD-LIVE, which is closed to programs. The owner decides.
@@ -61,6 +61,18 @@ On the owner's word of December 5, 2026, the site holds each record's place agai
 - **Kept apart.** The check is worked out in the reader's browser from the set. Nothing from the atlas is written into a radar record.
 - **Run by hand on the 48 live places, December 5, 2026.** Of the 39 Virginia places that are not on the County's stand-in shape, 4 fall inside a mapped campus, 24 are within 1 km of a built data center, 6 are between 1 and 5 km and 5 have none within 5 km. The 5 on the stand-in are 3.9 km from the nearest. Texas: one place falls inside a mapped campus, two are 1.4 and 2.4 km from the nearest and one has none within 5 km.
 - **One thing it turned up.** Alert 50's place comes from well reports whose owner is Amazon Data Services, in Carson County, Texas. It falls inside a campus OpenStreetMap names Fermi Matador. Two sources name two parties for one piece of land. Nobody has looked into why.
+
+## One data center's page
+
+On the owner's word of December 6, 2026. The owner asked that a reader can point at a data center and see whose it is, and click it to see the money, the tax breaks and the officials around it.
+
+- **An address for each row.** Processing gives every point and every outline an id made from its state, its kind and its place to five decimal places, such as `va-bdb498d171`. An outline takes the id of the point of the same kind, name and operator that lies inside it. The id is not OpenStreetMap's and the atlas publishes none. It changes if a mapper moves the building.
+- **The page,** `/data-center/?id=...`, says what the atlas says and then lists what the radar holds, tied by rule. `web/src/lib/datacenter.ts` holds the rules and `web/tests/datacenter.test.ts` holds them to it.
+- **Alerts by place.** The owner chose the rule: a reviewed alert whose place is inside the building's or campus's outline is on the site. One within 500 meters is nearby, with the distance, and is not assigned. A row that is a single point has no outline and nothing is placed on it. Each alert is then held against the atlas: the page says whether the alert names the operator.
+- **Agreements and money by company.** See `va_vedp_exemption_agreements.md` and `us_qpq_data_center_feed.md`.
+- **Still never a signal.** A tie is worked out in the reader's browser. Nothing from the atlas is written into a radar record, no score reads a tie and no count includes one.
+- **What the atlas cannot give.** It names an operator and nothing more. No record the radar holds says who developed or built a data center, and the page says so.
+- **Not built:** a way for a reviewer to correct a tie. A wrong tie is fixed in the rules or in `config/company_ties.yaml`.
 
 ## How the collector works
 

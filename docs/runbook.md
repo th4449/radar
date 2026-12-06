@@ -151,7 +151,11 @@ uv run python scripts/load_agreements_hosted.py va_vedp_exemption_agreements \
 
 `python -m pipeline.agreements`, the command underneath, is for a database whose settings are already in the shell, such as the local one.
 
-**What a release is not.** It makes no signal, joins no site and changes no score. Approved reviewers read the rows on the reviewers' agreements page, `/review/agreements/`, and may open each file there. No public page shows them. The monitor does not watch this source: nothing is due.
+**What a release is not.** It makes no signal, joins no site and changes no score. The monitor does not watch this source: nothing is due.
+
+**Who sees it.** Everyone, since December 6, 2026, on the owner's word. A county's page lists each agreement that names the county, with a link that opens the released file. A built data center's page lists the agreements tied to its operator and says which rule made each tie. Reviewers have the same rows at `/review/agreements/`. **Loading a release publishes it.** To hold one file back, an administrator sets `restricted` on its row in `documents`: the list then gives no file for it and the archive refuses it to everyone but the service key.
+
+**Tying an agreement to a data center.** An agreement names a company and a county. The map names an operator. The site ties the two when the company's name is the operator's name or begins with it, and says so. A company under another name is tied only by a line in `config/company_ties.yaml`, with what a public filing or the release's own file name says and where to read it. After a change there, run `scripts/export_web_data.py` and rebuild the site.
 
 ## Reviewers
 
