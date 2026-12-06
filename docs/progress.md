@@ -2,6 +2,25 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## December 5, 2026 — Markers live on the map
+
+**On the owner's word.** Asked "Should I push this, run both counties on the live database and move the pin?", the owner answered: "Yes, go live."
+
+- **Pushed** five commits to `main` after a clean scan of the patch with a passing self-test and no private detail in the added lines. The checks passed (run 47590269452).
+- **Loudoun ran on the hosted database** (run 47590579688): ok, 2 new documents.
+- **Prince William failed on its first hosted run** (run 47590642575). The County answered "not modified" for the campus list, the collector skipped it, and no pending case could be marked. Nothing was stored. The flaw was in the collector since it was built: the first run of December 5 could not show it, and the scheduled run of December 9 would have hit it whenever the cases changed and the campus list did not. A test now repeats the failure. The collector reads both lists whole on every run and does not store a list that says what it said last time. 1,748 tests pass. Pushed as `dff4ce3` after the same scan, checks passed (run 47590918977). The failed run stays in the run log.
+- **Prince William ran again** (run 47591200764): ok, 2 documents seen, 1 new.
+- **Processing** (run 47591285534): ok, 3 documents, no new signal, no new site, 32 places added in Loudoun and 13 in Prince William.
+- **Checked on the hosted database.** 31 Loudoun sites and 13 Prince William sites, as before, each now with a place. No signal was grouped by distance. All 44 Virginia public alerts carry a point. Texas: 4 of 8. Michigan: 0 of 18. The 3 new documents are restricted.
+- **The owner published the 13 Prince William alerts** during this work, as alerts 110 to 122. That was the owner's doing, not the radar's.
+- **Pin moved** in the site's repository, that file alone, commit `b948010`: `075db67` to `dff4ce3`. The deployment finished.
+- **Checked live.** The Virginia page draws white markers in both counties, its key has "Reviewed alert" and its note says what a marker is. A click on a Prince William marker opened its alert's link. The Texas page says 4 of 8 reviewed alerts have a place on record. The Michigan page shows no marker line. The method page carries the new paragraph.
+- **No email was sent.**
+
+**For the owner.** The 13 Prince William alerts are public with the headline and the body "land-use application" and nothing else: no case number and no date. Their text is the owner's to change.
+
+**Not verified.** Whether each center falls on the land its case is about. The popup on a phone. A scheduled run: the first is December 9.
+
 ## December 5, 2026 — Reviewed alerts drawn on the map, Virginia cases given a place
 
 **Built locally. Nothing is pushed, the hosted database is as it was and the site's pin has not moved.**
