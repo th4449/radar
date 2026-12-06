@@ -435,3 +435,16 @@ dl.facts.kinds dt { color: var(--ink); font-weight: 600; }
 .sources article.source dl.key dt { color: var(--soft); margin: 0; }
 .sources article.source dl.key dd { margin: 0; }
 @media (max-width: 34rem) { .sources article.source dl.key { grid-template-columns: 1fr; gap: 0.1rem 0; } .sources article.source dl.key dd { margin-bottom: 0.5rem; } }
+
+/* A data center already built: the card the map shows while a reader points at one, and its
+   own page. */
+.built-pointing { pointer-events: none; }
+.built-pointing .county-pop { max-height: none; overflow: visible; }
+h3.sub { margin: 1.6rem 0 0; font: 600 1rem var(--sans); }
+ol.money-list.wide { max-width: var(--measure); }
+ol.money-list.wide > li > span:first-child { min-width: 0; }
+details.votes { border-top: 0; margin-top: 0.35rem; padding-top: 0; font-size: 0.92rem; }
+details.votes summary { font-weight: 400; color: var(--soft); }
+details.votes ul { margin: 0.5rem 0 0.3rem; padding-left: 1.1rem; }
+details.votes li { margin: 0 0 0.45rem; }
+ol.records.agreements-list h3 { font-size: 1.12rem; }

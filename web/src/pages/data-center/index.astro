@@ -1,0 +1,10 @@
+---
+import Base from "../../layouts/Base.astro";
+import DataCenterPage from "../../components/DataCenterPage";
+---
+
+<Base title="Data center already built">
+  <main>
+    <DataCenterPage client:only="preact" />
+  </main>
+</Base>
