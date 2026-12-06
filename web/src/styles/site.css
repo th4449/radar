@@ -377,7 +377,10 @@ ol.measures li { padding: 0.8rem 0; }
 .layers legend { float: left; padding: 0; margin-right: 0.4rem; color: var(--night-soft); }
 .layers label { display: inline-flex; align-items: center; gap: 0.5rem; cursor: pointer; }
 .layers input { accent-color: var(--r1); width: 1rem; height: 1rem; margin: 0; }
-.layers-plants { margin-left: auto; }
+/* What a reader can lay over the counties sits on a second row, under how they are shaded. */
+.layers + .layers-over { margin-top: 0; padding-top: 0; border-top: 0; }
+/* On a phone each heading takes its own line, so the choices under it line up. */
+@media (max-width: 560px) { .layers legend { float: none; width: 100%; margin: 0 0 0.5rem; } }
 .layers-wait { color: var(--night-soft); }
 .layers + .loop { margin-top: 0; }
 .heat-key.drought { grid-template-columns: auto minmax(0, 38rem) auto; }
@@ -394,7 +397,10 @@ ol.measures li { padding: 0.8rem 0; }
 .county-pop { max-height: 15rem; overflow-y: auto; }
 .county-pop .pop-title { font-weight: 600; }
 .county-pop .pop-soft { color: var(--soft); }
-@media (max-width: 40rem) { .layers-plants { margin-left: 0; } }
+/* Key marks for the atlas's lines and water areas, each on the map's own ground so the mark
+   reads the same on the night band and on a paper page. */
+.stroke { display: inline-block; width: 1.5rem; height: 0.7rem; vertical-align: -0.05rem; background: linear-gradient(#0b1015 0 38%, #ffe7a0 38% 62%, #0b1015 62%); }
+.patch { display: inline-block; width: 1.1rem; height: 0.7rem; vertical-align: -0.05rem; background: linear-gradient(rgba(79, 183, 240, 0.45), rgba(79, 183, 240, 0.45)), #0b1015; }
 
 /* Tax breaks under JETI. */
 .breaks .lede { margin-top: 0.4rem; }

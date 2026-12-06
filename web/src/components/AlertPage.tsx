@@ -1,5 +1,6 @@
 import { useEffect, useState } from "preact/hooks";
 import { StageTrack } from "./Stages";
+import { AtlasAround } from "./AtlasAround";
 import { BuiltCheck } from "./BuiltCheck";
 import HeatMaps from "./HeatMap";
 import {
@@ -196,10 +197,10 @@ export default function AlertPage() {
         state={alert.state}
         county={alert.county_fips}
         alert={alert.alert_id}
-        built={at !== null}
         paper
       />
       {at && <BuiltCheck state={alert.state} lon={at[0]} lat={at[1]} />}
+      {at && <AtlasAround state={alert.state} lon={at[0]} lat={at[1]} />}
       <p>
         {county && <a href={href(county)}>Every alert in this county</a>}
         {county && state && ". "}

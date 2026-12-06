@@ -43,6 +43,16 @@ import {
   type CountyCount,
   type MonthCount,
 } from "../lib/heat";
+import {
+  areaFeatures,
+  lineCount,
+  lineFeatures,
+  supplierCount,
+  tilesAsOf,
+  type AreaSet,
+  type LineSet,
+} from "../lib/atlasgrid";
+import { loadPart } from "../lib/atlasset";
 import { loadBuilt } from "../lib/builtset";
 import { href } from "../lib/paths";
 import { countyPath, READ_FIPS, STATES, type StateInfo } from "../lib/places";
@@ -59,6 +69,10 @@ const PLANT_NOTE =
   "Power plants show where power is made and where new plants are planned. A plant is not a sign of a data center.";
 const BUILT_NOTE =
   "Data centers already built come from OpenStreetMap, a map that volunteers keep, by way of the IM3 atlas. They are not radar records, and the map misses any that nobody has drawn.";
+const LINES_NOTE =
+  "Transmission lines come from OpenStreetMap by way of the IM3 atlas. A line that passes a place is not a connection to it.";
+const WATER_NOTE =
+  "Water service areas are the U.S. Geological Survey's map of public suppliers for 2017, by way of the IM3 atlas. Boundaries have moved since, and the Survey's name for an area can be a wholesaler's and not the utility that bills a place.";
 
 interface Shared {
   counties: CountyFeature[];
@@ -72,13 +86,16 @@ interface Shared {
 
 type Source = { setData: (data: unknown) => void };
 
-/** What the map shows over the counties: records or drought, power plants or not, and data
- * centers already built or not. */
+/** What the map shows over the counties: records or drought, power plants or not, data centers
+ * already built or not, and the atlas's transmission lines and water service areas or not.
+ * Lines and areas come a state at a time. */
 interface Layers {
   shade: "records" | "drought";
   drought: Map<string, CountyDrought> | null;
   plants: PlantSet | null;
   built: BuiltSet | null;
+  lines: Record<string, LineSet> | null;
+  water: Record<string, AreaSet> | null;
 }
 
 const LISTED = STATES.map((s) => s.code);
@@ -88,6 +105,11 @@ const BUILT = "#c3b8ff";
 /** Outlines are drawn from this zoom in. Farther out a data center is a small dot. */
 const OUTLINE_ZOOM = 11.5;
 const BUILT_LAYERS = ["built-campus", "built-building", "built-edge", "built-dots"];
+const LINE = "#ffe7a0";
+const LINE_LAYERS = ["atlas-lines-case", "atlas-lines"];
+const WATER = "#4fb7f0";
+/** What each map last drew of the two large layers, so a change elsewhere does not redraw them. */
+const drawnParts = new WeakMap<object, { lines?: LineSet; water?: AreaSet }>();
 const MARKER = "#ffffff";
 /** How many alerts one click lists before it says to zoom in. */
 const POP_LIMIT = 4;
@@ -180,6 +202,21 @@ function applyLayers(map: MapLike, state: string, layers: Layers) {
   }
   for (const id of BUILT_LAYERS)
     map.setLayoutProperty(id, "visibility", layers.built ? "visible" : "none");
+  const had = drawnParts.get(map) ?? {};
+  const lines = layers.lines?.[state];
+  const water = layers.water?.[state];
+  if (lines && lines !== had.lines)
+    (map.getSource("atlas-lines") as Source | undefined)?.setData(
+      lineFeatures(lines, state),
+    );
+  if (water && water !== had.water)
+    (map.getSource("atlas-water") as Source | undefined)?.setData(
+      areaFeatures(water, state),
+    );
+  drawnParts.set(map, { lines: lines ?? had.lines, water: water ?? had.water });
+  for (const id of LINE_LAYERS)
+    map.setLayoutProperty(id, "visibility", lines ? "visible" : "none");
+  map.setLayoutProperty("atlas-water", "visibility", water ? "visible" : "none");
 }
 
 let shapes: Promise<CountyFeature[]> | null = null;
@@ -282,6 +319,21 @@ function OneMap({
           const firstLabel = made
             .getStyle()
             .layers.find((l) => l.type === "symbol")?.id;
+          // Over the base map's roads and under its place names: where a transmission line is
+          // drawn, so a road beside it does not hide it.
+          const base = made.getStyle().layers;
+          const lastRoad = base.reduce(
+            (at, l, i) =>
+              l.type === "line" &&
+              (l as { "source-layer"?: string })["source-layer"] ===
+                "transportation"
+                ? i
+                : at,
+            -1,
+          );
+          const overRoads =
+            base.slice(lastRoad + 1).find((l) => l.type === "symbol")?.id ??
+            firstLabel;
           made.addSource("counties", {
             type: "geojson",
             data: { type: "FeatureCollection", features } as never,
@@ -397,9 +449,73 @@ function OneMap({
               ] as never,
             },
           });
+          const none = { type: "FeatureCollection", features: [] } as never;
+          // Water service areas and transmission lines from the IM3 atlas, hidden until a
+          // reader turns them on. Under the place names and under everything the radar marks. The
+          // areas lie under the roads and the lines over them.
+          made.addSource("atlas-water", { type: "geojson", data: none });
+          made.addSource("atlas-lines", { type: "geojson", data: none });
+          made.addLayer(
+            {
+              id: "atlas-water",
+              type: "fill",
+              source: "atlas-water",
+              layout: { visibility: "none" },
+              // An area a tile's edge cuts is in pieces. No outline, so no seam shows.
+              paint: {
+                "fill-color": WATER,
+                "fill-opacity": 0.3,
+                "fill-antialias": false,
+              },
+            },
+            firstLabel,
+          );
+          // Heavier lines are drawn wider. A dark edge keeps a line readable on any shade.
+          const wide = (low: number, mid: number, high: number) => [
+            "step",
+            ["get", "volts"],
+            low,
+            200000,
+            mid,
+            340000,
+            high,
+          ];
+          const lineWidth = (extra: number) =>
+            [
+              "interpolate",
+              ["linear"],
+              ["zoom"],
+              5,
+              wide(0.4 + extra, 0.7 + extra, 1 + extra),
+              11,
+              wide(1 + extra, 1.6 + extra, 2.3 + extra),
+            ] as never;
+          made.addLayer(
+            {
+              id: "atlas-lines-case",
+              type: "line",
+              source: "atlas-lines",
+              layout: { visibility: "none", "line-cap": "round" },
+              paint: {
+                "line-color": GROUND,
+                "line-opacity": 0.55,
+                "line-width": lineWidth(1.4),
+              },
+            },
+            overRoads,
+          );
+          made.addLayer(
+            {
+              id: "atlas-lines",
+              type: "line",
+              source: "atlas-lines",
+              layout: { visibility: "none", "line-cap": "round" },
+              paint: { "line-color": LINE, "line-width": lineWidth(0) },
+            },
+            overRoads,
+          );
           // Data centers already built, hidden until a reader turns them on. Outlines close
           // in, dots farther out. Drawn under the plants and the alerts.
-          const none = { type: "FeatureCollection", features: [] } as never;
           made.addSource("built-outlines", { type: "geojson", data: none });
           made.addSource("built", { type: "geojson", data: none });
           made.addLayer({
@@ -727,6 +843,36 @@ function OneMap({
               dry.textContent = droughtLine(now.drought.get(p.fips));
               box.append(dry);
             }
+            // What the atlas's layers show at the click, where a reader has turned them on.
+            const { x, y } = e.point;
+            const near = made.queryRenderedFeatures(
+              [
+                [x - 4, y - 4],
+                [x + 4, y + 4],
+              ],
+              { layers: ["atlas-lines", "atlas-water"] },
+            );
+            const kvs = new Set<string>();
+            const suppliers = new Set<string>();
+            for (const f of near) {
+              if (f.layer.id === "atlas-lines")
+                kvs.add(String(f.properties?.kv || "no voltage given"));
+              else suppliers.add(String(f.properties?.name || "not named"));
+            }
+            for (const [found, lead, from] of [
+              [kvs, "Transmission line here", "OpenStreetMap"],
+              [
+                suppliers,
+                "Water service area, by the name on the map",
+                "U.S. Geological Survey, 2017",
+              ],
+            ] as const) {
+              if (!found.size) continue;
+              const extra = document.createElement("p");
+              extra.className = "pop-soft";
+              extra.textContent = `${lead}: ${[...found].slice(0, 4).join(", ")}. ${from}.`;
+              box.append(extra);
+            }
             const to = p.watched ? open(p.fips, p.name) : null;
             if (to) {
               const link = document.createElement("a");
@@ -908,65 +1054,149 @@ function BuiltKey({ set, states }: { set: BuiltSet; states: string[] }) {
   );
 }
 
+/** The atlas, linked, for a key's credit line. */
+function Atlas({ href: to }: { href: string }) {
+  return <a href={to}>IM3 Open Source Data Center Atlas</a>;
+}
+
+function LinesKey({
+  sets,
+  states,
+}: {
+  sets: Record<string, LineSet>;
+  states: string[];
+}) {
+  const first = states.map((s) => sets[s]).find(Boolean);
+  if (!first) return null;
+  const asOf = tilesAsOf(first);
+  const fmt = (n: number) => n.toLocaleString("en-US");
+  return (
+    <div class="plant-key" aria-label="Key for transmission lines">
+      <ul class="heat-other">
+        <li>
+          <b class="stroke" aria-hidden="true" />
+          Transmission line
+        </li>
+        <li class="plant-size">
+          A wider line carries 230 kV or more. Inside a county, click near a line
+          for its voltage.
+        </li>
+      </ul>
+      <p class="heat-credit">
+        {states
+          .filter((s) => sets[s])
+          .map((s) => {
+            const name = STATES.find((x) => x.code === s)?.name ?? s;
+            return `Around the ${name} counties on this map: ${fmt(lineCount(sets[s], s))} stretches of line.`;
+          })
+          .join(" ")}{" "}
+        A line is cut where it crosses a map tile, so stretches are not whole
+        lines. {asOf ? `Atlas tiles of ${asOf}. ` : ""}
+        Source: <Atlas href={first.atlas} />, Pacific Northwest National
+        Laboratory, from OpenStreetMap. ©{" "}
+        <a href="https://www.openstreetmap.org/copyright">
+          OpenStreetMap contributors
+        </a>
+        , <a href={first.license_url}>Open Database License</a>.
+      </p>
+    </div>
+  );
+}
+
+function WaterKey({
+  sets,
+  states,
+}: {
+  sets: Record<string, AreaSet>;
+  states: string[];
+}) {
+  const first = states.map((s) => sets[s]).find(Boolean);
+  if (!first) return null;
+  const fmt = (n: number) => n.toLocaleString("en-US");
+  return (
+    <div class="plant-key" aria-label="Key for water service areas">
+      <ul class="heat-other">
+        <li>
+          <b class="patch" aria-hidden="true" />
+          Public water service area
+        </li>
+        <li class="plant-size">
+          Inside a county, click an area for the name the Survey gives it.
+        </li>
+      </ul>
+      <p class="heat-credit">
+        {states
+          .filter((s) => sets[s])
+          .map((s) => {
+            const name = STATES.find((x) => x.code === s)?.name ?? s;
+            return `Around the ${name} counties on this map: ${fmt(supplierCount(sets[s], s))} suppliers named.`;
+          })
+          .join(" ")}{" "}
+        Areas as the Survey mapped them for {first.mapped_year}. Source: U.S.
+        Geological Survey,{" "}
+        <a href="https://doi.org/10.5066/P9I22Z24">
+          Public-supply water service areas within the conterminous United
+          States, {first.mapped_year}
+        </a>
+        , by way of the <Atlas href={first.atlas} />.
+      </p>
+    </div>
+  );
+}
+
 function LayerControls({
   shade,
   setShade,
-  plants,
-  setPlants,
-  built,
-  setBuilt,
+  shown,
   waiting,
   failed,
 }: {
   shade: Layers["shade"];
   setShade: (s: Layers["shade"]) => void;
-  plants: boolean;
-  setPlants: (on: boolean) => void;
-  built: boolean;
-  setBuilt: (on: boolean) => void;
+  /** Each layer a reader can lay over the counties: its name, whether it is on, and its switch. */
+  shown: [string, boolean, (on: boolean) => void][];
   waiting: boolean;
   failed: boolean;
 }) {
   return (
-    <fieldset class="layers">
-      <legend>Shade counties by</legend>
-      <label>
-        <input
-          type="radio"
-          name="shade"
-          checked={shade === "records"}
-          onChange={() => setShade("records")}
-        />
-        Records gathered
-      </label>
-      <label>
-        <input
-          type="radio"
-          name="shade"
-          checked={shade === "drought"}
-          onChange={() => setShade("drought")}
-        />
-        Drought this week
-      </label>
-      <label class="layers-plants">
-        <input
-          type="checkbox"
-          checked={plants}
-          onChange={(e) => setPlants((e.target as HTMLInputElement).checked)}
-        />
-        Show power plants
-      </label>
-      <label>
-        <input
-          type="checkbox"
-          checked={built}
-          onChange={(e) => setBuilt((e.target as HTMLInputElement).checked)}
-        />
-        Show data centers already built
-      </label>
-      {waiting && <span class="layers-wait">Loading</span>}
-      {failed && <span class="layers-wait">That layer did not load.</span>}
-    </fieldset>
+    <>
+      <fieldset class="layers">
+        <legend>Shade counties by</legend>
+        <label>
+          <input
+            type="radio"
+            name="shade"
+            checked={shade === "records"}
+            onChange={() => setShade("records")}
+          />
+          Records gathered
+        </label>
+        <label>
+          <input
+            type="radio"
+            name="shade"
+            checked={shade === "drought"}
+            onChange={() => setShade("drought")}
+          />
+          Drought this week
+        </label>
+      </fieldset>
+      <fieldset class="layers layers-over">
+        <legend>Show</legend>
+        {shown.map(([name, on, set]) => (
+          <label>
+            <input
+              type="checkbox"
+              checked={on}
+              onChange={(e) => set((e.target as HTMLInputElement).checked)}
+            />
+            {name}
+          </label>
+        ))}
+        {waiting && <span class="layers-wait">Loading</span>}
+        {failed && <span class="layers-wait">That layer did not load.</span>}
+      </fieldset>
+    </>
   );
 }
 
@@ -1090,6 +1320,8 @@ const RECORDS_ONLY: Layers = {
   drought: null,
   plants: null,
   built: null,
+  lines: null,
+  water: null,
 };
 
 /**
@@ -1168,7 +1400,7 @@ export default function HeatMaps({
   county,
   alert,
   figures = false,
-  built = false,
+  built,
   paper = false,
 }: {
   state?: string;
@@ -1176,7 +1408,8 @@ export default function HeatMaps({
   /** The alert the page is about, where there is one. */
   alert?: number;
   figures?: boolean;
-  /** Start with the data centers already built drawn. */
+  /** Start with the data centers already built drawn, where their list is stored. Left
+   * unsaid, a page about one state does and the page of every state does not. */
   built?: boolean;
   /** The map sits on a paper page, outside the night band, so its words take the ink. */
   paper?: boolean;
@@ -1190,8 +1423,13 @@ export default function HeatMaps({
   const [plantSet, setPlantSet] = useState<PlantSet | null>(null);
   const [showBuilt, setShowBuilt] = useState(false);
   const [builtSet, setBuiltSet] = useState<BuiltSet | null>(null);
+  const [showLines, setShowLines] = useState(false);
+  const [lineSets, setLineSets] = useState<Record<string, LineSet>>({});
+  const [showWater, setShowWater] = useState(false);
+  const [waterSets, setWaterSets] = useState<Record<string, AreaSet>>({});
   const [waiting, setWaiting] = useState(false);
   const [layerFailed, setLayerFailed] = useState(false);
+  const states = state ? [state] : LISTED;
 
   // A layer's figures are fetched the first time a reader asks for it, never before.
   const fetchSet = async <T,>(want: string): Promise<T | null> => {
@@ -1215,22 +1453,61 @@ export default function HeatMaps({
     if (on && !plantSet)
       fetchSet<PlantSet>("power_plants").then((d) => d && setPlantSet(d));
   };
-  const chooseBuilt = (on: boolean) => {
+  const chooseBuilt = (on: boolean, quiet = false) => {
     setShowBuilt(on);
     if (!on || builtSet) return;
-    setWaiting(true);
+    setWaiting(!quiet);
     setLayerFailed(false);
     // The same copy the check under an alert's map reads, so a page asks for it once.
     loadBuilt().then((d) => {
       setWaiting(false);
       if (d) setBuiltSet(d);
+      else if (quiet) setShowBuilt(false);
       else setLayerFailed(true);
     });
   };
-  // An alert's own page holds its place against the built data centers, so it draws them.
+  // A page about one state, one county or one alert draws the built data centers from the
+  // start. Where the list is not stored the box is left clear and nothing is said.
+  const startBuilt = built ?? state !== undefined;
   useEffect(() => {
-    if (built) chooseBuilt(true);
-  }, [built]);
+    if (startBuilt) chooseBuilt(true, true);
+  }, [startBuilt]);
+  // The atlas's two large layers come a state at a time, each state's part once a page.
+  const chooseParts = <T,>(
+    want: "transmission_lines" | "water_service_areas",
+    have: Record<string, T>,
+    keep: (found: Record<string, T>) => void,
+    show: (on: boolean) => void,
+  ) => {
+    return (on: boolean) => {
+      show(on);
+      const missing = states.filter((s) => !have[s]);
+      if (!on || !missing.length) return;
+      setWaiting(true);
+      setLayerFailed(false);
+      Promise.all(missing.map((s) => loadPart<T>(want, s))).then((parts) => {
+        setWaiting(false);
+        const found = { ...have };
+        parts.forEach((part, i) => {
+          if (part) found[missing[i]] = part;
+        });
+        keep(found);
+        if (!states.some((s) => found[s])) setLayerFailed(true);
+      });
+    };
+  };
+  const chooseLines = chooseParts<LineSet>(
+    "transmission_lines",
+    lineSets,
+    setLineSets,
+    setShowLines,
+  );
+  const chooseWater = chooseParts<AreaSet>(
+    "water_service_areas",
+    waterSets,
+    setWaterSets,
+    setShowWater,
+  );
   const droughtMap = useMemo(
     () => (droughtSet ? droughtByCounty(droughtSet) : null),
     [droughtSet],
@@ -1241,8 +1518,21 @@ export default function HeatMaps({
       drought: shade === "drought" ? droughtMap : null,
       plants: showPlants ? plantSet : null,
       built: showBuilt ? builtSet : null,
+      lines: showLines ? lineSets : null,
+      water: showWater ? waterSets : null,
     }),
-    [shade, droughtMap, showPlants, plantSet, showBuilt, builtSet],
+    [
+      shade,
+      droughtMap,
+      showPlants,
+      plantSet,
+      showBuilt,
+      builtSet,
+      showLines,
+      lineSets,
+      showWater,
+      waterSets,
+    ],
   );
 
   useEffect(() => {
@@ -1278,7 +1568,6 @@ export default function HeatMaps({
   if (!configured) return null;
   if (error) return <p class="note">The map did not load.</p>;
   if (!data) return <div class="heat-wait" aria-hidden="true" />;
-  const states = state ? [state] : LISTED;
   const months = loopMonths(new Date());
   const looping = data.months.length > 0 && frame < months.length - 1;
   const shown = looping
@@ -1311,10 +1600,12 @@ export default function HeatMaps({
       <LayerControls
         shade={shade}
         setShade={chooseShade}
-        plants={showPlants}
-        setPlants={choosePlants}
-        built={showBuilt}
-        setBuilt={chooseBuilt}
+        shown={[
+          ["Power plants", showPlants, choosePlants],
+          ["Data centers already built", showBuilt, chooseBuilt],
+          ["Transmission lines", showLines, chooseLines],
+          ["Water service areas", showWater, chooseWater],
+        ]}
         waiting={waiting}
         failed={layerFailed}
       />
@@ -1328,11 +1619,15 @@ export default function HeatMaps({
       )}
       {showPlants && plantSet && <PlantKey set={plantSet} states={states} />}
       {showBuilt && builtSet && <BuiltKey set={builtSet} states={states} />}
+      {showLines && <LinesKey sets={lineSets} states={states} />}
+      {showWater && <WaterKey sets={waterSets} states={states} />}
       <p class="heat-note">
         {shade === "drought" ? DROUGHT_NOTE : MAP_NOTE}
         {markers ? ` ${markers}` : ""}
         {showPlants ? ` ${PLANT_NOTE}` : ""}
-        {showBuilt ? ` ${BUILT_NOTE}` : ""}
+        {showBuilt && builtSet ? ` ${BUILT_NOTE}` : ""}
+        {showLines ? ` ${LINES_NOTE}` : ""}
+        {showWater ? ` ${WATER_NOTE}` : ""}
       </p>
     </section>
   );
