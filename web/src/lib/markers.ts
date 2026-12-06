@@ -56,3 +56,10 @@ export function markerNote(alerts: PublicAlert[], states: string[]): string {
   if (placed === here.length) return what;
   return `${what} ${placed} of ${here.length} reviewed alerts have a place on record.`;
 }
+
+/** What an alert's own page says about its marker. A record can give no place. */
+export function ownMarkerLine(alert: PublicAlert): string {
+  return pointOf(alert) !== null
+    ? "The larger white marker is where this alert's record places it."
+    : "This alert's record gives no place, so the map draws no marker for it.";
+}

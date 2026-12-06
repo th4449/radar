@@ -5,6 +5,7 @@ import { BuiltCheck } from "./BuiltCheck";
 import HeatMaps from "./HeatMap";
 import {
   fetchAlert,
+  ownMarkerLine,
   pointOf,
   recordCount,
   type PublicAlert,
@@ -189,9 +190,15 @@ export default function AlertPage() {
       <p>
         {whereLine(alert.state, alert.county_fips)}, outlined on the map. The
         colors show how many public records the radar gathered in each county in
-        the past year.
-        {at &&
-          " The larger white marker is where this alert's record places it."}
+        the past year. {ownMarkerLine(alert)}
+        {!at && (
+          <>
+            {" "}
+            <a href={href("/methodology/#map")}>
+              Why a record can have no place.
+            </a>
+          </>
+        )}
       </p>
       <HeatMaps
         state={alert.state}

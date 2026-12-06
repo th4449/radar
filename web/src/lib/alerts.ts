@@ -1,6 +1,12 @@
 import { supabase } from "./supabase";
 
-export { alertMarkers, markerNote, pointOf, type AlertMarker } from "./markers.ts";
+export {
+  alertMarkers,
+  markerNote,
+  ownMarkerLine,
+  pointOf,
+  type AlertMarker,
+} from "./markers.ts";
 
 /** One source record behind an alert, as the public view gives it. */
 export interface SourceRef {

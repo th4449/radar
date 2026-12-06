@@ -2,6 +2,24 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## December 6, 2026 — After going live: Texas and Michigan checked, and a sentence for an alert with no marker
+
+**Checked live, in a browser.**
+
+- **Texas:** with both layers on the map drew them. The keys read "Around the Texas counties on this map: 29,567 stretches of line" and "2,506 suppliers named", and "Texas: 205 buildings, 12 campuses and 3 single points". Each layer's part answered in about 0.6 seconds on a desktop connection. No console error.
+- **Michigan:** the same, with 20,073 stretches of line, 528 suppliers named and "10 buildings, 1 campus and 1 single point". No console error.
+
+**Built locally, not pushed. The pin has not moved.**
+
+- An alert whose record gives no place said nothing about its missing marker. Its page now reads "This alert's record gives no place, so the map draws no marker for it." with a link to the method page's section on the map. An alert with a place reads as before.
+- One test, written first. 192 site tests pass. The type check is clean and the site builds 367 pages for `/radar`.
+
+**Still unverified.**
+
+- The new sentence in a browser. The local database holds no alert, so it was not opened. Alert 64 on the live site is the check once the pin moves.
+- A phone's width on the live site. The browser window would not go that narrow, and the live site refuses to be shown inside a frame, which is its own security setting. The layers were checked at a phone's width in the local preview before going live.
+- A real phone, a slow connection and the first scheduled run on December 20, as before.
+
 ## December 6, 2026 — The atlas layers and the five corrected markers go live
 
 **The owner's words:** "Go live". That answered a question that named each step: a push, two migrations on the hosted database, the hosted runs, the three atlas sources switched on monthly, then the site's pin.

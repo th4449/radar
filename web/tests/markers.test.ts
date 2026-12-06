@@ -3,7 +3,12 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { PublicAlert } from "../src/lib/alerts.ts";
-import { alertMarkers, markerNote, pointOf } from "../src/lib/markers.ts";
+import {
+  alertMarkers,
+  markerNote,
+  ownMarkerLine,
+  pointOf,
+} from "../src/lib/markers.ts";
 
 function alert(
   id: number,
@@ -101,4 +106,15 @@ test("the note never says a data center is planned or coming", () => {
   const note = markerNote(ALERTS, ["VA"]).toLowerCase();
   for (const word of ["planned", "coming", "confirmed", "will be built"])
     assert.ok(!note.includes(word), word);
+});
+
+test("an alert's own page says where its marker is, or plainly that it has none", () => {
+  assert.equal(
+    ownMarkerLine(alert(1, "VA", [-77.45, 39.02])),
+    "The larger white marker is where this alert's record places it.",
+  );
+  assert.equal(
+    ownMarkerLine(alert(2, "VA", null)),
+    "This alert's record gives no place, so the map draws no marker for it.",
+  );
 });
