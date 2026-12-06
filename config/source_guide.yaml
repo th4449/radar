@@ -111,6 +111,16 @@ sources:
     publisher: IM3 Open Source Data Center Atlas, Pacific Northwest National Laboratory, from OpenStreetMap
     record: A data center that stands today, as a point, a building outline or a campus outline, with its name and operator where volunteers have mapped them.
     cannot: It is a volunteer map, not a public record. It misses data centers nobody has mapped, and a data center that stands says nothing about a new one.
+  us_im3_transmission_lines:
+    kind: power
+    publisher: IM3 Open Source Data Center Atlas, Pacific Northwest National Laboratory, from OpenStreetMap
+    record: A stretch of transmission line, with its voltage where volunteers have mapped it.
+    cannot: It is a volunteer map, not a public record. A line that passes a place is not a connection to it, and a line is not a sign of a data center.
+  us_im3_water_service_areas:
+    kind: water
+    publisher: U.S. Geological Survey, by way of the IM3 Open Source Data Center Atlas
+    record: The area a public water supplier served, as the Survey mapped it for 2017, with the name the Survey gives it.
+    cannot: Boundaries have moved since 2017. The Survey's name can be a wholesaler's and not the utility that bills a place. An area says nothing about how much water there is, and it is not a sign of a data center.
   us_eia_power_plants:
     kind: power
     publisher: U.S. Energy Information Administration, Form EIA-860M
