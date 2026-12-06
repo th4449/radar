@@ -2,6 +2,54 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## December 5 and 6, 2026 — More of the atlas: transmission lines, water service areas and figures for what is built
+
+**Built locally. Nothing is pushed, the hosted database is as it was and the site's pin has not moved.**
+
+**The owner's words:** "my third sentence is saying that we have more granular information from local municipalities than does the atlas. But the the atlas has other information we don't and more accurate location data. try and put as much info and functionality from the atlas on the radar."
+
+**The atlas, layer by layer.** Its source was read first, so the list is whole.
+
+| The atlas has | On the radar | Why |
+|---|---|---|
+| Data centers already built | Yes, since earlier today. Now on from the start on one state's, county's or alert's map. | OpenStreetMap, Open Database License. |
+| Figures for them | Yes, new. A state's page and a county's page count buildings and ground covered, by county or by operator. | The same rows. |
+| Transmission lines with voltage | Yes, new. A layer, a click and a sentence under an alert's map. | OpenStreetMap, Open Database License. |
+| Public water service areas | Yes, new. A layer, a click and a sentence under an alert's map. | U.S. Geological Survey, marked CC0 1.0. |
+| Where a model places data centers in 2035 | No. | A forecast. The owner's rule is that the site predicts nothing. Its license could not be read either: DataCite lists none and MSD-LIVE is closed to programs. |
+| Fiber provider density | Not yet. | A 91 MB file each month, a new library on both sides and no written reuse terms found for the Commission's data. |
+| "Get the data" links, credits, the note that it is not a forecast | Yes. | Links to the atlas's own download and full citations on the method page. |
+
+**How the two new layers are read.** The atlas serves them as map tiles only. The radar reads the tiles at zoom 8, the depth the atlas's own map draws lines from, and only the 91 positions that touch a county on its maps. Each tile is stored as served with its hash. A small reader for the tile format was written with no new library (`collectors/mvt.py`). Processing writes one set for each layer, a part for each state, and the site asks for one state's part at a time through a new function, `context_part`. A place read back is good to about 40 meters. Both sources are built and switched off: `manual` in the config, not in the runner, no workflow file.
+
+**Two things found on the way that changed the build.**
+
+- **The Survey's name for a water area can be a wholesaler's.** The first real place tried, a marker at Ashburn, came back as Fairfax County Water Authority. Loudoun Water's own site calls Fairfax Water its wholesaler. No area around the two Virginia counties is named for Loudoun at all. Every sentence now says whose name it is: "The U.S. Geological Survey's 2017 map puts the marker in the water service area it names …". The note under it and the method page say the name can be a wholesaler's.
+- **The tile maker merges crowded lines at the far zooms,** and a merged line carries one line's voltage for all of them. The tile set's own description says it did that at zooms 0 to 5 and not at zoom 8. The collector reads the description first and stops if that ever changes. It also stops if the voltage field is gone, because the atlas's notes show a second way to build the layer from a federal file under other terms.
+
+**Figures from the tiles of November 14, 2026.**
+
+- Transmission lines: 85 tiles, 1.2 MB. Around Texas 29,567 stretches of line, Michigan 20,073, Loudoun and Prince William 4,112. A line is cut at a tile's edge, so these are stretches.
+- Water service areas: 87 tiles, 0.6 MB. Around Texas 2,507 names, Michigan 528, Loudoun and Prince William 236.
+
+**Verified locally.** 1,800 Python tests and 191 site tests pass, up from 1,765 and 176. Lint, format and the type check are clean and the site builds 367 pages for `/radar`. In the preview, with the tiles stored through the collectors and sample alerts:
+
+- Virginia's map drew both layers, with the lines over the roads and under the place names. A click on a line near Leesburg gave "Transmission line here: 230 kV" and the Town of Leesburg's water area.
+- Texas's map drew 29,567 stretches and 4,657 pieces of area about four seconds after the two boxes were ticked.
+- An alert's page said the nearest line is a 230 kV line about 150 meters away. A second calculation from the raw tile gave 165 meters.
+- Loudoun County's page counted 227 buildings and 1 single point on about 33.4 million square feet of ground, by operator. Virginia's page listed counties.
+- At a phone's width nothing ran off the page. The control headings were ragged, and each now takes its own line.
+- The local rows were removed afterwards. The audit log was not touched.
+
+**For the owner.**
+
+- **The 2035 forecast is not on the radar.** It is the one part of the atlas that goes against "I do not want it to predict that one is coming". Say if it should be shown anyway, marked as another party's model. Its license would have to be read by a person at MSD-LIVE first.
+- **Fiber can be built next** on your word.
+- **Supplier names are shown as the Survey gives them.** 3,266 names, not all read. A small system can carry its owner's name. None was seen in a sample of 60.
+- **Going live is unchanged and now includes this:** push, two migrations on the hosted database, the hosted runs, switching on three atlas sources with monthly schedules, then the site's pin.
+
+**Not verified.** The layers on a real phone or a slow connection: Texas's part of each set is about 1.4 MB before compression, and an alert's page loads its state's part to write the two sentences. The lines and areas against any utility's or agency's own map. How many water areas carry a wholesaler's name. No Texas or Michigan alert's page was opened with these layers. See `docs/sources/us_im3_transmission_lines.md` and `docs/sources/us_im3_water_service_areas.md`.
+
 ## December 5, 2026 — Every facility name shown, and each place held against the built data centers
 
 **Built locally. Nothing is pushed, the hosted database is as it was and the site's pin has not moved.**

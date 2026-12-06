@@ -37,9 +37,11 @@ Loudoun County holds 228 of Virginia's rows and Prince William County 72. A camp
 
 ## What the radar uses, and what it leaves
 
-- **Used: existing data centers in Texas, Virginia and Michigan.** A layer a reader can turn on over the map. A dot from far out, the outline of each building close in, a dashed line for a campus. A click gives the name, the size, the operator and the county, and says the row is not a radar record.
-- **Left out: the 2035 locations.** They are a model's forecast. The site counts records and predicts nothing. The collector never reads those files, and a test holds it to that.
-- **Left out for now: transmission lines, water service areas and fiber density.** They are large, each has its own publisher and terms, and none was checked. Each would be a source of its own.
+- **Used: existing data centers in Texas, Virginia and Michigan.** A layer over the map. A dot from far out, the outline of each building close in, a dashed line for a campus. A click gives the name, the size, the operator and the county, and says the row is not a radar record.
+- **Used: the same rows as figures.** A state's page and a county's page count them: buildings, campuses and single points, the ground the building outlines cover, and a table by county or by operator. Ground covered is not floor space. The pages link to the atlas's own download.
+- **Used: transmission lines and water service areas.** Each is a source of its own, with its own publisher and terms. See `us_im3_transmission_lines.md` and `us_im3_water_service_areas.md`.
+- **Left out: the 2035 locations.** They are a model's forecast. The site counts records and predicts nothing. The collector never reads those files, and a test holds it to that. Two more things stand in the way. The forecast's record at DataCite lists no license, and its files sit at MSD-LIVE, which is closed to programs. The owner decides.
+- **Left out for now: fiber provider density.** The atlas builds it from the Federal Communications Commission's broadband map. Three things were found on December 5, 2026. The file is 91 MB and would be read each month. Reading it needs a new library on both sides, for the six-sided grid it comes in. And no written terms for reusing the Commission's availability data were found, though the Commission offers it for public download. It can be built on the owner's word.
 - **Never a signal.** OpenStreetMap is not a public record. A row here makes no signal, joins no site and counts toward no county's shade.
 
 ## Names
@@ -83,7 +85,7 @@ Every place the rows are shown says: "© OpenStreetMap contributors, Open Databa
 
 - **Switching it on** is three small changes: `method: http` in `config/sources.yaml`, the collector's line in `collectors/run.py` and a workflow file with a monthly schedule. Then one migration on the hosted database, one collector run and one processing run. The site's pin should move after that run, or the layer's switch will show and find nothing.
 - **The license reaches what the radar gives out.** The extract the map fetches is an adapted database under the Open Database License. That is stated in the set itself, in the map's key and on the method page. It does not reach the radar's own records, which are kept apart.
-- **The layer is off until a reader turns it on,** except on an alert's own page, where the check refers to it. It can be on from the start everywhere if the owner wants it.
+- **The layer is on from the start on one state's, county's or alert's map,** since December 5, 2026, when the owner asked for as much of the atlas on the radar as is allowed. The front page's maps start without it. A reader can turn it off.
 
 ## Requests made, December 5, 2026
 

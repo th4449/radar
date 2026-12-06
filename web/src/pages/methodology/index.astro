@@ -134,9 +134,10 @@ const waiting = SOURCES.filter((s) => !s.read);
 
     <h2 id="built">Data centers already built</h2>
     <p>
-      The map can show data centers that stand today: a dot for each, and close in the outline
-      of each building and campus. They are context. A data center that stands says nothing
-      about a new one, and none of them is a radar record.
+      The map shows data centers that stand today: a dot for each, and close in the outline
+      of each building and campus. The map of one state, one county or one alert draws them
+      from the start. They are context. A data center that stands says nothing about a new
+      one, and none of them is a radar record.
     </p>
     <p>
       The list is the
@@ -152,6 +153,11 @@ const waiting = SOURCES.filter((s) => !s.read);
       line is a check on the place. It is not a record, and it cannot show a marker is right.
     </p>
     <p>
+      A state's page and a county's page count them: how many buildings, how much ground their
+      outlines cover and, in a county, which operators the map names. Ground covered is not
+      floor space. An operator is listed as the map spells it.
+    </p>
+    <p>
       The atlas also publishes where a model places data centers in 2035. The radar does not
       show those. It counts records and predicts nothing.
     </p>
@@ -162,6 +168,52 @@ const waiting = SOURCES.filter((s) => !s.read);
       atlas as Mongird, K., Thurber, T., Vernon, C., Burleyson, C., Akdemir, K. Z., and Rice, J.
       (2026), IM3 Open Source Data Center Atlas, MSD-LIVE Data Repository,
       <a href="https://doi.org/10.57931/17054299">doi.org/10.57931/17054299</a>.
+    </p>
+
+    <h2 id="lines-and-water">Transmission lines and water service areas</h2>
+    <p>
+      Two more layers come from the same atlas, and a reader can turn each on over the map.
+      Transmission lines are OpenStreetMap's, with a voltage where volunteers have mapped one.
+      Water service areas are the U.S. Geological Survey's map of the land each public water
+      supplier served, made for 2017. Boundaries have moved since.
+    </p>
+    <p>
+      An area carries the name the Survey gives it. That name can be a wholesaler's and not the
+      utility that bills a place. The Survey's map gives Ashburn, in Loudoun County, the name of
+      Fairfax County Water Authority. Loudoun Water, the county's own utility, calls that
+      authority its wholesaler.
+    </p>
+    <p>
+      The radar reads both from the atlas's own map tiles, at the same level of detail the
+      atlas draws transmission lines from. A place read from them is good to about 40 meters.
+      A line or an area is cut where it crosses the edge of a tile, so one line can be several
+      stretches. The radar keeps the tiles that touch a county on its maps, so both layers run a
+      little past a state's edge and stop. At this level of detail the atlas's tiles leave out
+      the smallest water service areas, so a place inside a very small system can read as
+      inside none.
+    </p>
+    <p>
+      Under an alert's map, two sentences say what these layers show at the marker: the nearest
+      transmission line within 5 km and its voltage, and the water service area the marker
+      lies in. They say what other maps draw there. A line that passes a place is not a
+      connection to it, and a water system says nothing about how much water there is. Neither
+      is a radar record and neither is a sign of a data center.
+    </p>
+    <p>
+      Transmission lines: ©
+      <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>, under the
+      <a href="https://opendatacommons.org/licenses/odbl/1-0/">Open Database License</a>. Water
+      service areas: Buchwald, C.A., Houston, N.A., Stewart, J.S., York, B.C., and Valseth, K.J.
+      (2022), Public-supply water service areas within the conterminous United States, 2017,
+      U.S. Geological Survey data release,
+      <a href="https://doi.org/10.5066/P9I22Z24">doi.org/10.5066/P9I22Z24</a>, which the Survey
+      marks <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0</a>. Both by way of the
+      IM3 Open Source Data Center Atlas.
+    </p>
+    <p>
+      The atlas maps one thing more that the radar does not show: how many providers offer
+      fast fiber service in each small area, from the Federal Communications Commission's
+      broadband map.
     </p>
 
     <h2 id="tax-breaks">Tax breaks under JETI</h2>
