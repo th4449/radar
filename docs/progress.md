@@ -9,14 +9,18 @@ Newest first. Each entry says what was built, what was verified live and what is
 - **Texas:** with both layers on the map drew them. The keys read "Around the Texas counties on this map: 29,567 stretches of line" and "2,506 suppliers named", and "Texas: 205 buildings, 12 campuses and 3 single points". Each layer's part answered in about 0.6 seconds on a desktop connection. No console error.
 - **Michigan:** the same, with 20,073 stretches of line, 528 suppliers named and "10 buildings, 1 campus and 1 single point". No console error.
 
-**Built locally, not pushed. The pin has not moved.**
+**Built, then pushed and pinned the same day on the owner's word: "Yes, push and pin".** Commit `d70ae84`. CI passed. The site's pin moved from `01641b1` to `d70ae84` after the build was proven in the clean clone.
 
 - An alert whose record gives no place said nothing about its missing marker. Its page now reads "This alert's record gives no place, so the map draws no marker for it." with a link to the method page's section on the map. An alert with a place reads as before.
 - One test, written first. 192 site tests pass. The type check is clean and the site builds 367 pages for `/radar`.
 
+**The sentence, checked live in a browser.**
+
+- Alert 64, on the old stand-in: "This alert's record gives no place, so the map draws no marker for it. Why a record can have no place." The link opens the method page at "What the map shows". The map draws no marker for it.
+- Alert 122, which has a place: "The larger white marker is where this alert's record places it.", as before, with no link. No console error.
+
 **Still unverified.**
 
-- The new sentence in a browser. The local database holds no alert, so it was not opened. Alert 64 on the live site is the check once the pin moves.
 - A phone's width on the live site. The browser window would not go that narrow, and the live site refuses to be shown inside a frame, which is its own security setting. The layers were checked at a phone's width in the local preview before going live.
 - A real phone, a slow connection and the first scheduled run on December 20, as before.
 
