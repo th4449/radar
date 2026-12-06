@@ -25,7 +25,7 @@ export function cadenceLine(s: Read): string {
       ? "by a person, who saves the page in a browser. No program asks the site for it"
       : "by a program";
   const use = s.released
-    ? "Its records are kept for reviewers. They add nothing to a county's count."
+    ? "Its records and the released files are listed on the county's page and on the page of each data center they are tied to. They add nothing to a county's count."
     : s.use === "signal"
       ? "Its records are signals and count toward a county."
       : s.use === "baseline"

@@ -32,7 +32,7 @@ test("a released source says where its files came from", () => {
       released: true,
       use: "context",
     }),
-    "Once, by a person, from files the agency released under a records request. No program asks any site for them. Its records are kept for reviewers. They add nothing to a county's count.",
+    "Once, by a person, from files the agency released under a records request. No program asks any site for them. Its records and the released files are listed on the county's page and on the page of each data center they are tied to. They add nothing to a county's count.",
   );
 });
 
