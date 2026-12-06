@@ -10,6 +10,12 @@ import {
 import {
   DROUGHT_CLASSES,
   NO_DROUGHT,
+  builtAsOf,
+  builtCount,
+  builtLine,
+  builtOutlines,
+  builtPoints,
+  builtTotals,
   droughtByCounty,
   droughtCredit,
   droughtLevel,
@@ -18,6 +24,7 @@ import {
   plantFeatures,
   plantLine,
   plantTotals,
+  type BuiltSet,
   type CountyDrought,
   type DroughtSet,
   type PlantSet,
@@ -49,6 +56,8 @@ const DROUGHT_NOTE =
   "Drought shows how short of water each county is this week. It is context for the records, not a sign of a data center.";
 const PLANT_NOTE =
   "Power plants show where power is made and where new plants are planned. A plant is not a sign of a data center.";
+const BUILT_NOTE =
+  "Data centers already built come from OpenStreetMap, a map that volunteers keep, by way of the IM3 atlas. They are not radar records, and the map misses any that nobody has drawn.";
 
 interface Shared {
   counties: CountyFeature[];
@@ -62,16 +71,22 @@ interface Shared {
 
 type Source = { setData: (data: unknown) => void };
 
-/** What the map shows over the counties: records or drought, and power plants or not. */
+/** What the map shows over the counties: records or drought, power plants or not, and data
+ * centers already built or not. */
 interface Layers {
   shade: "records" | "drought";
   drought: Map<string, CountyDrought> | null;
   plants: PlantSet | null;
+  built: BuiltSet | null;
 }
 
 const LISTED = STATES.map((s) => s.code);
 const PLANT_RUNNING = "#8fe3f2";
 const PLANT_LAYERS = ["plants-running", "plants-planned"];
+const BUILT = "#c3b8ff";
+/** Outlines are drawn from this zoom in. Farther out a data center is a small dot. */
+const OUTLINE_ZOOM = 11.5;
+const BUILT_LAYERS = ["built-campus", "built-building", "built-edge", "built-dots"];
 const MARKER = "#ffffff";
 /** How many alerts one click lists before it says to zoom in. */
 const POP_LIMIT = 4;
@@ -156,6 +171,14 @@ function applyLayers(map: MapLike, state: string, layers: Layers) {
     plants.setData(plantFeatures(layers.plants, state, MIN_PLANT_MW));
   for (const id of PLANT_LAYERS)
     map.setLayoutProperty(id, "visibility", layers.plants ? "visible" : "none");
+  const dots = map.getSource("built") as Source | undefined;
+  const outlines = map.getSource("built-outlines") as Source | undefined;
+  if (dots && outlines && layers.built) {
+    dots.setData(builtPoints(layers.built, state));
+    outlines.setData(builtOutlines(layers.built, state));
+  }
+  for (const id of BUILT_LAYERS)
+    map.setLayoutProperty(id, "visibility", layers.built ? "visible" : "none");
 }
 
 let shapes: Promise<CountyFeature[]> | null = null;
@@ -373,6 +396,79 @@ function OneMap({
               ] as never,
             },
           });
+          // Data centers already built, hidden until a reader turns them on. Outlines close
+          // in, dots farther out. Drawn under the plants and the alerts.
+          const none = { type: "FeatureCollection", features: [] } as never;
+          made.addSource("built-outlines", { type: "geojson", data: none });
+          made.addSource("built", { type: "geojson", data: none });
+          made.addLayer({
+            id: "built-campus",
+            type: "line",
+            source: "built-outlines",
+            minzoom: OUTLINE_ZOOM,
+            filter: ["==", ["get", "kind"], "campus"] as never,
+            layout: { visibility: "none" },
+            paint: {
+              "line-color": BUILT,
+              "line-width": 1,
+              "line-dasharray": [3, 2],
+              "line-opacity": 0.8,
+            },
+          });
+          made.addLayer({
+            id: "built-building",
+            type: "fill",
+            source: "built-outlines",
+            minzoom: OUTLINE_ZOOM,
+            filter: ["==", ["get", "kind"], "building"] as never,
+            layout: { visibility: "none" },
+            paint: { "fill-color": BUILT, "fill-opacity": 0.55 },
+          });
+          made.addLayer({
+            id: "built-edge",
+            type: "line",
+            source: "built-outlines",
+            minzoom: OUTLINE_ZOOM,
+            filter: ["==", ["get", "kind"], "building"] as never,
+            layout: { visibility: "none" },
+            paint: { "line-color": BUILT, "line-width": 0.8 },
+          });
+          made.addLayer({
+            id: "built-dots",
+            type: "circle",
+            source: "built",
+            layout: { visibility: "none" },
+            paint: {
+              "circle-radius": [
+                "interpolate",
+                ["linear"],
+                ["zoom"],
+                5,
+                1.6,
+                10,
+                3,
+                OUTLINE_ZOOM,
+                3.4,
+              ] as never,
+              "circle-color": BUILT,
+              // Close in, a building or campus is its outline. A single point stays a dot.
+              "circle-opacity": [
+                "step",
+                ["zoom"],
+                0.85,
+                OUTLINE_ZOOM,
+                ["case", ["==", ["get", "kind"], "point"], 0.85, 0],
+              ] as never,
+              "circle-stroke-color": GROUND,
+              "circle-stroke-width": [
+                "step",
+                ["zoom"],
+                0.5,
+                OUTLINE_ZOOM,
+                ["case", ["==", ["get", "kind"], "point"], 0.5, 0],
+              ] as never,
+            },
+          });
           // Power plants, hidden until a reader turns them on. Size by megawatts.
           made.addSource("plants", {
             type: "geojson",
@@ -514,6 +610,63 @@ function OneMap({
               made.getCanvas().style.cursor = "pointer";
             });
           }
+          for (const id of ["built-dots", "built-building"]) {
+            made.on("click", id, (e) => {
+              const onAlert = made
+                .queryRenderedFeatures(e.point)
+                .some(
+                  (f) =>
+                    f.layer.id === "alerts" || PLANT_LAYERS.includes(f.layer.id),
+                );
+              if (onAlert) return;
+              const found = made.queryRenderedFeatures(e.point, {
+                layers: ["built-dots"],
+              });
+              // A click on a building can land on its dot too. One popup, from the dot.
+              if (id === "built-building" && found.length) return;
+              const p = (found[0] ?? e.features?.[0])?.properties as
+                | {
+                    name: string | null;
+                    operator: string | null;
+                    county: string | null;
+                    kind: string;
+                    sqft: number | null;
+                  }
+                | undefined;
+              if (!p) return;
+              const box = document.createElement("div");
+              box.className = "county-pop";
+              const title = document.createElement("p");
+              title.className = "pop-title";
+              title.textContent = p.name || "Data center, not named on the map";
+              box.append(title);
+              const line = document.createElement("p");
+              line.textContent = builtLine({
+                kind: p.kind,
+                sqft: p.sqft ? Number(p.sqft) : null,
+              });
+              box.append(line);
+              const who = [p.operator, p.county].filter(Boolean).join(". ");
+              if (who) {
+                const soft = document.createElement("p");
+                soft.className = "pop-soft";
+                soft.textContent = `${who}.`;
+                box.append(soft);
+              }
+              const from = document.createElement("p");
+              from.className = "pop-soft";
+              from.textContent =
+                "Already built. From OpenStreetMap by way of the IM3 atlas. Not a radar record.";
+              box.append(from);
+              new Popup({ closeButton: true, maxWidth: "280px" })
+                .setLngLat(e.lngLat)
+                .setDOMContent(box)
+                .addTo(made);
+            });
+            made.on("mouseenter", id, () => {
+              made.getCanvas().style.cursor = "pointer";
+            });
+          }
           let hovered: number | null = null;
           made.on("mousemove", "heat", (e) => {
             const id = e.features?.[0]?.id as number | undefined;
@@ -541,7 +694,10 @@ function OneMap({
               .queryRenderedFeatures(e.point)
               .some(
                 (f) =>
-                  PLANT_LAYERS.includes(f.layer.id) || f.layer.id === "alerts",
+                  PLANT_LAYERS.includes(f.layer.id) ||
+                  f.layer.id === "alerts" ||
+                  f.layer.id === "built-dots" ||
+                  f.layer.id === "built-building",
               );
             if (onMark) return;
             const p = e.features?.[0]?.properties as
@@ -718,11 +874,46 @@ function PlantKey({ set, states }: { set: PlantSet; states: string[] }) {
   );
 }
 
+function BuiltKey({ set, states }: { set: BuiltSet; states: string[] }) {
+  const asOf = builtAsOf(set);
+  return (
+    <div class="plant-key" aria-label="Key for data centers already built">
+      <ul class="heat-other">
+        <li>
+          <b class="dot built" aria-hidden="true" />
+          Data center already built
+        </li>
+        <li class="plant-size">
+          Zoom in for the outline of each building. A dashed line is a campus.
+        </li>
+      </ul>
+      <p class="heat-credit">
+        {states
+          .map((s) => {
+            const name = STATES.find((x) => x.code === s)?.name ?? s;
+            return `${name}: ${builtCount(builtTotals(set, s))}.`;
+          })
+          .join(" ")}{" "}
+        A campus and the buildings on it are counted apart.{" "}
+        {asOf ? `Atlas file of ${asOf}. ` : ""}
+        Source: <a href={set.atlas}>IM3 Open Source Data Center Atlas</a>,
+        Pacific Northwest National Laboratory, from OpenStreetMap. ©{" "}
+        <a href="https://www.openstreetmap.org/copyright">
+          OpenStreetMap contributors
+        </a>
+        , <a href={set.license_url}>Open Database License</a>.
+      </p>
+    </div>
+  );
+}
+
 function LayerControls({
   shade,
   setShade,
   plants,
   setPlants,
+  built,
+  setBuilt,
   waiting,
   failed,
 }: {
@@ -730,6 +921,8 @@ function LayerControls({
   setShade: (s: Layers["shade"]) => void;
   plants: boolean;
   setPlants: (on: boolean) => void;
+  built: boolean;
+  setBuilt: (on: boolean) => void;
   waiting: boolean;
   failed: boolean;
 }) {
@@ -761,6 +954,14 @@ function LayerControls({
           onChange={(e) => setPlants((e.target as HTMLInputElement).checked)}
         />
         Show power plants
+      </label>
+      <label>
+        <input
+          type="checkbox"
+          checked={built}
+          onChange={(e) => setBuilt((e.target as HTMLInputElement).checked)}
+        />
+        Show data centers already built
       </label>
       {waiting && <span class="layers-wait">Loading</span>}
       {failed && <span class="layers-wait">That layer did not load.</span>}
@@ -883,7 +1084,12 @@ function Figures({ data, states }: { data: Shared; states: string[] }) {
   );
 }
 
-const RECORDS_ONLY: Layers = { shade: "records", drought: null, plants: null };
+const RECORDS_ONLY: Layers = {
+  shade: "records",
+  drought: null,
+  plants: null,
+  built: null,
+};
 
 /**
  * One state the site does not list, for the reviewer desk.
@@ -975,6 +1181,8 @@ export default function HeatMaps({
   const [showPlants, setShowPlants] = useState(false);
   const [droughtSet, setDroughtSet] = useState<DroughtSet | null>(null);
   const [plantSet, setPlantSet] = useState<PlantSet | null>(null);
+  const [showBuilt, setShowBuilt] = useState(false);
+  const [builtSet, setBuiltSet] = useState<BuiltSet | null>(null);
   const [waiting, setWaiting] = useState(false);
   const [layerFailed, setLayerFailed] = useState(false);
 
@@ -1000,6 +1208,13 @@ export default function HeatMaps({
     if (on && !plantSet)
       fetchSet<PlantSet>("power_plants").then((d) => d && setPlantSet(d));
   };
+  const chooseBuilt = (on: boolean) => {
+    setShowBuilt(on);
+    if (on && !builtSet)
+      fetchSet<BuiltSet>("existing_data_centers").then(
+        (d) => d && setBuiltSet(d),
+      );
+  };
   const droughtMap = useMemo(
     () => (droughtSet ? droughtByCounty(droughtSet) : null),
     [droughtSet],
@@ -1009,8 +1224,9 @@ export default function HeatMaps({
       shade,
       drought: shade === "drought" ? droughtMap : null,
       plants: showPlants ? plantSet : null,
+      built: showBuilt ? builtSet : null,
     }),
-    [shade, droughtMap, showPlants, plantSet],
+    [shade, droughtMap, showPlants, plantSet, showBuilt, builtSet],
   );
 
   useEffect(() => {
@@ -1081,6 +1297,8 @@ export default function HeatMaps({
         setShade={chooseShade}
         plants={showPlants}
         setPlants={choosePlants}
+        built={showBuilt}
+        setBuilt={chooseBuilt}
         waiting={waiting}
         failed={layerFailed}
       />
@@ -1093,10 +1311,12 @@ export default function HeatMaps({
         <Key markers={markers !== ""} />
       )}
       {showPlants && plantSet && <PlantKey set={plantSet} states={states} />}
+      {showBuilt && builtSet && <BuiltKey set={builtSet} states={states} />}
       <p class="heat-note">
         {shade === "drought" ? DROUGHT_NOTE : MAP_NOTE}
         {markers ? ` ${markers}` : ""}
         {showPlants ? ` ${PLANT_NOTE}` : ""}
+        {showBuilt ? ` ${BUILT_NOTE}` : ""}
       </p>
     </section>
   );

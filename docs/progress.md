@@ -2,6 +2,51 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## December 5, 2026 — Five markers were wrong, and data centers already built become a layer
+
+**Built locally. Nothing is pushed, the hosted database is as it was and the site's pin has not moved.**
+
+**The owner's words,** with a picture of a marker in a Leesburg neighborhood: "are you sure this map is accurate? Also, integrate the data and functionality, where allowed and useful, from this site. Note, it has a public github and downloadable datasets." The site is the IM3 Open Source Data Center Atlas.
+
+**The map was wrong in five places.**
+
+- Loudoun County's plans layer draws a record it has not placed on one small shape in Leesburg, about 1.2 acres. On December 5, 20 of its 148 rows sat there under 12 unrelated names. The radar took that shape's center as each record's place.
+- Five published alerts drew their marker on it: 64 and 85 (two filings named Yondr Tarring), 87 (Belmont Innovation Campus) and 65 and 66 (the County's two countywide amendments on data center standards). Those five markers are still on the live map.
+- The other 39 Virginia markers were tested, 26 in Loudoun and 13 in Prince William. Each falls inside the largest part of its own case's boundary. Markers that share a spot elsewhere are several filings for one project on the same land.
+- A marker is the center of the land a case covers. It is not a building. Some boundaries are large: one Prince William case covers 877 acres in 7 parts, and its marker sits 2 km from the farthest part.
+
+**The fix, tests first.**
+
+- `collectors/arcgis.py` sets a point aside when rows under four or more different leading names share it, or when it sits within about 50 meters of a recorded stand-in. Loudoun's is recorded. Prince William runs the same test and none is found.
+- A record on a stand-in keeps its signal and has no place. The signal says why.
+- A place already stored is taken back when a later copy shows it was a stand-in. The signal keeps what the place was and which copy took it. The site's point is cleared. An older copy read again does not put it back. A later copy with a real boundary does. The run log counts `places_taken_back`.
+- The method page says a county can draw a stand-in shape and that such a record has no marker.
+
+**The atlas: what is used and what is not.**
+
+- **Used:** data centers that stand today in Texas, Virginia and Michigan, as a layer a reader turns on. A dot from far out, each building's outline close in, a dashed line for a campus. A click gives the name, size, operator and county and says it is not a radar record. Virginia 377 buildings, 9 campuses and 6 single points. Texas 205, 12 and 3. Michigan 10, 1 and 1.
+- **Allowed, checked.** The rows are OpenStreetMap's, under the Open Database License. The set, the map's key and the method page credit OpenStreetMap's contributors and the atlas and name the license. The atlas's own site has no robots file. MSD-LIVE's robots file answered 502, so no program asks that host.
+- **Not used: the atlas's 2035 locations.** They are a model's forecast and the site predicts nothing. The collector never reads them and a test holds it to that.
+- **Not used for now:** transmission lines, water service areas and fiber density. Each has its own publisher and terms, and none was checked.
+- **Not a signal.** OpenStreetMap is not a public record. A row makes no signal and counts toward no shade.
+- **Names.** An operator is shown only if a person has read it. All 64 named in the three states were read and are companies. A facility's name is shown when it reads as a facility. 19 of 479 are held back, and the place stays.
+- **Switched off.** The source is `manual`, the collector is not registered to run and there is no workflow file, as with the Virginia sources before they were switched on. See `docs/sources/us_im3_data_center_atlas.md`.
+
+**Verified locally.** 1,765 Python tests pass, up from 1,748, with the database and the scan reader required. Lint and format are clean. 168 site tests pass, up from 164. The type check is clean and the site builds 367 pages for `/radar` with every address inside. The collector ran once against the atlas's site: 2 files, 2 documents. With both counties' December 5 answers stored locally and 83 sample alerts published, 78 had a place and the 5 on the stand-in had none, each with the reason. In the preview the Virginia page drew no marker in Leesburg, the layer drew the Ashburn buildings with the alert markers among them, a click on a building gave "Amazon IAD-50", its size, its operator and its county in one popup, and the key gave the counts, the file's date and the credit.
+
+**Found in the preview and fixed.** A click that landed on a building's outline and its dot opened two popups. A popup from an outline gave the name alone, so outlines now carry the county, operator and size too.
+
+**What going live would take, each on the owner's word.** Push. Apply one migration on the hosted database. Run Loudoun and processing: five places should be taken back. Switch the atlas on, run it and processing. Move the site's pin last, or the layer's switch would find nothing.
+
+**For the owner.**
+
+- Alerts 65 and 66 are countywide rule changes. They lose their marker for good, because they have no single site.
+- Alerts 64, 85 and 87 lose their marker until the County draws their land.
+- The layer of built data centers is off until a reader turns it on. It can be on from the start.
+- The power plant and drought layers cover Texas and Michigan only.
+
+**Not verified.** The counties' boundaries against any other map. The atlas's rows against any other list. The taking back of places on the hosted database, which is tested locally only. The layer on a phone.
+
 ## December 5, 2026 — Markers live on the map
 
 **On the owner's word.** Asked "Should I push this, run both counties on the live database and move the pin?", the owner answered: "Yes, go live."

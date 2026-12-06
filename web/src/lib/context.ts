@@ -206,6 +206,140 @@ export function plantTotals(set: PlantSet, state: string) {
   return { running, runningMw, planned, plannedMw };
 }
 
+// --- data centers that stand today --------------------------------------------------------------
+
+/** A data center the IM3 atlas holds, from OpenStreetMap. Context, not a radar record. */
+export interface BuiltPlace {
+  state: string;
+  county: string | null;
+  name: string | null;
+  operator: string | null;
+  sqft: number | null;
+  kind: "point" | "building" | "campus";
+  lon: number;
+  lat: number;
+}
+
+export interface BuiltOutline {
+  state: string;
+  county: string | null;
+  name: string | null;
+  operator: string | null;
+  sqft: number | null;
+  kind: "building" | "campus";
+  type: "Polygon" | "MultiPolygon";
+  coordinates: unknown;
+}
+
+export interface BuiltSet {
+  credit: string;
+  license: string;
+  license_url: string;
+  atlas: string;
+  places: BuiltPlace[];
+  outlines: BuiltOutline[];
+  sources: (StoredCopy & { file_last_modified?: string | null })[];
+}
+
+/** One state's data centers as map points. */
+export function builtPoints(set: BuiltSet, state: string) {
+  return {
+    type: "FeatureCollection" as const,
+    features: set.places
+      .filter((p) => p.state === state)
+      .map((p, i) => ({
+        type: "Feature" as const,
+        id: i,
+        geometry: { type: "Point" as const, coordinates: [p.lon, p.lat] },
+        properties: {
+          name: p.name,
+          operator: p.operator,
+          county: p.county,
+          kind: p.kind,
+          sqft: p.sqft,
+        },
+      })),
+  };
+}
+
+/** One state's building and campus outlines. */
+export function builtOutlines(set: BuiltSet, state: string) {
+  return {
+    type: "FeatureCollection" as const,
+    features: set.outlines
+      .filter((o) => o.state === state)
+      .map((o, i) => ({
+        type: "Feature" as const,
+        id: i,
+        geometry: { type: o.type, coordinates: o.coordinates },
+        properties: {
+          name: o.name,
+          operator: o.operator,
+          county: o.county,
+          kind: o.kind,
+          sqft: o.sqft,
+        },
+      })),
+  };
+}
+
+/** "Building of about 249,000 square feet." A campus's figure is its land, not its floors. */
+export function builtLine(p: { kind: string; sqft: number | null }): string {
+  if (p.kind === "point" || !p.sqft)
+    return p.kind === "campus"
+      ? "Mapped as a campus."
+      : p.kind === "building"
+        ? "Mapped as a building."
+        : "Mapped as a single point, with no outline.";
+  const size = (Math.round(p.sqft / 1000) * 1000).toLocaleString("en-US");
+  return p.kind === "campus"
+    ? `Campus outline of about ${size} square feet of land.`
+    : `Building outline of about ${size} square feet.`;
+}
+
+export function builtTotals(set: BuiltSet, state: string) {
+  const t = { buildings: 0, campuses: 0, points: 0 };
+  for (const p of set.places) {
+    if (p.state !== state) continue;
+    if (p.kind === "building") t.buildings += 1;
+    else if (p.kind === "campus") t.campuses += 1;
+    else t.points += 1;
+  }
+  return t;
+}
+
+/** "377 buildings, 9 campuses and 6 single points". Kinds with none are left out. */
+export function builtCount(t: {
+  buildings: number;
+  campuses: number;
+  points: number;
+}): string {
+  const say = (n: number, one: string, many: string) =>
+    `${n.toLocaleString("en-US")} ${n === 1 ? one : many}`;
+  const parts = [
+    t.buildings ? say(t.buildings, "building", "buildings") : "",
+    t.campuses ? say(t.campuses, "campus", "campuses") : "",
+    t.points ? say(t.points, "single point", "single points") : "",
+  ].filter(Boolean);
+  if (!parts.length) return "none mapped";
+  if (parts.length === 1) return parts[0];
+  return `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}`;
+}
+
+/** "November 14, 2026", from the date the atlas's own file was last changed. */
+export function builtAsOf(set: BuiltSet): string {
+  const stamps = set.sources
+    .map((s) => Date.parse(s.file_last_modified ?? ""))
+    .filter((t) => !Number.isNaN(t));
+  if (!stamps.length) return "";
+  return new Date(Math.max(...stamps)).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    timeZone: "UTC",
+  });
+}
+
 // --- tax breaks ---------------------------------------------------------------------------------
 
 /** Signed agreements first, largest investment first, then applications, newest first. */

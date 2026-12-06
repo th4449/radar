@@ -381,6 +381,7 @@ ol.measures li { padding: 0.8rem 0; }
 .dot.running { background: #8fe3f2; }
 .dot.planned { border: 1.2px solid rgba(255, 255, 255, 0.85); }
 .dot.alert { background: #fff; box-shadow: 0 0 0 1.5px #0b1015; }
+.dot.built { background: #c3b8ff; width: 0.55rem; height: 0.55rem; }
 /* A list of alerts at one spot stays inside the map. */
 .county-pop { max-height: 15rem; overflow-y: auto; }
 .county-pop .pop-title { font-weight: 600; }
