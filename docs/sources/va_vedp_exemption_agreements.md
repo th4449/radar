@@ -57,7 +57,7 @@ The agreements carry the names and signatures of company officers and state offi
 - **Who may open a file.** Anyone, since December 6, 2026. The database lets a visitor open the stored file of an agreement and no other file in the archive. A file an administrator marks `restricted` is refused to everyone, and the list gives no file for it. See `db/migrations/20261206000001_public_tax_agreements.sql` and `tests/db/test_tax_agreements.py`.
 - **Who may read a row.** Anyone, through one function, `tax_agreement_list`. The table itself is still read by approved reviewers and written by a job. A visitor gains no right to the table, to `documents` or to the private schema, and a test holds that.
 - **The pages.** A county's page lists every agreement that names the county, with a link to each file. A built data center's page lists those tied to its operator. The reviewers' Virginia page lists them as before.
-- **Applied on the local database only** as of December 6, 2026. The hosted database waits for the owner's word.
+- **On the hosted database since December 6, 2026,** on the owner's word to go live. Checked there as a visitor: the list gives 51 rows, 51 archive files can be opened and no other, and the visitor has no right to the table, to `documents` or to the private schema.
 
 ## Tying an agreement to a data center
 

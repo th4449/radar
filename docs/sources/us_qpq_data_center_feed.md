@@ -46,8 +46,9 @@ On the owner's word. The owner asked that a reader can click a built data center
 - **Where it shows.** On the page of one built data center. The page finds the study's payer for the operator the map names: the same name, or a family that `config/company_ties.yaml` joins it to with a filing. One is listed: Amazon Web Services to Amazon, from the State Corporation Commission's 2016 order in Case PUE-2015-00103. The page then gives that payer's total in the state, the recipients among the twelve that it gave to and each one's count of yes and no votes.
 - **What it is not.** These are state officials and state measures. The feed holds no county board vote and nothing about one building. The page says so, and it carries the study's caution once. A payer's giving is shown beside a data center because of a company name. It does not show the giving had to do with that data center.
 - **Only the twelve largest recipients.** A payer's gifts to anyone else in the state are in its total and not in the list.
-- **Not yet on the hosted database.** The Virginia copy and the votes arrive with the next hosted run after the push. That run waits for the owner's word.
+- **On the hosted database since December 6, 2026.** The run started by hand that day stored three new copies, one for each state, each with votes.
 
 ## Requests made, December 6, 2026
 
 - www.purchasingpolicy.org: the Virginia feed once, with the radar's user agent, for the fixture. The robots file was not read again for that one request. The rule that opens this path was checked on December 1, and the collector reads the robots file itself on every run.
+- December 6, 2026, the hosted run after going live: the three states' feeds once, at the radar's usual pace.

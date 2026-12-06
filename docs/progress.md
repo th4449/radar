@@ -2,6 +2,39 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## December 6, 2026 — The data center pages go live
+
+**The owner's words:** "Go live". That answered a question that named each step: a push, the migration on the hosted database, the hosted runs and the site's pin.
+
+**What was done, in order.**
+
+- **Pushed** ten commits, `dc3ff96` to `a52eaee`, after a secret scan that found nothing.
+- **One migration on the hosted database:** `20261206000001_public_tax_agreements`. A dry run listed exactly that one first.
+- **The feed's hosted run,** started by hand: 3 answers seen, 3 new. Texas, Michigan and Virginia, each with votes.
+- **Processing, first run: the built set failed.** "two outlines share a kind and a place: tx-91190a27fc". The set stayed as it was, without addresses. Everything else in the run was built.
+- **The cause, read on the hosted set.** The atlas lists Microsoft Texas Research Park Campus twice, once under Medina County and once under Bexar County, with the same outline. It has no point of its own. The local fixture holds no such campus, so no test met it.
+- **The fix,** commit `febe930`, tests first. Rows that differ only in the county are one data center and share one address. The page and the card name both counties, and the page's links go to the first county the radar has a page for. Two outlines at one place that differ in anything else still stop the build. 1,816 Python tests and 218 site tests pass. CI passed.
+- **Processing, second run:** `existing_data_centers` built from 2 stored copies.
+- **The site's pin** moved from `d70ae84` to `febe930` after the build was proven in the clean clone: 368 pages for `/radar`.
+- **The day's last commit was rewritten once,** on the owner's word. It first carried two working files that were staged by mistake with the notes. They were taken out and the branch was pushed again by force. Nothing else in it changed, and the site's pin sits on an earlier commit.
+
+**Verified live.**
+
+- Hosted set: 624 places and 665 outlines, every one with an address. The campus on the county line has one.
+- Hosted database, as a visitor: the agreement list gives 51 rows. 51 archive files can be opened, the released agreements, and no other file. No right to `tax_agreements`, to `documents` or to the private schema.
+- In a browser, the page of Amazon IAD-88: one reviewed alert about 450 meters away, the Vadata agreement of May 5, 2011 with the Commission's order as its reason, $1.2M from Amazon with eleven recipients and their vote counts. No console error.
+- Loudoun County's page lists 33 files, 18 tied to an operator on the map and 15 tied to none. The Vadata file opened as a PDF.
+- The Virginia map: a click on a data center gives its card with the link to its page.
+- The Texas campus's page reads "in Medina County and Bexar County, Texas" and links Bexar County.
+- The method page carries the new section.
+
+**Still unverified.**
+
+- The file link as a visitor in a browser. The browser used may hold a reviewer's session. The database check above was made as a visitor.
+- Each of the 28 ties on its own page. One was read.
+- A real phone and a slow connection.
+- The points for the owner in the entry below still stand, the two filing ties and the name rule first among them.
+
 ## December 6, 2026 — A page for each built data center: its alerts, tax agreements and political money
 
 **The owner's request:** a reader points at a data center and sees whose it is, and clicks it to see what the radar and the QPQ Tracker hold about it. Three answers set the rules: the tax agreements and their files go public, records are tied to a data center by place with the atlas as the cross-check, and the money comes from the study's feed now with a map of it later.
