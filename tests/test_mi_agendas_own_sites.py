@@ -367,12 +367,14 @@ def test_the_pages_read_are_the_ones_michigans_inventory_clears():
     # until November 30, 2026, when Bridgewater and Milan townships refused the collector's run
     # from GitHub's servers: four pages. 106 of 53 until December 3, 2026, when a Sylvan Lake
     # file was sent on to its Revize file host at an address that host's robots rule bars: two
-    # pages.
-    assert (len(CLEARED), len(governments)) == (104, 52)
+    # pages. 104 of 52 until December 6, 2026, when a Birmingham file met the same rule on
+    # another Revize file host: one page, its Planning Board's.
+    assert (len(CLEARED), len(governments)) == (103, 51)
     assert {"Allegan city", "Novi city", "Oshtemo charter township"} <= governments
     assert {"Keego Harbor city", "Southgate city", "Dearborn city"} <= governments
     assert not governments & {"Chelsea city", "Pontiac city", "Allen Park city", "Milan city"}
     assert "Sylvan Lake city" not in governments
+    assert "Birmingham city" not in governments
     # Held for the owner by their own terms, built by CivicPlus, refused, or closed by robots.
     assert not governments & {
         "Ross township",

@@ -2,6 +2,19 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## December 6, 2026 — Michigan's own sites: Birmingham closed
+
+**On the owner's word:** "Yes, record it".
+
+- **Cause.** The scheduled run of `mi_agendas_own_sites` ended partial. A Birmingham Planning Board agenda was sent on to its Revize file host with `?t=` after `.pdf`, which that host's robots rule bars. The reader refused it and stopped asking the site. It is the Sylvan Lake case of December 3.
+- **Checked.** The host's robots file read once with the collector's name, and the address held against it with the collector's own parser: refused with `?t=`, allowed without.
+- **Closed.** Marked `robots_bar` in `config/mi_agenda_site_terms.csv`. The test was changed first and failed, then passed. 103 pages of 51 governments are read. `web/src/lib/places.json` is regenerated and no longer lists Birmingham.
+- **Eight workflow runs deleted** on the owner's word: those made on the two commits taken out of `main` earlier today. Their pages showed those commits' hashes. Nothing they stored in the database was touched.
+
+**Verified.** The full Python suite, the linter and the site's tests and build, below.
+
+**Not pushed.** Until it is, the daily run on GitHub reads the old list and will meet the same refusal again.
+
 ## December 6, 2026 — The data center pages go live
 
 **The owner's words:** "Go live". That answered a question that named each step: a push, the migration on the hosted database, the hosted runs and the site's pin.
