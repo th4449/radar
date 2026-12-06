@@ -98,6 +98,9 @@ test("a state's data centers become points and its outlines stay its own", () =>
   assert.equal(outlines.features[0].geometry.type, "Polygon");
   // An outline says what its point says, so a reader who clicks either learns the same.
   assert.deepEqual(outlines.features[0].properties, {
+    // The radar's id for the data center, for the link to its page. Empty in a set stored
+    // before ids were given.
+    dc: "",
     name: "Amazon IAD-10",
     operator: "Amazon Web Services",
     county: "Loudoun County",

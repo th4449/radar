@@ -180,15 +180,15 @@ test("a single point has no outline, so a record can only be near it", () => {
 
 test("the count of records is said plainly", () => {
   const a = alert(1, MIDDLE);
-  assert.equal(recordsLine({ on: [], near: [] }), "No radar record is placed on or near it.");
-  assert.equal(recordsLine({ on: [a], near: [] }), "1 radar record is placed on this site.");
+  assert.equal(recordsLine({ on: [], near: [] }), "No reviewed alert is placed on or near it.");
+  assert.equal(recordsLine({ on: [a], near: [] }), "1 reviewed alert is placed on this site.");
   assert.equal(
     recordsLine({ on: [a, a], near: [{ alert: a, meters: 90 }] }),
-    "2 radar records are placed on this site and 1 within 500 meters.",
+    "2 reviewed alerts are placed on this site and 1 within 500 meters.",
   );
   assert.equal(
     recordsLine({ on: [], near: [{ alert: a, meters: 90 }, { alert: a, meters: 200 }] }),
-    "2 radar records are placed within 500 meters.",
+    "2 reviewed alerts are placed within 500 meters.",
   );
 });
 
@@ -520,7 +520,7 @@ test("the title and the map's card say what the atlas says and no more", () => {
       lines: [
         "Operator on the map: Equinix.",
         "Building outline of about 249,000 square feet. Loudoun County.",
-        "1 radar record is placed on this site.",
+        "1 reviewed alert is placed on this site.",
       ],
     },
   );

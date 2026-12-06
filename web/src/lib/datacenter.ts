@@ -111,13 +111,13 @@ export function recordsFor(dc: DataCenter, alerts: PublicAlert[]): SiteRecords {
   return found;
 }
 
-/** "2 radar records are placed on this site and 1 within 500 meters." */
+/** "2 reviewed alerts are placed on this site and 1 within 500 meters." */
 export function recordsLine(found: SiteRecords): string {
   const on = found.on.length;
   const near = found.near.length;
-  if (!on && !near) return "No radar record is placed on or near it.";
+  if (!on && !near) return "No reviewed alert is placed on or near it.";
   const say = (n: number) =>
-    n === 1 ? "1 radar record is placed" : `${n} radar records are placed`;
+    n === 1 ? "1 reviewed alert is placed" : `${n} reviewed alerts are placed`;
   if (on && near)
     return `${say(on)} on this site and ${near} within ${NEARBY_M} meters.`;
   return on

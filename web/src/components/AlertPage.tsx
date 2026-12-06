@@ -206,7 +206,7 @@ export default function AlertPage() {
         alert={alert.alert_id}
         paper
       />
-      {at && <BuiltCheck state={alert.state} lon={at[0]} lat={at[1]} />}
+      {at && <BuiltCheck state={alert.state} lon={at[0]} lat={at[1]} links />}
       {at && <AtlasAround state={alert.state} lon={at[0]} lat={at[1]} />}
       <p>
         {county && <a href={href(county)}>Every alert in this county</a>}

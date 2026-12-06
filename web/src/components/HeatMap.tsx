@@ -12,7 +12,6 @@ import {
   NO_DROUGHT,
   builtAsOf,
   builtCount,
-  builtLine,
   builtOutlines,
   builtPoints,
   builtTotals,
@@ -54,6 +53,7 @@ import {
 } from "../lib/atlasgrid";
 import { loadPart } from "../lib/atlasset";
 import { loadBuilt } from "../lib/builtset";
+import { dataCenter, hoverLines, recordsFor } from "../lib/datacenter";
 import { href } from "../lib/paths";
 import { countyPath, READ_FIPS, STATES, type StateInfo } from "../lib/places";
 import { configured, supabase } from "../lib/supabase";
@@ -102,9 +102,73 @@ const LISTED = STATES.map((s) => s.code);
 const PLANT_RUNNING = "#8fe3f2";
 const PLANT_LAYERS = ["plants-running", "plants-planned"];
 const BUILT = "#c3b8ff";
+/** How close a map opens on one data center: its block and the blocks around it. */
+const SPOT_ZOOM = 14.4;
 /** Outlines are drawn from this zoom in. Farther out a data center is a small dot. */
 const OUTLINE_ZOOM = 11.5;
-const BUILT_LAYERS = ["built-campus", "built-building", "built-edge", "built-dots"];
+const BUILT_LAYERS = [
+  "built-campus-ground",
+  "built-campus",
+  "built-building",
+  "built-edge",
+  "built-dots",
+];
+/** The built layers a reader can point at or click, nearest the eye first. */
+const BUILT_HIT = ["built-dots", "built-building", "built-campus-ground"];
+
+interface BuiltProps {
+  dc: string;
+  name: string | null;
+  operator: string | null;
+  county: string | null;
+  kind: string;
+  sqft: number | null;
+}
+
+/** The card for one data center already built: whose it is on the map, what the map says of
+ * it and how many reviewed alerts sit on its ground. Pointing at it shows the card. A click
+ * keeps it open and adds the link to its page. */
+function builtCard(
+  p: BuiltProps,
+  set: BuiltSet | null,
+  alerts: PublicAlert[],
+  clicked: boolean,
+): HTMLElement {
+  const dc = set && p.dc ? dataCenter(set, p.dc) : null;
+  const said = hoverLines(
+    { ...p, sqft: p.sqft ? Number(p.sqft) : null },
+    dc ? recordsFor(dc, alerts) : null,
+  );
+  const box = document.createElement("div");
+  box.className = "county-pop";
+  const title = document.createElement("p");
+  title.className = "pop-title";
+  title.textContent = said.title;
+  box.append(title);
+  for (const text of said.lines) {
+    const line = document.createElement("p");
+    line.textContent = text;
+    box.append(line);
+  }
+  if (dc && clicked) {
+    const line = document.createElement("p");
+    const link = document.createElement("a");
+    link.href = href(`/data-center/?id=${dc.id}`);
+    link.textContent = "Its records, tax agreements and political money";
+    line.append(link);
+    box.append(line);
+  } else if (dc) {
+    const more = document.createElement("p");
+    more.textContent = "Click for its records, tax agreements and political money.";
+    box.append(more);
+  }
+  const from = document.createElement("p");
+  from.className = "pop-soft";
+  from.textContent =
+    "From OpenStreetMap by way of the IM3 atlas. Not a radar record.";
+  box.append(from);
+  return box;
+}
 const LINE = "#ffe7a0";
 const LINE_LAYERS = ["atlas-lines-case", "atlas-lines"];
 const WATER = "#4fb7f0";
@@ -175,7 +239,13 @@ const droughtFill = () => {
 };
 
 /** Recolor the counties and show or hide the plants, without drawing the map again. */
-function applyLayers(map: MapLike, state: string, layers: Layers) {
+function applyLayers(
+  map: MapLike,
+  state: string,
+  layers: Layers,
+  /** Close in on one data center the shade is drawn faint, so streets and outlines read. */
+  faint = false,
+) {
   if (!map.getLayer("heat")) return;
   const drought = layers.shade === "drought" && layers.drought !== null;
   map.setPaintProperty(
@@ -186,7 +256,7 @@ function applyLayers(map: MapLike, state: string, layers: Layers) {
   map.setPaintProperty(
     "heat",
     "fill-opacity",
-    drought ? 0.78 : ["case", ["get", "watched"], 0.9, 0.7],
+    faint ? 0.16 : drought ? 0.78 : ["case", ["get", "watched"], 0.9, 0.7],
   );
   map.setLayoutProperty("glow", "visibility", drought ? "none" : "visible");
   const plants = map.getSource("plants") as Source | undefined;
@@ -243,6 +313,7 @@ function OneMap({
   state,
   county,
   alert,
+  spot,
   data,
   shown,
   layers,
@@ -254,6 +325,8 @@ function OneMap({
   county?: string;
   /** The alert the page is about. Its marker is drawn larger. */
   alert?: number;
+  /** One place to open on, close in, with a ring around it: a data center's own page. */
+  spot?: [number, number];
   data: Shared;
   /** The counts to color by: the past year, or one frame of the loop. */
   shown: Map<string, number>;
@@ -297,10 +370,14 @@ function OneMap({
         const made = new Map({
           container: holder.current,
           style: STYLE,
-          bounds,
-          fitBoundsOptions: chosen
-            ? { padding: 60, maxZoom: 7.6 }
-            : { padding: 12 },
+          ...(spot
+            ? { center: spot, zoom: SPOT_ZOOM }
+            : {
+                bounds,
+                fitBoundsOptions: chosen
+                  ? { padding: 60, maxZoom: 7.6 }
+                  : { padding: 12 },
+              }),
           cooperativeGestures: true,
           attributionControl: { compact: true },
         });
@@ -518,6 +595,17 @@ function OneMap({
           // in, dots farther out. Drawn under the plants and the alerts.
           made.addSource("built-outlines", { type: "geojson", data: none });
           made.addSource("built", { type: "geojson", data: none });
+          // A campus's ground, drawn clear, so a reader can point at a campus between its
+          // buildings.
+          made.addLayer({
+            id: "built-campus-ground",
+            type: "fill",
+            source: "built-outlines",
+            minzoom: OUTLINE_ZOOM,
+            filter: ["==", ["get", "kind"], "campus"] as never,
+            layout: { visibility: "none" },
+            paint: { "fill-color": BUILT, "fill-opacity": 0 },
+          });
           made.addLayer({
             id: "built-campus",
             type: "line",
@@ -629,6 +717,29 @@ function OneMap({
               "circle-stroke-width": 1.2,
             },
           });
+          // A ring around the one data center a page is about. Under the alerts, so a marker
+          // inside the ring still reads.
+          if (spot) {
+            made.addSource("spot", {
+              type: "geojson",
+              data: {
+                type: "Feature",
+                geometry: { type: "Point", coordinates: spot },
+                properties: {},
+              } as never,
+            });
+            made.addLayer({
+              id: "spot",
+              type: "circle",
+              source: "spot",
+              paint: {
+                "circle-radius": 26,
+                "circle-color": "rgba(0, 0, 0, 0)",
+                "circle-stroke-color": MARKER,
+                "circle-stroke-width": 2,
+              },
+            });
+          }
           // Reviewed alerts, each where its record places it. Over the plants, so one is never
           // hidden under a plant.
           made.addSource("alerts", {
@@ -687,7 +798,7 @@ function OneMap({
             made.getCanvas().style.cursor = "pointer";
           });
           drawn.current = made as unknown as MapLike;
-          applyLayers(drawn.current, state, current.current);
+          applyLayers(drawn.current, state, current.current, Boolean(spot));
           for (const id of PLANT_LAYERS) {
             made.on("click", id, (e) => {
               const p = e.features?.[0]?.properties as
@@ -727,62 +838,68 @@ function OneMap({
               made.getCanvas().style.cursor = "pointer";
             });
           }
-          for (const id of ["built-dots", "built-building"]) {
+          // The one built data center under the pointer: a dot or a building before the
+          // campus around it. Nothing when an alert or a plant is there, which has its own.
+          const builtAt = (point: unknown): BuiltProps | null => {
+            const under = made.queryRenderedFeatures(point as never);
+            if (
+              under.some(
+                (f) =>
+                  f.layer.id === "alerts" || PLANT_LAYERS.includes(f.layer.id),
+              )
+            )
+              return null;
+            for (const id of BUILT_HIT) {
+              const hit = under.find((f) => f.layer.id === id);
+              if (hit) return hit.properties as BuiltProps;
+            }
+            return null;
+          };
+          const pointing = new Popup({
+            closeButton: false,
+            closeOnClick: false,
+            maxWidth: "280px",
+            className: "built-pointing",
+          });
+          let pointedAt = "";
+          const stopPointing = () => {
+            pointedAt = "";
+            pointing.remove();
+          };
+          for (const id of BUILT_HIT) {
             made.on("click", id, (e) => {
-              const onAlert = made
-                .queryRenderedFeatures(e.point)
-                .some(
-                  (f) =>
-                    f.layer.id === "alerts" || PLANT_LAYERS.includes(f.layer.id),
-                );
-              if (onAlert) return;
-              const found = made.queryRenderedFeatures(e.point, {
-                layers: ["built-dots"],
-              });
-              // A click on a building can land on its dot too. One popup, from the dot.
-              if (id === "built-building" && found.length) return;
-              const p = (found[0] ?? e.features?.[0])?.properties as
-                | {
-                    name: string | null;
-                    operator: string | null;
-                    county: string | null;
-                    kind: string;
-                    sqft: number | null;
-                  }
-                | undefined;
+              // One click can land on a building, its dot and its campus. One card.
+              const first = BUILT_HIT.find((layer) =>
+                made
+                  .queryRenderedFeatures(e.point, { layers: [layer] })
+                  .length,
+              );
+              if (first !== id) return;
+              const p = builtAt(e.point);
               if (!p) return;
-              const box = document.createElement("div");
-              box.className = "county-pop";
-              const title = document.createElement("p");
-              title.className = "pop-title";
-              title.textContent = p.name || "Data center, not named on the map";
-              box.append(title);
-              const line = document.createElement("p");
-              line.textContent = builtLine({
-                kind: p.kind,
-                sqft: p.sqft ? Number(p.sqft) : null,
-              });
-              box.append(line);
-              const who = [p.operator, p.county].filter(Boolean).join(". ");
-              if (who) {
-                const soft = document.createElement("p");
-                soft.className = "pop-soft";
-                soft.textContent = `${who}.`;
-                box.append(soft);
-              }
-              const from = document.createElement("p");
-              from.className = "pop-soft";
-              from.textContent =
-                "Already built. From OpenStreetMap by way of the IM3 atlas. Not a radar record.";
-              box.append(from);
+              stopPointing();
               new Popup({ closeButton: true, maxWidth: "280px" })
                 .setLngLat(e.lngLat)
-                .setDOMContent(box)
+                .setDOMContent(
+                  builtCard(p, current.current.built, data.list, true),
+                )
                 .addTo(made);
             });
-            made.on("mouseenter", id, () => {
+            made.on("mousemove", id, (e) => {
+              const p = builtAt(e.point);
+              if (!p) return stopPointing();
               made.getCanvas().style.cursor = "pointer";
+              pointing.setLngLat(e.lngLat);
+              const key = p.dc || `${p.name}|${p.operator}|${p.kind}`;
+              if (key === pointedAt) return;
+              pointedAt = key;
+              pointing
+                .setDOMContent(
+                  builtCard(p, current.current.built, data.list, false),
+                )
+                .addTo(made);
             });
+            made.on("mouseleave", id, stopPointing);
           }
           let hovered: number | null = null;
           made.on("mousemove", "heat", (e) => {
@@ -813,8 +930,7 @@ function OneMap({
                 (f) =>
                   PLANT_LAYERS.includes(f.layer.id) ||
                   f.layer.id === "alerts" ||
-                  f.layer.id === "built-dots" ||
-                  f.layer.id === "built-building",
+                  BUILT_HIT.includes(f.layer.id),
               );
             if (onMark) return;
             const p = e.features?.[0]?.properties as
@@ -895,7 +1011,7 @@ function OneMap({
       drawn.current = null;
       map?.remove();
     };
-  }, [state, county, alert, data]);
+  }, [state, county, alert, spot?.[0], spot?.[1], data]);
 
   // A frame of the loop, or drought figures arriving, recolors the counties.
   useEffect(() => {
@@ -906,7 +1022,7 @@ function OneMap({
   }, [shown, layers.drought]);
 
   useEffect(() => {
-    if (drawn.current) applyLayers(drawn.current, state, layers);
+    if (drawn.current) applyLayers(drawn.current, state, layers, Boolean(spot));
   }, [layers]);
 
   return (
@@ -1399,6 +1515,7 @@ export default function HeatMaps({
   state,
   county,
   alert,
+  spot,
   figures = false,
   built,
   paper = false,
@@ -1407,6 +1524,8 @@ export default function HeatMaps({
   county?: string;
   /** The alert the page is about, where there is one. */
   alert?: number;
+  /** One place to open on and ring: a data center's own page. */
+  spot?: [number, number];
   figures?: boolean;
   /** Start with the data centers already built drawn, where their list is stored. Left
    * unsaid, a page about one state does and the page of every state does not. */
@@ -1591,6 +1710,7 @@ export default function HeatMaps({
             state={s}
             county={county}
             alert={alert}
+            spot={spot}
             data={data}
             shown={shown}
             layers={layers}
