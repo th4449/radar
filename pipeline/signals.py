@@ -1159,12 +1159,22 @@ _LAND_USE = re.compile(
 )
 
 
-def _boundary_place(point: object, what: str, county: str) -> dict:
+def _boundary_place(row: dict, what: str, county: str) -> dict:
     """Where a county's map draws a case, with where that came from. Empty if there is none.
 
     Stored as "place", not "point". A point groups records that are close together. Two cases
     side by side are two cases, so a place only puts a site on the map. See pipeline/sites.py.
+
+    A record the county draws on a stand-in shape says so, with an empty place. That takes back
+    a place stored from an earlier copy. See collectors/arcgis.py and pipeline/process.py.
     """
+    if row.get("stand_in"):
+        return {
+            "place": None,
+            "no_place": f"{county} County's map draws this {what} on a stand-in shape that "
+            "unrelated records share. That is not a place.",
+        }
+    point = row.get("point")
     if not isinstance(point, dict) or "lon" not in point or "lat" not in point:
         return {}
     return {
@@ -1230,7 +1240,7 @@ def loudoun_applications_list(doc: Doc, rules: Rules) -> Outcome:
                         "layer": row["layer"],
                     },
                     **({"page": row["page"]} if row["page"] else {}),
-                    **_boundary_place(row.get("point"), "application", "Loudoun"),
+                    **_boundary_place(row, "application", "Loudoun"),
                 },
             )
         )
@@ -1302,7 +1312,7 @@ def pwc_applications_list(doc: Doc, rules: Rules) -> Outcome:
                         "district": case["district"],
                     },
                     **({"page": case["staff_report"]} if case["staff_report"] else {}),
-                    **_boundary_place(case.get("point"), "case", "Prince William"),
+                    **_boundary_place(case, "case", "Prince William"),
                 },
             )
         )

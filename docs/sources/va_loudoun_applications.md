@@ -32,6 +32,18 @@ See `collectors/va/loudoun_applications.py` and `loudoun_applications_list` in `
 2. Each answer is stored as it came, restricted. A query the service refuses or cuts short stops the run.
 3. Processing makes one `zoning_application` signal for each land-use application, dated by its filing or approval, in Loudoun County. A filing and its later approval are two records.
 4. One point is kept from each boundary: the center of its largest part. It is stored with the signal as a `place` and puts the site on the map. It never groups records. Two applications side by side are two sites, held apart by the County's own numbers. A point outside the County's box is not kept.
+5. A boundary that unrelated records share is not a place. See the next section.
+
+## The stand-in shape, found December 5, 2026
+
+The owner asked whether the map was accurate, with a picture of a marker in a Leesburg neighborhood. It was not.
+
+- **What the County does.** The plans layer draws a record it has not placed on one small eight-sided shape in Leesburg, about 1.2 acres, centered near longitude -77.57832 and latitude 39.11724. On December 5, 2026, 20 of the 148 rows sat on it, under 12 unrelated names. Among them are two countywide rule changes, which have no one place.
+- **What that did.** Five published alerts drew their marker there: two filings named Yondr Tarring, one named Belmont Innovation Campus, and the County's two countywide amendments on data center standards. Nothing in the five records points to that spot.
+- **The rule now.** A point that rows under four or more different leading names share is set aside, and so is any point within about 50 meters of the recorded stand-in. The row keeps its record and loses its point. The signal says why it has no place. Twenty rows are set aside and 128 keep their boundary.
+- **Records already stored.** The next copy read takes the place back from a signal that held a stand-in, keeps what it was and which copy took it, and clears the site's point. An older copy read again does not put it back. A later copy with a real boundary does.
+- **The other markers.** Each of the other 26 Loudoun markers was tested: it falls inside the largest part of its own case's boundary. Several filings for one project share a spot, which is right.
+- **Not checked.** The County's boundaries against any other map. A marker is the center of the land a case covers, not a building.
 
 ## What was not verified
 

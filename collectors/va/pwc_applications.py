@@ -32,7 +32,7 @@ from __future__ import annotations
 import hashlib
 import json
 
-from collectors.arcgis import day, query_url, rows, text
+from collectors.arcgis import day, query_url, rows, set_aside_stand_ins, text
 from collectors.base import Collector, FetchResult, LayoutChanged, Reduced
 
 HOST = "https://gisweb.pwcva.gov/arcgis/rest/services"
@@ -83,7 +83,10 @@ def parse_campuses(body: bytes) -> dict[str, dict]:
 def parse_pending(body: bytes, campuses: dict[str, dict]) -> list[dict]:
     """Each pending case, with the campus the County's list ties it to."""
     out = []
-    for r in rows(body, PENDING_FIELDS, shapes_in=COUNTY_BOX):
+    read = rows(body, PENDING_FIELDS, shapes_in=COUNTY_BOX)
+    # No stand-in shape was found in this layer on December 5, 2026. The test stays on.
+    set_aside_stand_ins(read, "PlanningCaseName")
+    for r in read:
         number = text(r["PlanningCaseNumber"])
         if not number:
             raise LayoutChanged("a pending case has no number")
@@ -99,6 +102,7 @@ def parse_pending(body: bytes, campuses: dict[str, dict]) -> list[dict]:
                 "campus": campuses.get(number),
                 # The center of the case's boundary. The boundary itself is not kept.
                 "point": r["point"],
+                **({"stand_in": True} if r.get("stand_in") else {}),
             }
         )
     return sorted(out, key=lambda c: c["number"])

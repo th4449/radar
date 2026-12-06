@@ -408,22 +408,28 @@ def test_a_record_read_again_with_its_boundary_gives_the_stored_signal_its_place
     second = stored.add("va_loudoun_applications", url, shaped, "text/json", day=7)
     after = stored.run(runner="test")
     totals = after.detail["by_source"]["va_loudoun_applications"]
-    assert totals["new"] == 0 and totals["places_added"] == made
+    gained = totals["places_added"]
+    assert totals["new"] == 0 and 20 < gained < made and "places_taken_back" not in totals
     assert after.signals_new == 0
     kept = stored.conn.execute(
-        """select document_id, extracted->'place' from public.signals
-           where county_fips = '51107' order by id"""
+        """select document_id, extracted->'place', extracted->'row'->>'number'
+           from public.signals where county_fips = '51107' order by id"""
     ).fetchall()
     assert len(kept) == made
-    for document_id, point in kept:
+    on_stand_in = {r["number"] for r in loudoun.parse(shaped, url) if r.get("stand_in")}
+    for document_id, point, number in kept:
         assert document_id == first  # the fact is still tied to the copy it was first read from
+        if number in on_stand_in:  # the County draws it on its stand-in shape: no place to gain
+            assert point is None
+            continue
         assert point["document_id"] == second  # and the place to the copy that brought it
         assert -78.0 <= point["lon"] <= -77.3 and 38.8 <= point["lat"] <= 39.35
         assert point["from"].startswith("the center of the application's boundary")
     sites, placed = stored.conn.execute(
         "select count(*), count(geom) from public.sites where county_fips = '51107'"
     ).fetchone()
-    assert sites == bare_sites and placed == sites  # the same sites, each now on the map
+    # The same sites, now on the map, but for the ones on the County's stand-in shape.
+    assert sites == bare_sites and placed == gained and made - gained == 5
 
     # A third copy changes nothing: a place, once stored, is not written over.
     stored.add("va_loudoun_applications", url, shaped + b" ", "text/json", day=14)
@@ -435,8 +441,98 @@ def test_a_record_read_again_with_its_boundary_gives_the_stored_signal_its_place
            where county_fips = '51107' and (extracted->'place'->>'document_id')::int = %s""",
             [second],
         ).fetchone()[0]
-        == made
+        == gained
     )
+
+
+def test_a_place_on_the_countys_stand_in_shape_is_taken_back(stored):
+    """The run of December 5, 2026 stored a place for every Loudoun record, among them the ones
+    the County draws on one stand-in shape in Leesburg. The next copy takes those places back,
+    their sites leave the map, and every other place stays as it was."""
+    shaped = (FIXTURES / "va_loudoun_applications" / "plans.json").read_bytes()
+    url = loudoun.plans_url(dt.date(2026, 12, 2))
+    on_stand_in = {r["number"] for r in loudoun.parse(shaped, url) if r.get("stand_in")}
+    assert len(on_stand_in) == 20
+
+    # The copy as the old reader kept it: each of those records with a boundary of its own.
+    answer = json.loads(shaped)
+    moved = 0
+    for feature in answer["features"]:
+        if feature["attributes"]["PlanNumber"] in on_stand_in:
+            x, y = -77.70 + moved * 0.01, 39.20
+            feature["geometry"] = {
+                "rings": [[[x, y], [x, y + 0.002], [x + 0.002, y + 0.002], [x + 0.002, y], [x, y]]]
+            }
+            moved += 1
+    first = stored.add("va_loudoun_applications", url, json.dumps(answer).encode(), "text/json")
+    before = stored.run(runner="test")
+    made = before.detail["by_source"]["va_loudoun_applications"]["new"]
+    all_placed = stored.conn.execute(
+        """select count(*) filter (where jsonb_typeof(extracted->'place') = 'object'), count(*)
+           from public.signals where county_fips = '51107'"""
+    ).fetchone()
+    assert all_placed == (made, made)
+    sites_before = stored.conn.execute(
+        "select count(*), count(geom) from public.sites where county_fips = '51107'"
+    ).fetchone()
+    assert sites_before[0] == sites_before[1] > 0
+
+    second = stored.add("va_loudoun_applications", url, shaped, "text/json", day=7)
+    after = stored.run(runner="test")
+    totals = after.detail["by_source"]["va_loudoun_applications"]
+    back = totals["places_taken_back"]
+    assert totals["new"] == 0 and after.signals_new == 0 and "places_added" not in totals
+    assert 1 <= back <= 20
+
+    rows = stored.conn.execute(
+        """select extracted->'row'->>'number', extracted, document_id from public.signals
+           where county_fips = '51107'"""
+    ).fetchall()
+    assert len(rows) == made
+    taken = [e for number, e, _ in rows if number in on_stand_in]
+    assert len(taken) == back
+    for extracted in taken:
+        assert extracted["place"] is None
+        assert "stand-in shape" in extracted["no_place"]
+        assert extracted["place_taken_back"]["document_id"] == second
+        was = extracted["place_taken_back"]["was"]  # what was shown stays on the record
+        assert was["lat"] > 39.19 and was["from"].startswith("the center of")
+    for number, extracted, document_id in rows:
+        assert document_id == first
+        if number not in on_stand_in:
+            assert extracted["place"]["lat"] < 39.19 and "no_place" not in extracted
+    assert {"LEGI-2025-0049", "ZOAM-2025-0002"} <= {n for n, e, _ in rows if e["place"] is None}
+
+    # Their sites are still sites and still in review. They have no position any more.
+    sites, on_map = stored.conn.execute(
+        "select count(*), count(geom) from public.sites where county_fips = '51107'"
+    ).fetchone()
+    assert sites == sites_before[0] and on_map == sites - back
+    off_map = stored.conn.execute(
+        """select count(*) from public.sites s where s.geom is null and s.county_fips = '51107'
+             and exists (select 1 from public.signals g where g.site_id = s.id
+                           and g.extracted ? 'place_taken_back')"""
+    ).fetchone()[0]
+    assert off_map == back
+
+    # An older copy read again takes nothing back and puts nothing back.
+    stored.conn.execute(
+        "update public.documents set processed_version = null where id = %s", [first]
+    )
+    again = stored.run(runner="test")
+    quiet = again.detail["by_source"]["va_loudoun_applications"]
+    assert "places_taken_back" not in quiet
+    placed_now = """select count(*) from public.signals
+                    where county_fips = '51107' and jsonb_typeof(extracted->'place') = 'object'"""
+    assert stored.conn.execute(placed_now).fetchone()[0] == made - back
+
+    # A newer copy in which the County has drawn those records on land of their own does.
+    stored.add(
+        "va_loudoun_applications", url, json.dumps(answer).encode() + b" ", "text/json", day=14
+    )
+    later = stored.run(runner="test")
+    assert later.detail["by_source"]["va_loudoun_applications"]["places_added"] == back
+    assert stored.conn.execute(placed_now).fetchone()[0] == made
 
 
 def test_cases_drawn_side_by_side_stay_separate_sites(stored):
@@ -454,7 +550,8 @@ def test_cases_drawn_side_by_side_stay_separate_sites(stored):
            from public.signals sg join public.sites st on st.id = sg.site_id
            where sg.county_fips = '51107'"""
     ).fetchone()
-    assert signals > 20 and sites == numbers and placed == sites
+    # Five of them are on the County's stand-in shape and have no position.
+    assert signals > 20 and sites == numbers and placed == sites - 5
     # Some of them are within a kilometer of another, the distance at which points are grouped.
     close = stored.conn.execute(
         """select count(*) from public.sites a join public.sites b on a.id < b.id

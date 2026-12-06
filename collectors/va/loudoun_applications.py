@@ -15,6 +15,9 @@ Each row comes with the boundary the County draws for it. One point is kept from
 of its largest part, so a site can be shown where the County's map shows the application. See
 collectors/arcgis.py.
 
+The plans layer draws records it has not placed on one stand-in shape in Leesburg. A record on
+it keeps no point: a marker there would show a data center case in a neighborhood that has none.
+
 The host publishes no robots file. The County's GIS disclaimer covers liability only. See
 docs/sources/va_loudoun_applications.md. The records carry no applicant. A reviewer opens the
 County's own record page, which the plan's id leads to.
@@ -26,7 +29,7 @@ import datetime as dt
 import hashlib
 import json
 
-from collectors.arcgis import day, query_url, rows, text, text_filter
+from collectors.arcgis import day, query_url, rows, set_aside_stand_ins, text, text_filter
 from collectors.base import Collector, FetchResult, LayoutChanged
 
 HOST = "https://logis.loudoun.gov/gis/rest/services"
@@ -39,6 +42,9 @@ COUNTY_FIPS = "51107"
 # West, south, east, north. A point outside it is not kept. The County's outline runs from
 # -77.962 to -77.328 and from 38.847 to 39.324.
 COUNTY_BOX = (-78.0, 38.8, -77.3, 39.35)
+# The center of the stand-in shape, as the plans layer drew it on December 5, 2026 for 20
+# records under 12 unrelated names. See docs/sources/va_loudoun_applications.md.
+STAND_INS = ((-77.57832, 39.11724),)
 
 LEGISLATIVE_FIELDS = (
     "OBJECTID", "LA_APPLICATION_NUMBER", "LA_APPLICATION_NAME", "LA_PROJECT_NAME",
@@ -81,7 +87,9 @@ def parse(body: bytes, url: str) -> list[dict]:
     """One application per row, in the same shape for both layers."""
     out = []
     if is_plans(url):
-        for r in rows(body, PLAN_FIELDS, shapes_in=COUNTY_BOX):
+        read = rows(body, PLAN_FIELDS, shapes_in=COUNTY_BOX)
+        set_aside_stand_ins(read, "PlanName", STAND_INS)
+        for r in read:
             number = text(r["PlanNumber"])
             if not number:
                 raise LayoutChanged("a plan has no number")
@@ -98,10 +106,13 @@ def parse(body: bytes, url: str) -> list[dict]:
                     "date_is": "filed",
                     "page": f"{RECORD_PAGE}{guid}?tab=attachments" if guid else None,
                     "point": r["point"],
+                    **({"stand_in": True} if r.get("stand_in") else {}),
                 }
             )
     else:
-        for r in rows(body, LEGISLATIVE_FIELDS, shapes_in=COUNTY_BOX):
+        read = rows(body, LEGISLATIVE_FIELDS, shapes_in=COUNTY_BOX)
+        set_aside_stand_ins(read, "LA_APPLICATION_NAME", STAND_INS)
+        for r in read:
             number = text(r["LA_APPLICATION_NUMBER"])
             if not number:
                 raise LayoutChanged("a legislative application has no number")
@@ -117,6 +128,7 @@ def parse(body: bytes, url: str) -> list[dict]:
                     "date_is": "approved",
                     "page": None,
                     "point": r["point"],
+                    **({"stand_in": True} if r.get("stand_in") else {}),
                 }
             )
     return sorted(out, key=lambda a: a["number"])

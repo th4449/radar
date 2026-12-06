@@ -14,7 +14,8 @@ Run after processing, and once a day even when nothing new arrived, because scor
   A point is a measured spot, such as a well's coordinates, and points close together are one
   site. A place is the center of a boundary a county draws for a case. It puts the site on the
   map and groups nothing: two cases side by side are two cases, and the county's own number
-  already says which records are one.
+  already says which records are one. A site whose signals hold no point and no place has no
+  position, and one whose place was taken back loses the position it had.
 """
 
 from __future__ import annotations
@@ -190,7 +191,7 @@ def update_sites(
                update public.sites s
                set score = %(score)s, score_detail = %(detail)s::jsonb, scored_at = now(),
                    first_signal_at = %(first)s,
-                   geom = case when %(lon)s::float8 is null then s.geom
+                   geom = case when %(lon)s::float8 is null then null
                                else extensions.st_setsrid(
                                       extensions.st_makepoint(%(lon)s::float8, %(lat)s::float8),
                                       4326) end,

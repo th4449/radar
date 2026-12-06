@@ -21,7 +21,7 @@ from urllib.parse import parse_qs, urlsplit
 import httpx
 import pytest
 
-from collectors.arcgis import center, day, query_url, rows
+from collectors.arcgis import center, day, query_url, rows, set_aside_stand_ins
 from collectors.base import Fetcher, FetchResult, LayoutChanged, LocalArchive
 from collectors.va import loudoun_applications as loudoun
 from collectors.va import pwc_applications as pwc
@@ -91,6 +91,82 @@ def test_no_point_is_kept_where_none_can_be_trusted():
     assert center({"rings": [away]}, box) is None
 
 
+def test_one_shape_shared_by_unrelated_records_gives_no_point():
+    """Loudoun's map draws records it has not placed on one small shape in Leesburg. On December
+    5, 2026 five published alerts sat on it, in a neighborhood with no data center case."""
+    spot, park, other = (
+        {"lon": -77.57832, "lat": 39.11724},
+        {"lon": -77.43751, "lat": 38.98131},
+        {"lon": -77.41868, "lat": 38.98539},
+    )
+    found = [
+        {"name": "YONDR-TARRING", "point": dict(spot)},
+        {"name": "Yondr - Tarring", "point": dict(spot)},
+        {"name": "Data Center Standards and Locations Phase 2", "point": dict(spot)},
+        {"name": "Belmont Innovation Campus", "point": dict(spot)},
+        {"name": "Compass Creek Section 4", "point": dict(spot)},
+        # One project's five filings on its own land.
+        *({"name": n, "point": dict(park)} for n in ["Loudoun Business Park"] * 4),
+        {"name": "LOUDOUN BUSINESS PARK", "point": dict(park)},
+        # Two names on one parcel, and a row with no name.
+        {"name": "110 Terminal Drive Data Center", "point": dict(other)},
+        {"name": "Terminal Drive Buffer Waiver", "point": dict(other)},
+        {"name": None, "point": dict(other)},
+        {"name": "No boundary at all", "point": None},
+    ]
+    assert set_aside_stand_ins(found, "name") == 5
+    assert [r["point"] for r in found[:5]] == [None] * 5
+    assert all(r["stand_in"] is True for r in found[:5])
+    assert all(r["point"] == park for r in found[5:10])
+    assert all(r["point"] == other for r in found[10:13])
+    assert all("stand_in" not in r for r in found[5:])
+
+    # Under four unrelated names nothing is set aside, unless the source's note records the spot.
+    few = [{"name": n, "point": dict(spot)} for n in ("Yondr", "Belmont", "Compass")]
+    assert set_aside_stand_ins(few, "name") == 0
+    near = {"lon": -77.5783, "lat": 39.1172}  # the same shape, thinned a little differently
+    one = [{"name": "Yondr", "point": near}, {"name": "Elsewhere", "point": dict(park)}]
+    assert set_aside_stand_ins(one, "name", known=((-77.57832, 39.11724),)) == 1
+    assert one[0]["point"] is None and one[0]["stand_in"] is True
+    assert one[1]["point"] == park
+
+
+def test_loudouns_stand_in_shape_is_set_aside_and_real_boundaries_are_kept():
+    filed = loudoun.parse(read("va_loudoun_applications/plans.json"), loudoun.PLANS)
+    aside = [r for r in filed if r.get("stand_in")]
+    assert len(aside) == 20 and all(r["point"] is None for r in aside)
+    numbers = {r["number"] for r in aside}
+    # The five that were public alerts with a marker in Leesburg, two of them countywide rules.
+    assert {
+        "LEGI-2025-0049", "SPEX-2025-0128", "PMTG-2025-0197", "ZOAM-2025-0002", "CPAM-2025-0001",
+    } <= numbers  # fmt: skip
+    kept = [r for r in filed if not r.get("stand_in")]
+    assert len(kept) == 128 and all(r["point"] for r in kept)
+    assert all(
+        abs(r["point"]["lon"] - loudoun.STAND_INS[0][0]) > 0.01
+        or abs(r["point"]["lat"] - loudoun.STAND_INS[0][1]) > 0.01
+        for r in kept
+    )
+    approved = loudoun.parse(read("va_loudoun_applications/legislative.json"), loudoun.LEGISLATIVE)
+    assert not any(r.get("stand_in") for r in approved)
+    cases = pwc.parse_pending(read("va_pwc_applications/pending.json"), {})
+    assert len(cases) == 21 and not any(c.get("stand_in") for c in cases)
+
+    out = loudoun_applications_list(
+        doc(
+            "va_loudoun_applications",
+            loudoun.plans_url(TODAY),
+            read("va_loudoun_applications/plans.json"),
+        ),
+        rules(),
+    )
+    by_number = {d.extracted["row"]["number"]: d.extracted for d in out.drafts}
+    yondr = by_number["LEGI-2025-0049"]
+    assert yondr["place"] is None and "stand-in shape" in yondr["no_place"]
+    park = by_number["LEGI-2025-0034"]
+    assert park["place"]["lon"] == -77.43751 and "no_place" not in park
+
+
 def test_a_query_asks_for_boundaries_only_when_told_to():
     plain = parse_qs(urlsplit(query_url("https://h/layer/0", "1=1", ("OBJECTID",))).query)
     assert plain["returnGeometry"] == ["false"] and "outSR" not in plain
@@ -152,9 +228,13 @@ def test_loudoun_rows_read_the_same_way_from_both_layers():
     permit = next(r for r in filed if r["number"] == "CMPT-2025-0008")
     assert permit["type"] == "Commission Permit" and permit["date"] == "2025-07-09"
     assert permit["page"].startswith("https://loudouncountyvaeg.tylerhost.net/")
-    # Every row's boundary gives one point, inside the County.
+    # Every row's boundary gives one point, inside the County. The rows on the County's
+    # stand-in shape give none.
     west, south, east, north = loudoun.COUNTY_BOX
     for row in approved + filed:
+        if row.get("stand_in"):
+            assert row["point"] is None
+            continue
         assert west <= row["point"]["lon"] <= east and south <= row["point"]["lat"] <= north
     assert permit["point"] == {"lon": -77.43751, "lat": 38.98131}
 

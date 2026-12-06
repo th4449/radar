@@ -106,34 +106,62 @@ def _entity_id(conn: psycopg.Connection, draft: Draft) -> int | None:
 
 
 def _save(conn: psycopg.Connection, document_id: int, doc: Doc, draft: Draft, version: str) -> str:
-    """Store one signal. "new", "placed" or "known".
+    """Store one signal. "new", "placed", "unplaced" or "known".
 
-    The same fact read from a later copy is not stored twice. One thing is taken from the later
-    copy: a place, when the stored fact has none. A county's list first read without boundaries
-    gains them this way. The place names the copy it came from, and one already stored is never
-    written over.
+    The same fact read from a later copy is not stored twice. Its place is the one thing a later
+    copy can change, in two ways.
+
+    Placed: the stored fact has no place and the later copy brings one. A county's list first
+    read without boundaries gains them this way. The place names the copy it came from, and one
+    already stored is never written over by another place.
+
+    Unplaced: the later copy says the county draws the record on a stand-in shape. The stored
+    place is taken back. What it was, and the copy that took it back, stay on the signal. A copy
+    older than the one the place came from takes nothing back, and a copy no newer than the one
+    that took a place back does not put it back. A newer copy with a boundary of its own does.
     """
     row = conn.execute(
         """insert into public.signals
              (document_id, signal_type, event_date, summary, entity_id, confidence, extracted,
               fingerprint, county_fips)
-           values (%s, %s, %s, %s, %s, %s, %s::jsonb, %s, %s)
+           values (%(doc)s, %(type)s, %(day)s, %(summary)s, %(entity)s, %(confidence)s,
+                   %(extracted)s::jsonb, %(fingerprint)s, %(county)s)
            on conflict (fingerprint) do update
-             set extracted = public.signals.extracted || jsonb_build_object(
-                   'place', excluded.extracted->'place' || jsonb_build_object('document_id', %s))
-             where jsonb_typeof(public.signals.extracted->'place') is distinct from 'object'
-               and jsonb_typeof(excluded.extracted->'place') = 'object'
-           returning (xmax = 0)""",
-        [
-            document_id, draft.signal_type, draft.event_date, draft.summary,
-            _entity_id(conn, draft), draft.confidence,
-            json.dumps({**draft.extracted, "rules_version": version}),
-            draft.fingerprint(doc.source_id), draft.county_fips, document_id,
-        ],
+             set extracted = case
+               when jsonb_typeof(excluded.extracted->'place') = 'object' then
+                 public.signals.extracted || jsonb_build_object(
+                   'place',
+                   excluded.extracted->'place' || jsonb_build_object('document_id', %(doc)s))
+               else
+                 public.signals.extracted || jsonb_build_object(
+                   'place', null,
+                   'no_place', excluded.extracted->'no_place',
+                   'place_taken_back', jsonb_build_object(
+                     'document_id', %(doc)s, 'was', public.signals.extracted->'place'))
+               end
+             where (jsonb_typeof(public.signals.extracted->'place') is distinct from 'object'
+                    and jsonb_typeof(excluded.extracted->'place') = 'object'
+                    and coalesce((public.signals.extracted->'place_taken_back'->>'document_id')
+                                 ::bigint, 0) < %(doc)s)
+                or (jsonb_typeof(public.signals.extracted->'place') = 'object'
+                    and jsonb_typeof(excluded.extracted->'place') = 'null'
+                    and excluded.extracted ? 'no_place'
+                    and coalesce((public.signals.extracted->'place'->>'document_id')::bigint,
+                                 public.signals.document_id) <= %(doc)s)
+           returning (xmax = 0), jsonb_typeof(extracted->'place')""",
+        {
+            "doc": document_id, "type": draft.signal_type, "day": draft.event_date,
+            "summary": draft.summary, "entity": _entity_id(conn, draft),
+            "confidence": draft.confidence,
+            "extracted": json.dumps({**draft.extracted, "rules_version": version}),
+            "fingerprint": draft.fingerprint(doc.source_id), "county": draft.county_fips,
+        },
     ).fetchone()  # fmt: skip
     if row is None:
         return "known"
-    return "new" if row[0] else "placed"
+    if row[0]:
+        return "new"
+    return "placed" if row[1] == "object" else "unplaced"
 
 
 def store_draft(
@@ -186,6 +214,7 @@ def run(
                 with conn.transaction():
                     saved = [_save(conn, document_id, doc, d, version) for d in drafts]
                     new, placed = saved.count("new"), saved.count("placed")
+                    unplaced = saved.count("unplaced")
                     conn.execute(
                         """update public.documents
                            set processed_at = now(), processed_version = %s,
@@ -208,6 +237,8 @@ def run(
             totals["new"] += new
             if placed:  # facts already stored that this copy gave a place on the map
                 totals["places_added"] = totals.get("places_added", 0) + placed
+            if unplaced:  # places taken back: the county draws those records on a stand-in
+                totals["places_taken_back"] = totals.get("places_taken_back", 0) + unplaced
             for name, count in outcome.counts().items():
                 totals[name] = totals.get(name, 0) + count
             room = MAX_HELD_REFS - len(summary.detail["held_refs"])

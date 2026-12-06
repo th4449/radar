@@ -64,3 +64,7 @@ See `collectors/va/pwc_applications.py` and `pwc_applications_list` in `pipeline
 - gisweb.pwcva.gov: robots, which answered 404 as before. Then one run: robots, the campus list and the pending cases, with the radar's user agent, at least five seconds apart.
 - The terms page, read with a web reading tool.
 - Later that day, for boundaries: the two layers' descriptions, one query of the pending cases with boundaries, and two local runs of the campus list and the pending cases. Seven requests with the radar's user agent, at least five seconds apart, robots read before each batch. Both layers hold polygons. The pending cases answered 132 rows, each with a boundary, in 89,702 bytes.
+
+## Stand-in shapes, checked December 5, 2026
+
+Loudoun County's plans layer draws records it has not placed on one shared shape. See `va_loudoun_applications.md`. The same test runs on Prince William's pending cases: a point that rows under four or more different leading names share is set aside. None was found in the 132 rows. Each of the 13 Prince William markers falls inside the largest part of its own case's boundary. Some boundaries are large and in several parts. One case covers 877 acres in 7 parts, and its marker sits 2 km from the farthest part.
