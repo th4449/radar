@@ -1,0 +1,88 @@
+# Which company is whose, for the page the site gives one built data center. See
+# web/src/lib/datacenter.ts and docs/sources/va_vedp_exemption_agreements.md.
+#
+# The atlas names an operator for a data center. A state tax agreement names the company that
+# signed it, often a company set up for one site. The study of political money names a payer
+# family. This file joins those names only where something on record says they belong
+# together. The page shows the reason beside every tie.
+#
+# A tie is never a signal. It adds nothing to a site and nothing to a count.
+#
+# The site makes one tie without this file: an agreement whose company name begins with the
+# operator's whole name, in the same county. The page says that is the reason and that no
+# filing was read. Everything else is here.
+#
+# Rules for this file:
+#   - `operator` is spelled as the atlas spells it. `family` is spelled as the study spells it.
+#     `company` is spelled as the agreement spells it.
+#   - `basis: filing` needs a public filing that states whose the company is, its address and
+#     the day the words were read in it.
+#   - `basis: file_name` is for a name the state agency put in the name of the file it
+#     released. `says` gives the words of the file name. Nothing outside the release was read.
+#   - Never a tie because two names look alike, and never one from a news story alone.
+#   - Never a person's name.
+#   - An agreement with no tie is still listed under its county. It is tied to no data center.
+#
+# Read and not tied, December 6, 2026: Cyxtera Communications, LLC (the file name says Phoenix
+# Infrastructure; the atlas names no operator by that name) and Latisys-Ashburn, LLC (the file
+# name says zColo; the atlas names none). The agreements of companies whose names give no
+# operator, such as Nova Mango Farms LLC, are tied to nothing.
+operators:
+  - company: Vadata, Inc.
+    operator: Amazon Web Services
+    basis: filing
+    says: >-
+      A 2016 order of Virginia's State Corporation Commission calls Vadata a subsidiary of
+      Amazon.com, Inc. and an affiliate of Amazon Web Services.
+    url: https://www.scc.virginia.gov/docketsearch/DOCS/36jh01!.PDF
+    checked_on: 2026-12-06
+  - company: QualityTech, LP
+    operator: Quality Technology Services
+    basis: filing
+    says: >-
+      QTS Realty Trust's annual report for 2016 lists Quality Technology Services, LLC among
+      the subsidiaries of QualityTech, LP.
+    url: https://www.sec.gov/Archives/edgar/data/1577368/000155837017001203/qts-20161231ex2118dac93.htm
+    checked_on: 2026-12-06
+  - company: Intergate.Ashburn I LLC
+    operator: Sabey Data Centers
+    basis: file_name
+    says: Sabey
+    checked_on: 2026-12-03
+  - company: Infomart Ashburn, LLC
+    operator: Stack Infrastructure
+    basis: file_name
+    says: Stack Infrastructure, previously Infomart
+    checked_on: 2026-12-03
+  - company: SI NVA04, LLC
+    operator: Stack Infrastructure
+    basis: file_name
+    says: Stack Infra
+    checked_on: 2026-12-03
+  - company: Ashburn Data Property Owner, L.P.
+    operator: H5 Data Centers
+    basis: file_name
+    says: H5
+    checked_on: 2026-12-03
+  - company: DuPont Fabros Technology, L.P., also known as DuPont Fabros Technology of Virginia, LP
+    operator: Digital Realty
+    basis: file_name
+    says: merged with Digital Realty
+    checked_on: 2026-12-03
+  - company: RagingWire Enterprise Solutions, Inc.
+    operator: NTT
+    basis: file_name
+    says: NTT Global Data Centers Americas
+    checked_on: 2026-12-03
+
+# An operator whose name is not the family's name. An operator with the family's own name,
+# such as Google, needs no line.
+families:
+  - operator: Amazon Web Services
+    family: Amazon
+    basis: filing
+    says: >-
+      A 2016 order of Virginia's State Corporation Commission calls Vadata a subsidiary of
+      Amazon.com, Inc. and an affiliate of Amazon Web Services.
+    url: https://www.scc.virginia.gov/docketsearch/DOCS/36jh01!.PDF
+    checked_on: 2026-12-06

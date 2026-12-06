@@ -27,6 +27,8 @@ from pipeline.config import load_counties, load_sources  # noqa: E402
 OUT = REPO / "web" / "src" / "lib" / "places.json"
 PILOT_OUT = REPO / "web" / "src" / "lib" / "pilot.json"
 GUIDE = REPO / "config" / "source_guide.yaml"
+TIES = REPO / "config" / "company_ties.yaml"
+TIES_OUT = REPO / "web" / "src" / "lib" / "ties.json"
 STATES = (("TX", "Texas"), ("MI", "Michigan"), ("VA", "Virginia"))
 # A pilot state is set up in config and in the database before any of its sources is switched
 # on. The site lists it only once the radar reads a county there, so no page promises a state
@@ -232,11 +234,57 @@ def agenda_governments(code: str) -> list[dict]:
     return sorted(rows, key=lambda r: (r["counties"][0], r["government"], r["url"]))
 
 
+def ties(path: Path | None = None) -> dict:
+    """The hand-kept list of which company is whose, for a built data center's page.
+
+    A tie is refused when it gives no reason, when a filing has no web address, when nobody
+    recorded the day it was read, or when a company or an operator is listed twice.
+    """
+    raw = yaml.safe_load((path or TIES).read_text(encoding="utf-8"))
+    out: dict[str, list[dict]] = {"operators": [], "families": []}
+    for group, key in (("operators", "company"), ("families", "operator")):
+        seen: set[str] = set()
+        for row in raw.get(group) or []:
+            name = str(row[key]).strip()
+            basis = row["basis"]
+            says = " ".join(str(row.get("says") or "").split())
+            url = str(row.get("url") or "")
+            if name.lower() in seen:
+                raise ValueError(f"{name} is listed twice")
+            seen.add(name.lower())
+            if basis not in ("filing", "file_name") or (group == "families" and basis != "filing"):
+                raise ValueError(f"{name}: {basis} is not a reason a tie may rest on")
+            if not says:
+                raise ValueError(f"{name} has no words for its reason")
+            if basis == "filing" and not url.startswith("https://"):
+                raise ValueError(f"{name} names a filing and gives no address for it")
+            if basis == "file_name" and url:
+                raise ValueError(f"{name}: a file name is in the release, not at an address")
+            if not row.get("checked_on"):
+                raise ValueError(f"{name} has no record of when it was read")
+            other = "operator" if group == "operators" else "family"
+            out[group].append(
+                {
+                    key: name,
+                    other: str(row[other]).strip(),
+                    "basis": basis,
+                    "says": says,
+                    "url": url or None,
+                    "checked_on": str(row["checked_on"]),
+                }
+            )
+    return out
+
+
 def main() -> int:
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(build(), indent=2) + "\n", encoding="utf-8")
     PILOT_OUT.write_text(json.dumps(pilot(), indent=2) + "\n", encoding="utf-8")
-    print(f"wrote {OUT.relative_to(REPO)} and {PILOT_OUT.relative_to(REPO)}")
+    TIES_OUT.write_text(json.dumps(ties(), indent=2) + "\n", encoding="utf-8")
+    print(
+        f"wrote {OUT.relative_to(REPO)}, {PILOT_OUT.relative_to(REPO)} "
+        f"and {TIES_OUT.relative_to(REPO)}"
+    )
     return 0
 
 

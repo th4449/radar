@@ -999,7 +999,7 @@
     },
     {
       "id": "us_qpq_data_center_feed",
-      "name": "QPQ Tracker study of who paid for the data centers, its feed of money figures for Texas and Michigan",
+      "name": "QPQ Tracker study of who paid for the data centers, its feed of money figures for Texas, Michigan and Virginia",
       "state": "US",
       "url": "https://www.purchasingpolicy.org/api/v1/data-centers/feed",
       "read": true,

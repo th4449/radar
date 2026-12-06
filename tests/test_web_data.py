@@ -233,3 +233,54 @@ def test_the_reviewers_copy_of_held_states_is_current():
     assert json.loads(export.PILOT_OUT.read_text(encoding="utf-8")) == export.pilot(), (
         "web/src/lib/pilot.json is stale: run scripts/export_web_data.py"
     )
+
+
+def test_the_sites_copy_of_company_ties_is_current():
+    assert json.loads(export.TIES_OUT.read_text(encoding="utf-8")) == export.ties(), (
+        "web/src/lib/ties.json is stale: run scripts/export_web_data.py"
+    )
+
+
+def test_every_company_tie_gives_its_reason_and_when_it_was_read():
+    made = export.ties()
+    assert made["operators"] and made["families"]
+    for row in made["operators"] + made["families"]:
+        assert row["says"] and row["checked_on"]
+        if row["basis"] == "filing":
+            assert row["url"].startswith("https://")
+        else:
+            assert row["basis"] == "file_name" and row["url"] is None
+
+
+def _ties_file(tmp_path, text):
+    path = tmp_path / "ties.yaml"
+    path.write_text(text, encoding="utf-8")
+    return path
+
+
+def test_a_tie_with_no_reason_no_address_or_no_date_is_refused(tmp_path):
+    import pytest
+
+    good = "company: A, LLC\n    operator: A\n    basis: filing\n    says: A filing says so.\n"
+    good += "    url: https://example.gov/a\n    checked_on: 2026-12-06\n"
+    assert export.ties(_ties_file(tmp_path, f"operators:\n  - {good}"))["operators"]
+    for broken, why in (
+        (good.replace("    says: A filing says so.\n", ""), "no words"),
+        (good.replace("    url: https://example.gov/a\n", ""), "no address"),
+        (good.replace("https://", "http://"), "no address"),
+        (good.replace("    checked_on: 2026-12-06\n", ""), "when it was read"),
+        (good.replace("basis: filing", "basis: looks_alike"), "not a reason"),
+        (good.replace("basis: filing", "basis: file_name"), "not at an address"),
+    ):
+        with pytest.raises(ValueError, match=why):
+            export.ties(_ties_file(tmp_path, f"operators:\n  - {broken}"))
+    with pytest.raises(ValueError, match="twice"):
+        export.ties(_ties_file(tmp_path, f"operators:\n  - {good}  - {good}"))
+    with pytest.raises(ValueError, match="not a reason"):
+        export.ties(
+            _ties_file(
+                tmp_path,
+                "families:\n  - operator: A\n    family: B\n    basis: file_name\n"
+                "    says: B\n    checked_on: 2026-12-06\n",
+            )
+        )

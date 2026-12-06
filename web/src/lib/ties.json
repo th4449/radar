@@ -1,0 +1,78 @@
+{
+  "operators": [
+    {
+      "company": "Vadata, Inc.",
+      "operator": "Amazon Web Services",
+      "basis": "filing",
+      "says": "A 2016 order of Virginia's State Corporation Commission calls Vadata a subsidiary of Amazon.com, Inc. and an affiliate of Amazon Web Services.",
+      "url": "https://www.scc.virginia.gov/docketsearch/DOCS/36jh01!.PDF",
+      "checked_on": "2026-12-06"
+    },
+    {
+      "company": "QualityTech, LP",
+      "operator": "Quality Technology Services",
+      "basis": "filing",
+      "says": "QTS Realty Trust's annual report for 2016 lists Quality Technology Services, LLC among the subsidiaries of QualityTech, LP.",
+      "url": "https://www.sec.gov/Archives/edgar/data/1577368/000155837017001203/qts-20161231ex2118dac93.htm",
+      "checked_on": "2026-12-06"
+    },
+    {
+      "company": "Intergate.Ashburn I LLC",
+      "operator": "Sabey Data Centers",
+      "basis": "file_name",
+      "says": "Sabey",
+      "url": null,
+      "checked_on": "2026-12-03"
+    },
+    {
+      "company": "Infomart Ashburn, LLC",
+      "operator": "Stack Infrastructure",
+      "basis": "file_name",
+      "says": "Stack Infrastructure, previously Infomart",
+      "url": null,
+      "checked_on": "2026-12-03"
+    },
+    {
+      "company": "SI NVA04, LLC",
+      "operator": "Stack Infrastructure",
+      "basis": "file_name",
+      "says": "Stack Infra",
+      "url": null,
+      "checked_on": "2026-12-03"
+    },
+    {
+      "company": "Ashburn Data Property Owner, L.P.",
+      "operator": "H5 Data Centers",
+      "basis": "file_name",
+      "says": "H5",
+      "url": null,
+      "checked_on": "2026-12-03"
+    },
+    {
+      "company": "DuPont Fabros Technology, L.P., also known as DuPont Fabros Technology of Virginia, LP",
+      "operator": "Digital Realty",
+      "basis": "file_name",
+      "says": "merged with Digital Realty",
+      "url": null,
+      "checked_on": "2026-12-03"
+    },
+    {
+      "company": "RagingWire Enterprise Solutions, Inc.",
+      "operator": "NTT",
+      "basis": "file_name",
+      "says": "NTT Global Data Centers Americas",
+      "url": null,
+      "checked_on": "2026-12-03"
+    }
+  ],
+  "families": [
+    {
+      "operator": "Amazon Web Services",
+      "family": "Amazon",
+      "basis": "filing",
+      "says": "A 2016 order of Virginia's State Corporation Commission calls Vadata a subsidiary of Amazon.com, Inc. and an affiliate of Amazon Web Services.",
+      "url": "https://www.scc.virginia.gov/docketsearch/DOCS/36jh01!.PDF",
+      "checked_on": "2026-12-06"
+    }
+  ]
+}
