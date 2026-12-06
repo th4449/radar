@@ -21,6 +21,9 @@ export interface StudyMoney {
     amount: number;
     url: string;
     payers: { name: string; amount: number }[];
+    /** How the recipient voted on the study's measures. Missing in a copy read before votes
+     * were kept. */
+    votes?: StudyVote[];
   }[];
   measures: {
     title: string;
@@ -29,6 +32,14 @@ export interface StudyMoney {
     date: string | null;
     url: string | null;
   }[];
+}
+
+/** One recorded vote of a recipient on a measure the study follows. */
+export interface StudyVote {
+  title: string;
+  position: "yea" | "nay" | "not_voting" | "abstain" | "absent" | "present";
+  date: string | null;
+  status: string | null;
 }
 
 /** "$6.2M", "$520K", "$950". */

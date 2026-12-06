@@ -210,6 +210,9 @@ export function plantTotals(set: PlantSet, state: string) {
 
 /** A data center the IM3 atlas holds, from OpenStreetMap. Context, not a radar record. */
 export interface BuiltPlace {
+  /** The radar's own name for it, such as "va-3f9c2a71b0". The atlas gives none. It holds
+   * while the map keeps the building where it is. Missing in a set built before ids. */
+  id?: string;
   state: string;
   county: string | null;
   name: string | null;
@@ -221,6 +224,8 @@ export interface BuiltPlace {
 }
 
 export interface BuiltOutline {
+  /** The id of the place it outlines, or its own when the atlas gives the outline no point. */
+  id?: string;
   state: string;
   county: string | null;
   name: string | null;
@@ -252,6 +257,7 @@ export function builtPoints(set: BuiltSet, state: string) {
         id: i,
         geometry: { type: "Point" as const, coordinates: [p.lon, p.lat] },
         properties: {
+          dc: p.id ?? "",
           name: p.name,
           operator: p.operator,
           county: p.county,
@@ -273,6 +279,7 @@ export function builtOutlines(set: BuiltSet, state: string) {
         id: i,
         geometry: { type: o.type, coordinates: o.coordinates },
         properties: {
+          dc: o.id ?? "",
           name: o.name,
           operator: o.operator,
           county: o.county,

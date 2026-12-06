@@ -9,6 +9,8 @@ export const REACH_M = 5000;
 export const NEAR_M = 2000;
 
 export interface BuiltOne {
+  /** The radar's id for it, where the stored set gives one. */
+  id?: string;
   name: string | null;
   operator: string | null;
   kind: "point" | "building" | "campus";
@@ -69,6 +71,31 @@ function toEdge(rings: [number, number][][]): number {
   return best;
 }
 
+/** Meters from a spot to an outline: 0 inside it, otherwise to its nearest edge. */
+export function metersToOutline(
+  o: { type: string; coordinates: unknown },
+  lon: number,
+  lat: number,
+): number {
+  const at: [number, number] = [lon, lat];
+  let meters = Infinity;
+  for (const polygon of polygons(o.type, o.coordinates)) {
+    const rings = polygon.map((ring) => ring.map(([x, y]) => flat(x, y, at)));
+    if (holds(rings)) return 0;
+    meters = Math.min(meters, toEdge(rings));
+  }
+  return meters;
+}
+
+/** Meters between two places, close enough over a few kilometers. */
+export function metersBetween(
+  a: [number, number],
+  b: [number, number],
+): number {
+  const [x, y] = flat(a[0], a[1], b);
+  return Math.hypot(x, y);
+}
+
 /** What stands at and around a spot, among one state's built data centers. */
 export function builtNear(
   set: BuiltSet,
@@ -86,7 +113,7 @@ export function builtNear(
 
   for (const o of set.outlines) {
     if (o.state !== state) continue;
-    const one = { name: o.name, operator: o.operator, kind: o.kind };
+    const one = { id: o.id, name: o.name, operator: o.operator, kind: o.kind };
     let meters = Infinity;
     for (const polygon of polygons(o.type, o.coordinates)) {
       const rings = polygon.map((ring) =>
@@ -109,7 +136,7 @@ export function builtNear(
     const meters = Math.hypot(x, y);
     if (p.kind !== "campus" && meters <= NEAR_M) near += 1;
     if (p.kind === "point")
-      closer({ name: p.name, operator: p.operator, kind: p.kind }, meters);
+      closer({ id: p.id, name: p.name, operator: p.operator, kind: p.kind }, meters);
   }
   return { on, nearest, near };
 }
