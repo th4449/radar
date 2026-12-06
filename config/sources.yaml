@@ -437,36 +437,36 @@ sources:
     name: IM3 Open Source Data Center Atlas, existing data centers
     url: https://immm-sfa.github.io/datacenter-atlas/
     layer: context
-    method: manual
+    method: http
     intended_method: http
     cadence: monthly
     robots_status: allowed
     verified_at: 2026-12-05
-    notes: Built 2026-12-05 on the owner's request to bring in the atlas where allowed and useful. The collector and its tests are built. The source stays manual, with no schedule and no run on the hosted database, until the owner switches it on. Two files a month from the atlas's own site, one point per data center and the outline of each building and campus. The Texas, Virginia and Michigan rows are kept. The data is OpenStreetMap's, by way of Pacific Northwest National Laboratory, under the Open Database License. It is context, not a public record, and makes no signal. The atlas's modeled 2035 locations are never read. The host publishes no robots file. See docs/sources/us_im3_data_center_atlas.md.
+    notes: Built 2026-12-05 on the owner's request to bring in the atlas where allowed and useful. Switched on 2026-12-06, on the owner's word to go live. Scheduled monthly, the 20th at 08:30 UTC. Two files a month from the atlas's own site, one point per data center and the outline of each building and campus. The Texas, Virginia and Michigan rows are kept. The data is OpenStreetMap's, by way of Pacific Northwest National Laboratory, under the Open Database License. It is context, not a public record, and makes no signal. The atlas's modeled 2035 locations are never read. The host publishes no robots file. See docs/sources/us_im3_data_center_atlas.md.
 
   - id: us_im3_transmission_lines
     state: US
     name: IM3 Open Source Data Center Atlas, transmission lines
     url: https://immm-sfa.github.io/datacenter-atlas/
     layer: context
-    method: manual
+    method: http
     intended_method: http
     cadence: monthly
     robots_status: allowed
     verified_at: 2026-12-05
-    notes: Built 2026-12-05 on the owner's request to bring as much of the atlas onto the radar as is allowed. The collector and its tests are built. The source stays manual, with no schedule and no run on the hosted database, until the owner switches it on. The atlas's transmission line tiles at zoom 8, only those that touch a county on the radar's map, 91 addresses a month and the tile set's description. The lines are OpenStreetMap's, by way of Pacific Northwest National Laboratory, under the Open Database License. Context, not a public record, and it makes no signal. The host publishes no robots file. See docs/sources/us_im3_transmission_lines.md.
+    notes: Built 2026-12-05 on the owner's request to bring as much of the atlas onto the radar as is allowed. Switched on 2026-12-06, on the owner's word to go live. Scheduled monthly, the 20th at 08:40 UTC. The atlas's transmission line tiles at zoom 8, only those that touch a county on the radar's map, 91 addresses a month and the tile set's description. The lines are OpenStreetMap's, by way of Pacific Northwest National Laboratory, under the Open Database License. Context, not a public record, and it makes no signal. The host publishes no robots file. See docs/sources/us_im3_transmission_lines.md.
 
   - id: us_im3_water_service_areas
     state: US
     name: IM3 Open Source Data Center Atlas, public water service areas
     url: https://immm-sfa.github.io/datacenter-atlas/
     layer: context
-    method: manual
+    method: http
     intended_method: http
     cadence: monthly
     robots_status: allowed
     verified_at: 2026-12-05
-    notes: Built 2026-12-05 on the owner's request to bring as much of the atlas onto the radar as is allowed. The collector and its tests are built. The source stays manual, with no schedule and no run on the hosted database, until the owner switches it on. The atlas's water service area tiles at zoom 8, only those that touch a county on the radar's map, 91 addresses a month and the tile set's description. The areas are a U.S. Geological Survey data release for 2017, marked CC0 1.0, by way of Pacific Northwest National Laboratory. An area's name is the Survey's and can be a wholesaler's. Context, not a public record, and it makes no signal. The host publishes no robots file. See docs/sources/us_im3_water_service_areas.md.
+    notes: Built 2026-12-05 on the owner's request to bring as much of the atlas onto the radar as is allowed. Switched on 2026-12-06, on the owner's word to go live. Scheduled monthly, the 20th at 09:15 UTC. The atlas's water service area tiles at zoom 8, only those that touch a county on the radar's map, 91 addresses a month and the tile set's description. The areas are a U.S. Geological Survey data release for 2017, marked CC0 1.0, by way of Pacific Northwest National Laboratory. An area's name is the Survey's and can be a wholesaler's. Context, not a public record, and it makes no signal. The host publishes no robots file. See docs/sources/us_im3_water_service_areas.md.
 
   - id: us_drought_monitor
     state: US

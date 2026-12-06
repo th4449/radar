@@ -3,7 +3,7 @@
 - Source id: `us_im3_data_center_atlas`
 - Site: https://immm-sfa.github.io/datacenter-atlas/
 - Checked: December 5, 2026
-- Result: **allowed. Built and switched off.** The data is open under the Open Database License and the atlas's own site publishes no robots file. The source stays `manual`, with no schedule and no run on the hosted database, until the owner switches it on.
+- Result: **allowed. Switched on December 6, 2026,** on the owner's word to go live. The data is open under the Open Database License and the atlas's own site publishes no robots file. It runs once a month, on the 20th at 08:30 UTC.
 - Layer: context
 
 ## What it is
@@ -83,7 +83,7 @@ Every place the rows are shown says: "© OpenStreetMap contributors, Open Databa
 
 ## For the owner
 
-- **Switching it on** is three small changes: `method: http` in `config/sources.yaml`, the collector's line in `collectors/run.py` and a workflow file with a monthly schedule. Then one migration on the hosted database, one collector run and one processing run. The site's pin should move after that run, or the layer's switch will show and find nothing.
+- **Switched on December 6, 2026:** `method: http` in `config/sources.yaml`, the collector's line in `collectors/run.py` and `.github/workflows/collect-us-im3-data-center-atlas.yml`. To switch it off, undo those three.
 - **The license reaches what the radar gives out.** The extract the map fetches is an adapted database under the Open Database License. That is stated in the set itself, in the map's key and on the method page. It does not reach the radar's own records, which are kept apart.
 - **The layer is on from the start on one state's, county's or alert's map,** since December 5, 2026, when the owner asked for as much of the atlas on the radar as is allowed. The front page's maps start without it. A reader can turn it off.
 

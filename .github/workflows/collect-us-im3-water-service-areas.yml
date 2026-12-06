@@ -1,0 +1,28 @@
+name: Collect us_im3_water_service_areas
+
+# The IM3 atlas's water service area tiles at zoom 8: the tile set's description and the 91 tile
+# positions that touch a county on the radar's maps, five seconds apart. A U.S. Geological
+# Survey data release, marked CC0 1.0. Context, never a signal. Cadence: monthly, after the
+# transmission tiles so the two never ask the host at once, on the owner's word of December 6,
+# 2026 to go live. See docs/sources/us_im3_water_service_areas.md.
+
+on:
+  workflow_dispatch:
+  schedule:
+    # The 20th of each month at 09:15 UTC. GitHub may start it some minutes late.
+    - cron: "15 9 20 * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: collect-us_im3_water_service_areas
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    uses: ./.github/workflows/collect.yml
+    with:
+      source_id: us_im3_water_service_areas
+    # A real run reads the database address and the archive key. A dry run uses neither.
+    secrets: inherit

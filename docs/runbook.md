@@ -31,6 +31,9 @@ On a schedule since November 27, 2026, on the owner's go-ahead. The two Michigan
 | QPQ study page | The 2nd of the month, 11:25 |
 | Michigan Legistar agendas | Every day, 11:35 |
 | Michigan agendas on governments' own sites | Every day, 11:40 |
+| IM3 atlas, data centers already built | The 20th of the month, 08:30. Since December 6, 2026 |
+| IM3 atlas, transmission line tiles | The 20th of the month, 08:40 |
+| IM3 atlas, water service area tiles | The 20th of the month, 09:15 |
 | Processing | Every day, 13:20 |
 | The monitor | Every day, 14:30 |
 | Tell administrators of applications | Each hour, 47 minutes past. Live since November 30, 2026: the owner set `RADAR_ADMIN_NOTICE_LIVE` |

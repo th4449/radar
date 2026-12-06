@@ -160,10 +160,8 @@ def test_a_run_reads_two_files_and_stores_the_three_states_with_the_license(tmp_
     )
     clock = FakeClock()
     sink = MemorySink()
-    # The source is switched off in config. The test runs it as it will be once switched on.
-    off = next(s for s in load_sources().sources if s.id == "us_im3_data_center_atlas")
-    assert not off.may_fetch_automatically and off.layer == "context"
-    src = off.model_copy(update={"method": "http"})
+    src = load_sources().by_id("us_im3_data_center_atlas")
+    assert src.may_fetch_automatically and src.layer == "context"
     with Fetcher(
         src, contact=CONTACT, transport=web.transport, clock=clock, sleep=clock.sleep
     ) as fetcher:
@@ -187,13 +185,14 @@ def test_a_run_reads_two_files_and_stores_the_three_states_with_the_license(tmp_
     assert len(body["places"]) == 27
 
 
-def test_the_source_is_switched_off_until_the_owner_says_so():
-    """Built on December 5, 2026. No schedule, no workflow file and no place in the runner
-    until the owner switches it on."""
+def test_the_source_runs_once_a_month_since_the_owner_switched_it_on():
+    """Built on December 5, 2026 and switched on the next day, on the owner's word to go
+    live. It stays context: a row from it is never a signal."""
     from collectors import run as runner
 
     src = load_sources().by_id("us_im3_data_center_atlas")
-    assert src.method == "manual" and src.intended_method == "http"
-    assert "us_im3_data_center_atlas" not in runner.REGISTRY
+    assert src.method == "http" and src.cadence == "monthly" and src.layer == "context"
+    assert runner.REGISTRY["us_im3_data_center_atlas"] is Im3DataCenterAtlas
     workflows = Path(__file__).parents[1] / ".github" / "workflows"
-    assert not (workflows / "collect-us-im3-data-center-atlas.yml").exists()
+    text = (workflows / "collect-us-im3-data-center-atlas.yml").read_text()
+    assert 'cron: "30 8 20 * *"' in text and "source_id: us_im3_data_center_atlas" in text

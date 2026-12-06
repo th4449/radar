@@ -52,6 +52,8 @@ from collectors.tx.tceq_air_pending_legacy import TceqAirPendingLegacy
 from collectors.tx.twdb_well_reports import TwdbWellReports
 from collectors.us.drought_monitor import DroughtMonitor
 from collectors.us.eia_power_plants import EiaPowerPlants
+from collectors.us.im3_atlas_tiles import Im3TransmissionLines, Im3WaterServiceAreas
+from collectors.us.im3_data_center_atlas import Im3DataCenterAtlas
 from collectors.us.qpq_data_center_feed import QpqDataCenterFeed
 from collectors.us.qpq_data_center_payers import QpqDataCenterPayers
 from collectors.va.loudoun_applications import LoudounApplications
@@ -82,6 +84,9 @@ REGISTRY: dict[str, type[Collector]] = {
         HcadOwnership,
         LoudounApplications,
         PwcApplications,
+        Im3DataCenterAtlas,
+        Im3TransmissionLines,
+        Im3WaterServiceAreas,
     )
 }
 

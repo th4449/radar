@@ -292,10 +292,8 @@ def _run(tmp_path, collector, meta: str, files: dict[tuple[int, int], bytes]):
     web = Site(routes, robots=None)  # the host publishes no robots file
     clock = FakeClock()
     sink = MemorySink()
-    # The source is switched off in config. The test runs it as it will be once switched on.
-    off = next(s for s in load_sources().sources if s.id == collector.source_id)
-    assert not off.may_fetch_automatically and off.layer == "context"
-    src = off.model_copy(update={"method": "http"})
+    src = load_sources().by_id(collector.source_id)
+    assert src.may_fetch_automatically and src.layer == "context"
     with Fetcher(
         src, contact=CONTACT, transport=web.transport, clock=clock, sleep=clock.sleep
     ) as fetcher:
@@ -363,14 +361,18 @@ def test_a_description_that_changed_stops_the_run_before_any_tile(tmp_path, monk
     assert web.page_urls() == [metadata_url("transmission")]
 
 
-@pytest.mark.parametrize("collector", [Im3TransmissionLines, Im3WaterServiceAreas])
-def test_the_sources_are_switched_off_until_the_owner_says_so(collector):
-    """Built on December 5, 2026. No schedule, no workflow file and no place in the runner
-    until the owner switches them on."""
+@pytest.mark.parametrize(
+    ("collector", "cron"),
+    [(Im3TransmissionLines, "40 8 20 * *"), (Im3WaterServiceAreas, "15 9 20 * *")],
+)
+def test_the_sources_run_once_a_month_since_the_owner_switched_them_on(collector, cron):
+    """Built on December 5, 2026 and switched on the next day, on the owner's word to go
+    live. The two read one host, so their schedules are 35 minutes apart. Both stay context."""
     from collectors import run as runner
 
     src = load_sources().by_id(collector.source_id)
-    assert src.method == "manual" and src.intended_method == "http"
-    assert collector.source_id not in runner.REGISTRY
+    assert src.method == "http" and src.cadence == "monthly" and src.layer == "context"
+    assert runner.REGISTRY[collector.source_id] is collector
     workflow = f"collect-{collector.source_id.replace('_', '-')}.yml"
-    assert not (ROOT / ".github" / "workflows" / workflow).exists()
+    text = (ROOT / ".github" / "workflows" / workflow).read_text()
+    assert f'cron: "{cron}"' in text and f"source_id: {collector.source_id}" in text

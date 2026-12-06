@@ -3,7 +3,7 @@
 - Source id: `us_im3_transmission_lines`
 - Site: https://immm-sfa.github.io/datacenter-atlas/
 - Checked: December 5, 2026
-- Result: **allowed. Built and switched off.** The lines are OpenStreetMap's under the Open Database License and the atlas's site publishes no robots file. The source stays `manual`, with no schedule and no run on the hosted database, until the owner switches it on.
+- Result: **allowed. Switched on December 6, 2026,** on the owner's word to go live. The lines are OpenStreetMap's under the Open Database License and the atlas's site publishes no robots file. It runs once a month, on the 20th at 08:40 UTC.
 - Layer: context
 
 ## What it is
@@ -65,7 +65,7 @@ See `collectors/us/im3_atlas_tiles.py`, `collectors/mvt.py`, `transmission_lines
 
 ## For the owner
 
-- **Switching it on** is three small changes: `method: http` in `config/sources.yaml`, the collector's line in `collectors/run.py` and a workflow file with a monthly schedule. Then the migration `20261205000002_atlas_layers.sql` on the hosted database, one collector run and one processing run. The site's pin should move after that run, or the layer's switch will show and find nothing.
+- **Switched on December 6, 2026:** `method: http` in `config/sources.yaml`, the collector's line in `collectors/run.py` and `.github/workflows/collect-us-im3-transmission-lines.yml`. To switch it off, undo those three.
 - **The license reaches what the radar gives out.** The set the map fetches is an adapted database under the Open Database License. The set says so, and so do the map's key and the method page.
 
 ## Requests made, December 5, 2026

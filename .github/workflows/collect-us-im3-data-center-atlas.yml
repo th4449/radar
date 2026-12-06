@@ -1,0 +1,27 @@
+name: Collect us_im3_data_center_atlas
+
+# The IM3 atlas's two files of data centers already built: two requests. The Texas, Virginia and
+# Michigan rows are kept. OpenStreetMap's data, Open Database License. Context, never a signal.
+# Cadence: monthly, on the owner's word of December 6, 2026 to go live.
+# See docs/sources/us_im3_data_center_atlas.md.
+
+on:
+  workflow_dispatch:
+  schedule:
+    # The 20th of each month at 08:30 UTC. GitHub may start it some minutes late.
+    - cron: "30 8 20 * *"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: collect-us_im3_data_center_atlas
+  cancel-in-progress: false
+
+jobs:
+  collect:
+    uses: ./.github/workflows/collect.yml
+    with:
+      source_id: us_im3_data_center_atlas
+    # A real run reads the database address and the archive key. A dry run uses neither.
+    secrets: inherit
