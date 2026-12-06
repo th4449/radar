@@ -23,6 +23,7 @@ from __future__ import annotations
 
 import csv
 import datetime as dt
+import hashlib
 import json
 import re
 from functools import lru_cache
@@ -101,6 +102,70 @@ def drought(conn: psycopg.Connection, store: ArchiveStore) -> dict | None:
     return {"credit": "Data courtesy of NDMC.", "states": states, "sources": sources}
 
 
+def _built_id(state: str, kind: str, lon: float, lat: float) -> str:
+    """An address for one data center, from its kind and its place."""
+    digest = hashlib.sha256(f"{kind}|{lon:.5f}|{lat:.5f}".encode()).hexdigest()[:10]
+    return f"{state.lower()}-{digest}"
+
+
+def _box(coordinates: object) -> tuple[float, float, float, float]:
+    xs: list[float] = []
+    ys: list[float] = []
+
+    def walk(part: object) -> None:
+        if isinstance(part, list) and part and isinstance(part[0], (int, float)):
+            xs.append(part[0])
+            ys.append(part[1])
+        elif isinstance(part, list):
+            for inner in part:
+                walk(inner)
+
+    walk(coordinates)
+    if not xs:
+        raise LayoutChanged("an outline has no coordinates")
+    return min(xs), min(ys), max(xs), max(ys)
+
+
+def _address(places: list[dict], outlines: list[dict]) -> None:
+    """Give every data center an address, in place.
+
+    The atlas gives none. A point's address comes from its kind and its place. An outline takes
+    the address of its own point: the one of the same kind, name and operator that lies inside
+    the outline's box. A campus the atlas holds only as an outline gets one from the middle of
+    its box. A data center a mapper moves gets a new address. See the atlas source note.
+    """
+    seen: set[str] = set()
+    for p in places:
+        p["id"] = _built_id(p["state"], p["kind"], p["lon"], p["lat"])
+        if p["id"] in seen:
+            raise LayoutChanged(f"two data centers share a kind and a place: {p['id']}")
+        seen.add(p["id"])
+    taken: set[int] = set()
+    for o in outlines:
+        x0, y0, x1, y1 = _box(o["coordinates"])
+        cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
+        own = [
+            i
+            for i, p in enumerate(places)
+            if i not in taken
+            and (p["state"], p["kind"], p["name"], p["operator"])
+            == (o["state"], o["kind"], o["name"], o["operator"])
+            and x0 <= p["lon"] <= x1
+            and y0 <= p["lat"] <= y1
+        ]
+        if own:
+            best = min(
+                own, key=lambda i: (places[i]["lon"] - cx) ** 2 + (places[i]["lat"] - cy) ** 2
+            )
+            taken.add(best)
+            o["id"] = places[best]["id"]
+            continue
+        o["id"] = _built_id(o["state"], f"{o['kind']}-outline", cx, cy)
+        if o["id"] in seen:
+            raise LayoutChanged(f"two outlines share a kind and a place: {o['id']}")
+        seen.add(o["id"])
+
+
 def existing_data_centers(conn: psycopg.Connection, store: ArchiveStore) -> dict | None:
     """The atlas's points, and its outlines where a copy of them is stored.
 
@@ -126,6 +191,7 @@ def existing_data_centers(conn: psycopg.Connection, store: ArchiveStore) -> dict
                 file_last_modified=meta.get("file_last_modified"),
             )
         )
+    _address(kept["places"], kept["outlines"])
     return {
         "credit": im3.CREDIT,
         "license": im3.LICENSE,

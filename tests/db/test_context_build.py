@@ -5,6 +5,7 @@ from __future__ import annotations
 import datetime as dt
 import hashlib
 import json
+import re
 from pathlib import Path
 
 import psycopg
@@ -243,6 +244,21 @@ def test_existing_data_centers_carry_their_license_and_the_copies_they_came_from
     assert built["license"] == "Open Database License (ODbL) 1.0"
     assert "OpenStreetMap contributors" in built["credit"] and "IM3" in built["credit"]
     assert built["atlas"] == "https://immm-sfa.github.io/datacenter-atlas/"
+
+    # Each data center has an address of its own, so a page can be about one of them. A
+    # building's outline carries the address of its point. It comes from the kind and the
+    # place, so the same file read again gives the same addresses.
+    ids = [p["id"] for p in built["places"]]
+    assert len(set(ids)) == 27 and all(re.fullmatch(r"[a-z]{2}-[0-9a-f]{10}", i) for i in ids)
+    assert all(p["id"].startswith(p["state"].lower() + "-") for p in built["places"])
+    by_id = {p["id"]: p for p in built["places"]}
+    shared = [o for o in built["outlines"] if o["id"] in by_id]
+    assert len(shared) >= 15
+    for o in shared:
+        p = by_id[o["id"]]
+        assert (p["kind"], p["name"], p["operator"]) == (o["kind"], o["name"], o["operator"])
+    assert len({o["id"] for o in built["outlines"]}) == 22
+    assert [p["id"] for p in context.existing_data_centers(db, archive)["places"]] == ids
 
     out = context.update(db, archive)
     assert out["existing_data_centers"] == "built from 2 stored copies"
