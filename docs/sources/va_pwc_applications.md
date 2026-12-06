@@ -45,7 +45,7 @@ Two queries, eight seconds apart, into a local database. Both answered.
 
 See `collectors/va/pwc_applications.py` and `pwc_applications_list` in `pipeline/signals.py`.
 
-1. Once a week, two queries: the campus list, then the pending cases. Fields named one by one. Since December 5, 2026 each pending case comes with the boundary the County draws for it, in longitude and latitude, thinned to about ten meters. The campus list is asked for no boundaries.
+1. Once a week, two queries: the campus list, then the pending cases. Both are read whole on every run, with no "only if changed" request: the pending cases cannot be marked without the campus list in hand. A list that says what it said last time is not stored again. Fields named one by one. Since December 5, 2026 each pending case comes with the boundary the County draws for it, in longitude and latitude, thinned to about ten meters. The campus list is asked for no boundaries.
 2. The campus list is stored as it came. The pending cases are stored as an extract that marks each case with the campus the County ties it to, with the address, size and hash of the County's answer.
 3. Processing makes one `zoning_application` signal for each pending case on the campus list or named for a data center, dated by its transmittal, in Prince William County.
 4. One point is kept from each boundary: the center of its largest part. The boundary itself is not stored. The point is stored with the signal as a `place` and puts the site on the map. It never groups records. A point outside the County's box is not kept.

@@ -29,6 +29,7 @@ record before anything is said about a case.
 
 from __future__ import annotations
 
+import hashlib
 import json
 
 from collectors.arcgis import day, query_url, rows, text
@@ -105,6 +106,10 @@ def parse_pending(body: bytes, campuses: dict[str, dict]) -> list[dict]:
 
 class PwcApplications(Collector):
     source_id = "va_pwc_applications"
+    # Both lists are read whole on every run. A list the County says has not changed comes with
+    # no body, and the pending cases cannot be marked without the campus list in hand. The run
+    # of December 5, 2026 on the hosted database failed that way.
+    conditional_requests = False
 
     def __init__(self) -> None:
         self._campuses: dict[str, dict] | None = None
@@ -113,6 +118,18 @@ class PwcApplications(Collector):
     def urls(self) -> list[str]:
         self._campuses = None
         return [campuses_url(), pending_url()]
+
+    def content_key(self, result: FetchResult) -> str | None:
+        """The same list read on another day is not a new copy. For the pending cases that
+        means the same cases with the same campuses, so a case newly on the campus list counts
+        as a change."""
+        if result.url.startswith(CAMPUSES):
+            kept: object = parse_campuses(result.body)
+        elif self._campuses is None:
+            return None
+        else:
+            kept = parse_pending(result.body, self._campuses)
+        return hashlib.sha256(json.dumps(kept, sort_keys=True).encode()).hexdigest()
 
     def reduce(self, result: FetchResult) -> Reduced | None:
         """The campus list is kept as it came. The pending cases are kept marked."""

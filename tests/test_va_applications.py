@@ -348,6 +348,63 @@ def test_a_run_reads_the_campus_list_first_and_stores_marked_cases(tmp_path):
     assert "original_kept" not in stored[pwc.campuses_url()].raw_meta  # kept as it came
 
 
+def _county(bodies: dict[str, bytes]) -> Site:
+    """The County's host as it behaves: each answer has a tag, and a request that carries the
+    tag of an unchanged answer gets "not modified" and no body."""
+
+    def answer(url: str):
+        def respond(request: httpx.Request) -> httpx.Response:
+            tag = f'"{len(bodies[url])}"'
+            if request.headers.get("If-None-Match") == tag:
+                return httpx.Response(304)
+            return httpx.Response(200, content=bodies[url], headers={"ETag": tag})
+
+        return respond
+
+    return Site({url: answer(url) for url in bodies}, robots=404)
+
+
+def test_a_later_run_reads_the_campus_list_again_even_when_it_has_not_changed(tmp_path):
+    """The run of December 5, 2026 on the hosted database failed here. The County answered
+    "not modified" for the campus list, the list was skipped, and no case could be marked."""
+    bodies = {
+        pwc.campuses_url(): read("va_pwc_applications/campuses.json"),
+        pwc.pending_url(): read("va_pwc_applications/pending.json"),
+    }
+    web = _county(bodies)
+    src = load_sources().by_id("va_pwc_applications")
+    sink, store = MemorySink(), LocalArchive(tmp_path)
+
+    def run():
+        clock = FakeClock()
+        with Fetcher(
+            src, contact=CONTACT, transport=web.transport, clock=clock, sleep=clock.sleep
+        ) as f:
+            return pwc.PwcApplications().run(
+                source=src, fetcher=f, store=store, sink=sink, runner="test"
+            )
+
+    first = run()
+    assert first.status == "ok" and first.documents_new == 2
+
+    # Nothing changed at the County. Both lists are read whole again and nothing new is kept.
+    second = run()
+    assert second.status == "ok", second.error
+    assert second.documents_seen == 2 and second.documents_new == 0
+    assert not any(r.headers.get("If-None-Match") for r in web.requests)
+
+    # The pending cases change and the campus list does not. The cases are still marked.
+    answer = json.loads(bodies[pwc.pending_url()])
+    answer["features"] = answer["features"][:-1]
+    bodies[pwc.pending_url()] = json.dumps(answer).encode()
+    third = run()
+    assert third.status == "ok", third.error
+    assert third.documents_new == 1
+    newest = sink.find(src, pwc.pending_url())
+    kept = json.loads((tmp_path / newest.storage_path).read_bytes())
+    assert len(kept["cases"]) == 20 and sum(1 for c in kept["cases"] if c["campus"]) >= 12
+
+
 def test_pending_cases_without_the_campus_list_stop_the_run():
     collector = pwc.PwcApplications()
     collector.urls()
