@@ -68,7 +68,8 @@ See `collectors/us/im3_atlas_tiles.py`, `collectors/mvt.py`, `transmission_lines
 - **Switched on December 6, 2026:** `method: http` in `config/sources.yaml`, the collector's line in `collectors/run.py` and `.github/workflows/collect-us-im3-transmission-lines.yml`. To switch it off, undo those three.
 - **The license reaches what the radar gives out.** The set the map fetches is an adapted database under the Open Database License. The set says so, and so do the map's key and the method page.
 
-## Requests made, December 5, 2026
+## Requests made, December 5 and 6, 2026
 
 - immm-sfa.github.io: 85 transmission tiles and the description, once each, five seconds apart, with the radar's user agent. Robots had answered 404 earlier the same day.
 - GitHub, through its API: the atlas's source, to read how its map loads this layer.
+- December 6, 2026, the first hosted run: the description and the 91 tile positions once, at the radar's usual pace. 85 tiles and the description were stored. The six positions without a tile answered as before.

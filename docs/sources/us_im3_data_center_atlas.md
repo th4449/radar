@@ -87,8 +87,9 @@ Every place the rows are shown says: "© OpenStreetMap contributors, Open Databa
 - **The license reaches what the radar gives out.** The extract the map fetches is an adapted database under the Open Database License. That is stated in the set itself, in the map's key and on the method page. It does not reach the radar's own records, which are kept apart.
 - **The layer is on from the start on one state's, county's or alert's map,** since December 5, 2026, when the owner asked for as much of the atlas on the radar as is allowed. The front page's maps start without it. A reader can turn it off.
 
-## Requests made, December 5, 2026
+## Requests made, December 5 and 6, 2026
 
 - immm-sfa.github.io: the atlas's page, robots (404) and the two files once each for the check. Then one local run of the collector, which read robots and the two files again with the radar's user agent and its usual pace.
 - GitHub, through its API: the repository's file list, its license, its readme and the older data file.
 - data.msdlive.org: robots, which answered 502. Nothing more by program. The record page was read once with a web reading tool.
+- December 6, 2026, the first hosted run: the two files once, at the radar's usual pace. Both were stored.

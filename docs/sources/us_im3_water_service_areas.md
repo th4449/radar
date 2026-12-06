@@ -78,8 +78,9 @@ The names are those of regulated public water systems, as a federal agency publi
 - **Switched on December 6, 2026,** with the transmission lines. Its workflow is `.github/workflows/collect-us-im3-water-service-areas.yml`.
 - **The names.** One is held back. Say if more should be, or if all should wait until a person has read them, as operators did on the built data centers.
 
-## Requests made, December 5, 2026
+## Requests made, December 5 and 6, 2026
 
 - immm-sfa.github.io: 87 water tiles and the description, once each, five seconds apart, with the radar's user agent.
 - usgs.gov: the release's catalog page, read once with a web reading tool.
 - loudounwater.org and fairfaxwater.org: a web search limited to the two sites, for who supplies Ashburn.
+- December 6, 2026, the first hosted run: the description and the 91 tile positions once, at the radar's usual pace. 87 tiles and the description were stored. The four positions without a tile answered as before.

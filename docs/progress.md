@@ -2,9 +2,48 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## December 6, 2026 — The atlas layers and the five corrected markers go live
+
+**The owner's words:** "Go live". That answered a question that named each step: a push, two migrations on the hosted database, the hosted runs, the three atlas sources switched on monthly, then the site's pin.
+
+**What was done, in order.**
+
+- **Pushed** 13 commits in two pushes, `5101956` to `01641b1`, each after a secret scan that found nothing. CI passed on both. They carry the stand-in fix, the built data center layer and the two new atlas layers.
+- **Two migrations on the hosted database:** `20261205000001_existing_data_centers` and `20261205000002_atlas_layers`. A dry run listed exactly those two first.
+- **Switched on, monthly:** `us_im3_data_center_atlas` on the 20th at 08:30 UTC, `us_im3_transmission_lines` at 08:40 and `us_im3_water_service_areas` at 09:15.
+- **Hosted runs, each started by hand once.** Loudoun: 2 answers seen, none new. The atlas file: 2 new. Transmission tiles: 86 new, the description and 85 tiles. Water tiles: 88 new, the description and 87 tiles. Processing built `existing_data_centers` from 2 stored copies, `transmission_lines` from 85 and `water_service_areas` from 87.
+- **The five places did not come back on that run.** The County's file had not changed since the copy of 00:58 UTC, so no later copy was stored. That copy had been read before the stand-in rule existed and was marked read, so processing had nothing to read. The note of December 5 said "the next copy read takes the place back". That holds only when the County sends something new.
+- **A way to read one source again.** `python -m pipeline.process --again <source id>` marks that source's stored copies unread and reads them under today's rules. The run's log names the source and the count under `read_again`. The Process job takes the source id in a box when started by hand. A scheduled run is unchanged. Two tests, written first. See the runbook.
+- **The run with `again` set to `va_loudoun_applications`:** 4 stored copies read, no new signal, **5 places taken back**, 87 sites scored.
+- **The site's pin** moved from `dff4ce3` to `01641b1`, after the build was proven in the clean clone: 367 pages for `/radar`.
+
+**Verified live.**
+
+- Hosted database: alerts 64, 65, 66, 85 and 87 each sit on a site with no point, and each signal says copy 1344 took its place back and what the place was. Loudoun has 31 sites, 26 on the map. No alert, review or status was touched.
+- Hosted sets, counted in the database: transmission lines Texas 29,567, Michigan 20,073, Virginia 4,112 stretches. Water service areas Texas 4,657 pieces under 2,506 names, Michigan 801 under 528, Virginia 366 under 236. They match the local counts. Texas shows one name fewer than the 2,507 read because one is held back. `context_part` answers for Virginia and the public role may call it.
+- The live Virginia page, in a browser: the layer list offers power plants, data centers already built, transmission lines and water service areas. Built data centers are on from the start. With lines and water turned on the map drew them, and the keys read "Around the Virginia counties on this map: 4,112 stretches of line" and "236 suppliers named". No console error.
+- A live Prince William alert (122): "The nearest data center already built is Google Mango Farm, about 350 meters away. 4 stand within 2 km.", then "The nearest transmission line on the map is a 500 kV line, about 750 meters away." and the Survey's water service area sentence.
+- A live Loudoun alert on the old stand-in (64): the map draws no marker for it, and the map's note reads "39 of 44 reviewed alerts have a place on record."
+- The live method page has the section "Transmission lines and water service areas". The live Sources page lists the three atlas sources.
+
+**Still unverified.**
+
+- The Texas and Michigan pages with the new layers on, live. Only Virginia was opened. Texas's line part is the largest, about 1.4 MB.
+- The live site on a real phone and on a slow connection.
+- The three monthly jobs on their own schedule. The first is December 20, 2026.
+- Whether a live page says why an alert has no marker. Alert 64's page drew none and showed no sentence about the stand-in. The reason is stored on the signal.
+- A whole reread. Only Loudoun's copies were read again. Every other stored copy is as it was last read, under rules version `2026-11-25.1`.
+
+**For the owner.**
+
+- **A rule for next time.** When the way a stored copy is read changes, the change reaches stored records only if a new copy arrives or the source is read again by hand. Raising `RULES_VERSION` rereads every source and can add signals from old copies, so it was not done here.
+- **Open, as before:** the 2035 forecast layer and the fiber layer are not built. One water system name is held back and 2,877 names with an organization word were not read one by one.
+
+**Requests made, December 6, 2026.** By the hosted jobs, each with the radar's user agent and usual pace: immm-sfa.github.io, the atlas's 2 files, then 91 tile positions and a description for each of the two tile layers. Loudoun County's map service, 2 questions. Two processing runs fetched nothing from any site. standuptocorruption.org was read to check the result.
+
 ## December 5 and 6, 2026 — More of the atlas: transmission lines, water service areas and figures for what is built
 
-**Built locally. Nothing is pushed, the hosted database is as it was and the site's pin has not moved.**
+**Built locally. Nothing is pushed, the hosted database is as it was and the site's pin has not moved.** It went live on December 6, 2026. See the entry above.
 
 **The owner's words:** "my third sentence is saying that we have more granular information from local municipalities than does the atlas. But the the atlas has other information we don't and more accurate location data. try and put as much info and functionality from the atlas on the radar."
 
@@ -52,7 +91,7 @@ Newest first. Each entry says what was built, what was verified live and what is
 
 ## December 5, 2026 — Every facility name shown, and each place held against the built data centers
 
-**Built locally. Nothing is pushed, the hosted database is as it was and the site's pin has not moved.**
+**Built locally. Nothing is pushed, the hosted database is as it was and the site's pin has not moved.** It went live on December 6, 2026. See the entry above.
 
 **The owner's words:** "The facilities can display the names that are on the layer I just shared. Our site should use that data layer to double check our data. What we can display is much richer data".
 
@@ -81,7 +120,7 @@ Newest first. Each entry says what was built, what was verified live and what is
 
 ## December 5, 2026 — Five markers were wrong, and data centers already built become a layer
 
-**Built locally. Nothing is pushed, the hosted database is as it was and the site's pin has not moved.**
+**Built locally. Nothing is pushed, the hosted database is as it was and the site's pin has not moved.** It went live on December 6, 2026. See the entry above.
 
 **The owner's words,** with a picture of a marker in a Leesburg neighborhood: "are you sure this map is accurate? Also, integrate the data and functionality, where allowed and useful, from this site. Note, it has a public github and downloadable datasets." The site is the IM3 Open Source Data Center Atlas.
 
@@ -145,7 +184,7 @@ Newest first. Each entry says what was built, what was verified live and what is
 
 ## December 5, 2026 — Reviewed alerts drawn on the map, Virginia cases given a place
 
-**Built locally. Nothing is pushed, the hosted database is as it was and the site's pin has not moved.**
+**Built locally. Nothing is pushed, the hosted database is as it was and the site's pin has not moved.** It went live on December 6, 2026. See the entry above.
 
 **The owner's words:** "the data centers still aren't showing up on the Virginia map. It's just a colored map of the county".
 
