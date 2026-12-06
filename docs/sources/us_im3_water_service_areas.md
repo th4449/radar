@@ -3,7 +3,7 @@
 - Source id: `us_im3_water_service_areas`
 - Site: https://immm-sfa.github.io/datacenter-atlas/
 - Checked: December 5, 2026
-- Result: **allowed. Built and switched off.** The areas are a U.S. Geological Survey data release the Survey marks CC0 1.0, and the atlas's site publishes no robots file. The source stays `manual`, with no schedule and no run on the hosted database, until the owner switches it on.
+- Result: **allowed. Switched on December 6, 2026,** on the owner's word to go live. The areas are a U.S. Geological Survey data release the Survey marks CC0 1.0, and the atlas's site publishes no robots file. It runs once a month, on the 20th at 09:15 UTC, after the transmission tiles so the two never ask the host at once.
 - Layer: context
 
 ## What it is
@@ -28,7 +28,7 @@ The owner asked on December 5, 2026 to put as much of the atlas's information an
 | Michigan | 801 | 528 |
 | Loudoun and Prince William | 366 | 236 |
 
-An area is cut where it crosses a tile's edge, so one area can be several pieces. Every piece carries a name.
+An area is cut where it crosses a tile's edge, so one area can be several pieces. Every piece carries a name in the tiles.
 
 ## The name is the Survey's, and it can be a wholesaler's
 
@@ -54,9 +54,10 @@ See `collectors/us/im3_atlas_tiles.py`, `collectors/mvt.py`, `water_service_area
 
 The names are those of regulated public water systems, as a federal agency publishes them. The radar shows them as given.
 
-- 3,266 different names across the three states' tiles. Nobody has read them all.
-- 404 of them carry no word that marks an organization. Sixty of those were read and each is a town or a water system.
-- A small system can carry its owner's name. None was seen. The plan bars publishing names of private individuals, so this is the owner's call.
+- 3,266 different names across the three states' tiles.
+- 389 of them carry no word that marks a town, a company or a system. All 389 were read on December 6, 2026. Nearly all are towns.
+- One reads as a person's name alone. It is held back: `HELD_NAMES` in the collector, kept as a hash so the public file does not print it. Its area is still drawn and the site says its name is not shown. Nobody has looked up what the system is.
+- The other 2,877 carry such a word, as in a mobile home park or a supply corporation under a family name. They were not read one by one. Those are names of businesses and systems, and they show.
 
 ## What was not verified
 
@@ -74,8 +75,8 @@ The names are those of regulated public water systems, as a federal agency publi
 
 ## For the owner
 
-- **Switching it on** is the same three changes as the transmission lines, and the same one migration serves both.
-- **The names.** Say if supplier names should be held back until a person has read them, as operators were on the built data centers.
+- **Switched on December 6, 2026,** with the transmission lines. Its workflow is `.github/workflows/collect-us-im3-water-service-areas.yml`.
+- **The names.** One is held back. Say if more should be, or if all should wait until a person has read them, as operators did on the built data centers.
 
 ## Requests made, December 5, 2026
 

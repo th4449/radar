@@ -857,7 +857,7 @@ function OneMap({
             for (const f of near) {
               if (f.layer.id === "atlas-lines")
                 kvs.add(String(f.properties?.kv || "no voltage given"));
-              else suppliers.add(String(f.properties?.name || "not named"));
+              else suppliers.add(String(f.properties?.name || "name not shown"));
             }
             for (const [found, lead, from] of [
               [kvs, "Transmission line here", "OpenStreetMap"],

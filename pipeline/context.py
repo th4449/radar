@@ -209,6 +209,8 @@ def water_service_areas(conn: psycopg.Connection, store: ArchiveStore) -> dict |
     states, sources = built
     out = {}
     for state, areas in states.items():
+        # A held name is left out of the set, so it reaches no page. Its area keeps its shape.
+        areas = [(None if tiles.held(name) else name, rings) for name, rings in areas]
         names = sorted({name for name, _rings in areas if name})
         number = {name: i for i, name in enumerate(names)}
         out[state] = {

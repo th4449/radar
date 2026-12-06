@@ -192,7 +192,8 @@ export function nearestLine(
   return found === null ? null : { volts: found, meters: Math.sqrt(best) * step };
 }
 
-/** The names of the water service areas a spot lies in. Unnamed areas give an empty name. */
+/** The names of the water service areas a spot lies in. An area whose name the radar holds
+ * back gives an empty name. */
 export function areasAt(
   set: AreaSet,
   state: string,
@@ -252,7 +253,7 @@ export function areasText(names: string[], year: number): string {
   if (!names.length)
     return `At the detail the radar keeps, the U.S. Geological Survey's ${year} map shows no public water service area at the marker.`;
   if (!named.length)
-    return `${map} in a public water service area it gives no name.`;
+    return `${map} in a public water service area whose name the radar does not show.`;
   const list =
     named.length === 1
       ? named[0]

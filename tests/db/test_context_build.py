@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import hashlib
 import json
 from pathlib import Path
 
@@ -307,7 +308,7 @@ def test_a_state_whose_tiles_hold_no_line_stops_the_build(db, tmp_path):
         assert db.execute("select public.context_set('transmission_lines')").fetchone()[0] is None
 
 
-def test_water_service_areas_keep_each_suppliers_name_once_a_state(db, tmp_path):
+def test_water_service_areas_keep_each_suppliers_name_once_a_state(db, tmp_path, monkeypatch):
     archive = LocalArchive(tmp_path)
     assert context.water_service_areas(db, archive) is None
     store_tiles(db, archive, tiles.Im3WaterServiceAreas, "water")
@@ -322,6 +323,14 @@ def test_water_service_areas_keep_each_suppliers_name_once_a_state(db, tmp_path)
     assert built["mapped_year"] == 2017 and "Geological Survey" in built["credit"]
     # The Survey marks its release CC0. The set says so.
     assert built["license"].startswith("CC0 1.0") and "publicdomain/zero" in built["license_url"]
+
+    # A name the radar holds back reaches no page. Its area is still drawn, without a name.
+    digest = hashlib.sha256(b"TEXLINE MUNICIPAL WATER SYSTEM").hexdigest()
+    monkeypatch.setattr(tiles, "HELD_NAMES", frozenset({digest}))
+    held = context.water_service_areas(db, archive)["states"]["TX"]
+    assert "TEXLINE MUNICIPAL WATER SYSTEM" not in held["names"]
+    assert len(held["areas"]) == 5 and [a[0] for a in held["areas"]].count(-1) >= 1
+    monkeypatch.undo()
 
     out = context.update(db, archive)
     assert out["water_service_areas"] == "built from 3 stored copies"

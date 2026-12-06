@@ -21,6 +21,7 @@ which is exact and small. The site turns them back into longitude and latitude.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 from typing import ClassVar
@@ -257,6 +258,17 @@ def read_lines(body: bytes, x: int, y: int) -> list[tuple[int | None, list[tuple
 
 AREAS_LAYER = "usgs_water_supply"
 AREAS_FIELD = "WSA_NAME"
+# Names the site does not show. The areas are public water systems and their names are the
+# Survey's, but a small system can carry its owner's name. On December 6, 2026 the three
+# states' tiles held 3,266 names. The 389 with no word that marks a town, a company or a
+# system were all read. One reads as a person's name alone. Its area is still drawn. The
+# name is kept here as its SHA-256, so this public file does not print it either.
+HELD_NAMES = frozenset({"3c10863f064c7df2646a306ab6966e4f2d1900d87c62caf0d8cdbe1630358a1b"})
+
+
+def held(name: str | None) -> bool:
+    """Whether the site holds this name back."""
+    return bool(name) and hashlib.sha256(name.encode()).hexdigest() in HELD_NAMES
 
 
 def read_areas(body: bytes, x: int, y: int) -> list[tuple[str | None, list[list[tuple[int, int]]]]]:

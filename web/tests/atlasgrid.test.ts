@@ -174,7 +174,7 @@ test("a spot outside every area, and an area without a name, are said plainly", 
   const set = areas([], [[-1, [box(GX, GY, 50)]]]);
   assert.equal(
     areasText(areasAt(set, "VA", ...lonLat(GRID, GX, GY)), 2017),
-    "The U.S. Geological Survey's 2017 map puts the marker in a public water service area it gives no name.",
+    "The U.S. Geological Survey's 2017 map puts the marker in a public water service area whose name the radar does not show.",
   );
   assert.equal(
     areasText(areasAt(set, "VA", ...lonLat(GRID, GX + 500, GY)), 2017),
