@@ -1,4 +1,4 @@
-"""The QPQ Tracker study's feed of money figures for Texas and for Michigan.
+"""The QPQ Tracker study's feed of money figures for Texas, Michigan and Virginia.
 
 The study of who paid for the data centers is a project of the same organization as the radar.
 On the owner's word, December 1, 2026, its site publishes a feed for the radar at
@@ -10,6 +10,9 @@ For one state the feed gives what the study's payers gave in that state's filing
 recipients, who are officeholders and candidates, and the state's data center measures: bills,
 rules, commission cases and local decisions. The radar shows them on the state's page with the
 study's own caution that it does not assert that any donation caused any outcome.
+
+Since December 6, 2026, on the owner's word, it also keeps how each of those recipients voted
+on the study's measures: the measure, the position, the day and how the measure ended.
 
 The parser keeps what the page shows and checks every field it keeps. A missing field, a
 link that leads anywhere but the study or an official site, or a figure that is not a number
@@ -26,7 +29,7 @@ from typing import Any
 from collectors.base import Collector, FetchResult, LayoutChanged
 
 BASE = "https://www.purchasingpolicy.org/api/v1/data-centers/feed"
-STATES = ("TX", "MI")
+STATES = ("TX", "MI", "VA")
 CAUTION = "The tracker does not assert that any donation caused any outcome."
 
 _ENTITY = re.compile(
@@ -70,6 +73,27 @@ def _link(value: Any, what: str, pattern: re.Pattern[str], *, optional: bool = F
     if not isinstance(value, str) or not pattern.fullmatch(value):
         raise LayoutChanged(f"{what} is not a link the radar shows: {str(value)[:80]!r}")
     return value
+
+
+POSITIONS = frozenset({"yea", "nay", "not_voting", "abstain", "absent", "present"})
+
+
+def _votes(rows: Any) -> list[dict]:
+    """A recipient's votes on the study's measures: the measure, the position, the day and how
+    the measure ended. Nothing else about the vote is kept."""
+    out = []
+    for v in rows or []:
+        if not isinstance(v, dict) or v.get("position") not in POSITIONS:
+            raise LayoutChanged(f"a vote's position is not one the radar knows: {str(v)[:80]!r}")
+        out.append(
+            {
+                "title": _text(v.get("title"), "vote measure"),
+                "position": v["position"],
+                "date": _date(v.get("date"), "vote date"),
+                "status": _text(v.get("status"), "vote status", optional=True),
+            }
+        )
+    return out
 
 
 def parse(body: bytes, state: str) -> dict:
@@ -125,6 +149,7 @@ def parse(body: bytes, state: str) -> dict:
                     }
                     for p in r.get("payers") or []
                 ],
+                "votes": _votes(r.get("votes")),
             }
         )
     for m in feed.get("measures") or []:

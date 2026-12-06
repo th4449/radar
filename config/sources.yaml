@@ -313,7 +313,7 @@ sources:
 
   - id: us_qpq_data_center_feed
     state: US
-    name: QPQ Tracker study of who paid for the data centers, its feed of money figures for Texas and Michigan
+    name: QPQ Tracker study of who paid for the data centers, its feed of money figures for Texas, Michigan and Virginia
     url: https://www.purchasingpolicy.org/api/v1/data-centers/feed
     layer: baseline
     method: http
@@ -321,7 +321,7 @@ sources:
     cadence: weekly
     robots_status: allowed
     verified_at: 2026-12-01
-    notes: On the owner's word, 2026-12-01. A feed the study's site publishes for the radar, read for Texas and Michigan, two requests a week. The site's robots file opens this one path to the radar's agent and keeps /api/ closed to every other agent. That change went live on 2026-12-01 and the first run stored both states. Scheduled weekly, Mondays at 09:40 UTC. See docs/sources/us_qpq_data_center_feed.md.
+    notes: On the owner's word, 2026-12-01. A feed the study's site publishes for the radar, read for Texas, Michigan and Virginia, three requests a week. Virginia added 2026-12-06 on the owner's word. The site's robots file opens this one path to the radar's agent and keeps /api/ closed to every other agent. That change went live on 2026-12-01 and the first run stored both states. Scheduled weekly, Mondays at 09:40 UTC. See docs/sources/us_qpq_data_center_feed.md.
 
   - id: us_more_than_just_parks
     state: US

@@ -1,4 +1,4 @@
-"""The QPQ Tracker study's feed for Texas and Michigan, read from saved copies."""
+"""The QPQ Tracker study's feed for Texas, Michigan and Virginia, read from saved copies."""
 
 from __future__ import annotations
 
@@ -43,14 +43,46 @@ def test_michigan_reads_too():
 
 
 def test_every_recipient_link_leads_to_the_study():
-    for state in ("TX", "MI"):
+    for state in ("TX", "MI", "VA"):
         for r in parse(body(state), state)["recipients"]:
             assert r["url"].startswith("https://www.purchasingpolicy.org/entity/")
 
 
-def test_the_radar_keeps_no_party_or_vote_detail_it_does_not_show():
-    r = parse(body("TX"), "TX")["recipients"][0]
-    assert set(r) == {"name", "office", "amount", "url", "payers"}
+def test_virginia_reads_with_its_company_families():
+    """Asked of the live feed once on December 6, 2026 and saved."""
+    kept = parse(body("VA"), "VA")
+    assert kept["state"]["name"] == "Virginia"
+    assert kept["state"]["amount"] == 36353335
+    assert kept["state"]["contributions"] == 1668
+    assert [p["name"] for p in kept["state"]["top_payers"]] == [
+        "Dominion Energy", "Amazon", "Google", "Data Center Coalition", "CloudHQ",
+        "Vantage Data Centers",
+    ]  # fmt: skip
+    assert len(kept["recipients"]) == 12 and len(kept["measures"]) == 14
+
+
+def test_a_recipients_votes_on_the_studys_measures_are_kept_and_party_is_not():
+    """The owner asked on December 6, 2026 to show which officials voted for what. A vote is the
+    measure, the position, the day and how the measure ended. Party is still not kept."""
+    first = parse(body("VA"), "VA")["recipients"][0]
+    assert set(first) == {"name", "office", "amount", "url", "payers", "votes"}
+    assert first["votes"][0] == {
+        "title": "SB253 (Virginia): Electric utilities; pilot programs for energy assistance "
+        "and weatherization for certain individuals. Enacted as Acts of Assembly Chapter 1124 "
+        "(2026), the data center cost-allocation bill.",
+        "position": "yea",
+        "date": "2026-04-22",
+        "status": "enacted",
+    }
+    assert parse(body("TX"), "TX")["recipients"][0]["votes"] == []
+
+
+def test_a_vote_that_is_not_a_plain_position_stops_the_parser():
+    def edit(feed):
+        feed["recipients"][0]["votes"][0]["position"] = "pushed it through"
+
+    with pytest.raises(LayoutChanged, match="position"):
+        parse(changed("VA", edit), "VA")
 
 
 def test_a_feed_for_another_state_is_refused():
@@ -89,8 +121,8 @@ def test_not_json_stops_the_parser():
         parse(b"<html>maintenance</html>", "TX")
 
 
-def test_the_collector_asks_for_texas_and_michigan():
-    assert QpqDataCenterFeed().urls() == [feed_url("TX"), feed_url("MI")]
+def test_the_collector_asks_for_each_state_the_radar_watches():
+    assert QpqDataCenterFeed().urls() == [feed_url("TX"), feed_url("MI"), feed_url("VA")]
 
 
 def test_a_new_build_time_alone_is_not_a_new_copy():
