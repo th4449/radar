@@ -1,14 +1,17 @@
-"""State tax agreements, read by reviewers only. Written before the migration.
+"""State tax agreements: the table is the reviewers', the list and the files are public.
 
 On the owner's word of December 3, 2026, the agreements a state agency released under a records
-request are kept for reviewers: one row per agreement, under the county the agreement names,
+request were kept for reviewers: one row per agreement, under the county the agreement names,
 with the released file beside it. They are reference records. They make no signal and change
 no score.
 
-  A visitor and a signed-in account that is not an approved reviewer read no agreement.
-  An approved reviewer reads every agreement and writes none.
-  A reviewer may open the stored file of an agreement, and no other file in the archive.
-  Nobody opens a file through the site without a sign-in.
+On the owner's word of December 6, 2026 they are public: "These are all public files. The
+actual files can go online." The tests for that were written before its migration.
+
+  Anyone reads the list of a state's agreements, each with the place of its released file.
+  Anyone may open the stored file of an agreement, and no other file in the archive.
+  A file marked restricted is the administrators' alone, and the list withholds its place.
+  The table itself is still read by approved reviewers only, and written by no one but a job.
   An agreement adds nothing to the public counts.
 """
 
@@ -193,6 +196,56 @@ def test_one_file_is_one_agreement(db):
         db.execute(insert, [doc, LOUDOUN])
 
 
+# --- the public list ----------------------------------------------------------------------------
+
+
+def listed(conn: psycopg.Connection, state: str = "VA") -> list[dict]:
+    """This test's agreements as the public list gives them."""
+    rows = conn.execute(
+        "select to_jsonb(l) from public.tax_agreement_list(%s) l where l.company = %s",
+        [state, "Example Data LLC"],
+    ).fetchall()
+    return [r[0] for r in rows]
+
+
+def test_anyone_reads_the_list_with_each_agreements_terms_and_file(db):
+    row, path = agreement(db, PRINCE_WILLIAM)
+    for role in (as_anon(db), as_user(db, make_user(db, "reader", verified=True))):
+        with role:
+            (found,) = listed(db)
+            assert found == {
+                "id": row, "state": "VA", "county_fips": PRINCE_WILLIAM,
+                "program": "sales_tax_exemption", "kind": "Colocation",
+                "company": "Example Data LLC", "dated": "2024-07-01",
+                "capital_investment": "$150,000,000", "new_jobs": 50,
+                "performance_date": "June 30, 2029", "note": "", "storage_path": path,
+            }  # fmt: skip
+
+
+def test_the_list_withholds_the_place_of_a_restricted_file(db):
+    agreement(db, restricted=True)
+    with as_anon(db):
+        (found,) = listed(db)
+        assert found["storage_path"] is None and found["company"] == "Example Data LLC"
+
+
+def test_the_list_is_one_states(db):
+    agreement(db)
+    with as_anon(db):
+        assert listed(db, "TX") == []
+        assert len(listed(db, "VA")) == 1
+
+
+def test_the_table_itself_is_still_the_reviewers(db):
+    """The public reads through the list. It gets no right to the table or to documents."""
+    agreement(db)
+    with as_anon(db):
+        assert agreements_seen(db) == 0
+        assert refused(db, "select storage_path from public.documents limit 1")
+    with as_user(db, make_reviewer(db)):
+        assert agreements_seen(db) == 1
+
+
 # --- the stored files ---------------------------------------------------------------------------
 
 
@@ -216,31 +269,59 @@ def test_an_administrator_may_open_no_other_file_either(db):
         assert files_seen(db, other) == 0
 
 
-def test_a_visitor_opens_no_file(db):
+def test_a_visitor_may_open_an_agreements_file(db):
     _, path = agreement(db)
     with as_anon(db):
-        assert files_seen(db, path) == 0
+        assert files_seen(db, path) == 1
 
 
-def test_an_account_that_is_not_a_reviewer_opens_no_file(db):
+def test_a_visitor_opens_no_other_file_in_the_archive(db):
+    """Every other stored file stays as it was: only the service key reads it."""
+    agreement(db)
+    _, other = stored_document(db)
+    with as_anon(db):
+        assert files_seen(db, other) == 0
+    with as_user(db, make_user(db, "reader", verified=True)):
+        assert files_seen(db, other) == 0
+
+
+def test_an_account_that_is_not_a_reviewer_may_open_an_agreements_file(db):
     _, path = agreement(db)
     with as_user(db, make_user(db, "reader", verified=True)):
-        assert files_seen(db, path) == 0
+        assert files_seen(db, path) == 1
 
 
 @pytest.mark.parametrize("status", ["pending", "suspended"])
-def test_a_reviewer_who_is_not_approved_opens_no_file(db, status):
+def test_a_reviewer_who_is_not_approved_opens_it_as_anyone_does(db, status):
     _, path = agreement(db)
+    _, other = stored_document(db)
     with as_user(db, make_reviewer(db, status=status)):
-        assert files_seen(db, path) == 0
+        assert files_seen(db, path) == 1
+        assert files_seen(db, other) == 0
 
 
 def test_a_restricted_file_is_the_administrators_alone(db):
     _, path = agreement(db, restricted=True)
+    with as_anon(db):
+        assert files_seen(db, path) == 0
+    with as_user(db, make_user(db, "reader", verified=True)):
+        assert files_seen(db, path) == 0
     with as_user(db, make_reviewer(db)):
         assert files_seen(db, path) == 0
     with as_user(db, make_reviewer(db, role="admin")):
         assert files_seen(db, path) == 1
+
+
+def test_a_visitor_changes_and_removes_no_file(db):
+    _, path = agreement(db)
+    with as_anon(db):
+        assert refused(db, "delete from storage.objects where name = %s", [path])
+        assert refused(
+            db, "update storage.objects set name = 'aa/moved.pdf' where name = %s", [path]
+        )
+        assert refused(
+            db, "insert into storage.objects (bucket_id, name) values ('archive', 'aa/new.pdf')"
+        )
 
 
 def test_a_reviewer_changes_and_removes_no_file(db):
@@ -277,3 +358,11 @@ def test_an_agreement_adds_nothing_to_the_reviewers_counts_either(db):
     with as_user(db, reviewer):
         after = db.execute("select * from public.review_county_record_counts()").fetchall()
     assert after == before
+
+
+def test_a_visitor_still_has_no_right_to_the_private_schema(db):
+    """Several functions there keep the default right to run. The public file policy calls a
+    check in the public schema, so a visitor is given no way in."""
+    assert db.execute("select has_schema_privilege('anon', 'private', 'usage')").fetchone() == (
+        False,
+    )
