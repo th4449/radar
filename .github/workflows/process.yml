@@ -13,6 +13,13 @@ name: Process
 
 on:
   workflow_dispatch:
+    inputs:
+      again:
+        description: >-
+          A source id whose stored copies are read once more. For a change to how a copy is
+          read when the source has sent nothing new. Leave empty for an ordinary run.
+        required: false
+        default: ""
   schedule:
     # Every day at 13:20 UTC, after every collector has had its full time.
     # GitHub may start it some minutes late.
@@ -46,9 +53,14 @@ jobs:
           DATABASE_URL: ${{ secrets.RADAR_DATABASE_URL }}
           RADAR_ARCHIVE_URL: ${{ vars.RADAR_ARCHIVE_URL }}
           RADAR_ARCHIVE_KEY: ${{ secrets.RADAR_ARCHIVE_KEY }}
+          AGAIN: ${{ inputs.again }}
         run: |
           if [ "$RADAR_LIVE" != "true" ]; then
             echo "Not launched: RADAR_LIVE is not set to true. Nothing was read."
             exit 0
           fi
-          uv run python -m pipeline.process
+          if [ -n "$AGAIN" ]; then
+            uv run python -m pipeline.process --again "$AGAIN"
+          else
+            uv run python -m pipeline.process
+          fi

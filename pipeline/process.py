@@ -185,7 +185,16 @@ def run(
     as_of: dt.date | None = None,
     enrich: Callable[[], dict] | None = None,
     scoring: ScoringFile | None = None,
+    again: str | None = None,
 ) -> ProcessSummary:
+    """Read every stored document not yet read under today's rules.
+
+    again: a source whose stored copies are all read once more, whatever they are marked. For a
+    change to how a copy is read when the source has sent nothing new since. The run's log says
+    which source and how many copies. A fact already stored is not stored twice. See _save.
+    """
+    if again is not None and again not in PROCESSORS:
+        raise ValueError(f"{again} is not a source processing reads")
     rules = rules or load_rules(conn, store)
     version = rules_version(rules)
     summary = ProcessSummary(version)
@@ -197,6 +206,14 @@ def run(
         [version, runner],
     ).fetchone()[0]
     try:
+        if again is not None:
+            marked = conn.execute(
+                """update public.documents d set processed_version = null
+                   from public.sources s
+                   where s.id = d.source_id and s.slug = %s and d.processed_version is not null""",
+                [again],
+            ).rowcount
+            summary.detail["read_again"] = {"source": again, "documents": marked}
         waiting = conn.execute(
             """select d.id, s.slug, d.url, d.retrieved_at, d.sha256, d.storage_path,
                       coalesce(d.text, ''), d.raw_meta
@@ -298,6 +315,12 @@ def main(argv: list[str] | None = None) -> int:
         help="fetch the TCEQ application file of each air permit signal that has no county. "
         "Needs RADAR_CONTACT.",
     )
+    parser.add_argument(
+        "--again",
+        metavar="SOURCE",
+        choices=sorted(PROCESSORS),
+        help="read this source's stored copies once more, whatever they are marked",
+    )
     parser.add_argument("--runner", default=os.environ.get("RADAR_RUNNER", "manual"))
     args = parser.parse_args(argv)
 
@@ -317,7 +340,14 @@ def main(argv: list[str] | None = None) -> int:
             print(f"not started: {exc}", file=sys.stderr)
             return 2
         if not args.fetch_applications:
-            summary = run(conn, store, runner=args.runner, limit=args.limit, triager=triager)
+            summary = run(
+                conn,
+                store,
+                runner=args.runner,
+                limit=args.limit,
+                triager=triager,
+                again=args.again,
+            )
         else:
             source = load_sources().by_id(tceq_applications.SOURCE_ID)
             sink = PostgresSink(conn)
@@ -334,6 +364,7 @@ def main(argv: list[str] | None = None) -> int:
                     runner=args.runner,
                     limit=args.limit,
                     triager=triager,
+                    again=args.again,
                     enrich=lambda: tceq_applications.enrich_air_permits(
                         conn, source=source, lookup=lookup, sink=sink
                     ),

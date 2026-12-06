@@ -535,6 +535,60 @@ def test_a_place_on_the_countys_stand_in_shape_is_taken_back(stored):
     assert stored.conn.execute(placed_now).fetchone()[0] == made
 
 
+def test_a_source_read_again_takes_back_a_place_when_the_county_sent_nothing_new(
+    stored, monkeypatch
+):
+    """December 6, 2026 on the hosted database. The newest copy of Loudoun's list was read
+    before the stand-in rule existed. The County's file then did not change, so no later copy
+    was stored and a plain run had nothing to read. Asked to read the source again, the run
+    reads the stored copy under today's rule, says so in its log and takes the places back."""
+    shaped = (FIXTURES / "va_loudoun_applications" / "plans.json").read_bytes()
+    url = loudoun.plans_url(dt.date(2026, 12, 2))
+    copy = stored.add("va_loudoun_applications", url, shaped, "text/json")
+    other = stored.add("tx_tceq_air_pending_legacy", tceq.NSR, NSR, "text/html")
+
+    with monkeypatch.context() as old:  # the reader as it was: every boundary is a place
+        old.setattr(loudoun, "set_aside_stand_ins", lambda *args, **kwargs: 0)
+        before = stored.run(runner="test")
+    made = before.detail["by_source"]["va_loudoun_applications"]["new"]
+    placed = """select count(*) from public.signals
+                where county_fips = '51107' and jsonb_typeof(extracted->'place') = 'object'"""
+    assert stored.conn.execute(placed).fetchone()[0] == made > 0
+
+    plain = stored.run(runner="test")
+    assert plain.documents == 0 and "read_again" not in plain.detail
+    assert stored.conn.execute(placed).fetchone()[0] == made
+
+    again = stored.run(runner="test", again="va_loudoun_applications")
+    assert again.status == "ok" and again.documents == 1 and again.signals_new == 0
+    assert again.detail["read_again"] == {"source": "va_loudoun_applications", "documents": 1}
+    totals = again.detail["by_source"]["va_loudoun_applications"]
+    back = totals["places_taken_back"]
+    assert 1 <= back <= 20 and totals["new"] == 0
+    assert stored.conn.execute(placed).fetchone()[0] == made - back
+    took = stored.conn.execute(
+        """select distinct (extracted->'place_taken_back'->>'document_id')::bigint
+           from public.signals where extracted ? 'place_taken_back'"""
+    ).fetchall()
+    assert took == [(copy,)]
+    # No other source's copy was touched, and the log of the run is kept.
+    assert list(again.detail["by_source"]) == ["va_loudoun_applications"]
+    assert stored.conn.execute(
+        "select processed_version from public.documents where id = %s", [other]
+    ).fetchone() == (again.rules_version,)
+    logged = stored.conn.execute(
+        """select detail->'read_again'->>'source' from public.processing_runs
+           order by id desc limit 1"""
+    ).fetchone()[0]
+    assert logged == "va_loudoun_applications"
+
+
+def test_reading_again_is_refused_for_a_source_processing_does_not_read(stored):
+    with pytest.raises(ValueError, match="not a source processing reads"):
+        stored.run(again="us_im3_transmission_lines")
+    assert stored.conn.execute("select count(*) from public.processing_runs").fetchone()[0] == 0
+
+
 def test_cases_drawn_side_by_side_stay_separate_sites(stored):
     """A place puts a site on the map. It never groups records the way a measured point does:
     Loudoun's cases crowd one corridor, and each keeps the site its own number gives it."""

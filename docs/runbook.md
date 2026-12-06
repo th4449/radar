@@ -202,6 +202,8 @@ Eighteen letters are out, listed in `docs/progress.md`. Nine went on November 25
 
 `python -m pipeline.reread` notes which pages of each stored PDF hold no words, so a reviewer is shown the file's own page numbers. It needs `DATABASE_URL` and the archive. It says what it would do and writes nothing unless given `--write`. It opens a file only when the stored text has fewer pieces than the file has pages, and it leaves any file that reads differently today. It fetches nothing from any site. Dump the database first. A file stored since that day carries the note already, so the job has nothing to do on it.
 
+`python -m pipeline.process --again <source id>` reads one source's stored copies once more, whatever they are marked. Use it when the way a copy is read has changed and the source has sent nothing new since, so no later copy would bring the change. On GitHub, start the Process job by hand and give the source id in its `again` box. The run's log says which source and how many copies under `read_again`. A fact already stored is not stored twice. A place is taken back or added by the rules in `_save`. It fetches nothing from any site. First used December 6, 2026 for `va_loudoun_applications`.
+
 ## The email job
 
 It does a dry run unless the owner has unlocked sending. A dry run shows on the desk what would be sent, in counts. It prints no address. Real sending needs three things only the owner sets: the variable `RADAR_EMAIL_LIVE`, the provider's key, and the site's address and the from address in `config/email.yaml`.
