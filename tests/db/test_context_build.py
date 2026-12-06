@@ -11,6 +11,7 @@ import pytest
 
 from collectors.base import LocalArchive, sha256_hex
 from collectors.tx.comptroller_jeti import AGREEMENTS, detail_url, parse_detail
+from collectors.us import im3_atlas_tiles as tiles
 from collectors.us import im3_data_center_atlas as im3
 from collectors.us.drought_monitor import stats_url
 from collectors.us.eia_power_plants import read_workbook
@@ -247,3 +248,83 @@ def test_existing_data_centers_carry_their_license_and_the_copies_they_came_from
     with as_anon(db):
         got = db.execute("select public.context_set('existing_data_centers')").fetchone()[0]
     assert len(got["places"]) == 27 and got["license"].startswith("Open Database License")
+
+
+TILE_FIXTURES = FIXTURES / "us_im3_atlas_tiles"
+TILE_META = {"file_last_modified": "Sat, 14 Nov 2026 00:00:35 GMT"}
+ONE_TILE_EACH = {"TX": (54, 100), "MI": (64, 89), "VA": (73, 98)}
+
+
+def store_tiles(db, archive, source, prefix: str, states=ONE_TILE_EACH) -> dict[str, int]:
+    return {
+        state: store_copy(
+            db, archive, source.source_id, tiles.tile_url(source.layer, x, y),
+            (TILE_FIXTURES / f"{prefix}-8-{x}-{y}.pbf").read_bytes(),
+            "2026-12-05T12:00:00+00:00", TILE_META,
+        )
+        for state, (x, y) in states.items()
+    }  # fmt: skip
+
+
+def test_transmission_lines_are_built_a_state_at_a_time_from_the_stored_tiles(db, tmp_path):
+    archive = LocalArchive(tmp_path)
+    assert context.transmission_lines(db, archive) is None
+    docs = store_tiles(db, archive, tiles.Im3TransmissionLines, "transmission")
+    built = context.transmission_lines(db, archive)
+    assert sorted(built["states"]) == ["MI", "TX", "VA"]
+    assert len(built["states"]["TX"]["lines"]) == 19
+    assert len(built["states"]["VA"]["lines"]) == 625
+    volts, packed = built["states"]["TX"]["lines"][0]
+    assert volts == 0  # a line the map gives no voltage sorts first, as 0
+    assert len(packed) >= 4 and len(packed) % 2 == 0
+    # A path is whole steps of the zoom 8 grid, starting inside its own tile.
+    assert 54 * 4096 <= packed[0] <= 55 * 4096 and 100 * 4096 <= packed[1] <= 101 * 4096
+    assert built["zoom"] == 8 and built["grid"] == 1_048_576
+    assert built["license"] == "Open Database License (ODbL) 1.0"
+    assert "OpenStreetMap contributors" in built["credit"] and "IM3" in built["credit"]
+    assert {s["document_id"] for s in built["sources"]} == set(docs.values())
+    assert all(s["sha256"] and s["file_last_modified"] for s in built["sources"])
+
+    out = context.update(db, archive)
+    assert out["transmission_lines"] == "built from 3 stored copies"
+    with as_anon(db):
+        got = db.execute("select public.context_part('transmission_lines', 'VA')").fetchone()[0]
+    assert list(got["states"]) == ["VA"] and len(got["states"]["VA"]["lines"]) == 625
+    assert got["license"].startswith("Open Database License")
+
+
+def test_a_state_whose_tiles_hold_no_line_stops_the_build(db, tmp_path):
+    """The tiles are stored and one state comes out empty: something in them changed. The
+    set is left as it was and the run says why."""
+    archive = LocalArchive(tmp_path)
+    source = tiles.Im3TransmissionLines
+    store_tiles(db, archive, source, "transmission", {"TX": (54, 100), "MI": (64, 89)})
+    store_copy(db, archive, source.source_id, tiles.tile_url(source.layer, 73, 98), b"",
+               "2026-12-05T12:00:00+00:00")  # fmt: skip
+    out = context.update(db, archive)
+    assert out["transmission_lines"] == "error: the stored tiles hold no transmission line in VA"
+    with as_anon(db):
+        assert db.execute("select public.context_set('transmission_lines')").fetchone()[0] is None
+
+
+def test_water_service_areas_keep_each_suppliers_name_once_a_state(db, tmp_path):
+    archive = LocalArchive(tmp_path)
+    assert context.water_service_areas(db, archive) is None
+    store_tiles(db, archive, tiles.Im3WaterServiceAreas, "water")
+    built = context.water_service_areas(db, archive)
+    texas = built["states"]["TX"]
+    assert "TEXLINE MUNICIPAL WATER SYSTEM" in texas["names"]
+    assert texas["names"] == sorted(set(texas["names"]))
+    assert len(texas["areas"]) == 5
+    for name, rings in texas["areas"]:
+        assert 0 <= name < len(texas["names"])
+        assert rings and all(len(ring) >= 8 and len(ring) % 2 == 0 for ring in rings)
+    assert built["mapped_year"] == 2017 and "Geological Survey" in built["credit"]
+    # The Survey marks its release CC0. The set says so.
+    assert built["license"].startswith("CC0 1.0") and "publicdomain/zero" in built["license_url"]
+
+    out = context.update(db, archive)
+    assert out["water_service_areas"] == "built from 3 stored copies"
+    with as_anon(db):
+        got = db.execute("select public.context_part('water_service_areas', 'TX')").fetchone()[0]
+    assert got["states"]["TX"]["names"] == texas["names"]

@@ -5,6 +5,11 @@
     existing_data_centers
                   data centers that stand today in Texas, Virginia and Michigan, from the IM3
                   atlas: a point for each and the outline of each building and campus.
+    transmission_lines
+                  the atlas's transmission lines over the radar's states, from OpenStreetMap.
+    water_service_areas
+                  the atlas's water service areas over the radar's states, from the U.S.
+                  Geological Survey.
     tax_breaks    Texas JETI applications, each with its documents, its county and, once signed,
                   the terms in the current agreements table.
 
@@ -30,6 +35,7 @@ from collectors.base import ArchiveStore, LayoutChanged
 from collectors.tx import comptroller_jeti as jeti
 from collectors.tx import ethics_lobby, franchise_taxpayers, puc_interchange
 from collectors.us import drought_monitor, eia_power_plants
+from collectors.us import im3_atlas_tiles as tiles
 from collectors.us import im3_data_center_atlas as im3
 from pipeline.config import CONFIG_DIR
 from pipeline.counties import CountyIndex
@@ -128,6 +134,98 @@ def existing_data_centers(conn: psycopg.Connection, store: ArchiveStore) -> dict
         **kept,
         "sources": sources,
     }
+
+
+def _tile_set(conn: psycopg.Connection, store: ArchiveStore, source, kept: str, row_of):
+    """One of the atlas's tile sets as a set of the site's, a state at a time.
+
+    Each state's rows are read from the newest stored copy of every tile that touches it. A
+    tile the atlas does not serve has no copy and adds nothing. A state that comes out empty
+    stops the build: the tiles are there and something in them has changed.
+    """
+    rows = _newest(conn, source.source_id, f"{tiles.SITE}tiles/{source.layer}/%")
+    by_tile = {tiles.tile_of(row[1]): row for row in rows if tiles.tile_of(row[1])}
+    if not by_tile:
+        return None
+    states: dict[str, dict] = {}
+    used: dict[tuple[int, int], tuple] = {}
+    for state, wanted in tiles.TILES.items():
+        found: list = []
+        for tile in wanted:
+            if (row := by_tile.get(tile)) is None:
+                continue
+            found += [row_of(item) for item in source().read(store.get(row[2]), *tile)]
+            used[tile] = row
+        if not found:
+            raise LayoutChanged(f"the stored tiles hold no {kept} in {state}")
+        states[state] = found
+    sources = [
+        _source(row, file_last_modified=(row[5] or {}).get("file_last_modified"))
+        for _tile, row in sorted(used.items())
+    ]
+    return states, sources
+
+
+def _tile_payload(source, states: dict, sources: list[dict], **more) -> dict:
+    return {
+        "credit": source.credit,
+        "atlas": tiles.SITE,
+        "zoom": tiles.ZOOM,
+        "grid": tiles.GRID,
+        **more,
+        "states": states,
+        "sources": sources,
+    }
+
+
+def transmission_lines(conn: psycopg.Connection, store: ArchiveStore) -> dict | None:
+    """Each line as its voltage in volts, 0 where the map gives none, and its packed path.
+
+    The lines are OpenStreetMap's under the Open Database License. The set says so, so every
+    page that draws them can.
+    """
+    built = _tile_set(
+        conn, store, tiles.Im3TransmissionLines, "transmission line",
+        lambda line: [line[0] or 0, tiles.pack(line[1])],
+    )  # fmt: skip
+    if built is None:
+        return None
+    states, sources = built
+    return _tile_payload(
+        tiles.Im3TransmissionLines,
+        {state: {"lines": sorted(lines)} for state, lines in states.items()},
+        sources,
+        license=tiles.ODBL,
+        license_url=tiles.ODBL_URL,
+    )
+
+
+def water_service_areas(conn: psycopg.Connection, store: ArchiveStore) -> dict | None:
+    """Each area as the number of its supplier's name in the state's list of names, and its
+    packed rings. An area that crosses a tile's edge is in pieces, one for each tile."""
+    built = _tile_set(conn, store, tiles.Im3WaterServiceAreas, "water service area", lambda a: a)
+    if built is None:
+        return None
+    states, sources = built
+    out = {}
+    for state, areas in states.items():
+        names = sorted({name for name, _rings in areas if name})
+        number = {name: i for i, name in enumerate(names)}
+        out[state] = {
+            "names": names,
+            "areas": sorted(
+                [number.get(name, -1), [tiles.pack(ring) for ring in rings]]
+                for name, rings in areas
+            ),
+        }
+    return _tile_payload(
+        tiles.Im3WaterServiceAreas,
+        out,
+        sources,
+        mapped_year=2017,
+        license=tiles.Im3WaterServiceAreas.license,
+        license_url=tiles.CC0_URL,
+    )
 
 
 TERMS = ("applicant", "project_type", "investment", "limitation", "jobs")
@@ -426,6 +524,8 @@ BUILDERS = {
     "power_plants": power_plants,
     "drought": drought,
     "existing_data_centers": existing_data_centers,
+    "transmission_lines": transmission_lines,
+    "water_service_areas": water_service_areas,
     "tax_breaks": tax_breaks,
     "new_companies": new_companies,
     "lobby_clients": lobby_clients,
