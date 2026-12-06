@@ -2,6 +2,19 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## December 6, 2026 — A simpler radar
+
+**The owner's words:** "The radar should be slick and simple. Hide the function to toggle on drought signals, transmission lines and power plants. The primary use of the radar will be to signal to users that a data center is under discussion. The Ux/ui should have less verbiage on it."
+
+- **Hidden.** The drought shade, power plants and transmission lines are no longer offered on the map. They stay built behind one switch, `OFFERED` in `web/src/components/HeatMap.tsx`. A reader can still turn on built data centers and water service areas: the owner did not name those.
+- **Home page.** It now leads with "Where data centers are under discussion", one sentence on what the radar reads and a box to get an alert. Reviewed alerts and upcoming meetings come first below the map.
+- **Less text.** The map note, keys and figures, the alert list, and the state, county and data center pages are cut down. Each page keeps one disclaimer and the OpenStreetMap credit. The methodology no longer says a reader can turn on drought, plants or lines.
+- **Tests first.** The tests for the map note and the marker note were changed to the new words and failed, then passed.
+
+**Verified.** The site's 218 tests, the type check, the build of 368 pages and the built-page test. In the local preview: the state map shows two switches and no drought shade, and the home page holds at desktop and phone width.
+
+**Not verified.** The pages with live data: the local database has no records from the past year, so the figures read zero. **Not pushed.**
+
 ## December 6, 2026 — Michigan's own sites: Birmingham closed
 
 **On the owner's word:** "Yes, record it".

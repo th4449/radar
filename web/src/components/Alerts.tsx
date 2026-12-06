@@ -2,7 +2,6 @@ import { useEffect, useState } from "preact/hooks";
 import { fetchAlerts, recordCount, type PublicAlert } from "../lib/alerts";
 import { localDay, problem } from "../lib/format";
 import { countyName, whereLine } from "../lib/places";
-import { stageLine } from "../lib/stages";
 import { configured } from "../lib/supabase";
 import { href } from "../lib/paths";
 
@@ -24,12 +23,11 @@ export function AlertLine({
         <a href={href(`/alert/?id=${alert.alert_id}`)}>{alert.headline}</a>
       </h3>
       <p>
-        Reviewed. Published {localDay(alert.published_at)}.{" "}
         {county
           ? countyName(alert.county_fips)
           : whereLine(alert.state, alert.county_fips)}
-        . {recordCount(alert.sources.length)}.{" "}
-        {stageLine(alert.sources.map((r) => r.signal_type))}
+        . Published {localDay(alert.published_at)}.{" "}
+        {recordCount(alert.sources.length)}.
       </p>
     </li>
   );
@@ -59,12 +57,7 @@ export default function Alerts({ state, county }: Props) {
   if (!alerts) return <p class="note">Loading.</p>;
   if (alerts.length === 0) {
     return (
-      <p>
-        No reviewed alert has been published
-        {county ? " for this county" : state ? " for this state" : ""} yet. That
-        does not mean nothing is planned. It means no cluster of records has
-        passed review.
-      </p>
+      <p>No reviewed alert here yet. That does not mean nothing is planned.</p>
     );
   }
 

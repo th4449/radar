@@ -3,64 +3,31 @@ import Base from "../layouts/Base.astro";
 import Alerts from "../components/Alerts";
 import HeatMaps from "../components/HeatMap";
 import Meetings from "../components/Meetings";
-import { coverageOf, SOURCE_KINDS, SOURCES, STATES, STATES_AND } from "../lib/places";
+import { coverageOf, STATES, STATES_AND } from "../lib/places";
 import { href } from "../lib/paths";
-
-const readSources = SOURCES.filter((s) => s.read);
 ---
 
-<Base title="Public records, counted by county">
+<Base title="Where data centers are under discussion">
   <Fragment slot="lead">
     <section class="opening">
       <div>
-        <h1>Local signals of data centers, counted county by county</h1>
+        <h1>Where data centers are under discussion</h1>
         <p class="lede">
-          Data centers leave a paper trail before they are announced: permits, utility filings,
-          meeting agendas, notices. This site gathers those public records in {STATES_AND},
-          counts them by county and shows each one with its source.
+          The radar reads permits, filings and meeting agendas in {STATES_AND} and flags the
+          places a data center comes up.
         </p>
       </div>
       <aside>
-        <strong>A count, not a forecast</strong>
-        The site counts records. It does not predict. A county high on the scale has more
-        records, and that is all the shade says. The site says a data center is planned only
-        where a record says so.
+        <strong>Get an alert</strong>
+        We email you when a reviewed alert is published near your ZIP code.
+        <a class="aside-go" href={href("/subscribe/")}>Watch your area</a>
       </aside>
     </section>
     <HeatMaps client:only="preact" figures />
   </Fragment>
 
   <main>
-    <section class="watch">
-      <div>
-        <h2>Watch your area</h2>
-        <p>
-          Type your ZIP code and choose how far around it to watch. We email you when a reviewed
-          alert is published there. Free, and you can stop at any time.
-        </p>
-      </div>
-      <form class="zip-go" action={href("/subscribe/")} method="get">
-        <label for="home-zip">ZIP code</label>
-        <div>
-          <input
-            id="home-zip"
-            name="zip"
-            inputmode="numeric"
-            pattern="[0-9]{5}"
-            maxlength="5"
-            autocomplete="postal-code"
-            required
-          />
-          <button type="submit">Watch this area</button>
-        </div>
-      </form>
-    </section>
-
     <h2>Reviewed alerts</h2>
-    <p class="note">
-      An alert names a place where several records name one site, or a government weighing a
-      rule on data centers. A reviewer has checked each record against its source.
-    </p>
     <Alerts client:only="preact" />
 
     <h2>Upcoming meetings</h2>
@@ -79,38 +46,11 @@ const readSources = SOURCES.filter((s) => s.read);
         ))
       }
     </dl>
-    <h2>Pull the thread</h2>
-    <p>
-      Choose a county and follow its records end to end: what was filed, in which process, by
-      whom, and the political giving on record for a company with the same name.{" "}
-      <a href={href("/thread/")}>Choose a county.</a>
-    </p>
 
-    <h2>What the site reads</h2>
-    <p class="note">
-      {readSources.length} sources today. Each record is kept with its address, the time it was
-      read and a fingerprint of the file.
-    </p>
-    <dl class="facts kinds">
-      {
-        SOURCE_KINDS.map((k) => {
-          const mine = readSources.filter((s) => s.kind === k.id);
-          return (
-            <>
-              <dt>
-                <a href={href(`/sources/#${k.id}`)}>{k.name}</a>
-              </dt>
-              <dd>
-                {k.about} {mine.length} {mine.length === 1 ? "source" : "sources"}.
-              </dd>
-            </>
-          );
-        })
-      }
-    </dl>
-    <p>
-      <a href={href("/sources/")}>Every source, with what one record says and cannot say.</a>{" "}
-      <a href={href("/methodology/")}>How the site works, and what it cannot tell you.</a>
+    <p class="see-also">
+      <a href={href("/methodology/")}>How the radar works</a>.{" "}
+      <a href={href("/sources/")}>What it reads</a>.{" "}
+      <a href={href("/thread/")}>Follow one county's records end to end</a>.
     </p>
   </main>
 </Base>

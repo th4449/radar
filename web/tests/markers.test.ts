@@ -85,15 +85,15 @@ test("a place that cannot be a place is never drawn", () => {
 test("the map says what a marker is and how many alerts have one", () => {
   assert.equal(
     markerNote(ALERTS, ["VA"]),
-    "A white marker is a reviewed alert, drawn where its public record places it. 2 of 3 reviewed alerts have a place on record.",
+    "White markers are reviewed alerts. 2 of 3 have a place on record.",
   );
   assert.equal(
     markerNote(ALERTS, ["VA", "TX"]),
-    "A white marker is a reviewed alert, drawn where its public record places it. 3 of 4 reviewed alerts have a place on record.",
+    "White markers are reviewed alerts. 3 of 4 have a place on record.",
   );
   assert.equal(
     markerNote([ALERTS[2]], ["TX"]),
-    "A white marker is a reviewed alert, drawn where its public record places it.",
+    "White markers are reviewed alerts.",
   );
 });
 

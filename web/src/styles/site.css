@@ -192,6 +192,8 @@ fieldset.mode legend { width: 100%; }
 .opening .lede { margin-bottom: 0; }
 .opening aside { font-size: 0.95rem; color: var(--night-soft); border-left: 2px solid transparent; border-image: linear-gradient(var(--r1), var(--r3), var(--r5)) 1; padding: 0.2rem 0 0.2rem 1.3rem; }
 .opening aside strong { display: block; font-family: var(--serif); font-size: 1.2rem; color: #fff; font-weight: 600; margin-bottom: 0.3rem; }
+.opening aside .aside-go { display: block; width: fit-content; margin-top: 1rem; line-height: 1.4; padding: 0.55rem 1.1rem; border: 1px solid var(--night-line); color: #fff; text-decoration: none; font-weight: 600; }
+.opening aside .aside-go:hover { border-color: #fff; }
 @media (max-width: 52rem) { .opening { grid-template-columns: 1fr; } }
 .figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0 0 1.6rem; border-top: 1px solid var(--night-line); border-bottom: 1px solid var(--night-line); }
 .figures div { padding: 1.2rem 1.4rem 1.3rem 0; }

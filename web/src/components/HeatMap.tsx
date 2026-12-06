@@ -10,11 +10,8 @@ import {
 import {
   DROUGHT_CLASSES,
   NO_DROUGHT,
-  builtAsOf,
-  builtCount,
   builtOutlines,
   builtPoints,
-  builtTotals,
   droughtByCounty,
   droughtCredit,
   droughtLevel,
@@ -46,7 +43,6 @@ import {
   areaFeatures,
   lineCount,
   lineFeatures,
-  supplierCount,
   tilesAsOf,
   type AreaSet,
   type LineSet,
@@ -64,15 +60,18 @@ import { inStates, STATE_BOX } from "../lib/states";
 export const STYLE = "https://tiles.openfreemap.org/styles/dark";
 const GROUND = "#0b1015";
 const DROUGHT_NOTE =
-  "Drought shows how short of water each county is this week. It is context for the records, not a sign of a data center.";
-const PLANT_NOTE =
-  "Power plants show where power is made and where new plants are planned. A plant is not a sign of a data center.";
+  "Drought shows how short of water each county is this week. It is context, not a sign of a data center.";
+const PLANT_NOTE = "A power plant is not a sign of a data center.";
 const BUILT_NOTE =
-  "Data centers already built come from OpenStreetMap, a map that volunteers keep, by way of the IM3 atlas. They are not radar records, and the map misses any that nobody has drawn.";
-const LINES_NOTE =
-  "Transmission lines come from OpenStreetMap by way of the IM3 atlas. A line that passes a place is not a connection to it.";
+  "Built data centers come from a volunteer map and can be incomplete.";
+const LINES_NOTE = "A line that passes a place is not a connection to it.";
 const WATER_NOTE =
-  "Water service areas are the U.S. Geological Survey's map of public suppliers for 2017, by way of the IM3 atlas. Boundaries have moved since, and the Survey's name for an area can be a wholesaler's and not the utility that bills a place.";
+  "Water service areas are as mapped in 2017. Boundaries have moved since.";
+
+// What a reader may turn on. On the owner's word of December 6, 2026 the map offers only what
+// bears on a data center under discussion: the radar is to be slick and simple. Drought, power
+// plants and transmission lines stay built and are not offered. Set one to true to offer it.
+const OFFERED = { drought: false, plants: false, lines: false };
 
 interface Shared {
   counties: CountyFeature[];
@@ -159,7 +158,8 @@ function builtCard(
     box.append(line);
   } else if (dc) {
     const more = document.createElement("p");
-    more.textContent = "Click for its records, tax agreements and political money.";
+    more.textContent =
+      "Click for its records, tax agreements and political money.";
     box.append(more);
   }
   const from = document.createElement("p");
@@ -286,7 +286,11 @@ function applyLayers(
   drawnParts.set(map, { lines: lines ?? had.lines, water: water ?? had.water });
   for (const id of LINE_LAYERS)
     map.setLayoutProperty(id, "visibility", lines ? "visible" : "none");
-  map.setLayoutProperty("atlas-water", "visibility", water ? "visible" : "none");
+  map.setLayoutProperty(
+    "atlas-water",
+    "visibility",
+    water ? "visible" : "none",
+  );
 }
 
 let shapes: Promise<CountyFeature[]> | null = null;
@@ -757,7 +761,12 @@ function OneMap({
               "circle-radius": ["case", ["get", "chosen"], 8, 4.5] as never,
               "circle-color": MARKER,
               "circle-stroke-color": GROUND,
-              "circle-stroke-width": ["case", ["get", "chosen"], 2.4, 1.4] as never,
+              "circle-stroke-width": [
+                "case",
+                ["get", "chosen"],
+                2.4,
+                1.4,
+              ] as never,
             },
           });
           made.on("click", "alerts", (e) => {
@@ -869,10 +878,10 @@ function OneMap({
           for (const id of BUILT_HIT) {
             made.on("click", id, (e) => {
               // One click can land on a building, its dot and its campus. One card.
-              const first = BUILT_HIT.find((layer) =>
-                made
-                  .queryRenderedFeatures(e.point, { layers: [layer] })
-                  .length,
+              const first = BUILT_HIT.find(
+                (layer) =>
+                  made.queryRenderedFeatures(e.point, { layers: [layer] })
+                    .length,
               );
               if (first !== id) return;
               const p = builtAt(e.point);
@@ -973,7 +982,8 @@ function OneMap({
             for (const f of near) {
               if (f.layer.id === "atlas-lines")
                 kvs.add(String(f.properties?.kv || "no voltage given"));
-              else suppliers.add(String(f.properties?.name || "name not shown"));
+              else
+                suppliers.add(String(f.properties?.name || "name not shown"));
             }
             for (const [found, lead, from] of [
               [kvs, "Transmission line here", "OpenStreetMap"],
@@ -1137,34 +1147,21 @@ function PlantKey({ set, states }: { set: PlantSet; states: string[] }) {
   );
 }
 
-function BuiltKey({ set, states }: { set: BuiltSet; states: string[] }) {
-  const asOf = builtAsOf(set);
+function BuiltKey({ set }: { set: BuiltSet; states: string[] }) {
   return (
-    <div class="plant-key" aria-label="Key for data centers already built">
+    <div class="plant-key" aria-label="Key for built data centers">
       <ul class="heat-other">
         <li>
           <b class="dot built" aria-hidden="true" />
-          Data center already built
-        </li>
-        <li class="plant-size">
-          Zoom in for the outline of each building. A dashed line is a campus.
+          Built data center. Zoom in for outlines.
         </li>
       </ul>
       <p class="heat-credit">
-        {states
-          .map((s) => {
-            const name = STATES.find((x) => x.code === s)?.name ?? s;
-            return `${name}: ${builtCount(builtTotals(set, s))}.`;
-          })
-          .join(" ")}{" "}
-        A campus and the buildings on it are counted apart.{" "}
-        {asOf ? `Atlas file of ${asOf}. ` : ""}
-        Source: <a href={set.atlas}>IM3 Open Source Data Center Atlas</a>,
-        Pacific Northwest National Laboratory, from OpenStreetMap. ©{" "}
+        <a href={set.atlas}>IM3 atlas</a>, from ©{" "}
         <a href="https://www.openstreetmap.org/copyright">
           OpenStreetMap contributors
         </a>
-        , <a href={set.license_url}>Open Database License</a>.
+        , <a href={set.license_url}>ODbL</a>.
       </p>
     </div>
   );
@@ -1194,8 +1191,8 @@ function LinesKey({
           Transmission line
         </li>
         <li class="plant-size">
-          A wider line carries 230 kV or more. Inside a county, click near a line
-          for its voltage.
+          A wider line carries 230 kV or more. Inside a county, click near a
+          line for its voltage.
         </li>
       </ul>
       <p class="heat-credit">
@@ -1228,37 +1225,23 @@ function WaterKey({
 }) {
   const first = states.map((s) => sets[s]).find(Boolean);
   if (!first) return null;
-  const fmt = (n: number) => n.toLocaleString("en-US");
   return (
     <div class="plant-key" aria-label="Key for water service areas">
       <ul class="heat-other">
         <li>
           <b class="patch" aria-hidden="true" />
-          Public water service area
-        </li>
-        <li class="plant-size">
-          Inside a county, click an area for the name the Survey gives it.
+          Water service area. Click one for its name.
         </li>
       </ul>
       <p class="heat-credit">
-        {states
-          .filter((s) => sets[s])
-          .map((s) => {
-            const name = STATES.find((x) => x.code === s)?.name ?? s;
-            return `Around the ${name} counties on this map: ${fmt(supplierCount(sets[s], s))} suppliers named.`;
-          })
-          .join(" ")}{" "}
-        Areas as the Survey mapped them for {first.mapped_year}. Source: U.S.
-        Geological Survey,{" "}
-        <a href="https://doi.org/10.5066/P9I22Z24">
-          Public-supply water service areas within the conterminous United
-          States, {first.mapped_year}
-        </a>
-        , by way of the <Atlas href={first.atlas} />.
+        <a href="https://doi.org/10.5066/P9I22Z24">U.S. Geological Survey</a>,{" "}
+        {first.mapped_year}, by way of the <Atlas href={first.atlas} />.
       </p>
     </div>
   );
 }
+
+type Toggle = [string, boolean, (on: boolean) => void];
 
 function LayerControls({
   shade,
@@ -1270,33 +1253,35 @@ function LayerControls({
   shade: Layers["shade"];
   setShade: (s: Layers["shade"]) => void;
   /** Each layer a reader can lay over the counties: its name, whether it is on, and its switch. */
-  shown: [string, boolean, (on: boolean) => void][];
+  shown: Toggle[];
   waiting: boolean;
   failed: boolean;
 }) {
   return (
     <>
-      <fieldset class="layers">
-        <legend>Shade counties by</legend>
-        <label>
-          <input
-            type="radio"
-            name="shade"
-            checked={shade === "records"}
-            onChange={() => setShade("records")}
-          />
-          Records gathered
-        </label>
-        <label>
-          <input
-            type="radio"
-            name="shade"
-            checked={shade === "drought"}
-            onChange={() => setShade("drought")}
-          />
-          Drought this week
-        </label>
-      </fieldset>
+      {OFFERED.drought && (
+        <fieldset class="layers">
+          <legend>Shade counties by</legend>
+          <label>
+            <input
+              type="radio"
+              name="shade"
+              checked={shade === "records"}
+              onChange={() => setShade("records")}
+            />
+            Records gathered
+          </label>
+          <label>
+            <input
+              type="radio"
+              name="shade"
+              checked={shade === "drought"}
+              onChange={() => setShade("drought")}
+            />
+            Drought this week
+          </label>
+        </fieldset>
+      )}
       <fieldset class="layers layers-over">
         <legend>Show</legend>
         {shown.map(([name, on, set]) => (
@@ -1319,7 +1304,7 @@ function LayerControls({
 function Key({ markers = false }: { markers?: boolean }) {
   return (
     <div class="heat-key" aria-label="Key">
-      <span class="heat-key-title">Records in the past year</span>
+      <span class="heat-key-title">Records, past year</span>
       <ol class="heat-scale">
         {HEAT_STEPS.map(([, color], i) => (
           <li>
@@ -1369,7 +1354,7 @@ function Loop({
   return (
     <div class="loop">
       <button type="button" class="loop-play" onClick={play}>
-        {playing ? "Pause" : "Play the past year"}
+        {playing ? "Pause" : "Play the year"}
       </button>
       <input
         type="range"
@@ -1385,7 +1370,7 @@ function Loop({
       />
       <output>
         {frame === last
-          ? "The past twelve months"
+          ? "Past 12 months"
           : `${monthName(months[0])} through ${monthName(months[frame])}`}
       </output>
     </div>
@@ -1409,23 +1394,17 @@ function Figures({ data, states }: { data: Shared; states: string[] }) {
     <dl class="figures">
       <div>
         <dd>{fmt(records)}</dd>
-        <dt>public records gathered in the past year</dt>
+        <dt>public records this year</dt>
       </div>
       <div>
         <dd>{fmt(places)}</dd>
         <dt>
-          {places === 1
-            ? "county where they gathered"
-            : "counties where they gathered"}
+          {places === 1 ? "county with records" : "counties with records"}
         </dt>
       </div>
       <div>
         <dd>{fmt(alerts)}</dd>
-        <dt>
-          {alerts === 1
-            ? "reviewed alert published"
-            : "reviewed alerts published"}
-        </dt>
+        <dt>{alerts === 1 ? "reviewed alert" : "reviewed alerts"}</dt>
       </div>
     </dl>
   );
@@ -1721,9 +1700,13 @@ export default function HeatMaps({
         shade={shade}
         setShade={chooseShade}
         shown={[
-          ["Power plants", showPlants, choosePlants],
-          ["Data centers already built", showBuilt, chooseBuilt],
-          ["Transmission lines", showLines, chooseLines],
+          ...(OFFERED.plants
+            ? [["Power plants", showPlants, choosePlants] as Toggle]
+            : []),
+          ["Built data centers", showBuilt, chooseBuilt],
+          ...(OFFERED.lines
+            ? [["Transmission lines", showLines, chooseLines] as Toggle]
+            : []),
           ["Water service areas", showWater, chooseWater],
         ]}
         waiting={waiting}

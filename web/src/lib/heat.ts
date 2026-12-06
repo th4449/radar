@@ -95,4 +95,4 @@ export function monthName(month: string): string {
 }
 
 export const MAP_NOTE =
-  "Each county is shaded by how many public records the site gathered there in the past twelve months: permits, filings, agendas and notices of the kind that come before a data center. The scale runs from green for one record to violet for sixteen or more. The shade is a count. It is not a forecast, and it does not mean a data center is coming.";
+  "The shade counts public records from the past year. It is a count, not a forecast.";

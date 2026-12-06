@@ -76,7 +76,7 @@ function AlertItem({
         <a href={href(`/alert/?id=${alert.alert_id}`)}>{alert.headline}</a>
       </h3>
       <p>
-        Reviewed alert, published {localDay(alert.published_at)}. It rests on{" "}
+        Published {localDay(alert.published_at)}.{" "}
         {recordCount(alert.sources.length)}.
         {meters !== undefined &&
           ` Its record's place is ${about(meters)} from ${from}.`}
@@ -100,16 +100,15 @@ function Records({
   alerts: PublicAlert[] | null | undefined;
 }) {
   if (alerts === undefined) return <p class="note">Loading.</p>;
-  if (!alerts)
-    return <p class="warn">The radar's alerts did not load.</p>;
+  if (!alerts) return <p class="warn">The radar's alerts did not load.</p>;
   const found = recordsFor(dc, alerts);
   return (
     <>
       <p>
         {recordsLine(found)}{" "}
         {dc.outlines.length
-          ? `A reviewed alert is listed as on the site when the place its public record gives falls inside the outline the map draws. One within ${NEARBY_M} meters is listed as nearby and is not assigned to it.`
-          : `The map gives this data center a single point and no outline, so no record is placed on it. A reviewed alert within ${NEARBY_M} meters is listed as nearby.`}
+          ? `An alert is on the site when its record's place falls inside the outline. One within ${NEARBY_M} meters is listed as nearby.`
+          : `The map gives this data center a point and no outline. An alert within ${NEARBY_M} meters is listed as nearby.`}
       </p>
       {found.on.length > 0 && (
         <>
@@ -155,8 +154,8 @@ function AgreementItem({
     <li>
       <h3>{a.company}</h3>
       <p>
-        Dated {datedLine(a.dated)}. Form: {a.kind}. Agreed floors:{" "}
-        {promised(a)}. Performance date: {a.performance_date}.
+        Dated {datedLine(a.dated)}. Form: {a.kind}. Agreed floors: {promised(a)}
+        . Performance date: {a.performance_date}.
         {!namesCounty && " The agreement names no county."}
         {a.note && ` ${a.note}`}
       </p>
@@ -197,8 +196,7 @@ function TaxAgreements({
 }) {
   const state = stateName(dc.state);
   const county = fips ? countyPath(fips) : null;
-  if (!agreements)
-    return <p class="warn">The tax agreements did not load.</p>;
+  if (!agreements) return <p class="warn">The tax agreements did not load.</p>;
   if (!agreements.length)
     return (
       <p>
@@ -216,13 +214,9 @@ function TaxAgreements({
   return (
     <>
       <p>
-        A state agency released these agreements under a records request. A
-        company signs one with the state before it claims the sales tax
-        exemption on data center equipment. An agreement names a company and a
-        county and no building, so each one is listed for every data center the
-        map gives this operator in the county. The investment and the jobs are
-        floors the company agreed to. An agreement does not give the tax that
-        went unpaid.
+        Released by the state under a records request. Each agreement names a
+        company and a county, not a building. The investment and jobs are floors
+        the company agreed to, not the tax it did not pay.
       </p>
       {found.length > 0 ? (
         <ol class="records">
@@ -359,8 +353,8 @@ function Money({
         </p>
       )}
       <p>
-        These are state officials and their votes on state measures. The radar
-        holds no county board vote on this data center.
+        These are state officials and state votes. The radar holds no county
+        vote on this data center.
       </p>
       {source}
     </>
@@ -413,8 +407,8 @@ export default function DataCenterPage() {
         <h1>No such data center</h1>
         <p>
           The radar has no data center at this address. Its list comes from
-          OpenStreetMap, and an address changes when a mapper moves or redraws
-          a building. <a href={href("/")}>Find it on the map.</a>
+          OpenStreetMap, and an address changes when a mapper moves or redraws a
+          building. <a href={href("/")}>Find it on the map.</a>
         </p>
       </>
     );
@@ -448,13 +442,6 @@ export default function DataCenterPage() {
           ? `It names ${dc.operator} as the operator.`
           : "It names no operator."}
       </p>
-      <p>
-        This page gathers what the radar holds about it: reviewed alerts placed
-        on its ground, state tax agreements tied to the company that runs it
-        and the political giving the QPQ Tracker's study counts from that
-        company. Each tie shows the rule that made it. No record here says who
-        developed or built it.
-      </p>
 
       <h2>Reviewed alerts on this ground</h2>
       <Records dc={dc} alerts={alerts} />
@@ -487,24 +474,20 @@ export default function DataCenterPage() {
       <p>
         {county && <a href={href(county)}>Everything in {home}</a>}
         {county && info && ". "}
-        {info && (
-          <a href={href(`/${info.slug}/`)}>Everything in {info.name}</a>
-        )}
+        {info && <a href={href(`/${info.slug}/`)}>Everything in {info.name}</a>}
         .
       </p>
 
       <h2>Where this comes from</h2>
       <p>
-        The data center, its name, its operator and its outline are from
-        OpenStreetMap, a map volunteers keep, by way of the IM3 Open Source
-        Data Center Atlas. {asOf ? `Atlas file of ${asOf}. ` : ""}A volunteer
-        map can be wrong or out of date, and it misses a data center nobody has
-        drawn. It is not a radar record. ©{" "}
+        Name, operator and outline are from OpenStreetMap by way of the{" "}
+        <a href={set.atlas}>IM3 data center atlas</a>
+        {asOf ? `, file of ${asOf}` : ""}. A volunteer map can be wrong or
+        incomplete. ©{" "}
         <a href="https://www.openstreetmap.org/copyright">
           OpenStreetMap contributors
         </a>
-        , <a href={set.license_url}>Open Database License</a>.{" "}
-        <a href={set.atlas}>See the atlas.</a>
+        , <a href={set.license_url}>ODbL</a>.
       </p>
       <p>
         <a href={href("/methodology/#data-centers")}>

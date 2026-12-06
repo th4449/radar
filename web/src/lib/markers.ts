@@ -51,10 +51,9 @@ export function markerNote(alerts: PublicAlert[], states: string[]): string {
   const here = alerts.filter((a) => states.includes(a.state));
   const placed = here.filter((a) => pointOf(a) !== null).length;
   if (placed === 0) return "";
-  const what =
-    "A white marker is a reviewed alert, drawn where its public record places it.";
+  const what = "White markers are reviewed alerts.";
   if (placed === here.length) return what;
-  return `${what} ${placed} of ${here.length} reviewed alerts have a place on record.`;
+  return `${what} ${placed} of ${here.length} have a place on record.`;
 }
 
 /** What an alert's own page says about its marker. A record can give no place. */

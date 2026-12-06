@@ -26,7 +26,6 @@ interface Props {
   state: StateInfo;
 }
 const { state } = Astro.props;
-const read = SOURCES.filter((s) => s.state === state.code && s.read);
 const whole = state.code === "MI";
 ---
 
@@ -37,13 +36,13 @@ const whole = state.code === "MI";
       {
         whole
           ? `The radar is built to cover all ${state.counties.length} ${state.name} counties.`
-          : `The radar watches ${state.counties.length} ${state.name} counties. It does not watch the rest of the state.`
+          : `The radar watches ${state.counties.length} ${state.name} counties.`
       }
       {
         partlyRead(state)
           ? ` ${coverageOf(state)}`
           : stateIsRead(state.code)
-            ? ` It reads ${read.length} record sources for them today.`
+            ? ""
             : ` No ${state.name} record source is read yet, so there is no ${state.name} alert.`
       }
     </p>

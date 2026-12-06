@@ -41,10 +41,7 @@ const released = SOURCES.some((s) => s.state === state.code && s.released);
   <Fragment slot="lead">
     <p class="kicker"><a href={href(`/${state.slug}/`)}>{state.name}</a></p>
     <h1>{county.name} County</h1>
-    <p class="lede">
-      Where public records that come before a data center have gathered in and around{" "}
-      {county.name} County, and every reviewed alert here.
-    </p>
+    <p class="lede">Public records and reviewed alerts in and around {county.name} County.</p>
 
     <HeatMaps client:only="preact" state={state.code} county={county.fips} />
   </Fragment>
@@ -113,32 +110,29 @@ const released = SOURCES.some((s) => s.state === state.code && s.released);
 
     <p class="see-also">
       <a href={href(`/${state.slug}/${county.slug}/thread/`)}>
-        Pull the thread: every record here, who it names and the money on record
+        Every record here, who it names and the money on record
       </a>
     </p>
     {
       transcripts && (
         <p class="see-also">
           <a href={transcripts} rel="noopener noreferrer">
-            Transcripts of {county.name} County meetings on Citizen Portal
+            Meeting transcripts on Citizen Portal
           </a>
-          , an outside service. The site links to it and does not read it.
+          , an outside service.
         </p>
       )
     }
     <p class="see-also">
       <a href={href(`/${state.slug}/${county.slug}/brief/`)}>
-        A one-page brief on {county.name} County, to print or share
+        A one-page brief to print or share
       </a>
     </p>
 
     <section class="watch">
       <div>
         <h2>Watch {county.name} County</h2>
-        <p>
-          Type a ZIP code here and choose how far around it to watch. We email you when a
-          reviewed alert is published there.
-        </p>
+        <p>We email you when a reviewed alert is published near your ZIP code.</p>
       </div>
       <a class="button" href={href("/subscribe/")}>Get alerts by ZIP code</a>
     </section>
