@@ -326,6 +326,77 @@ export function builtCount(t: {
   return `${parts.slice(0, -1).join(", ")} and ${parts[parts.length - 1]}`;
 }
 
+export interface BuiltTally {
+  buildings: number;
+  campuses: number;
+  points: number;
+  /** Ground the building outlines cover, in square feet. Floors are not counted. */
+  sqft: number;
+  /** Buildings and single points by operator as the map spells it, most first. The row with
+   * an empty name holds those the map gives no operator for, and comes last. */
+  operators: { name: string; places: number; sqft: number }[];
+  /** The same by county, most first. */
+  counties: { name: string; places: number; sqft: number }[];
+}
+
+/** The built data centers of one state, or of one county in it by the atlas's county name. */
+export function builtTally(
+  set: BuiltSet,
+  state: string,
+  county?: string,
+): BuiltTally {
+  const t: BuiltTally = {
+    buildings: 0,
+    campuses: 0,
+    points: 0,
+    sqft: 0,
+    operators: [],
+    counties: [],
+  };
+  const by = (rows: BuiltTally["operators"], name: string, sqft: number) => {
+    let row = rows.find((r) => r.name === name);
+    if (!row) rows.push((row = { name, places: 0, sqft: 0 }));
+    row.places += 1;
+    row.sqft += sqft;
+  };
+  for (const p of set.places) {
+    if (p.state !== state || (county !== undefined && p.county !== county))
+      continue;
+    if (p.kind === "campus") {
+      // A campus is land around buildings that are counted on their own.
+      t.campuses += 1;
+      continue;
+    }
+    const sqft = p.kind === "building" ? (p.sqft ?? 0) : 0;
+    if (p.kind === "building") t.buildings += 1;
+    else t.points += 1;
+    t.sqft += sqft;
+    by(t.operators, p.operator ?? "", sqft);
+    by(t.counties, p.county ?? "", sqft);
+  }
+  const order = (rows: BuiltTally["operators"]) =>
+    rows.sort(
+      (a, b) =>
+        Number(!a.name) - Number(!b.name) ||
+        b.places - a.places ||
+        b.sqft - a.sqft ||
+        a.name.localeCompare(b.name),
+    );
+  order(t.operators);
+  order(t.counties);
+  return t;
+}
+
+/** "31.2 million", "249,000". Square feet in words a reader can hold. */
+export function roughly(n: number): string {
+  if (n >= 999_500) {
+    const m = n / 1_000_000;
+    const said = m >= 99.95 ? String(Math.round(m)) : m.toFixed(1);
+    return `${said.replace(/\.0$/, "")} million`;
+  }
+  return (Math.round(n / 1000) * 1000).toLocaleString("en-US");
+}
+
 /** "November 14, 2026", from the date the atlas's own file was last changed. */
 export function builtAsOf(set: BuiltSet): string {
   const stamps = set.sources

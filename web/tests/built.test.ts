@@ -8,7 +8,9 @@ import {
   builtLine,
   builtOutlines,
   builtPoints,
+  builtTally,
   builtTotals,
+  roughly,
   type BuiltPlace,
   type BuiltSet,
 } from "../src/lib/context.ts";
@@ -134,4 +136,62 @@ test("totals count buildings, campuses and single points, never one number", () 
 test("the layer is dated by the atlas's own file, not by the day it was read", () => {
   assert.equal(builtAsOf(SET), "November 14, 2026");
   assert.equal(builtAsOf({ ...SET, sources: [copy] }), "");
+});
+
+test("a county's tally counts buildings by operator and leaves campuses out of the rows", () => {
+  const set: BuiltSet = {
+    ...SET,
+    places: [
+      place("VA", "building", { operator: "Equinix", sqft: 200000 }),
+      place("VA", "building", { operator: "Equinix", sqft: 300000 }),
+      place("VA", "building", { operator: "Digital Realty", sqft: 900000 }),
+      place("VA", "building", { sqft: 50000 }),
+      place("VA", "point", { operator: "Equinix" }),
+      place("VA", "campus", { operator: "Equinix", sqft: 5000000 }),
+      place("VA", "building", { county: "Prince William County", sqft: 1 }),
+      place("TX", "building", { county: "Loudoun County", sqft: 1 }),
+    ],
+  };
+  const t = builtTally(set, "VA", "Loudoun County");
+  assert.deepEqual(
+    [t.buildings, t.campuses, t.points, t.sqft],
+    [4, 1, 1, 1450000],
+  );
+  // Most places first. The row with no operator is last, whatever it holds.
+  assert.deepEqual(t.operators, [
+    { name: "Equinix", places: 3, sqft: 500000 },
+    { name: "Digital Realty", places: 1, sqft: 900000 },
+    { name: "", places: 1, sqft: 50000 },
+  ]);
+});
+
+test("a state's tally lists its counties, most first", () => {
+  const set: BuiltSet = {
+    ...SET,
+    places: [
+      place("VA", "building", { sqft: 100000 }),
+      place("VA", "building", { sqft: 100000 }),
+      place("VA", "building", { county: "Prince William County", sqft: 400000 }),
+      place("VA", "building", { county: "Manassas city", sqft: 5000 }),
+      place("MI", "building", { county: "Kent County" }),
+    ],
+  };
+  const t = builtTally(set, "VA");
+  assert.deepEqual(
+    t.counties.map((c) => [c.name, c.places]),
+    [
+      ["Loudoun County", 2],
+      ["Prince William County", 1],
+      ["Manassas city", 1],
+    ],
+  );
+  assert.equal(builtTally(set, "TX").buildings, 0);
+});
+
+test("square feet are said roughly", () => {
+  assert.equal(roughly(31_234_000), "31.2 million");
+  assert.equal(roughly(1_000_000), "1 million");
+  assert.equal(roughly(999_600), "1 million");
+  assert.equal(roughly(249_400), "249,000");
+  assert.equal(roughly(123_456_789), "123 million");
 });

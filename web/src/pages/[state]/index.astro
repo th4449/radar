@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Alerts from "../../components/Alerts";
+import BuiltHere from "../../components/BuiltHere";
 import HeatMaps from "../../components/HeatMap";
 import Meetings from "../../components/Meetings";
 import StateMoney from "../../components/StateMoney";
@@ -74,6 +75,8 @@ const whole = state.code === "MI";
 
     <h2>Data center money in {state.name} politics</h2>
     <StateMoney client:only="preact" state={state.code} />
+
+    <BuiltHere client:only="preact" state={state.code} place={state.name} />
 
     {
       state.code === "TX" && (

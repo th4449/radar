@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
 import Alerts from "../../components/Alerts";
+import BuiltHere from "../../components/BuiltHere";
 import HeatMaps from "../../components/HeatMap";
 import Meetings from "../../components/Meetings";
 import TaxBreaks from "../../components/TaxBreaks";
@@ -81,6 +82,13 @@ const transcripts = TRANSCRIPTS[county.fips] ?? null;
         />
       )
     }
+
+    <BuiltHere
+      client:only="preact"
+      state={state.code}
+      county={county.name}
+      place={`${county.name} County`}
+    />
 
     <p class="see-also">
       <a href={href(`/${state.slug}/${county.slug}/thread/`)}>
