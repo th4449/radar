@@ -7,6 +7,7 @@ import {
   NEARBY_M,
   type Ties,
   agreementsFor,
+  countiesLine,
   countyFipsOf,
   dataCenter,
   hoverLines,
@@ -528,4 +529,41 @@ test("the title and the map's card say what the atlas says and no more", () => {
     hoverLines({ name: null, operator: null, county: null, kind: "point", sqft: null }, null).lines,
     ["The map names no operator.", "Mapped as a single point, with no outline."],
   );
+});
+
+test("a campus the atlas lists under two counties is one data center in both", () => {
+  // Found on the hosted data on December 6, 2026: one campus on the Bexar and Medina county
+  // line, listed once for each county with the same outline and no point of its own.
+  const campus = {
+    id: "tx-cccccccccc",
+    state: "TX",
+    kind: "campus" as const,
+    name: "Research Park Campus",
+    operator: "Microsoft",
+    sqft: 7_241_285,
+    coordinates: square(-98.81, 29.41),
+  };
+  const set = {
+    places: [],
+    outlines: [
+      outline({ ...campus, county: "Medina County" }),
+      outline({ ...campus, county: "Bexar County" }),
+    ],
+  } as unknown as BuiltSet;
+  const dc = dataCenter(set, "tx-cccccccccc");
+  assert.deepEqual(dc?.counties, ["Medina County", "Bexar County"]);
+  assert.equal(dc?.county, "Medina County");
+  assert.equal(dc?.sqft, 7_241_285);
+  assert.equal(countiesLine(dc!.counties), "Medina County and Bexar County");
+  assert.equal(
+    hoverLines(dc!, null).lines[1],
+    "Campus outline of about 7,241,000 square feet of land. Medina County and Bexar County.",
+  );
+});
+
+test("a data center in one county says that county", () => {
+  const set = { places: [place({})], outlines: [outline({})] } as unknown as BuiltSet;
+  assert.deepEqual(dataCenter(set, "va-aaaaaaaaaa")?.counties, ["Loudoun County"]);
+  assert.equal(countiesLine([]), "");
+  assert.equal(countiesLine(["A County", "B County", "C County"]), "A County, B County and C County");
 });

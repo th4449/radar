@@ -136,7 +136,7 @@ function builtCard(
 ): HTMLElement {
   const dc = set && p.dc ? dataCenter(set, p.dc) : null;
   const said = hoverLines(
-    { ...p, sqft: p.sqft ? Number(p.sqft) : null },
+    { ...p, sqft: p.sqft ? Number(p.sqft) : null, counties: dc?.counties },
     dc ? recordsFor(dc, alerts) : null,
   );
   const box = document.createElement("div");

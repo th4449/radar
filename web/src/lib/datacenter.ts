@@ -33,6 +33,11 @@ export interface DataCenter {
   id: string;
   state: string;
   county: string | null;
+  /**
+   * Every county the atlas lists it under, the first being `county`. The atlas lists a campus
+   * that crosses a county line once for each county, with the same outline.
+   */
+  counties: string[];
   name: string | null;
   operator: string | null;
   sqft: number | null;
@@ -40,6 +45,17 @@ export interface DataCenter {
   lon: number;
   lat: number;
   outlines: BuiltOutline[];
+}
+
+/** "Medina County and Bexar County". */
+export function countiesLine(counties: string[]): string {
+  if (counties.length < 2) return counties[0] ?? "";
+  return `${counties.slice(0, -1).join(", ")} and ${counties[counties.length - 1]}`;
+}
+
+function countiesOf(first: string | null, outlines: BuiltOutline[]): string[] {
+  const all = [first, ...outlines.map((o) => o.county)];
+  return [...new Set(all.filter((c): c is string => Boolean(c)))];
 }
 
 function middle(outlines: BuiltOutline[]): [number, number] {
@@ -68,7 +84,7 @@ export function dataCenter(set: BuiltSet, id: string): DataCenter | null {
   const place = set.places.find((p) => p.id === id);
   if (place) {
     const { id: _, ...rest } = place;
-    return { id, ...rest, outlines };
+    return { id, ...rest, counties: countiesOf(place.county, outlines), outlines };
   }
   if (!outlines.length) return null;
   const [lon, lat] = middle(outlines);
@@ -77,6 +93,7 @@ export function dataCenter(set: BuiltSet, id: string): DataCenter | null {
     id,
     state: o.state,
     county: o.county,
+    counties: countiesOf(o.county, outlines),
     name: o.name,
     operator: o.operator,
     sqft: o.sqft,
@@ -361,16 +378,18 @@ export function hoverLines(
     name: string | null;
     operator: string | null;
     county: string | null;
+    counties?: string[];
     kind: string;
     sqft: number | null;
   },
   records: SiteRecords | null,
 ): { title: string; lines: string[] } {
+  const where = dc.counties?.length ? countiesLine(dc.counties) : dc.county;
   const lines = [
     dc.operator
       ? `Operator on the map: ${dc.operator}.`
       : "The map names no operator.",
-    [builtLine(dc), dc.county ? `${dc.county}.` : ""].filter(Boolean).join(" "),
+    [builtLine(dc), where ? `${where}.` : ""].filter(Boolean).join(" "),
   ];
   if (records && (records.on.length || records.near.length))
     lines.push(recordsLine(records));

@@ -133,6 +133,10 @@ def _address(places: list[dict], outlines: list[dict]) -> None:
     the address of its own point: the one of the same kind, name and operator that lies inside
     the outline's box. A campus the atlas holds only as an outline gets one from the middle of
     its box. A data center a mapper moves gets a new address. See the atlas source note.
+
+    The atlas lists a campus that crosses a county line once for each county, with the same
+    outline. Those rows are one data center and share one address. Two outlines at one place
+    that differ in anything but the county stop the build.
     """
     seen: set[str] = set()
     for p in places:
@@ -141,6 +145,7 @@ def _address(places: list[dict], outlines: list[dict]) -> None:
             raise LayoutChanged(f"two data centers share a kind and a place: {p['id']}")
         seen.add(p["id"])
     taken: set[int] = set()
+    alone: dict[str, dict] = {}
     for o in outlines:
         x0, y0, x1, y1 = _box(o["coordinates"])
         cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
@@ -161,9 +166,15 @@ def _address(places: list[dict], outlines: list[dict]) -> None:
             o["id"] = places[best]["id"]
             continue
         o["id"] = _built_id(o["state"], f"{o['kind']}-outline", cx, cy)
+        first = alone.get(o["id"])
+        if first is not None and all(
+            first[k] == o[k] for k in ("state", "kind", "name", "operator", "coordinates")
+        ):
+            continue
         if o["id"] in seen:
             raise LayoutChanged(f"two outlines share a kind and a place: {o['id']}")
         seen.add(o["id"])
+        alone[o["id"]] = o
 
 
 def existing_data_centers(conn: psycopg.Connection, store: ArchiveStore) -> dict | None:

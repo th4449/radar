@@ -11,7 +11,7 @@ from pathlib import Path
 import psycopg
 import pytest
 
-from collectors.base import LocalArchive, sha256_hex
+from collectors.base import LayoutChanged, LocalArchive, sha256_hex
 from collectors.tx.comptroller_jeti import AGREEMENTS, detail_url, parse_detail
 from collectors.us import im3_atlas_tiles as tiles
 from collectors.us import im3_data_center_atlas as im3
@@ -281,6 +281,39 @@ def store_tiles(db, archive, source, prefix: str, states=ONE_TILE_EACH) -> dict[
         )
         for state, (x, y) in states.items()
     }  # fmt: skip
+
+
+def _campus(county: str, ring: list) -> dict:
+    return {
+        "state": "TX",
+        "county": county,
+        "kind": "campus",
+        "name": "Research Park Campus",
+        "operator": "Microsoft",
+        "sqft": 7241285,
+        "coordinates": [ring],
+    }
+
+
+def test_a_campus_listed_under_two_counties_is_one_data_center():
+    """The atlas lists a campus that crosses a county line once for each county, with the same
+    outline. Found on the hosted data on December 6, 2026, at the Bexar and Medina county line.
+    It has no point of its own. Both rows are one data center and take one address."""
+    ring = [[-98.81, 29.41], [-98.80, 29.41], [-98.80, 29.42], [-98.81, 29.42], [-98.81, 29.41]]
+    outlines = [_campus("Medina County", ring), _campus("Bexar County", ring)]
+    context._address([], outlines)
+    assert outlines[0]["id"] == outlines[1]["id"]
+    assert outlines[0]["id"].startswith("tx-")
+
+
+def test_two_different_outlines_at_one_place_still_stop_the_build():
+    ring = [[-98.81, 29.41], [-98.80, 29.41], [-98.80, 29.42], [-98.81, 29.42], [-98.81, 29.41]]
+    other = [[-98.81, 29.41], [-98.80, 29.42], [-98.81, 29.42], [-98.80, 29.41], [-98.81, 29.41]]
+    with pytest.raises(LayoutChanged, match="share a kind and a place"):
+        context._address([], [_campus("Medina County", ring), _campus("Bexar County", other)])
+    renamed = {**_campus("Bexar County", ring), "name": "Another Campus"}
+    with pytest.raises(LayoutChanged, match="share a kind and a place"):
+        context._address([], [_campus("Medina County", ring), renamed])
 
 
 def test_transmission_lines_are_built_a_state_at_a_time_from_the_stored_tiles(db, tmp_path):

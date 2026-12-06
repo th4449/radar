@@ -17,6 +17,7 @@ import { builtAsOf, builtLine, type BuiltSet } from "../lib/context";
 import {
   NEARBY_M,
   agreementsFor,
+  countiesLine,
   countyFipsOf,
   dataCenter,
   moneyForOperator,
@@ -419,9 +420,15 @@ export default function DataCenterPage() {
     );
 
   const info = stateByCode(dc.state);
-  const fips = countyFipsOf(dc.county, info?.counties ?? []);
+  // A campus on a county line is listed under each county. The links go to the first of
+  // them the radar has a page for.
+  const home =
+    dc.counties.find((c) => countyFipsOf(c, info?.counties ?? [])) ?? dc.county;
+  const fips = countyFipsOf(home, info?.counties ?? []);
   const county = fips ? countyPath(fips) : null;
-  const place = [dc.county, info?.name ?? dc.state].filter(Boolean).join(", ");
+  const place = [countiesLine(dc.counties), info?.name ?? dc.state]
+    .filter(Boolean)
+    .join(", ");
   const asOf = builtAsOf(set);
   return (
     <article class="prose">
@@ -456,7 +463,11 @@ export default function DataCenterPage() {
       {agreements === undefined ? (
         <p class="note">Loading.</p>
       ) : (
-        <TaxAgreements dc={dc} fips={fips} agreements={agreements} />
+        <TaxAgreements
+          dc={{ ...dc, county: home }}
+          fips={fips}
+          agreements={agreements}
+        />
       )}
 
       <h2>Political money</h2>
@@ -474,7 +485,7 @@ export default function DataCenterPage() {
         paper
       />
       <p>
-        {county && <a href={href(county)}>Everything in {dc.county}</a>}
+        {county && <a href={href(county)}>Everything in {home}</a>}
         {county && info && ". "}
         {info && (
           <a href={href(`/${info.slug}/`)}>Everything in {info.name}</a>
