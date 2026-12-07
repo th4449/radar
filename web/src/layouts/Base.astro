@@ -47,6 +47,7 @@ const lead = Astro.slots.has("lead");
               </span>
             </a>
             <nav aria-label="Site">
+              <a href={href("/alerts/")} aria-current={here("/alerts/")}>Reviewed alerts</a>
               {
                 STATES.map((s) => (
                   <a href={href(`/${s.slug}/`)} aria-current={here(`/${s.slug}/`)}>

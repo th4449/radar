@@ -1,0 +1,22 @@
+---
+import Base from "../../layouts/Base.astro";
+import Alerts from "../../components/Alerts";
+import { STATES } from "../../lib/places";
+import { href } from "../../lib/paths";
+---
+
+<Base title="Reviewed alerts">
+  <Fragment slot="lead">
+    <h1>Reviewed alerts</h1>
+    <p class="lede">A person has read the public records behind each alert.</p>
+  </Fragment>
+
+  <main>
+    <Alerts client:only="preact" />
+
+    <p class="see-also">
+      {STATES.map((s) => <a href={href(`/${s.slug}/`)}>{s.name} alerts</a>)}
+      <a href={href("/subscribe/")}>Get alerts for your ZIP code</a>
+    </p>
+  </main>
+</Base>

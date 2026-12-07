@@ -1,6 +1,5 @@
 ---
 import Base from "../layouts/Base.astro";
-import Alerts from "../components/Alerts";
 import HeatMaps from "../components/HeatMap";
 import Meetings from "../components/Meetings";
 import { coverageOf, STATES, STATES_AND } from "../lib/places";
@@ -27,9 +26,6 @@ import { href } from "../lib/paths";
   </Fragment>
 
   <main>
-    <h2>Reviewed alerts</h2>
-    <Alerts client:only="preact" />
-
     <h2>Upcoming meetings</h2>
     <Meetings client:only="preact" />
 
@@ -48,9 +44,10 @@ import { href } from "../lib/paths";
     </dl>
 
     <p class="see-also">
-      <a href={href("/methodology/")}>How the radar works</a>.{" "}
-      <a href={href("/sources/")}>What it reads</a>.{" "}
-      <a href={href("/thread/")}>Follow one county's records end to end</a>.
+      <a href={href("/alerts/")}>Every reviewed alert</a>
+      <a href={href("/methodology/")}>How the radar works</a>
+      <a href={href("/sources/")}>What it reads</a>
+      <a href={href("/thread/")}>Follow one county's records end to end</a>
     </p>
   </main>
 </Base>

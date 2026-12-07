@@ -2,6 +2,22 @@
 
 Newest first. Each entry says what was built, what was verified live and what is still unverified.
 
+## December 7, 2026 — Reviewed alerts get their own page
+
+**The owner's words:** "Reviewed alerts should be a separate page, not on the front page."
+
+- **New page.** `/alerts/` lists every reviewed alert, newest first, with links to each state's alerts and to the alert sign-up. "Reviewed alerts" is first in the site's menu.
+- **Front page.** The alert list is gone from it. A link to the new page joins the links at the foot of the page.
+- **Fixed.** The links at the foot of the front page, written yesterday, showed stray periods between them. They are gone.
+
+**Verified.** The site's 218 tests, the type check, the build of 369 pages and the built-page test. In the local preview: the new page, its menu entry and the front page.
+
+**Not verified.** The new page with alerts in it: the local database has none. **Not pushed.**
+
+## December 6, 2026 — Pushed and live: a simpler radar
+
+On the owner's words "Push" and then "Yes": both commits of December 6 went to `main`, CI passed, and the site's pin moved to `642128b`. The live Texas map shows two switches.
+
 ## December 6, 2026 — A simpler radar
 
 **The owner's words:** "The radar should be slick and simple. Hide the function to toggle on drought signals, transmission lines and power plants. The primary use of the radar will be to signal to users that a data center is under discussion. The Ux/ui should have less verbiage on it."
