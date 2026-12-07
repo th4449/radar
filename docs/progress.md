@@ -12,7 +12,11 @@ Newest first. Each entry says what was built, what was verified live and what is
 
 **Verified.** The site's 218 tests, the type check, the build of 369 pages and the built-page test. In the local preview: the new page, its menu entry and the front page.
 
-**Not verified.** The new page with alerts in it: the local database has none. **Not pushed.**
+**Live.** On the owner's words "Yes, go live": pushed as `a28067f`, CI passed, and the site's pin moved to it. The live `/alerts/` page lists 70 reviewed alerts.
+
+**Found live.** 13 Prince William County alerts approved on December 6 carry "land-use application" as both headline and body. The words were entered at the review desk. No code writes them. They lead the new page. Published alert text is left alone until the owner says otherwise.
+
+**Monitor, December 6.** Two sources needed a person: Ann Arbor's Legistar server answered HTTP 500, and Birmingham's robots refusal, closed by `38d20af`.
 
 ## December 6, 2026 — Pushed and live: a simpler radar
 
