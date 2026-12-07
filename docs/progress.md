@@ -16,6 +16,8 @@ Newest first. Each entry says what was built, what was verified live and what is
 
 **Found live.** 13 Prince William County alerts approved on December 6 carry "land-use application" as both headline and body. The words were entered at the review desk. No code writes them. They lead the new page. Published alert text is left alone until the owner says otherwise.
 
+**Rewritten.** On the owner's words "Rewrite them", the 13 got text built from each alert's one signal, in the Loudoun form. Headline: `Prince William County case REZ2026-00044, "Southgate South"`. Body: the case type, number, name and the date it was sent on for review, the name the County's list of data center campuses gives it, and "An application shows what was asked for. It does not show what was decided." Done in one transaction on hosted that stops unless it finds exactly 13. The guard kept each alert's publish time, approval and confirmation count. The audit log holds an `alert.edited` row and an `alert.text_rewritten` row for each, the second with the old text. Checked live: `/alerts/` shows the new headlines.
+
 **Monitor, December 6.** Two sources needed a person: Ann Arbor's Legistar server answered HTTP 500, and Birmingham's robots refusal, closed by `38d20af`.
 
 ## December 6, 2026 — Pushed and live: a simpler radar
